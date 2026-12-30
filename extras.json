@@ -1,0 +1,89 @@
+{
+  "files": [
+    {
+      "name": "rota-roads-shaper",
+      "project": 1760507,
+      "file": 9303940,
+      "filename": "rota_roads-2.6.0.jar",
+      "sha1": "cce5032647e88a2e453e99cd1a42c32d3ace1859"
+    },
+    {
+      "name": "rota-core",
+      "project": 1760279,
+      "file": 9583208,
+      "filename": "rota_core-1.4.0.jar",
+      "sha1": "3f7e45c21170cf3efbbec865c4aca8eac69b590f"
+    },
+    {
+      "name": "tradecolonies",
+      "project": 1763325,
+      "file": 9527376,
+      "filename": "TradeColonies-1.21.1-0.16.1-beta.jar",
+      "sha1": "806572f69df7b7fa9a090b4960880c3136eb1e22"
+    },
+    {
+      "name": "better-than-village",
+      "project": 1772495,
+      "file": 9697621,
+      "filename": "better-than-village-0.1.1.jar",
+      "sha1": "483997e812a4631b3a6263d4008f0766f94338e7"
+    },
+    {
+      "name": "create-geothermal",
+      "project": 1904234,
+      "file": 10740031,
+      "filename": "create_hotrock-1.20.1-0.1.0.jar",
+      "sha1": "3a7d13cf5b78d5c9f7c35a581b601814734da0b8"
+    },
+    {
+      "name": "going-nuclear",
+      "project": 1732437,
+      "file": 10283112,
+      "filename": "goingnuclear-0.612.jar",
+      "sha1": "f8df02927899efd09b724a8ed10c0d95eb30a2b7"
+    },
+    {
+      "name": "isotope-lib",
+      "project": 1817761,
+      "file": 10279602,
+      "filename": "isotope-0.2.0.jar",
+      "sha1": "b0f83d883f62acc442ed6cfa990d6533dec6346b"
+    },
+    {
+      "name": "create-data-with-centers",
+      "project": 1856936,
+      "file": 10698751,
+      "filename": "create_data_centers-2.0.0.jar",
+      "sha1": "3338a5a535a72b9ac2a70490632a2ad282c58854"
+    },
+    {
+      "name": "pollution-of-the-realms",
+      "project": 269973,
+      "file": 10464723,
+      "filename": "AdPother-1.21.1-9.1.18.1-NeoForge-build.1522.jar",
+      "sha1": "2b93019c38eb593e272d36ea6f8dc68236dcccb2"
+    },
+    {
+      "name": "forgeendertech",
+      "project": 244844,
+      "file": 10109811,
+      "filename": "ForgeEndertech-1.21.1-12.1.6.1-NeoForge-build.1501.jar",
+      "sha1": "5ebb0fd88a28ae7630632f5bae2c1ce63e53b444"
+    },
+    {
+      "name": "create-industry",
+      "project": 693815,
+      "file": 7430073,
+      "filename": "tfmg-1.2.0.jar",
+      "sha1": "b520f3687f60a69eb265ff5b9a16759b9e124103"
+    }
+  ],
+  "github": [
+    {
+      "name": "Mill\u00e9naire",
+      "filename": "millenaire-9.0.0-dev-preview.8.jar",
+      "url": "https://github.com/Leviaria/Millenaire/releases/download/millenaire-9.0.0-dev-preview.8/millenaire-9.0.0-dev-preview.8.jar",
+      "sha256": "79918e1221443abe08834375c3dccafc3651ebb5ea7fa9b798afd5064bc78b3c"
+    }
+  ]
+}
