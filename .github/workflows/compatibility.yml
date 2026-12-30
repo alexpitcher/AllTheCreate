@@ -74,10 +74,13 @@ jobs:
           name: pack-${{ matrix.profile }}
           path: dist/*.mrpack
   wires:
-    needs: metadata
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 7
     continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [a, b, c]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -87,13 +90,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: '8.10.2'
-      - run: gradle -p compat testmodJar
       - run: python tools/pack.py install --profile network --output .test-server/mods
-      - run: cp compat/build/testmod/atctest*.jar .test-server/mods/
       - uses: ./.github/actions/compat
         with:
           mods: .test-server/mods
-      - run: python tools/wires.py --work .test-server --accept-eula
+      - run: python tools/wires.py --work .test-server --accept-eula --config tests/wires/${{ matrix.config }}.toml
