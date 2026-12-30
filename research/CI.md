@@ -26,7 +26,7 @@ Check logs for registry, mixin and recipe failures even after a clean boot. Reco
 
 For a separate local trial of Better Villagers and Villages, put the file specified in [manual.json](manual.json) in manual-mods and run `python research/manual.py` after downloading the other files, before starting the disposable server. Its SHA-1 is verified locally.
 
-Create Modern Tech 1.1.0 from the reference packs is deferred. [Combined run](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839281274) failed during network registration when the dedicated server loaded ClientPacketHandlers.
+Create Modern Tech 1.1.0 failed during network registration when a dedicated server loaded ClientPacketHandlers ([run](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839281274)). We pin 1.2.0, whose changelog says it fixes that. The `moderntech` profile checks it.
 
 ## Integration work
 

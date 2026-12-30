@@ -202,11 +202,11 @@ cf:306770,patchouli,patchouli,unreviewed,7730942,,same name as mr:nU0bVIaL; revi
 cf:308989,caelus,caelus,unreviewed,5694215,,same name as mr:40FYwb4z; review them together
 cf:309927,curios,curios,alias,6529130,,same name as mr:vvuO3ImH; confirm before relying on it
 cf:316582,corpse,corpse,unreviewed,9289316,,in all-of-create-aeronautics
-cf:317780,xaeros-world-map,xaeros-world-map,unreviewed,9067277,,same name as mr:NcUtCpym; review them together
+cf:317780,xaeros-world-map,xaeros-world-map,alias,9067277,,same name as mr:NcUtCpym; confirm before relying on it
 cf:320163,ambient-environment,ambient-environment,unreviewed,5799489,,in create-mega-aeronautics-edition
 cf:322506,bsl-shaders,bsl-shaders,unreviewed,7588844,,in create-mega-aeronautics-edition
 cf:32274,journeymap,journeymap,unreviewed,8584487,,in create-mega-aeronautics-edition
-cf:324717,jade,jade,unreviewed,8591319,,same name as mr:nvQzSEkH; review them together
+cf:324717,jade,jade,alias,8591319,,same name as mr:nvQzSEkH; confirm before relying on it
 cf:326652,cupboard,cupboard,unreviewed,10414983,,in all-of-create-aeronautics
 cf:328085,create,create,alias,7963363,,same name as mr:LNytGWDc; confirm before relying on it
 cf:335493,dynamic-fps,dynamic-fps,unreviewed,7546938,,in create-mega-aeronautics-edition
@@ -244,7 +244,7 @@ cf:417645,just-enough-professions-jep,just-enough-professions-jep,unreviewed,796
 cf:419699,architectury-api,architectury-api,alias,8492726,,same name as mr:lhGA9TYQ; confirm before relying on it
 cf:422301,sophisticated-backpacks,sophisticated-backpacks,alias,8593860,,same name as mr:TyCTlI4b; confirm before relying on it
 cf:422951,some-assembly-required,some-assembly-required,unreviewed,7701961,,same name as mr:jZi8ogTA; review them together
-cf:429235,ferritecore,ferritecore,unreviewed,7524151,,in create-mega-aeronautics-edition
+cf:429235,ferritecore,ferritecore,alias,7524151,,same name as mr:uXXizFIs; confirm before relying on it
 cf:433760,not-enough-animations,not-enough-animations,unreviewed,8274908,,in create-mega-aeronautics-edition
 cf:439890,createaddition,createaddition,alias,8188476,,same name as mr:kU1G12Nn; confirm before relying on it
 cf:447673,sodium-extra,sodium-extra,unreviewed,9324102,,same name as mr:PtjYWJkn; review them together
@@ -315,7 +315,7 @@ cf:688768,create-enchantment-industry,create-enchantment-industry,alias,8241347,
 cf:689467,packet-fixer,packet-fixer,unreviewed,7221528,,in all-of-create-aeronautics
 cf:693815,create-industry,create-industry,unreviewed,7430073,,in create-mega-aeronautics-edition
 cf:737302,create-ender-transmission,create-ender-transmission,alias,7232820,,same name as mr:wtW8g4TG; confirm before relying on it
-cf:790626,modernfix,modernfix,unreviewed,8459650,,in create-mega-aeronautics-edition
+cf:790626,modernfix,modernfix,alias,8459650,,same name as mr:nmDcB62a; confirm before relying on it
 cf:815548,integrated-stronghold,integrated-stronghold,unreviewed,9804405,,in all-of-create-aeronautics
 cf:817709,integrated-api,integrated-api,unreviewed,10047679,,in all-of-create-aeronautics
 cf:820977,create-central-kitchen,create-central-kitchen,alias,8221844,,same name as mr:btq68HMO; confirm before relying on it
@@ -426,6 +426,7 @@ mr:5ZwdcRci,immediatelyfast,immediatelyfast,unreviewed,xcQYt0Uy,,in allofcreate-
 mr:5a0NMZaT,create-crushing-quartz,create-crushing-quartz,unreviewed,clWCg1w8,,in allofcreate-neoforge
 mr:5bgqgixq,emi-create-schematics,emi-create-schematics,unreviewed,opyfkMHl,,in allofcreate-neoforge
 mr:5fUBLqeW,create-aeronautics-toolgun,create-aeronautics-toolgun,unreviewed,pcD0Yutw,,in allofcreate-neoforge
+mr:5hOThXqO,create-track-map-fork-squared,create-track-map-fork-squared,pinned,GdmOm0aT,,
 mr:5jfUeix5,create-more-parallel-pipes,create-more-parallel-pipes,pinned,aYrPugrv,,in allofcreate-neoforge
 mr:5m2kV8xK,ntgl,ntgl,unreviewed,zd7xJnqO,,in allofcreate-neoforge
 mr:5njdnAZ8,create-additions-sable-compat,create-additions-sable-compat,unreviewed,x7OaOLDX,,in allofcreate-neoforge
@@ -540,6 +541,7 @@ mr:KUInlTFo,create-alloyed,create-alloyed,pinned,BTj8TkEP,,in allofcreate-neofor
 mr:KhnOEVjA,create-design-n-decor-aeronautics-compat,create-design-n-decor-aeronautics-compat,unreviewed,Jhg0FhSv,,in allofcreate-neoforge
 mr:KmyhssPl,underground-village-stoneholm,underground-village-stoneholm,pinned,tTkOkmZ6,exploration,in allofcreate-neoforge
 mr:L1RT5SJc,create-goggles,create-goggles,pinned,Co24W2FL,,in create-all-included
+mr:L3Jv0QZI,create-steam-n-rails-1.21.1,create-steam-n-rails-1.21.1,pinned,czVeSmZo,infrastructure,
 mr:LANuxfjR,create-stuff-and-addition-tank-fix,create-stuff-and-addition-tank-fix,unreviewed,4VObKKFd,,in allofcreate-neoforge
 mr:LBYQlFkX,aeronautics-dyeable-components,aeronautics-dyeable-components,unreviewed,kOW3VwPl,,in allofcreate-neoforge
 mr:LL90W5sb,create-few-more-recipes,create-few-more-recipes,unreviewed,nasE7jWd,,in allofcreate-neoforge
@@ -563,7 +565,7 @@ mr:NHRXB9Bi,create-track-map-unofficial-fork,create-track-map-unofficial-fork,un
 mr:NHh2cWu8,custom-machinery-create,custom-machinery-create,unreviewed,MnNuPMTK,,in allofcreate-neoforge
 mr:NNAgCjsB,entityculling,entityculling,unreviewed,5zRIon6w,,in create-all-included
 mr:NUmfxgJQ,create-originium-industry,create-originium-industry,unreviewed,j3JQrz4c,,in allofcreate-neoforge
-mr:NcUtCpym,xaeros-world-map,xaeros-world-map,unreviewed,fOv9QzLO,,in allofcreate-neoforge
+mr:NcUtCpym,xaeros-world-map,xaeros-world-map,pinned,SnQ4SoDe,,in allofcreate-neoforge
 mr:NgqP2RZb,create-deep-seas-lava-fix,create-deep-seas-lava-fix,unreviewed,9LUKMhCi,,in allofcreate-neoforge
 mr:NimDX7iQ,packforge,packforge,unreviewed,CyFX4XVR,,in allofcreate-neoforge
 mr:Nz9jiNeA,create-sound-of-steam-tuning-wrench,create-sound-of-steam-tuning-wrench,unreviewed,eSBB1Bvs,,in allofcreate-neoforge
@@ -620,6 +622,7 @@ mr:VOKKVKJQ,create-structures-overhaul,create-structures-overhaul,pinned,vpYjUv7
 mr:VeDZqxHa,loconautics,loconautics,pinned,dG5XuXq7,,
 mr:Vg5TIO6d,create-connected,create-connected,pinned,Xe7EqzfQ,,in create-all-included
 mr:VwYIUgbk,sab,sab,unreviewed,BuGLo3zw,,in allofcreate-neoforge
+mr:VzdCnMqW,create-pantographs-and-wires,create-pantographs-and-wires,pinned,CbRqaEft,,
 mr:W1ZUfWdr,create-coasters-simulated,create-coasters-simulated,pinned,PGhQoSBq,,in create-all-included
 mr:WHj1Nss6,create-aeronautics-offroad-addon-stickywheels,create-aeronautics-offroad-addon-stickywheels,unreviewed,deDogNwF,infrastructure,in allofcreate-neoforge
 mr:WNRCHiE5,extended-wrenches,extended-wrenches,unreviewed,g0PyoRas,,in allofcreate-neoforge
@@ -752,7 +755,7 @@ mr:lmbZMkEZ,create-rustic-structures,create-rustic-structures,pinned,d0sTQvqS,ex
 mr:mJS1hs6g,create-dataforge,create-dataforge,pinned,ufhJbxTM,automation,
 mr:mMEVlNM5,createbarters,createbarters,unreviewed,MwQUqb3l,,in allofcreate-neoforge
 mr:mYGTCuZY,create-applied-kinetics,create-applied-kinetics,unreviewed,Sk7TlTkT,,in allofcreate-neoforge
-mr:maiVPGYD,create-modern-tech,create-modern-tech,test-failed,QUpv1JyQ,,Create Modern Tech 1.1.0: dedicated server loaded ClientPacketHandlers. Run 52839281274. Issue 24.
+mr:maiVPGYD,create-modern-tech,create-modern-tech,pinned,62gdiCy0,,in allofcreate-neoforge
 mr:mdJuXlKN,create-cheese,create-cheese,unreviewed,ypKQ14L3,,in allofcreate-neoforge
 mr:mhvWcWRc,more-create-burners,more-create-burners,unreviewed,9Fg1YNaN,,in allofcreate-neoforge
 mr:micg1iTH,micg1iTH,micg1iTH,pinned,ra9FEsE4,,
@@ -766,8 +769,9 @@ mr:nRC3whhL,create-train-lights,create-train-lights,pinned,nZ2FO2DF,,in allofcre
 mr:nU0bVIaL,patchouli,patchouli,unreviewed,BIogJv2D,,in allofcreate-neoforge
 mr:nZInLEM0,create-turbines,create-turbines,pinned,BRda4oJ0,,
 mr:ndHYMY2K,iris-flw-compat,iris-flw-compat,pinned,6ZQz5Ow2,,
+mr:nmDcB62a,modernfix,modernfix,pinned,sKWZJdbL,,
 mr:nmoqTijg,sophisticated-core,sophisticated-core,pinned,zvRSOlro,,in create-all-included
-mr:nvQzSEkH,jade,jade,unreviewed,eYz2YBGT,,in create-all-included
+mr:nvQzSEkH,jade,jade,pinned,j3kLnyzH,,in create-all-included
 mr:nxngzmTl,lazy-engines,lazy-engines,unreviewed,UkaMzVqz,,in allofcreate-neoforge
 mr:oQTG9U8S,create-justarecipe,create-justarecipe,unreviewed,Zth4ro0f,,in allofcreate-neoforge
 mr:oWaK0Q19,create-aeronautics,create-aeronautics,pinned,demX2roU,,in create-all-included
@@ -817,6 +821,7 @@ mr:uIfluo9C,create-broken-bad-fabric,create-broken-bad-fabric,unreviewed,3miIhOJ
 mr:uUhZpyjI,create-brassworks-missions,create-brassworks-missions,pinned,iKqrdQTR,,in allofcreate-neoforge
 mr:uWn64pD9,create-harmonics,create-harmonics,unreviewed,siTn4nXm,,in allofcreate-neoforge
 mr:uWrs8XlB,create-misc-and-things,create-misc-and-things,unreviewed,zfExofVB,,in allofcreate-neoforge
+mr:uXXizFIs,ferrite-core,ferrite-core,pinned,x7kQWVju,,
 mr:udEtt0b2,create-prismatic-shine,create-prismatic-shine,unreviewed,gKqw2akx,,in allofcreate-neoforge
 mr:umyGl7zF,kubejs,kubejs,unreviewed,Fw7O9eLd,,in allofcreate-neoforge
 mr:uuVy6k1s,create-molten-vents,create-molten-vents,pinned,By33YVeb,,in allofcreate-neoforge
