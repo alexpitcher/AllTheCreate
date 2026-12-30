@@ -29,13 +29,6 @@
       "sha1": "483997e812a4631b3a6263d4008f0766f94338e7"
     },
     {
-      "name": "create-geothermal",
-      "project": 1904234,
-      "file": 10740031,
-      "filename": "create_hotrock-1.20.1-0.1.0.jar",
-      "sha1": "3a7d13cf5b78d5c9f7c35a581b601814734da0b8"
-    },
-    {
       "name": "going-nuclear",
       "project": 1732437,
       "file": 10283112,
@@ -71,11 +64,151 @@
       "sha1": "5ebb0fd88a28ae7630632f5bae2c1ce63e53b444"
     },
     {
-      "name": "create-industry",
-      "project": 693815,
-      "file": 7430073,
-      "filename": "tfmg-1.2.0.jar",
-      "sha1": "b520f3687f60a69eb265ff5b9a16759b9e124103"
+      "name": "autonomous-colonies",
+      "project": 1772166,
+      "file": 10011065,
+      "filename": "autonomouscolonies-0.4.4.jar",
+      "sha1": "00ebcaac1b58f78f67a847d0024d2689cd2989e6"
+    },
+    {
+      "name": "colonyautopilot",
+      "project": 1609517,
+      "file": 10541457,
+      "filename": "colonyautopilot-1.4.1.jar",
+      "sha1": "17e9ed496c82993ef06453b3ae420eb70d1f88eb"
+    },
+    {
+      "name": "minecolonies-war-n-taxes",
+      "project": 1129258,
+      "file": 9661491,
+      "filename": "WarNTaxes-NeoForge-5.1.2.jar",
+      "sha1": "8a0c865a5fce67e00f5c7d751043576bdd8011dd"
+    },
+    {
+      "name": "ftb-teams-forge",
+      "project": 404468,
+      "file": 9434081,
+      "filename": "ftb-teams-neoforge-2101.1.12.jar",
+      "sha1": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306"
+    },
+    {
+      "name": "ftb-library-forge",
+      "project": 404465,
+      "file": 10116940,
+      "filename": "ftb-library-neoforge-2101.1.41.jar",
+      "sha1": "74f01c5288fa370996e18260597b46ec58bc4c55"
+    },
+    {
+      "name": "create-mechanical-confection",
+      "project": 1260229,
+      "file": 6519954,
+      "filename": "createmechanicalconfection-0.3.0.jar",
+      "sha1": "e1de040861fb16cfa15f82cf38e77d13d9990571"
+    },
+    {
+      "name": "create-frostworks",
+      "project": 1756321,
+      "file": 9493784,
+      "filename": "frostworks-1.1.0-neoforge-1.21.1.jar",
+      "sha1": "fc70746262fa2d965d5dd1df640607b07e206aa8"
+    },
+    {
+      "name": "create-kart",
+      "project": 1148009,
+      "file": 9221285,
+      "filename": "create_kart-3.1.0-neoforge-1.21.1.jar",
+      "sha1": "4d3d3f6aee344fbcd581f98a83baf2110ae4f421"
+    },
+    {
+      "name": "create-factory-controller",
+      "project": 1573767,
+      "file": 10730672,
+      "filename": "createfactorycontroller-1.3.1-neoforge-1.21.1.jar",
+      "sha1": "8c72b2b37fa8d7c2880002f0fdd3d18a5122c8e8"
+    },
+    {
+      "name": "create-stock-market",
+      "project": 1549447,
+      "file": 9066267,
+      "filename": "create-stockmarket-1.1.1+mc1.21.1.jar",
+      "sha1": "8cb5b4320e0ccbdaaf6fc8d46bfd3c194d9d3b94"
+    },
+    {
+      "name": "create-fluidlogistic",
+      "project": 1475079,
+      "file": 9712748,
+      "filename": "fluidlogistics-1.3.3-mc1.21.1.jar",
+      "sha1": "38a48c007e3c57ef9348e2d0ae66c89801633e2f"
+    },
+    {
+      "name": "create-springs",
+      "project": 1403841,
+      "file": 8450442,
+      "filename": "createsprings-1.2.1-neoforge.jar",
+      "sha1": "277fda11b39673e74c9b5b9f1187051f6a95a731"
+    },
+    {
+      "name": "create-aeronautics-covers",
+      "project": 1518758,
+      "file": 7971997,
+      "filename": "aeronauticscovers-1.21.1-NeoForge-1.0.1.jar",
+      "sha1": "c4404a98d85c75e5e80ace462c3ed1bdf0b1c93e"
+    },
+    {
+      "name": "cable-facades",
+      "project": 1140577,
+      "file": 8734901,
+      "filename": "cable_facades-1.21.1-NeoForge-2.1.4.jar",
+      "sha1": "ab793d3c2dbb5a492f2bee15d75f3a45011c4578"
+    },
+    {
+      "name": "create-tracks",
+      "project": 1519765,
+      "file": 7968280,
+      "filename": "tracks-neoforge-1.21.1-1.0.1.jar",
+      "sha1": "cccd208606d7ac33f483e1e8a237092712a1a2c0"
+    },
+    {
+      "name": "create-kinetic-grip",
+      "project": 1523676,
+      "file": 8265245,
+      "filename": "KineticGrip-1.21.1-1.0.5.jar",
+      "sha1": "c3363b8e398ea87f548547aaccb4739f0226a75c"
+    },
+    {
+      "name": "create-new-furnitures",
+      "project": 1162995,
+      "file": 10436144,
+      "filename": "create_new_furnitures-2.0.7.jar",
+      "sha1": "46cab13f6b21e36465267abbf48104c57ad6131e"
+    },
+    {
+      "name": "create-extra-gauges",
+      "project": 1263228,
+      "file": 10583264,
+      "filename": "extra_gauges-2.5.0.jar",
+      "sha1": "28f2fda9682d980398f38d5339a0505ef05a7a0a"
+    },
+    {
+      "name": "deployer",
+      "project": 1516421,
+      "file": 10582974,
+      "filename": "deployer-1.4.0.jar",
+      "sha1": "39316243af4b4fea410d4688f1a3e2c888ee0723"
+    },
+    {
+      "name": "war-n-nobility",
+      "project": 1580789,
+      "file": 9560861,
+      "filename": "warnnobility-neoforge-1.1.5-1.21.1-java21.jar",
+      "sha1": "a970f0cccd9389992f6802ad9a0d64c192c105d7"
+    },
+    {
+      "name": "create-geothermal",
+      "project": 1904234,
+      "file": 10609975,
+      "filename": "create_hotrock-1.21.1-0.1.0.jar",
+      "sha1": "2139296a7299b35d1f754c564509efb356245e68"
     }
   ],
   "github": [
