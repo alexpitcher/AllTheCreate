@@ -1,6 +1,9 @@
 name: CurseForge colony integration
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/curseforge.yml", "tools/**", "manifest.json", "lock.json", "curseforge.json"]
 permissions:
   contents: read
 jobs:
