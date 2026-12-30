@@ -74,13 +74,13 @@
       "name": "colonyautopilot",
       "project": 1609517,
       "file": 9254554,
-      "filename": "colonyautopilot-1.3.4.jar"
+      "filename": "colonyautopilot-1.3.4.jar", "sha1": "3182877ea54898bb791cc168c9ef8a5e5c017feb"
     },
     {
       "name": "minecolonies-war-n-taxes",
       "project": 1129258,
       "file": 8761250,
-      "filename": "WarNTaxes-NeoForge-1.21.-v5.0.9.jar"
+      "filename": "WarNTaxes-NeoForge-5.0.9.jar"
     },
     {
       "name": "ftb-teams-forge",
