@@ -5,6 +5,7 @@
   "profiles": {
     "core": ["UjX6dr61"],
     "rail": ["UjX6dr61", "guWxFvi4", "ydCa8OFZ"],
-    "exploration": ["UjX6dr61", "guWxFvi4", "ydCa8OFZ", "demX2roU", "jhg0TABw", "9VT7B0NX", "bSLlGvYn", "lpCnacHh", "y7Ll7X1Y"]
+    "exploration": ["UjX6dr61", "guWxFvi4", "ydCa8OFZ", "demX2roU", "jhg0TABw", "9VT7B0NX", "bSLlGvYn", "lpCnacHh", "y7Ll7X1Y"],
+    "frequency": ["UjX6dr61", "J5OunPT6"]
   }
 }

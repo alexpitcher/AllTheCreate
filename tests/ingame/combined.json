@@ -1,1 +1,4 @@
-[]
+[
+  {"name": "place Frequency transmitter", "phase": "initial", "command": "setblock 10 250 8 create_frequency:frequency_transmitter", "expect": "Changed the block at"},
+  {"name": "transmitter survives restart", "phase": "restart", "command": "execute if block 10 250 8 create_frequency:frequency_transmitter run say ATC_FREQUENCY", "expect": "\\[Server\\] ATC_FREQUENCY"}
+]

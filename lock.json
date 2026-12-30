@@ -332,6 +332,43 @@
           }
         ]
       }
+    ],
+    "frequency": [
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "jkyv18V9",
+        "slug": "create-frequency",
+        "version": "J5OunPT6",
+        "version_number": "0.7.2+mc1.21.1-neoforge",
+        "filename": "create_frequency-0.7.2+mc1.21.1-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/jkyv18V9/versions/J5OunPT6/create_frequency-0.7.2%2Bmc1.21.1-neoforge.jar",
+        "sha512": "6ab695bdd10c0d082076a5924757aef27c53ef080661aadaa83ab6c75727815f0a3c00727867907a3295afa3050b972e67b5230b3bde10280fea3d2fd949b9c4",
+        "sha1": "3e74fae96ba20044999681fab54b91ba193459d1",
+        "size": 1213729,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": "UjX6dr61",
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      }
     ]
   }
 }
