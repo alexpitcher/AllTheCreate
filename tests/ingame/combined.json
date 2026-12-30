@@ -1,8 +1,9 @@
 [
   {"name": "place Frequency transmitter", "phase": "initial", "command": "setblock 10 250 8 create_frequency:frequency_transmitter", "expect": "Changed the block at"},
   {"name": "transmitter survives restart", "phase": "restart", "command": "execute if block 10 250 8 create_frequency:frequency_transmitter run say ATC_FREQUENCY", "expect": "\\[Server\\] ATC_FREQUENCY"},
-  {"name": "summon Settlements villager", "phase": "initial", "command": "summon {id} 20 250 20", "expect": "Summoned new", "each": {"registry": "minecraft:entity_type", "match": "^settlements:.*villager"}},
-  {"name": "tick Settlements villagers", "phase": "initial", "command": "tick sprint 400", "expect": "Sprint completed with"},
+  {"name": "summon Settlements villager", "phase": "initial", "command": "summon settlements:base_villager 20 250 20", "expect": "Summoned new"},
+  {"name": "tick Settlements villager", "phase": "initial", "command": "tick sprint 400", "expect": "Sprint completed with"},
+  {"name": "Settlements villager is alive", "phase": "initial", "command": "execute positioned 20 250 20 if entity @e[type=settlements:base_villager,distance=..8] run say ATC_SETTLER", "expect": "\\[Server\\] ATC_SETTLER"},
   {"name": "suspension_track drops itself", "phase": "initial", "command": "loot spawn 8 252 8 loot tracks:blocks/suspension_track", "expect": "Dropped 1 "},
   {"name": "place suspension_track", "phase": "initial", "command": "setblock 10 250 12 tracks:suspension_track", "expect": "Changed the block at"},
   {"name": "suspension_track needs a pickaxe", "phase": "initial", "command": "execute if block 10 250 12 #minecraft:mineable/pickaxe run say ATC_SUSPENSION_TRACK", "expect": "\\[Server\\] ATC_SUSPENSION_TRACK"},

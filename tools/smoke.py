@@ -20,29 +20,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 def load_checks(paths):
     checks = [c for path in paths for c in json.loads(path.read_text(encoding="utf-8"))]
     for c in checks:
-        if set(c) - {"each", "repeat"} != {"name", "phase", "command", "expect"} or c["phase"] not in ("initial", "restart"):
-            raise ValueError(f"Invalid in-game check: {c}")
-        if "each" in c and (set(c["each"]) != {"registry", "match"} or c["each"]["registry"] not in inventory.REGISTRIES):
+        if set(c) - {"repeat"} != {"name", "phase", "command", "expect"} or c["phase"] not in ("initial", "restart"):
             raise ValueError(f"Invalid in-game check: {c}")
         re.compile(c["expect"])
     if not any(c["phase"] == "restart" for c in checks):
         raise ValueError("At least one restart check is required")
     return checks
-
-
-def expand(check, work):
-    """Repeat a check that has "each" for every matching id the server registered (needs --dump)."""
-    if "each" not in check:
-        return [check]
-    registry, match = check["each"]["registry"], check["each"]["match"]
-    text = inventory.dump_file(work, registry).read_text(encoding="utf-8")
-    ids = sorted(set(re.findall(r"[a-z0-9_.-]+:[a-z0-9_./-]+", text)))
-    found = [i for i in ids if re.search(match, i)]
-    if not found:
-        namespace = match.lstrip("^").split(":")[0]
-        near = [i for i in ids if i.startswith(namespace + ":")]
-        raise RuntimeError(f"{check['name']}: nothing in {registry} matches {match!r}. Same namespace: {near}")
-    return [{**check, "name": f"{check['name']} {i}", "command": check["command"].replace("{id}", i)} for i in found]
 
 
 def run_server(work, phase, checks, dump=False):
@@ -105,8 +88,7 @@ def run_server(work, phase, checks, dump=False):
                 step("forceload", "forceload add 0 0 31 31", r"(Marked|marked).*chunk", 600)
             for c in checks:
                 if c["phase"] == phase:
-                    for one in expand(c, work):
-                        step(one["name"], one["command"], one["expect"], 60, one.get("repeat", False))
+                    step(c["name"], c["command"], c["expect"], 60, c.get("repeat", False))
             if phase == "initial":
                 step("save", "save-all flush", r"Saved the game", 300)
             send("stop")

@@ -35,19 +35,6 @@ class CiTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 smoke.load_checks([path])
 
-    def test_each_expands_to_registered_ids(self):
-        check = {"name": "summon", "phase": "initial", "command": "summon {id}", "expect": "x",
-                 "each": {"registry": "minecraft:entity_type", "match": "^a:.*villager"}}
-        with tempfile.TemporaryDirectory() as tmp:
-            work = pathlib.Path(tmp)
-            dump = smoke.inventory.dump_file(work, "minecraft:entity_type")
-            dump.parent.mkdir(parents=True)
-            dump.write_text("a:cat\na:base_villager\nb:villager\n")
-            self.assertEqual([c["command"] for c in smoke.expand(check, work)], ["summon a:base_villager"])
-            dump.write_text("a:cat\n")
-            with self.assertRaisesRegex(RuntimeError, "a:cat"):
-                smoke.expand(check, work)
-
     def test_overlay_keeps_datapacks_off_the_client(self):
         with tempfile.TemporaryDirectory() as tmp:
             overlay.apply(pathlib.Path(tmp))
