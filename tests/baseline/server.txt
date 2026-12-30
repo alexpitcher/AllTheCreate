@@ -325,12 +325,10 @@ element minecraft:loot_table dndecor:blocks/verdant_sheet_metal
 element minecraft:loot_table dndecor:blocks/verdant_small_deepslate_tiles
 element minecraft:loot_table dndecor:blocks/verdant_stone_metal
 element minecraft:loot_table dndecor:blocks/verdant_velvet_block
-element minecraft:loot_table stoneholm:cleric
 element minecraft:loot_table tracks:blocks/suspension_track
 element minecraft:loot_table tracks:blocks/track_drive_wheel
 element minecraft:loot_table tracks:blocks/track_mount
 recipe aerocables:rs_cable
-recipe create_extra_casing:washing/green_copper_casing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/diamond_hammer_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/diamond_paxel_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/gold_hammer_smithing
@@ -347,15 +345,12 @@ recipe createbionics:mechanical_crafting/organ_head_item
 recipe createbionics:mechanical_crafting/organ_neck_item
 recipe createbionics:mechanical_crafting/organ_tail_base_item
 recipe createbionics:mechanical_crafting/organ_tail_end_item
-recipe createbionics:milling/diorite
 recipe createbionics:organ_piston_item
 recipe createbionics:simple_engine
 recipe createcafe:compat/altar/blood_orange
 recipe createcafe:compat/altar/blood_orange2
 recipe createcafe:compat/mana_infusion/mana_berries
 recipe createcafe:mixing/blood_tea_mixing
-recipe createsprings:sequenced_assembly/pse
-recipe createsprings:sequenced_assembly/punchcard
 recipe mechanical_botany:insolating/integration/createcafe/coffee
 tag c:raw_materials/reggarfonite
 taglist create:safe_nbt mod/tracks

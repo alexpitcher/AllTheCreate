@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Recipes and a loot table that their mods still write in an old format, so they fail to load"
+  }
+}

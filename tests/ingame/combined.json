@@ -28,6 +28,13 @@
   {"name": "place Frequency transmitter", "phase": "initial", "command": "setblock 10 250 8 create_frequency:frequency_transmitter", "expect": "Changed the block at"},
   {"name": "transmitter survives restart", "phase": "restart", "command": "execute if block 10 250 8 create_frequency:frequency_transmitter run say ATC_FREQUENCY", "expect": "\\[Server\\] ATC_FREQUENCY"},
   {"name": "summon Settlements villager", "phase": "initial", "command": "summon settlements:base_villager 20 250 20", "expect": "Summoned new"},
+  {"name": "place diorite motor", "phase": "initial", "command": "setblock 28 250 26 create:creative_motor[facing=up]", "expect": "Changed the block at"},
+  {"name": "place diorite millstone", "phase": "initial", "command": "setblock 28 251 26 create:millstone", "expect": "Changed the block at"},
+  {"name": "feed diorite millstone", "phase": "initial", "command": "setblock 28 252 26 minecraft:hopper{Items:[{Slot:0b,id:\"minecraft:diorite\",count:1}]}", "expect": "Changed the block at"},
   {"name": "tick Settlements villager", "phase": "initial", "command": "tick sprint 400", "expect": "Sprint completed with"},
-  {"name": "Settlements villager is alive", "phase": "initial", "command": "execute positioned 20 250 20 if entity @e[type=settlements:base_villager,distance=..8] run say ATC_SETTLER", "expect": "\\[Server\\] ATC_SETTLER"}
+  {"name": "Settlements villager is alive", "phase": "initial", "command": "execute positioned 20 250 20 if entity @e[type=settlements:base_villager,distance=..8] run say ATC_SETTLER", "expect": "\\[Server\\] ATC_SETTLER"},
+  {"name": "diorite mills to quartz", "phase": "initial", "command": "execute if data block 28 251 26 OutputInventory.Items[{id:\"minecraft:quartz\",count:2}] run say ATC_QUARTZ", "expect": "\\[Server\\] ATC_QUARTZ"},
+  {"name": "Springs punchcard exists", "phase": "initial", "command": "item replace block 28 252 26 container.1 with createsprings:punchcard", "expect": "Replaced a slot"},
+  {"name": "Springs portative_steam_engine exists", "phase": "initial", "command": "item replace block 28 252 26 container.2 with createsprings:portative_steam_engine", "expect": "Replaced a slot"},
+  {"name": "Stoneholm cleric loot", "phase": "initial", "command": "loot spawn 8 252 8 loot stoneholm:cleric", "expect": "Dropped \\d"}
 ]
