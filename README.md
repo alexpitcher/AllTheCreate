@@ -11,7 +11,7 @@ This is a test harness, not a production-ready full modpack. The catalogue holds
 | core | Create |
 | rail | Core + Railways Untold + Infinite Railways |
 | exploration | Rail + Aeronautics and Discovery, generated Create structures, caravans, sea trade, and their dependencies |
-| colonies | Rail + MineColonies, four pinned CurseForge libraries and our server-only Colony Caretaker (inactive by default); CI on relevant main changes or manual dispatch with CurseForge API access |
+| colonies | Rail + MineColonies, five pinned CurseForge dependencies including TownTalk and our server-only Colony Caretaker (inactive by default); CI on relevant main changes or manual dispatch with CurseForge API access |
 
 Minecraft 1.21.1, NeoForge 21.1.251 and Java 21 are the first *test targets*, not a final platform decision. The root versions in `manifest.json` and resolved file hashes in `lock.json` are checked into Git. `curseforge.json` pins project/file IDs; the API provides hashes and dependencies at install time. No JARs are committed or redistributed.
 
