@@ -15,5 +15,6 @@ For each integration:
    `initial` checks run on the new world, `restart` checks after a save and restart.
 3. If it fixes a load error, delete that line from [tests/baseline](../tests/baseline).
    Never add lines just to turn a run green.
+   [DATA_ERRORS.md](../research/DATA_ERRORS.md) says what the remaining lines mean.
 
 These files are not yet included in any exported client pack.

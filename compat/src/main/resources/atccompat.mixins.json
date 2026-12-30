@@ -2,7 +2,7 @@
   "required": true,
   "package": "uk.alexpitcher.atccompat.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["WorldGenRegionMixin"],
+  "mixins": ["BrainMixin", "WorldGenRegionMixin"],
   "server": ["FrequencyNetworkHandlerMixin"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -1,4 +1,8 @@
 [
   {"name": "place Create casing", "phase": "initial", "command": "setblock 8 250 8 create:andesite_casing", "expect": "Changed the block at"},
+  {"name": "build villager pen", "phase": "initial", "command": "fill 18 249 18 22 253 22 minecraft:glass hollow", "expect": "Successfully filled"},
+  {"name": "summon villager", "phase": "initial", "command": "summon minecraft:villager 20 250 20", "expect": "Summoned new"},
+  {"name": "tick villager", "phase": "initial", "command": "tick sprint 400", "expect": "Sprint completed with"},
+  {"name": "villager is alive", "phase": "initial", "command": "execute positioned 18 249 18 if entity @e[type=!minecraft:item,dx=4,dy=4,dz=4] run say ATC_VILLAGER", "expect": "\\[Server\\] ATC_VILLAGER"},
   {"name": "casing survives restart", "phase": "restart", "command": "execute if block 8 250 8 create:andesite_casing run say ATC_PERSISTED", "expect": "\\[Server\\] ATC_PERSISTED"}
 ]
