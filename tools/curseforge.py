@@ -85,19 +85,22 @@ def install_file(dest, url, digest, algo, key=None, local=None, size=None):
         tmp.unlink(missing_ok=True)
 
 
-def install(output, manual_dir):
+def install(output, manual_dir, extra=(), provided=()):
     key = os.environ.get("CURSEFORGE_API_KEY")
     if not key:
         raise SystemExit("CURSEFORGE_API_KEY is required for authorized file metadata/downloads. Set the repository secret or export locally.")
     manifest = json.loads((ROOT / "manifest.json").read_text())
     cf = json.loads((ROOT / "curseforge.json").read_text())
+    cf["files"].extend(extra)
     selected = {r["project"] for r in cf["files"]}
     if len(selected) != len(cf["files"]):
         raise ValueError("Duplicate CurseForge project")
     for entry in cf["files"]:
         project = api(f"mods/{entry['project']}", key)
         info = api(f"mods/{entry['project']}/files/{entry['file']}", key)
-        digest = check_metadata(manifest, entry, info, selected)
+        digest = check_metadata(manifest, entry, info, selected | set(provided))
+        if entry.get("sha1", digest) != digest:
+            raise ValueError("Pinned SHA-1 changed for " + entry["name"])
         path = output / entry["filename"]
         if manual_dir and (manual_dir / entry["filename"]).is_file():
             install_file(path, None, digest, "sha1", local=manual_dir / entry["filename"], size=info.get("fileLength"))
