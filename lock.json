@@ -349,6 +349,39 @@
         "dependencies": []
       },
       {
+        "project": "T9PomCSv",
+        "slug": "sable",
+        "version": "vmXpTRHT",
+        "version_number": "2.0.7+mc1.21.1",
+        "filename": "sable-neoforge-1.21.1-2.0.7.jar",
+        "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/vmXpTRHT/sable-neoforge-1.21.1-2.0.7.jar",
+        "sha512": "3256611d44bb29e496e529adbaa00e9c7afea63b8f78241ee75bc8109d84526e32d92f040affa5491b8d4e5165d3c307474256607fe10545eb7ee130dd31f3eb",
+        "sha1": "862dac46490b223a6fa1b3034a4689161a02a44c",
+        "size": 13035732,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "qy8EtCnG",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "3KUWeVhG",
+            "file_name": null,
+            "dependency_type": "embedded"
+          }
+        ]
+      },
+      {
         "project": "jkyv18V9",
         "slug": "create-frequency",
         "version": "J5OunPT6",
@@ -364,6 +397,33 @@
           {
             "version_id": "UjX6dr61",
             "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "oWaK0Q19",
+        "slug": "create-aeronautics",
+        "version": "demX2roU",
+        "version_number": "1.3.3+mc1.21.1",
+        "filename": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+        "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+        "sha512": "e28026fd6447b997f2c9b81c1d939094cf26c5c8572c6194b65282106f17257729efaecec670d0f2c84c6d7b2160102b08abb4e5822cf0fc01a4f4c74e5640a8",
+        "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+        "size": 33133981,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "T9PomCSv",
             "file_name": null,
             "dependency_type": "required"
           }
