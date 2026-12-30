@@ -12,7 +12,6 @@ def render():
     names.update({r['name'].lower():r['filename'] for r in files})
     names['millenaire']=names['millénaire']
     names['colony-caretaker']=names['colony caretaker']
-    names["create-frequency"]="Deferred — 0.7.2 and 0.6.5 both crash on dedicated servers with client references."
     names['create-industry']='Community Edition substitution — '+names['tfmg-community-edition']
     names['better-villagers-and-villages']='Manual only — CurseForge returned no download URL for file 10737094.'
     names['create-all-included']='Reference pack, contents audited separately.'

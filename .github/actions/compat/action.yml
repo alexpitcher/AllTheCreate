@@ -1,5 +1,5 @@
 name: Build compatibility mod
-description: Build compat/ and put the JAR in a mods folder
+description: Build compat/ (or restore the JAR built from the same sources) into a mods folder
 inputs:
   mods:
     description: Mods folder of the disposable game
@@ -7,13 +7,21 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: gradle/actions/setup-gradle@v5
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        path: compat/build/libs
+        key: atccompat-${{ hashFiles('compat/src/**', 'compat/*.gradle', 'compat/gradle.properties', 'manifest.json') }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      uses: gradle/actions/setup-gradle@v5
       with:
         gradle-version: '8.10.2'
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: gradle -p compat build
     - shell: bash
       env:
         MODS: ${{ inputs.mods }}
       run: |
-        gradle -p compat build
         mkdir -p "$MODS"
         cp compat/build/libs/atccompat-*.jar "$MODS/"

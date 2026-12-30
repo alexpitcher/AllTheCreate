@@ -14,7 +14,8 @@ jobs:
     # Never pass the key to PR code or deploy into a live server.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    # Pushes must finish within four minutes. Run by hand for terrain and restart checks.
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 20 || 4 }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -33,7 +34,19 @@ jobs:
       - uses: ./.github/actions/compat
         with:
           mods: .test-server/mods
-      - run: python tools/smoke.py --work .test-server --accept-eula --overrides --checks tests/ingame/base.json tests/ingame/combined.json --dump
+      - run: python tools/smoke.py --work .test-server --accept-eula --overrides --checks tests/ingame/base.json tests/ingame/combined.json --dump ${{ github.event_name != 'workflow_dispatch' && '--quick' || '' }}
+      - name: Export client pack
+        if: ${{ !cancelled() && hashFiles('.test-server/curseforge-sources.json') != '' }}
+        run: >
+          python tools/export.py --mods .test-server/mods --sources .test-server/curseforge-sources.json
+          --compat .test-server/mods/atccompat-1.0.0.jar --version "${GITHUB_SHA::7}"
+          --output "dist/AllTheCreate-${GITHUB_SHA::7}.mrpack"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          path: dist/*.mrpack
+          archive: false
+          if-no-files-found: ignore
       - name: Check for new data errors
         if: ${{ !cancelled() && hashFiles('.test-server/smoke-initial.log') != '' }}
         run: python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/server.txt

@@ -1,0 +1,85 @@
+package uk.alexpitcher.atccompat;
+
+import java.util.List;
+import java.util.Set;
+
+import org.objectweb.asm.Type;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.LdcInsnNode;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.VarInsnNode;
+import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
+import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+
+/** For the few fixes an ordinary mixin cannot express. Each one is tied to a mixin by name. */
+public class AtcMixinPlugin implements IMixinConfigPlugin {
+    @Override
+    public void postApply(String targetClassName, ClassNode target, String mixinClassName, IMixinInfo info) {
+        if (mixinClassName.endsWith(".FrequencyEntryMixin")) {
+            removeConfigScreen(target);
+        }
+    }
+
+    /**
+     * Removes {@code container.registerExtensionPoint(IConfigScreenFactory.class, lambda)} from the
+     * constructor. Linking the lambda loads the client's Screen class before the call happens, so
+     * redirecting the call would be too late.
+     */
+    private static void removeConfigScreen(ClassNode target) {
+        for (MethodNode method : target.methods) {
+            if (!method.name.equals("<init>")) {
+                continue;
+            }
+            InsnList code = method.instructions;
+            for (AbstractInsnNode node : code.toArray()) {
+                if (node instanceof LdcInsnNode ldc && ldc.cst instanceof Type type
+                        && type.getInternalName().equals("net/neoforged/neoforge/client/gui/IConfigScreenFactory")
+                        && node.getPrevious() instanceof VarInsnNode) {
+                    AbstractInsnNode current = node.getPrevious();
+                    boolean last = false;
+                    while (!last) {
+                        AbstractInsnNode next = current.getNext();
+                        last = current instanceof MethodInsnNode call && call.name.equals("registerExtensionPoint");
+                        code.remove(current);
+                        current = next;
+                        if (!last && current == null) {
+                            throw new IllegalStateException("ATC compat: unexpected Create Frequency constructor");
+                        }
+                    }
+                    return;
+                }
+            }
+        }
+        throw new IllegalStateException("ATC compat: Create Frequency no longer registers a config screen; delete this fix");
+    }
+
+    @Override
+    public void onLoad(String mixinPackage) {
+    }
+
+    @Override
+    public String getRefMapperConfig() {
+        return null;
+    }
+
+    @Override
+    public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        return true;
+    }
+
+    @Override
+    public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {
+    }
+
+    @Override
+    public List<String> getMixins() {
+        return null;
+    }
+
+    @Override
+    public void preApply(String targetClassName, ClassNode target, String mixinClassName, IMixinInfo info) {
+    }
+}
