@@ -1,0 +1,19 @@
+# Integration files
+
+Our changes to the combined pack. Nothing here edits a mod JAR.
+
+| Folder | Copied to | Tested by |
+|---|---|---|
+| `config/` | `config/` | server and client |
+| `defaultconfigs/` | `defaultconfigs/` | server and client |
+| `datapacks/<name>/` | `world/datapacks/<name>/` (needs `pack.mcmeta`) | server only |
+
+For each integration:
+
+1. Add the smallest override here.
+2. Add a command and its expected reply to [tests/ingame/combined.json](../tests/ingame/combined.json).
+   `initial` checks run on the new world, `restart` checks after a save and restart.
+3. If it fixes a load error, delete that line from [tests/baseline](../tests/baseline).
+   Never add lines just to turn a run green.
+
+These files are not yet included in any exported client pack.

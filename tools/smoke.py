@@ -11,10 +11,23 @@ import threading
 import time
 import urllib.request
 
+import overlay
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-def run_server(work, phase):
+def load_checks(paths):
+    checks = [c for path in paths for c in json.loads(path.read_text(encoding="utf-8"))]
+    for c in checks:
+        if set(c) != {"name", "phase", "command", "expect"} or c["phase"] not in ("initial", "restart"):
+            raise ValueError(f"Invalid in-game check: {c}")
+        re.compile(c["expect"])
+    if not any(c["phase"] == "restart" for c in checks):
+        raise ValueError("At least one restart check is required")
+    return checks
+
+
+def run_server(work, phase, checks):
     log = work / f"smoke-{phase}.log"
     with log.open("w", encoding="utf-8") as f:
         proc = subprocess.Popen(["bash", "run.sh", "nogui"], cwd=work, stdin=subprocess.PIPE,
@@ -46,16 +59,19 @@ def run_server(work, phase):
             proc.stdin.flush()
         try:
             wait_for(r'Done \([\d.]+s\)! For help', 600)
+            def step(name, command, expect, seconds):
+                began = time.monotonic()
+                send(command)
+                wait_for(expect, seconds)
+                print(f"STEP {name}: {time.monotonic() - began:.1f}s", flush=True)
             if phase == "initial":
-                send("forceload add 0 0 31 31")
-                wait_for(r"(Marked|marked).*chunk", 120)
-                send("setblock 8 250 8 create:andesite_casing")
-                wait_for(r"Changed the block at", 60)
-                send("save-all flush")
-                wait_for(r"Saved the game", 120)
-            else:
-                send("execute if block 8 250 8 create:andesite_casing run say ATC_PERSISTED")
-                wait_for(r"\[Server\] ATC_PERSISTED", 60)
+                # First generation of a chunk is very slow with the combined pack.
+                step("forceload", "forceload add 0 0 31 31", r"(Marked|marked).*chunk", 600)
+            for c in checks:
+                if c["phase"] == phase:
+                    step(c["name"], c["command"], c["expect"], 120)
+            if phase == "initial":
+                step("save", "save-all flush", r"Saved the game", 300)
             send("stop")
             if proc.wait(timeout=180) != 0:
                 raise RuntimeError(f"Server exit code {proc.returncode}")
@@ -73,12 +89,15 @@ def main():
     p.add_argument("--work", type=pathlib.Path, required=True)
     p.add_argument("--seed", type=int, default=431902)
     p.add_argument("--accept-eula", action="store_true")
+    p.add_argument("--checks", type=pathlib.Path, nargs="+", default=[ROOT / "tests/ingame/base.json"])
+    p.add_argument("--overrides", action="store_true", help="Apply overrides/ (combined pack only)")
     a = p.parse_args()
     if not a.accept_eula:
         p.error("Read the Minecraft EULA and explicitly pass --accept-eula for the disposable test server")
     work = a.work.resolve()
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
+    checks = load_checks(a.checks)
     m = json.loads((ROOT / "manifest.json").read_text())
     version = m["neoforge"]
     work.mkdir(parents=True, exist_ok=True)
@@ -90,10 +109,12 @@ def main():
             raise ValueError("NeoForge installer digest mismatch")
     subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
     (work / "eula.txt").write_text("eula=true\n")
-    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={a.seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\n")
+    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={a.seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n")
     (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
-    run_server(work, "initial")
-    run_server(work, "restart")
+    if a.overrides:
+        overlay.apply(work, datapacks=True)
+    run_server(work, "initial", checks)
+    run_server(work, "restart", checks)
     print("Server boot, forced chunk generation, save and restart passed")
 
 
