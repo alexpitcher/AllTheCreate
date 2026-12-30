@@ -42,7 +42,10 @@ jobs:
       - uses: ./.github/actions/compat
         with:
           mods: .test-server/mods
-      - run: python tools/smoke.py --work .test-server --accept-eula --dump --checks $(ls tests/ingame/base.json tests/ingame/${{ matrix.profile }}.json 2>/dev/null)
+      - run: python tools/smoke.py --work .test-server --accept-eula --dump --checks $(ls tests/ingame/base.json tests/ingame/${{ matrix.profile }}.json 2>/dev/null) ${{ matrix.profile == 'network' && '--overrides' || '' }}
+      - name: Check for data errors
+        if: ${{ !cancelled() && matrix.profile == 'network' && hashFiles('.test-server/smoke-initial.log') != '' }}
+        run: python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/network.txt
       - run: python tools/pack.py export --profile "${{ matrix.profile }}" --output "dist/AllTheCreate-${{ matrix.profile }}.mrpack"
       - name: Build inventory
         if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}

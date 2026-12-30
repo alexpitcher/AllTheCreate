@@ -1,5 +1,5 @@
 [
   {"name": "place Steam 'n' Rails semaphore", "phase": "initial", "command": "setblock 10 250 10 railways:semaphore", "expect": "Changed the block at"},
-  {"name": "reload Track Map", "phase": "initial", "command": "ctm reload", "expect": "(?i)reload"},
+  {"name": "reload Track Map", "phase": "initial", "command": "ctm reload", "expect": "Started Create Track Map server"},
   {"name": "semaphore survives restart", "phase": "restart", "command": "execute if block 10 250 10 railways:semaphore run say ATC_SEMAPHORE", "expect": "\\[Server\\] ATC_SEMAPHORE"}
 ]
