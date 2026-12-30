@@ -1,0 +1,65 @@
+name: Combined client
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/client.yml", "tools/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json"]
+permissions:
+  contents: read
+concurrency:
+  group: client-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  client:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python tools/combined.py public --output run/mods
+      - run: python tools/combined.py curseforge --output run/mods
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      - name: Apply client side selections
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          import json,pathlib,pack
+          mods=pathlib.Path('run/mods')
+          for r in json.load(open('curseforge.json'))['server_only']:
+              (mods/r['filename']).unlink()
+          for r in json.load(open('combined.json')):
+              path=mods/r['filename']
+              if r['client']=='unsupported':
+                  path.unlink(missing_ok=True)
+              elif not path.exists():
+                  pack.download(r,path)
+          print('Client jars:',len(list(mods.glob('*.jar'))))
+          PY
+      - uses: headlesshq/mc-runtime-test@1b891c928eeadfcff3009fbb169b11e15bfd29b5
+        with:
+          mc: '1.21.1'
+          java: '21'
+          modloader: neoforge
+          mc-runtime-test: neoforge
+          mc-runtime-test-version: '5.1.0'
+          headlessmc-command: '--jvm "-Xmx8G -DMcRuntimeGameTest=false"'
+          dummy-assets: 'false'
+          xvfb: 'true'
+          cache-mc: 'false'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: client-diagnostics
+          path: |
+            run/logs/latest.log
+            run/crash-reports/*.txt
+          if-no-files-found: ignore
