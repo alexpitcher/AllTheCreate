@@ -29,7 +29,16 @@ def fetch(url, key=None):
         headers["x-api-key"] = key
     req = urllib.request.Request(url, headers=headers)
     if key:
-        return urllib.request.build_opener(NoRedirect()).open(req, timeout=120)
+        try:
+            return urllib.request.build_opener(NoRedirect()).open(req, timeout=120)
+        except urllib.error.HTTPError as exc:
+            # Never forward the API key to a redirect target.
+            if exc.code not in (301, 302, 303, 307, 308) or parsed.hostname == "api.curseforge.com":
+                raise
+            target = urllib.parse.urlparse(exc.headers.get("Location", ""))
+            if target.scheme != "https" or not (target.hostname or "").endswith(".forgecdn.net"):
+                raise ValueError("Unexpected CDN redirect") from None
+            return fetch(target.geturl())
     return urllib.request.urlopen(req, timeout=120)
 
 

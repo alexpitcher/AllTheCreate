@@ -2,6 +2,7 @@
   "profile": "colonies",
   "base_profile": "rail",
   "files": [
+    {"name": "TownTalk", "project": 900364, "file": 5653504, "filename": "towntalk-1.2.0.jar"},
     {"name": "MineColonies", "project": 245506, "file": 8939829, "filename": "minecolonies-1.1.1396-1.21.1-snapshot.jar"},
     {"name": "Structurize", "project": 298744, "file": 8829722, "filename": "structurize-1.0.833-1.21.1-snapshot.jar"},
     {"name": "Multi-Piston", "project": 303278, "file": 5783614, "filename": "multipiston-1.2.51-1.21.1-snapshot.jar"},
