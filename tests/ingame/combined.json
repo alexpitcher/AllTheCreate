@@ -1,6 +1,4 @@
 [
-  {"name": "place Frequency transmitter", "phase": "initial", "command": "setblock 10 250 8 create_frequency:frequency_transmitter", "expect": "Changed the block at"},
-  {"name": "transmitter survives restart", "phase": "restart", "command": "execute if block 10 250 8 create_frequency:frequency_transmitter run say ATC_FREQUENCY", "expect": "\\[Server\\] ATC_FREQUENCY"},
   {"name": "place mixing burner", "phase": "initial", "command": "setblock 20 249 4 create:blaze_burner[blaze=kindled]{fuelLevel:1,burnTimeRemaining:10000}", "expect": "Changed the block at"},
   {"name": "place mixing basin", "phase": "initial", "command": "setblock 20 250 4 create:basin", "expect": "Changed the block at"},
   {"name": "fill basin with Metallurgy copper and zinc", "phase": "initial", "command": "data merge block 20 250 4 {InputTanks:[{TankContent:{Fluid:{id:\"createmetallurgy:molten_copper\",amount:90}},Level:{}},{TankContent:{Fluid:{id:\"createmetallurgy:molten_zinc\",amount:90}},Level:{}}]}", "expect": "Modified block data"},
@@ -26,5 +24,7 @@
   {"name": "solarpunk:rich_fertilizer is in sliceanddice:fertilizer", "phase": "initial", "command": "neoforge tags minecraft:fluid query solarpunk:rich_fertilizer", "expect": "sliceanddice:fertilizer\\b"},
   {"name": "petrochem:diesel is in tfmg:firebox_fuel", "phase": "initial", "command": "neoforge tags minecraft:fluid query petrochem:diesel", "expect": "tfmg:firebox_fuel\\b"},
   {"name": "resourceful_refinement:coolant is in c:cooling_fluid", "phase": "initial", "command": "neoforge tags minecraft:fluid query resourceful_refinement:coolant", "expect": "c:cooling_fluid\\b"},
-  {"name": "Metallurgy steel is shared", "phase": "initial", "command": "neoforge tags minecraft:fluid query createmetallurgy:molten_steel", "expect": "c:molten_steel\\b"}
+  {"name": "Metallurgy steel is shared", "phase": "initial", "command": "neoforge tags minecraft:fluid query createmetallurgy:molten_steel", "expect": "c:molten_steel\\b"},
+  {"name": "place Frequency transmitter", "phase": "initial", "command": "setblock 10 250 8 create_frequency:frequency_transmitter", "expect": "Changed the block at"},
+  {"name": "transmitter survives restart", "phase": "restart", "command": "execute if block 10 250 8 create_frequency:frequency_transmitter run say ATC_FREQUENCY", "expect": "\\[Server\\] ATC_FREQUENCY"}
 ]
