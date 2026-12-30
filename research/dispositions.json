@@ -1,0 +1,18 @@
+{
+  "mr:maiVPGYD": {
+    "status": "test-failed",
+    "version": "QUpv1JyQ",
+    "note": "Create Modern Tech 1.1.0: dedicated server loaded ClientPacketHandlers. Run 52839281274. Issue 24."
+  },
+  "mr:9GHpcCjV": {
+    "status": "test-failed",
+    "version": "UixsaJrT",
+    "note": "Create Chemistry: loader range capped at 21.1.248 (issue 39). No run linked."
+  },
+  "cf:1775147": {
+    "slug": "better-villagers-and-villages",
+    "status": "blocked-download",
+    "version": "10737094",
+    "note": "Better Villagers and Villages: no download URL from CurseForge. See research/manual.json."
+  }
+}

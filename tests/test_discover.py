@@ -1,0 +1,47 @@
+import pathlib
+import sys
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
+import discover
+
+
+class DiscoverTests(unittest.TestCase):
+    def test_modrinth_pages_and_filters_by_name_or_dependency(self):
+        def hit(i, slug):
+            return {"project_id": i, "slug": slug, "title": slug, "latest_version": "v" + i}
+
+        def api(path):
+            if path.startswith("versions?"):
+                return [{"project_id": "b", "dependencies": [{"project_id": "LNytGWDc", "dependency_type": "required"}]}]
+            hits = [hit("a", "create-rails"), hit("b", "steam-things"), hit("c", "unrelated")]
+            offset = int(path.split("offset=")[1])
+            return {"hits": hits[offset:offset + 2], "total_hits": 3}
+
+        self.assertEqual(sorted(r["key"] for r in discover.search_modrinth(api)), ["mr:a", "mr:b"])
+
+    def test_curseforge_latest_file_and_dependency(self):
+        mod = {"id": 7, "slug": "steam-things", "name": "Steam Things",
+               "latestFiles": [{"dependencies": [{"modId": 328085, "relationType": 3}]}],
+               "latestFilesIndexes": [{"gameVersion": "1.21.1", "modLoader": 6, "fileId": 5},
+                                      {"gameVersion": "1.21.1", "modLoader": 1, "fileId": 9}]}
+        warnings = []
+        rows = discover.search_curseforge(lambda path: [] if path.startswith("categories") else [mod], warnings.append)
+        self.assertEqual([(r["key"], r["version"]) for r in rows], [("cf:7", "5")])
+        self.assertEqual(len(warnings), 1)
+
+    def test_statuses(self):
+        row = discover.candidate
+        pinned = {"mr:p": row("mr:p", "create-thing", "create-thing", "v1")}
+        found = [row("cf:1", "create-thing", "Create: Thing (NeoForge)"), row("cf:2", "create-bad", "Create Bad", 3),
+                 row("cf:3", "create-new", "Create New")]
+        rows = discover.reconcile(found, pinned, {"cf:2": {"status": "test-failed", "version": "3"}},
+                                  {"mr:old": row("mr:old", "gone", "gone")})
+        self.assertEqual({k: r["status"] for k, r in rows.items()},
+                         {"mr:p": "pinned", "cf:1": "alias", "cf:2": "test-failed", "cf:3": "unreviewed",
+                          "mr:old": "unreviewed"})
+        self.assertEqual(discover.retest({"cf:2": {"status": "test-failed", "version": "3"}}, {"cf:2": "4"}), ["cf:2"])
+
+
+if __name__ == "__main__":
+    unittest.main()
