@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [core, rail, exploration, frequency]
+        profile: [core, rail, exploration, frequency, logistics, utilities, decor]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -23,3 +23,35 @@ issue,slug,status,reason
 43,handcraftedunofficialzhhktranslation,omitted,Translation pack for another language
 43,idas-unofficialzhhktranslation,omitted,Translation pack for another language
 43,tradingpostzhhktranslation,omitted,Translation pack for another language
+40,create-tweaked-controllers,added,Pinned in the logistics profile
+40,create-filters-anywhere,added,Pinned in the logistics profile
+40,create-additional-logistics,added,Pinned in the logistics profile
+40,create-more-package-couriers,added,Pinned in the logistics profile
+40,create-easy-stock-ticker,added,Pinned in the logistics profile
+40,create-remote-terminal,added,Pinned in the logistics profile
+40,create-applied-kinetics,added,Pinned in the logistics profile
+42,appleskin,added,Pinned in the utilities profile
+42,mouse-tweaks,added,Pinned in the utilities profile
+42,controlling,added,Pinned in the utilities profile
+42,xaeros-minimap,added,Pinned in the utilities profile
+42,spark,added,Pinned in the utilities profile
+42,lithium,added,Pinned in the utilities profile
+42,entityculling,added,Pinned in the utilities profile
+42,immediatelyfast,added,Pinned in the utilities profile
+41,create-prismatic-shine,added,Pinned in the decor profile
+41,create-trimmed,added,Pinned in the decor profile
+41,create-cardboarded-conveynience,added,Pinned in the decor profile
+41,create-garnished,added,Pinned in the decor profile
+41,create-mixed-casing,added,Pinned in the decor profile
+40,emi,omitted,Second recipe viewer; the pack has JEI
+40,emi-create-schematics,omitted,Second recipe viewer; the pack has JEI
+40,create-storage-neo-forge,omitted,Storage overlaps Sophisticated Storage and Tom's Storage
+40,storage-drawers-create-compat,omitted,Storage overlaps Sophisticated Storage and Tom's Storage
+40,create-item-drawers,omitted,Storage overlaps Sophisticated Storage and Tom's Storage
+40,create-renewable-netherite,omitted,Progression bypass; issue 40 says to exclude unless agreed
+40,create-renewable-brass,omitted,Progression bypass; issue 40 says to exclude unless agreed
+40,create-renewable-diamonds,omitted,Progression bypass; issue 40 says to exclude unless agreed
+40,create-renewable-egapples,omitted,Progression bypass; issue 40 says to exclude unless agreed
+40,create-renewable-resources,omitted,Progression bypass; issue 40 says to exclude unless agreed
+40,create-overpowered,omitted,Progression bypass; issue 40 says to exclude unless agreed
+42,simple-voice-chat,omitted,Needs an open UDP port and has not been asked for
