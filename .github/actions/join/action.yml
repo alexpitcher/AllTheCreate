@@ -1,6 +1,9 @@
 name: Client join
 description: Start the server in .join/server and join it with a real client from .join/client
 inputs:
+  name:
+    description: Sets the diagnostics artifact apart when a workflow joins more than once
+    default: client
   options:
     description: More options for tools/join.py
     default: ''
@@ -47,7 +50,7 @@ runs:
     - if: always()
       uses: actions/upload-artifact@v7
       with:
-        name: join-diagnostics
+        name: join-diagnostics-${{ inputs.name }}
         include-hidden-files: true
         path: |
           .join/*/join-*.log

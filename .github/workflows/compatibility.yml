@@ -75,15 +75,30 @@ jobs:
     needs: metadata
     runs-on: ubuntu-latest
     timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [exploration, logistics, utilities, decor]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: |
-          python tools/pack.py install --profile exploration --output .join/server/mods
+          python tools/pack.py install --profile "${{ matrix.profile }}" --output .join/server/mods
           mkdir -p .join/client
           cp -r .join/server/mods .join/client/mods
+          # install skips client-only mods, and the client must not load server-only ones
+          PYTHONPATH=tools python - <<'PY'
+          import pathlib, pack
+          mods = pathlib.Path(".join/client/mods")
+          for r in pack.read_json(pack.ROOT / "lock.json")["profiles"]["${{ matrix.profile }}"]:
+              if r["server"] == "unsupported":
+                  pack.download(r, mods / r["filename"])
+              elif r["client"] == "unsupported":
+                  (mods / r["filename"]).unlink()
+          PY
       - uses: ./.github/actions/join
         with:
+          name: ${{ matrix.profile }}
           options: --quick --stay 30
