@@ -1,4 +1,6 @@
 .test-server/
+.join/
+HeadlessMC/
 dist/
 __pycache__/
 *.pyc

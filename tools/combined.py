@@ -42,7 +42,7 @@ def fetch(r):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('step', choices=['validate', 'public', 'curseforge'])
+    parser.add_argument('step', choices=['validate', 'public', 'curseforge', 'client'])
     parser.add_argument('--output', type=pathlib.Path, default=ROOT / '.combined/mods')
     args = parser.parse_args()
     output = args.output
@@ -60,3 +60,13 @@ if __name__ == '__main__':
         aliases = {328085:'create',419699:'architectury-api',388172:'geckolib',676721:'create-aeronautics'}
         provided = {i for i,s in aliases.items() if any(r['slug']==s and (output/r['filename']).is_file() for r in rows)}
         curseforge.install(output, None, extras['files'], provided, extras['overrides'])
+    if args.step == 'client':
+        # Turn a copy of the server's mods folder into the client's.
+        for r in pack.read_json(ROOT / 'curseforge.json')['server_only']:
+            (output / r['filename']).unlink()
+        for r in rows:
+            if r['client'] == 'unsupported':
+                (output / r['filename']).unlink(missing_ok=True)
+            elif not (output / r['filename']).exists():
+                fetch(r)
+        print('Client jars:', len(list(output.glob('*.jar'))))
