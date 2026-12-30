@@ -1,6 +1,0 @@
-{
-  "pack": {
-    "pack_format": 48,
-    "description": "Tracks 1.0.1 writes its own ids as Tracks:..., so its drops and tool tags fail to load"
-  }
-}
