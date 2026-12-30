@@ -59,6 +59,7 @@ jobs:
     # A real client joins a dedicated server with the full pack and stays connected.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: curseforge
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
