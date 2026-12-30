@@ -96,22 +96,14 @@ def run_server(work, phase, checks, dump=False):
         raise RuntimeError("No saved world")
 
 
-def install(work, seed, quick=False):
-    """Install the pinned NeoForge server with settings for a disposable world."""
-    m = json.loads((ROOT / "manifest.json").read_text())
-    version = m["neoforge"]
-    work.mkdir(parents=True, exist_ok=True)
+def install_server(work, version, digest):
     installer = work / "installer.jar"
     url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar"
     urllib.request.urlretrieve(url, installer)
     with installer.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != m["installer_sha256"]:
+        if hashlib.file_digest(f, "sha256").hexdigest() != digest:
             raise ValueError("NeoForge installer digest mismatch")
     subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
-    (work / "eula.txt").write_text("eula=true\n")
-    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
-        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if quick else ""))
-    (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
 
 
 def main():
@@ -121,6 +113,7 @@ def main():
     p.add_argument("--accept-eula", action="store_true")
     p.add_argument("--checks", type=pathlib.Path, nargs="+", default=[ROOT / "tests/ingame/base.json"])
     p.add_argument("--quick", action="store_true", help="One boot on a flat world: no terrain or restart checks")
+    p.add_argument("--install-only", action="store_true", help="Install the server and stop; a later run reuses it")
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ (combined pack only)")
     p.add_argument("--dump", action="store_true", help="Dump registries for inventory.py")
     a = p.parse_args()
@@ -130,7 +123,17 @@ def main():
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
     checks = load_checks(a.checks)
-    install(work, a.seed, a.quick)
+    m = json.loads((ROOT / "manifest.json").read_text())
+    version = m["neoforge"]
+    work.mkdir(parents=True, exist_ok=True)
+    if not (work / "run.sh").is_file():
+        install_server(work, version, m["installer_sha256"])
+    if a.install_only:
+        return
+    (work / "eula.txt").write_text("eula=true\n")
+    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={a.seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
+        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if a.quick else ""))
+    (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
     if a.overrides:
         overlay.apply(work, datapacks=True)
     run_server(work, "initial", checks, a.dump)

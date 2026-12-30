@@ -1,6 +1,7 @@
 """Build a stretch of generated railway in a disposable server and count the overhead wire blocks in it."""
 import argparse
 import collections
+import json
 import pathlib
 import re
 import shutil
@@ -34,46 +35,44 @@ def count(world):
     return found
 
 
-def build(work, commands):
-    with (work / "wires.log").open("w", encoding="utf-8") as log:
-        proc = subprocess.Popen(["bash", "run.sh", "nogui"], cwd=work, stdin=subprocess.PIPE,
-                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
-        ready = threading.Event()
+def build(work, steps):
+    """Run each command and wait for the reply that shows it has finished."""
+    proc = subprocess.Popen(["bash", "run.sh", "nogui"], cwd=work, stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    watchdog = threading.Timer(sum(seconds for _, _, seconds in steps), proc.kill)
+    watchdog.start()
 
-        def reader():
-            for line in proc.stdout:
-                log.write(line)
-                print(line, end="", flush=True)
-                if "! For help, type" in line:
-                    ready.set()
-        thread = threading.Thread(target=reader, daemon=True)
-        thread.start()
-
-        def send(command):
-            print(">", command, flush=True)
-            proc.stdin.write(command + "\n")
-            proc.stdin.flush()
-        try:
-            if not ready.wait(120):
-                raise TimeoutError("Server did not start")
-            for command, seconds in commands:
-                send(command)
-                time.sleep(seconds)
-            send("save-all flush")
-            send("stop")
-            if proc.wait(timeout=120) != 0:
-                raise RuntimeError(f"Server exit code {proc.returncode}")
-        finally:
-            if proc.poll() is None:
-                proc.kill()
-                proc.wait()
-            thread.join(timeout=10)
+    def wait_for(expect):
+        for line in proc.stdout:
+            print(line, end="", flush=True)
+            if re.search(expect, line):
+                return
+        raise RuntimeError(f"Server stopped or timed out before {expect!r}")
+    try:
+        for command, expect, _ in steps:
+            if command:
+                print(">", command, flush=True)
+                proc.stdin.write(command + "\n")
+                proc.stdin.flush()
+            wait_for(expect)
+        proc.stdin.write("stop\n")
+        proc.stdin.flush()
+        print(proc.stdout.read(), end="")
+        if proc.wait(timeout=60) != 0:
+            raise RuntimeError(f"Server exit code {proc.returncode}")
+    finally:
+        watchdog.cancel()
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--work", type=pathlib.Path, required=True)
     p.add_argument("--accept-eula", action="store_true")
+    p.add_argument("--config", type=pathlib.Path, default=smoke.ROOT / "tests/wires/infiniterailways-common.toml")
+    p.add_argument("--radius", type=int, default=1500)
     p.add_argument("--seed", type=int, default=431902)
     a = p.parse_args()
     if not a.accept_eula:
@@ -81,10 +80,18 @@ def main():
     work = a.work.resolve()
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
-    smoke.install(work, a.seed)
-    shutil.copytree(smoke.ROOT / "tests/wires/config", work / "config", dirs_exist_ok=True)
-    build(work, [("railway rescan", 5), ("railway report 2000", 1), ("atctest join", 25), ("railway report 2000", 1),
-                 ("atctest join", 1), ("railway build 700", 25), ("railway report 2000", 1)])
+    work.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads((smoke.ROOT / "manifest.json").read_text())
+    if not (work / "run.sh").is_file():
+        smoke.install_server(work, manifest["neoforge"], manifest["installer_sha256"])
+    (work / "eula.txt").write_text("eula=true\n")
+    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nlevel-seed={a.seed}\nview-distance=4\nmax-tick-time=300000\n")
+    (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
+    (work / "config").mkdir(exist_ok=True)
+    shutil.copy(a.config, work / "config/infiniterailways-common.toml")
+    report = ("railway report 10000", "fewer main lines built than planned", 10)
+    build(work, [(None, r"Done \([\d.]+s\)! For help", 120), ("railway rescan", "Rail network planning finished", 180),
+                 report, (f"railway build {a.radius}", "Railway build done", 120), report])
     found = count(work / "world")
     for name, chunks_with in sorted(found.items()):
         print(f"{chunks_with:6} chunks  {name}")
