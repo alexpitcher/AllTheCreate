@@ -23,6 +23,8 @@ class ExportTests(unittest.TestCase):
             self.assertEqual([f["path"] for f in found], ["mods/cf file.jar", "mods/m.jar"])
             self.assertEqual(found[0]["hashes"]["sha512"], hashlib.sha512(b"cf").hexdigest())
             self.assertEqual(found[0]["downloads"], ["https://edge.forgecdn.net/files/cf%20file.jar"])
+            with self.assertRaisesRegex(ValueError, "could not download"):
+                export.files(mods, {"cf file.jar": "https://media.forgecdn.net/cf file.jar"}, rows, [], set())
 
 
 if __name__ == "__main__":
