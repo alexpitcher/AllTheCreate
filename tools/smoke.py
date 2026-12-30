@@ -103,6 +103,26 @@ def run_server(work, phase, checks, dump=False):
         raise RuntimeError("No saved world")
 
 
+def prepare(work, seed=431902, quick=False, overrides=False, extra=""):
+    """Install the pinned NeoForge server into work, next to its mods."""
+    m = json.loads((ROOT / "manifest.json").read_text())
+    version = m["neoforge"]
+    work.mkdir(parents=True, exist_ok=True)
+    installer = work / "installer.jar"
+    url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar"
+    urllib.request.urlretrieve(url, installer)
+    with installer.open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != m["installer_sha256"]:
+            raise ValueError("NeoForge installer digest mismatch")
+    subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
+    (work / "eula.txt").write_text("eula=true\n")
+    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
+        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if quick else "") + extra)
+    (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
+    if overrides:
+        overlay.apply(work, datapacks=True)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--work", type=pathlib.Path, required=True)
@@ -119,22 +139,7 @@ def main():
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
     checks = load_checks(a.checks)
-    m = json.loads((ROOT / "manifest.json").read_text())
-    version = m["neoforge"]
-    work.mkdir(parents=True, exist_ok=True)
-    installer = work / "installer.jar"
-    url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar"
-    urllib.request.urlretrieve(url, installer)
-    with installer.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != m["installer_sha256"]:
-            raise ValueError("NeoForge installer digest mismatch")
-    subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
-    (work / "eula.txt").write_text("eula=true\n")
-    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={a.seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
-        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if a.quick else ""))
-    (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
-    if a.overrides:
-        overlay.apply(work, datapacks=True)
+    prepare(work, a.seed, a.quick, a.overrides)
     run_server(work, "initial", checks, a.dump)
     if a.quick:
         print("Quick server check passed; terrain generation and restart were not tested")

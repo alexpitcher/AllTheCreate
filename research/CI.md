@@ -59,7 +59,7 @@ gh run download <run-id> -n inventory-combined
 ```sh
 gh workflow run combined.yml -f pr=28               # add -f quick=true to skip terrain and restart
 gh workflow run combined.yml                        # main
-gh workflow run client.yml                          # main: a client loads the pack and opens a world
+gh workflow run client.yml                          # main: a client joins a server, and opens a world
 ```
 
 How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. Nothing downloaded is cached or uploaded. Two consequences:
@@ -68,6 +68,15 @@ How the key stays away from code under test: the job downloads mods with `main`'
 - A branch must contain `tools/full_check.sh`, so merge `main` into older branches first.
 
 Anyone who can push branches here could still write a workflow that reads a repository secret. To close that gap, move `CURSEFORGE_API_KEY` into a GitHub environment that only `main` may use.
+
+## Client join
+
+`tools/join.py` starts a dedicated server, starts a real client with [HeadlessMC](https://github.com/headlesshq/headlessmc), joins, and fails if the player is disconnected or either side stops.
+
+- **Every pull request:** the exploration profile on a flat world, connected for 30 seconds.
+- **By hand:** `client.yml` does it with the full pack and normal terrain, connected for two minutes. A second job opens a single-player world and checks for new data errors.
+
+Rendering is by software (Mesa), so this says nothing about frame rate or how things look.
 
 ## Time limit
 

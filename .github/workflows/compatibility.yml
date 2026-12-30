@@ -68,3 +68,20 @@ jobs:
         with:
           name: pack-${{ matrix.profile }}
           path: dist/*.mrpack
+  join:
+    # The only regular check with a real client: it must reach the server and stay connected.
+    needs: metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          python tools/pack.py install --profile exploration --output .join/server/mods
+          mkdir -p .join/client
+          cp -r .join/server/mods .join/client/mods
+      - uses: ./.github/actions/join
+        with:
+          options: --quick --stay 30
