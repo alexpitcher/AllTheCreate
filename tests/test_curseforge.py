@@ -44,3 +44,9 @@ class CurseForgeTests(unittest.TestCase):
             url, 302, "Found", {"Location":"https://mediafilez.forgecdn.net/file.jar"}, None)
         cf.fetch(url, "fake-key")
         self.assertNotIn("X-api-key", download.call_args.args[0].headers)
+
+    def test_unsafe_filenames(self):
+        cf.check_filename("mod 1.jar")
+        for name in ("../tools/pack.jar", "a/b.jar", "..\\b.jar", "pack.py"):
+            with self.assertRaisesRegex(ValueError, "Unsafe"):
+                cf.check_filename(name)
