@@ -1,0 +1,76 @@
+name: Release
+# Publishes the pack that a passed full-pack run on main already built and tested. Nothing is rebuilt.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Id of a passed "Combined compatibility" run on main
+        type: string
+        required: true
+      version:
+        description: Version, such as 0.1.0
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency: release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN: ${{ inputs.run }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - id: run
+        name: Check the run
+        run: |
+          [[ $RUN =~ ^[0-9]+$ ]] || { echo "::error::Not a run id"; exit 1; }
+          read -r path branch conclusion event sha < <(gh api "repos/$REPO/actions/runs/$RUN" \
+            --jq '"\(.path) \(.head_branch) \(.conclusion) \(.event) \(.head_sha)"')
+          # A workflow_run run checks a pull request, so it never qualifies.
+          [ "${path%@*} $branch $conclusion" = ".github/workflows/combined.yml main success" ] && [ "$event" != workflow_run ] ||
+            { echo "::error::Run $RUN is not a passed full-pack run on main ($path $branch $conclusion $event)"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.run.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Download the tested pack
+        env:
+          SHA: ${{ steps.run.outputs.sha }}
+        run: |
+          pack="AllTheCreate-${SHA::7}.mrpack"
+          id=$(gh api "repos/$REPO/actions/runs/$RUN/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"$pack\" and .expired == false) | .id")
+          [ -n "$id" ] || { echo "::error::Run $RUN has no $pack, or it has expired"; exit 1; }
+          mkdir tested
+          gh api "repos/$REPO/actions/artifacts/$id/zip" > "tested/$pack"
+          # The pack is uploaded as it is. Unwrap it if GitHub puts it in a ZIP anyway.
+          if ! unzip -l "tested/$pack" modrinth.index.json > /dev/null; then
+            mv "tested/$pack" wrapped.zip
+            unzip -j wrapped.zip "$pack" -d tested
+          fi
+      - name: Build the release files
+        env:
+          SHA: ${{ steps.run.outputs.sha }}
+        run: |
+          python tools/release.py --pack "tested/AllTheCreate-${SHA::7}.mrpack" --commit "$SHA" --version "$VERSION" --output release
+      - name: Publish as a pre-release
+        env:
+          SHA: ${{ steps.run.outputs.sha }}
+        run: |
+          gh release create "v$VERSION" release/* --repo "$REPO" --target "$SHA" --prerelease --title "AllTheCreate $VERSION" --notes \
+          "Client pack: import \`AllTheCreate-$VERSION.mrpack\` into Prism Launcher 11.0.3 or later. See [the README](https://github.com/$REPO#install-in-prism-launcher).
+
+          Server: extract \`AllTheCreate-server-$VERSION.zip\` into the server's folder. It holds our own files only, not the other mods.
+
+          Built and tested by [this full-pack run](https://github.com/$REPO/actions/runs/$RUN)."

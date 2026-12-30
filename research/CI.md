@@ -59,15 +59,24 @@ gh run download <run-id> -n inventory-combined
 ```sh
 gh workflow run combined.yml -f pr=28               # add -f quick=true to skip terrain and restart
 gh workflow run combined.yml                        # main
-gh workflow run client.yml                          # main: a client loads the pack and opens a world
+gh workflow run client.yml                          # main: a client joins a server, and opens a world
 ```
 
-How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. Nothing downloaded is cached or uploaded. Two consequences:
+How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. No downloaded mod is cached or uploaded. Two consequences:
 
 - A change to `combined.yml` or to the downloader takes effect only after it is merged.
 - The check runs on the merge of the pull request with `main`, so a pull request with conflicts fails straight away.
 
 The key lives in the `curseforge` GitHub environment, which only `main` may use, so a workflow on another branch cannot read it. Every job that needs the key must have `environment: curseforge` and run on `main`. Do not add the key as a repository secret, which every branch could read. Code merged to `main` can still use the key, so review workflow changes with that in mind.
+
+## Client join
+
+`tools/join.py` starts a dedicated server, starts a real client with [HeadlessMC](https://github.com/headlesshq/headlessmc), joins, and fails if the player is disconnected or either side stops.
+
+- **Every pull request:** the exploration and network profiles on a flat world, connected for 30 seconds.
+- **By hand:** `client.yml` does it with the full pack and normal terrain, connected for two minutes. A second job opens a single-player world and checks for new data errors.
+
+Rendering is by software (Mesa), so this says nothing about frame rate or how things look.
 
 ## Overhead wires
 
@@ -77,10 +86,12 @@ The `wires` job plans a railway from the server console, builds everything withi
 
 Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. Regular runs of the combined pack therefore boot once on a flat world.
 
+A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
+
 ## Compatibility mod
 
 [`compat/`](../compat) builds `atccompat`, our own small mod for problems between mods. Every CI game installs it.
 
 Its one fix: Rota Roads 2.6.0 looks up biomes outside the region being generated. `WorldGenRegion.getChunk` threw even though the caller treats the chunk as optional, and Minecraft built a crash report for each throw, which stalled the server until the watchdog killed it (runs [52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) and [52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363)). The mod returns no chunk for optional lookups, so Minecraft takes the biome from the world's biome source. The first time it does so, it logs `ATC compat:` with the caller's stack.
 
-Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A real server and its players need the JAR too; exported packs do not include it yet.
+Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A real server and its players need the JAR too; the client pack and the server files of a release include it.

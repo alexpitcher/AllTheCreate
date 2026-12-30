@@ -21,12 +21,21 @@ Minecraft 1.21.1, NeoForge 21.1.269 and Java 21 are the first *test targets*, no
 
 ## Install in Prism Launcher
 
-1. Download `AllTheCreate-<commit>.mrpack` from the latest [combined run](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) (GitHub sign-in needed).
+1. Download `AllTheCreate-<version>.mrpack` from the [latest release](https://github.com/alexpitcher/AllTheCreate/releases). If there is no release yet, take `AllTheCreate-<commit>.mrpack` from a passed [combined run](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) (GitHub sign-in needed).
 2. Update Prism Launcher to 11.0.3 or later. CurseForge downloads have needed an API key since July 2026, and [older versions do not send one](https://github.com/PrismLauncher/PrismLauncher/releases).
 3. In Prism: **Add Instance → Import**, choose the file. Prism fetches the mods, NeoForge and Minecraft.
-4. In the instance settings, give it 8 GB of memory and Java 21.
+4. Prism 11.1 and later list the mods that do not come from Modrinth and ask whether you trust them. Tick the box to continue. Expect the CurseForge files, a few from GitHub, and our own `atccompat`.
+5. In the instance settings, give it 8 GB of memory and Java 21.
 
-The pack is a trial build, not a release, and importing it has not been tested yet. Check the run it came from.
+The pack is a trial build, not a stable release. Importing a small pack made by the same exporter works in Prism 12.0.0. The full pack, its CurseForge downloads and joining a server have not been tested yet.
+
+## Set up a server
+
+Install the mods with `tools/combined.py` as described in [CI and local reproduction](research/CI.md). Then extract `AllTheCreate-server-<version>.zip` from the same release into the server's folder. It adds `atccompat`, our configs and our datapacks. It contains no other mods. If the server's world folder is not called `world`, move the datapacks to that folder's `datapacks`.
+
+## Publish a release
+
+In Actions, run **Release** on main with the id of a passed combined run on main, and a version such as `0.1.0`. It publishes the pack that run tested, the server files and `SHA256SUMS` as a pre-release. It does not rebuild anything.
 
 ## Reproduce the tests
 

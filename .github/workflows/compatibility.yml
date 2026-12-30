@@ -90,3 +90,31 @@ jobs:
         with:
           mods: .test-server/mods
       - run: python tools/wires.py --work .test-server --accept-eula
+  join:
+    # The only regular check with a real client: it must reach the server and stay connected.
+    needs: metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [exploration, network]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          python tools/pack.py install --profile "${{ matrix.profile }}" --output .join/server/mods
+          mkdir -p .join/client
+          cp -r .join/server/mods .join/client/mods
+          python - <<'PY'
+          import json, pathlib
+          for r in json.load(open("lock.json"))["profiles"]["${{ matrix.profile }}"]:
+              if r["client"] == "unsupported":
+                  pathlib.Path(".join/client/mods", r["filename"]).unlink()
+          PY
+      - uses: ./.github/actions/join
+        with:
+          name: ${{ matrix.profile }}
+          options: --quick --stay 30

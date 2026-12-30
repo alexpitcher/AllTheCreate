@@ -115,6 +115,24 @@ def install_server(work, version, digest):
     subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
 
 
+def ensure_server(work):
+    m = json.loads((ROOT / "manifest.json").read_text())
+    version = m["neoforge"]
+    work.mkdir(parents=True, exist_ok=True)
+    if not (work / "run.sh").is_file():
+        install_server(work, version, m["installer_sha256"])
+
+
+def configure(work, seed=431902, quick=False, overrides=False, extra=""):
+    """Accept the EULA and write the settings of a disposable server."""
+    (work / "eula.txt").write_text("eula=true\n")
+    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
+        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if quick else "") + extra)
+    (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
+    if overrides:
+        overlay.apply(work, datapacks=True)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--work", type=pathlib.Path, required=True)
@@ -132,19 +150,10 @@ def main():
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
     checks = load_checks(a.checks)
-    m = json.loads((ROOT / "manifest.json").read_text())
-    version = m["neoforge"]
-    work.mkdir(parents=True, exist_ok=True)
-    if not (work / "run.sh").is_file():
-        install_server(work, version, m["installer_sha256"])
+    ensure_server(work)
     if a.install_only:
         return
-    (work / "eula.txt").write_text("eula=true\n")
-    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={a.seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
-        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if a.quick else ""))
-    (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
-    if a.overrides:
-        overlay.apply(work, datapacks=True)
+    configure(work, a.seed, a.quick, a.overrides)
     run_server(work, "initial", checks, a.dump)
     if a.quick:
         print("Quick server check passed; terrain generation and restart were not tested")

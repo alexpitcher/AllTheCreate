@@ -17,4 +17,4 @@ For each integration:
    Never add lines just to turn a run green.
    [DATA_ERRORS.md](../research/DATA_ERRORS.md) says what the remaining lines mean.
 
-These files are not yet included in any exported client pack.
+The client pack includes `config/` and `defaultconfigs/`. The server files of a release include all three folders.
