@@ -27,7 +27,12 @@ def version_key(text):
     """Close to Maven's ordering, which NeoForge uses. Trailing zeros are insignificant."""
     parts = []
     for token in re.findall(r"\d+|[a-z]+", text.lower().split("+")[0]):
-        parts.append((2, int(token)) if token.isdigit() else (1, RANK.get(token, 2), token))
+        if token.isdigit():
+            parts.append((2, int(token)))
+            continue
+        while parts and parts[-1] == (2, 0):
+            parts.pop()
+        parts.append((1, RANK.get(token, 2), token))
     end = (1, 0, "")
     while parts and parts[-1] in ((2, 0), end):
         parts.pop()
