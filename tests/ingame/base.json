@@ -1,7 +1,8 @@
 [
   {"name": "place Create casing", "phase": "initial", "command": "setblock 8 250 8 create:andesite_casing", "expect": "Changed the block at"},
   {"name": "build villager pen", "phase": "initial", "command": "fill 18 249 18 22 253 22 minecraft:glass hollow", "expect": "Successfully filled"},
-  {"name": "summon villager", "phase": "initial", "command": "summon minecraft:villager 20 250 20", "expect": "Summoned new"},
+  {"name": "summon villager", "phase": "initial", "command": "summon minecraft:villager 20 251 20", "expect": "Summoned new"},
+  {"name": "villager is ticking", "phase": "initial", "command": "execute positioned 18 249 18 if entity @e[type=!minecraft:item,dx=4,dy=4,dz=4,nbt={OnGround:1b}] run say ATC_TICKING", "expect": "\\[Server\\] ATC_TICKING", "repeat": true},
   {"name": "place motor", "phase": "initial", "command": "setblock 26 250 26 create:creative_motor[facing=up]", "expect": "Changed the block at"},
   {"name": "place millstone", "phase": "initial", "command": "setblock 26 251 26 create:millstone", "expect": "Changed the block at"},
   {"name": "feed millstone", "phase": "initial", "command": "setblock 26 252 26 minecraft:hopper{Items:[{Slot:0b,id:\"minecraft:wheat\",count:1}]}", "expect": "Changed the block at"},

@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 def load_checks(paths):
     checks = [c for path in paths for c in json.loads(path.read_text(encoding="utf-8"))]
     for c in checks:
-        if set(c) - {"each"} != {"name", "phase", "command", "expect"} or c["phase"] not in ("initial", "restart"):
+        if set(c) - {"each", "repeat"} != {"name", "phase", "command", "expect"} or c["phase"] not in ("initial", "restart"):
             raise ValueError(f"Invalid in-game check: {c}")
         if "each" in c and (set(c["each"]) != {"registry", "match"} or c["each"]["registry"] not in inventory.REGISTRIES):
             raise ValueError(f"Invalid in-game check: {c}")
@@ -77,10 +77,17 @@ def run_server(work, phase, checks, dump=False):
             proc.stdin.flush()
         try:
             wait_for(r'Done \([\d.]+s\)! For help', 600)
-            def step(name, command, expect, seconds):
+            def step(name, command, expect, seconds, repeat=False):
+                """With repeat, ask again every two seconds: the game may need time to get there."""
                 began = time.monotonic()
-                send(command)
-                wait_for(expect, seconds)
+                while True:
+                    send(command)
+                    try:
+                        wait_for(expect, 2 if repeat else seconds)
+                        break
+                    except TimeoutError:
+                        if not repeat or time.monotonic() - began > seconds:
+                            raise TimeoutError(f"{name}: no reply matching {expect!r}") from None
                 report = f"STEP {name}: {time.monotonic() - began:.1f}s"
                 print(report, flush=True)
                 if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -99,7 +106,7 @@ def run_server(work, phase, checks, dump=False):
             for c in checks:
                 if c["phase"] == phase:
                     for one in expand(c, work):
-                        step(one["name"], one["command"], one["expect"], 120)
+                        step(one["name"], one["command"], one["expect"], 60, one.get("repeat", False))
             if phase == "initial":
                 step("save", "save-all flush", r"Saved the game", 300)
             send("stop")
