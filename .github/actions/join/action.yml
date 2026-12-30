@@ -1,5 +1,5 @@
 name: Client join
-description: Start the server in .join/server and join it with a real client from .join/client
+description: Start the server in .join/server and join it with a client from .join/client
 inputs:
   options:
     description: More options for tools/join.py
@@ -20,37 +20,13 @@ runs:
     - shell: bash
       run: |
         cp .join/server/mods/atccompat-*.jar .join/client/mods/
-        curl -fsSL --retry 3 -o headlessmc.jar https://github.com/headlesshq/headlessmc/releases/download/3.0.0-RC9/headlessmc.jar
-        sha256sum headlessmc.jar
-        mkdir -p HeadlessMC
-        cat > HeadlessMC/config.properties <<EOF
-        hmc.java.versions=$JAVA_HOME_21_X64
-        hmc.files.game=$PWD/.join/client
-        hmc.files.game-for-each-version=false
-        hmc.files.mc=$HOME/.minecraft
-        hmc.jline.enabled=false
-        hmc.launcher.crash-report-watcher=true
-        EOF
-        (sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb x11-xserver-utils libgl1-mesa-dri) > apt.log 2>&1 &
-        apt=$!
-        "$JAVA_HOME_25_X64/bin/java" -jar headlessmc.jar version install neoforge 1.21.1 > install.log 2>&1 || { tail -50 install.log; exit 1; }
-        wait $apt || { tail -30 apt.log; exit 1; }
-      env:
-        HMC_FILES_LOCATION: ${{ github.workspace }}/HeadlessMC
+        tools/client_box.sh prepare .join .
     - shell: bash
-      run: |
-        java -version
-        python tools/join.py --server .join/server --client .join/client --headlessmc headlessmc.jar \
-          --java "$JAVA_HOME_25_X64/bin/java" --accept-eula ${{ inputs.options }}
-      env:
-        HMC_FILES_LOCATION: ${{ github.workspace }}/HeadlessMC
+      run: tools/client_box.sh run .join . ${{ inputs.options }}
     - if: always()
       uses: actions/upload-artifact@v7
       with:
         name: join-diagnostics
         include-hidden-files: true
-        path: |
-          .join/*/join-*.log
-          .join/*/logs/latest.log
-          .join/*/crash-reports/*.txt
+        path: .join/results/
         if-no-files-found: ignore
