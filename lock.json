@@ -429,6 +429,361 @@
           }
         ]
       }
+    ],
+    "network": [
+      {
+        "project": "5hOThXqO",
+        "slug": "create-track-map-fork-squared",
+        "version": "GdmOm0aT",
+        "version_number": "2.1+mc1.21.1-neoforge",
+        "filename": "create-track-map-2.1+mc1.21.1-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/5hOThXqO/versions/GdmOm0aT/create-track-map-2.1%2Bmc1.21.1-neoforge.jar",
+        "size": 388701,
+        "sha1": "21994abc464d7a5b6a409a469314a83b2327d4ca",
+        "sha512": "6998ea686f0d2ef6e4e23b91cd0d124b677b6f12bc608bde188a7d6a34d6587737d32fe98ff81e25ea956ed58a359d99e2f480c4166eef0e3d2acdcc2cb5736d",
+        "client": "unsupported",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "8BmcQJ2H",
+        "slug": "geckolib",
+        "version": "k7D9pAsm",
+        "version_number": "4.9.6",
+        "filename": "geckolib-neoforge-1.21.1-4.9.6.jar",
+        "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
+        "size": 639024,
+        "sha1": "56a92ca535021e7ebcc55c51617500d708416ca0",
+        "sha512": "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdcf1176a7b92ed95fb841e636f07afeb41ab205a5e9ee857231409cf33",
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "L3Jv0QZI",
+        "slug": "create-steam-n-rails-1.21.1",
+        "version": "czVeSmZo",
+        "version_number": "0.3.0-beta.2+neoforge-mc1.21.1",
+        "filename": "railways-0.3.0-beta.2+neoforge-mc1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/L3Jv0QZI/versions/czVeSmZo/railways-0.3.0-beta.2%2Bneoforge-mc1.21.1.jar",
+        "size": 18728584,
+        "sha1": "82a28ce51fdbc583477d7ae7c4c94cc6d23ec2b4",
+        "sha512": "def5c767467bf7863e2efc1a8cc3bf3442e1090ee1504e447c4120b9ff4ff6780de93d2a7d1bf696cd19407010d465b99f00bbf780776b0a9648804fa1b45f75",
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "NcUtCpym",
+        "slug": "xaeros-world-map",
+        "version": "SnQ4SoDe",
+        "version_number": "neoforge-1.21.1-1.47.0",
+        "filename": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+        "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+        "size": 1427078,
+        "sha1": "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f",
+        "sha512": "4d2d78bc85afa002f682ef344b7284cf1baa4903cc5a11cd1d7bd260ac63952580ae717bab47079540ead633cdd5d8e4fdf230dc99a68bcb7a269500e7dada13",
+        "client": "required",
+        "server": "optional",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "gF3BGWvG",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "R7r9n6Wu",
+        "slug": "railways-untold",
+        "version": "guWxFvi4",
+        "version_number": "1.2.2",
+        "filename": "railwaysuntold-1.21.1-neoforge-1.2.2.jar",
+        "url": "https://cdn.modrinth.com/data/R7r9n6Wu/versions/guWxFvi4/railwaysuntold-1.21.1-neoforge-1.2.2.jar",
+        "sha512": "36f7f2f6717ec251bb4b8aa9cae3d50d272efe0fa8a47066dbd7cb44ebf88bb21b4a5f377001cec6c17f9d2dc963117e4ed524c22dca9602af63679c5183e308",
+        "sha1": "a6ca8ffa029f97b82d371d4b80bc0d25abb07a48",
+        "size": 1725755,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "VzdCnMqW",
+        "slug": "create-pantographs-and-wires",
+        "version": "CbRqaEft",
+        "version_number": "1.21.1-beta-0.2.3-C6",
+        "filename": "pantographsandwires-neoforge-1.21.1-beta-0.2.3-C6.jar",
+        "url": "https://cdn.modrinth.com/data/VzdCnMqW/versions/CbRqaEft/pantographsandwires-neoforge-1.21.1-beta-0.2.3-C6.jar",
+        "size": 2030764,
+        "sha1": "44ac4b3d476c2a2b824ea8bf4bc8bb124edd74c9",
+        "sha512": "25fca860cf1767aa8456a7877c44e320718dc95aa80975f66e4914a58f402af7452363cb34b98b252be3d186104f998dee8571220b99dc2c43ee4968cbbce4ef",
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "sbIsGaOV",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "8BmcQJ2H",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "lhGA9TYQ",
+        "slug": "architectury-api",
+        "version": "xGfBrBzj",
+        "version_number": "13.0.12+neoforge",
+        "filename": "architectury-13.0.12-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+        "sha512": "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f",
+        "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+        "size": 584731,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "nmDcB62a",
+        "slug": "modernfix",
+        "version": "sKWZJdbL",
+        "version_number": "5.29.2+mc1.21.1",
+        "filename": "modernfix-neoforge-5.29.2+mc1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/sKWZJdbL/modernfix-neoforge-5.29.2%2Bmc1.21.1.jar",
+        "size": 633044,
+        "sha1": "c67a981224ddb21df19b08a62e7c30352f1a87da",
+        "sha512": "5772379ce63ce857cde1ae6d3d37cb4630604193a660d7f49e2e1bb9e01d4fe70e3233bf9c091a7aa65a747c55cc58b479748fd068723cfe6336e5ad12bd86f1",
+        "client": "optional",
+        "server": "optional",
+        "dependencies": []
+      },
+      {
+        "project": "nvQzSEkH",
+        "slug": "jade",
+        "version": "j3kLnyzH",
+        "version_number": "15.11.0+neoforge",
+        "filename": "Jade-1.21.1-NeoForge-15.11.0.jar",
+        "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/j3kLnyzH/Jade-1.21.1-NeoForge-15.11.0.jar",
+        "size": 738061,
+        "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+        "sha512": "c26cc015e2282eaad9e8810e78bbb418cdfeb4393734ef7bcfeafa8217769fdf297b03e11613457a34f06350f8ef6984c118dfb7324f8dd22a95cbc65db4ddf4",
+        "client": "optional",
+        "server": "optional",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "ordsPcFz",
+        "slug": "kotlin-for-forge",
+        "version": "uhJhCT7X",
+        "version_number": "5.12.0",
+        "filename": "kotlinforforge-5.12.0-all.jar",
+        "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/uhJhCT7X/kotlinforforge-5.12.0-all.jar",
+        "size": 7279264,
+        "sha1": "d10d062caf1aad9aec82d7852f2fee1781735c1f",
+        "sha512": "b8c3942f4d33179edf3f102f3d870b99dd436f8b8236dbbd31aa51b888162c692cfd88927295f24dc8b4375232f4c6c17360c5d6c4823f93cbcd7cf4bdc8bd14",
+        "client": "optional",
+        "server": "optional",
+        "dependencies": []
+      },
+      {
+        "project": "sbIsGaOV",
+        "slug": "dragonlib",
+        "version": "x376YU9w",
+        "version_number": "1.21.1-beta-3.0.28",
+        "filename": "dragonlib-neoforge-1.21.1-beta-3.0.28.jar",
+        "url": "https://cdn.modrinth.com/data/sbIsGaOV/versions/x376YU9w/dragonlib-neoforge-1.21.1-beta-3.0.28.jar",
+        "size": 2107270,
+        "sha1": "32ad20ba9a28629ecf47e0bfeb911f6c53bd1b7c",
+        "sha512": "859ff5bcf97dab2afff7d75620a24bb2f472a75e8cbf04f536bb0d9655d1f7f5dbdcab8cf13ca706dfc57e0581bbb1d5e3331c3dfece7324761b9e55bcd62931",
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "uXXizFIs",
+        "slug": "ferrite-core",
+        "version": "x7kQWVju",
+        "version_number": "7.0.3-neoforge",
+        "filename": "ferritecore-7.0.3-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+        "size": 121559,
+        "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+        "sha512": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417",
+        "client": "optional",
+        "server": "optional",
+        "dependencies": []
+      },
+      {
+        "project": "vxjWPILz",
+        "slug": "create-infinite-railways",
+        "version": "ydCa8OFZ",
+        "version_number": "0.3.1",
+        "filename": "create-infinite-railways-0.3.1.jar",
+        "url": "https://cdn.modrinth.com/data/vxjWPILz/versions/ydCa8OFZ/create-infinite-railways-0.3.1.jar",
+        "sha512": "d3d4a4a1eddb9b1c99ea682000f8351e241027ca5ddcfe318903871bd2ee8729f8de8393b047a7f61a4c6c30ef92a8cd8205516a3d0848c3bc090172c0e38549",
+        "sha1": "45679e7dd7478ecace6ea399d2f5dc2f12311fa6",
+        "size": 1409892,
+        "client": "optional",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "VzdCnMqW",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "L3Jv0QZI",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "qYJdIoAx",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "R7r9n6Wu",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      }
+    ],
+    "worldgen": [
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "MVARlG2f",
+        "slug": "zeta",
+        "version": "K1ud4eOu",
+        "version_number": "1.1-41",
+        "filename": "Zeta-1.1-41.jar",
+        "url": "https://cdn.modrinth.com/data/MVARlG2f/versions/K1ud4eOu/Zeta-1.1-41.jar",
+        "sha512": "a2953ae352d94a62a5d1f0a68cf858611eed2434ce66225aa85ad7720deda2264955a9152bd71a3fb78fda9063cf61cfe842c2068969d082bc70d39c6ab9af5b",
+        "sha1": "494fda38fd83341e5b72d026e79218e61c2d9212",
+        "size": 763764,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "fFEIiSDQ",
+        "slug": "supplementaries",
+        "version": "J8GtmkEY",
+        "version_number": "1.21.1-4.1.10",
+        "filename": "supplementaries-1.21.1-4.1.10-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/J8GtmkEY/supplementaries-1.21.1-4.1.10-neoforge.jar",
+        "sha512": "ae6b26b7ab2604c465e1ed167faffd946adf12a8c347cd8d8e489f79997fa9dd4b31d1663743f07e42f8cd0b93a717f2915a2dad3ad50ea4a63e40b64460854f",
+        "sha1": "7bc1443114a509957e685eaddff7feef46961e29",
+        "size": 13949454,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "twkfQtEc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "qnQsVE2z",
+        "slug": "quark",
+        "version": "net2Kw9Y",
+        "version_number": "4.1-492",
+        "filename": "Quark-4.1-492.jar",
+        "url": "https://cdn.modrinth.com/data/qnQsVE2z/versions/net2Kw9Y/Quark-4.1-492.jar",
+        "sha512": "f7b56aa2279bf27a4d421355babff9d195fff5244b965b988c2d0c3cc751f32012e6885288eb7380b6578be718625ce47ab476bd8d53f63f9216749c3f88c03b",
+        "sha1": "eaf97d672a3ae1ca74a6048c8236bc2ab67fc034",
+        "size": 13872221,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "MVARlG2f",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "twkfQtEc",
+        "slug": "moonlight",
+        "version": "KHSPaB1X",
+        "version_number": "1.21.1-3.9.12",
+        "filename": "moonlight-1.21.1-3.9.12-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/KHSPaB1X/moonlight-1.21.1-3.9.12-neoforge.jar",
+        "sha512": "b9f1df11c479db9ff9a34bf1e84008c1d7de508b9a5924abaae17b846e2183dffa425f95ceed5414676583abe7b22e47f53f0ad3d2e593e12eb88c73e24e14e8",
+        "sha1": "2460b0a85cd59d0e1c916c4864030b0b56b42747",
+        "size": 2397437,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      }
     ]
   }
 }
