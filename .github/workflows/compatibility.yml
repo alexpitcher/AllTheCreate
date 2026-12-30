@@ -48,7 +48,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: inventory-${{ matrix.profile }}
-          path: inventory/*.csv
+          path: inventory/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         if: always()

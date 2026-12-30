@@ -26,6 +26,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      # Rota Roads raises errors during world generation and Minecraft runs lshw for each crash
+      # report, which stalls the server past its watchdog. See research/CI.md.
+      - name: Stub lshw
+        run: |
+          mkdir -p "$RUNNER_TEMP/stub"
+          printf '#!/bin/sh\nexit 0\n' > "$RUNNER_TEMP/stub/lshw"
+          chmod +x "$RUNNER_TEMP/stub/lshw"
+          echo "$RUNNER_TEMP/stub" >> "$GITHUB_PATH"
       - run: python tools/combined.py public --output .test-server/mods
       - run: python tools/combined.py curseforge --output .test-server/mods
         env:
@@ -58,7 +66,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: inventory-combined
-          path: inventory/*.csv
+          path: inventory/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         if: always()

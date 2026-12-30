@@ -10,6 +10,7 @@ import io
 import json
 import pathlib
 import re
+import shutil
 import tomllib
 import zipfile
 
@@ -132,6 +133,10 @@ def build(game, output):
         found = logcheck.signatures(log.read_text(encoding="utf-8", errors="replace"))
         write(output / "data-errors.csv", ["kind", "id"],
               [dict(zip(("kind", "id"), line.split(" ", 1))) for line in sorted(found)])
+    # Generated defaults, the starting point for anything added to overrides/.
+    for source in ("config", "world/serverconfig"):
+        if (game / source).is_dir():
+            shutil.copytree(game / source, output / source, dirs_exist_ok=True)
     print(f"Inventory: {len(rows)} registry entries, {len(mods)} mods, {len(recipes)} recipe files")
 
 

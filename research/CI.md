@@ -43,12 +43,14 @@ Server runs upload an `inventory-<profile>` artifact for planning changes. Start
 | `recipes.csv` | recipe type, inputs, outputs | JAR data, before load conditions |
 | `tags.csv` | tag members | JAR data |
 | `data-errors.csv` | current load errors | server log |
+| `config/`, `world/serverconfig/` | every generated mod config | the test server |
 
 ```sh
 gh run download <run-id> -n inventory-combined
 ```
 
-## Open: slow chunk generation on the server
+## Open: Rota Roads stalls chunk generation
 
-[Run 52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) reached `Done`, then the watchdog killed it after a 60 second tick in `forceload`. A thread dump shows Rota Roads 2.6.0 (`RoadGenerator.isWaypointInWater`) asking for a biome outside the generating region. Minecraft then builds a crash report, which runs `lshw` on Linux and is slow. This is one sample, not a count. The harness now allows 300 second ticks and prints how long each step takes, which lets the run finish but does not fix the stall. Check it before using the pack with players.
+Rota Roads 2.6.0 (`RoadGenerator.isWaypointInWater`) asks for biomes outside the region being generated. Each request raises an error, and Minecraft builds a crash report that runs `lshw` on Linux. The watchdog killed the combined server in [run 52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) (60 seconds) and again in [run 52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363) (300 seconds). Both thread dumps show this path.
 
+CI replaces `lshw` with an empty stub in the combined job. That makes each error cheaper; it does not stop them. A real server with `lshw` installed would stall the same way, so fix or configure Rota Roads before using the pack with players.
