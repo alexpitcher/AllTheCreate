@@ -1,24 +1,95 @@
 name: Combined compatibility
+# The full pack needs the CurseForge key, so this workflow always runs main's copy of itself:
+# - a push to main checks main
+# - a pull request from this repository is checked once Compatibility passes on it
+# - a manual run checks main, or a pull request by number, with terrain and a restart
+# The code under test runs in a container that never receives the key. See research/CI.md.
 on:
   workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number (empty checks main)
+        type: string
+        default: ''
+      quick:
+        description: Skip the terrain and restart checks
+        type: boolean
+        default: false
+  workflow_run:
+    workflows: [Compatibility]
+    types: [completed]
   push:
     branches: [main]
-    paths: [".github/workflows/combined.yml", "tools/**", "compat/**", ".github/actions/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/ingame/**", "tests/baseline/**"]
+    paths: [".github/workflows/combined.yml", "tools/**", "compat/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/ingame/**", "tests/baseline/**"]
 permissions:
   contents: read
 concurrency:
-  group: combined-${{ github.ref }}
+  group: combined-${{ github.event.workflow_run.head_branch || inputs.pr || github.ref }}-${{ github.event.workflow_run.event || 'direct' }}
   cancel-in-progress: true
 jobs:
-  combined:
-    # Never pass the key to PR code or deploy into a live server.
-    if: github.ref == 'refs/heads/main'
+  plan:
+    # Forks never qualify: their code is not reviewed before it runs.
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
-    # Pushes must finish within four minutes. Run by hand for terrain and restart checks.
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 20 || 4 }}
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    outputs:
+      sha: ${{ steps.pick.outputs.sha }}
+      run: ${{ steps.pick.outputs.run }}
+      quick: ${{ steps.pick.outputs.quick }}
+    steps:
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          HEAD: ${{ github.event.workflow_run.head_sha }}
+          PR: ${{ inputs.pr }}
+          QUICK: ${{ github.event_name != 'workflow_dispatch' || inputs.quick }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          sha=$GITHUB_SHA run=true status=false
+          if [ "$EVENT" = workflow_run ]; then
+            sha=$HEAD status=true
+            files=$(gh api "repos/$REPO/compare/main...$sha" --jq '.files[].filename')
+            # Tools and workflows here come from main; everything the pack is made of comes from the PR.
+            grep -qE '^(tools|compat|overrides|tests/(ingame|baseline))/|^(combined|trials|extras|manifest|lock|curseforge)\.json$' <<<"$files" || run=false
+          elif [ -n "$PR" ]; then
+            [[ $PR =~ ^[0-9]+$ ]] || { echo "::error::Not a pull request number"; exit 1; }
+            status=true
+            read -r sha from < <(gh api "repos/$REPO/pulls/$PR" --jq '"\(.head.sha) \(.head.repo.full_name)"')
+            [ "$from" = "$REPO" ] || { echo "::error::Only branches of $REPO can be checked"; exit 1; }
+          fi
+          printf '%s\n' "sha=$sha" "run=$run" "quick=$QUICK" >> "$GITHUB_OUTPUT"
+          echo "Checking $sha (run=$run, quick=$QUICK)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$status$run" = truetrue ]; then
+            gh api "repos/$REPO/statuses/$sha" -f state=pending -f context="Full pack" -f target_url="$URL" --silent
+          fi
+
+  combined:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    # Regular runs must finish within four minutes.
+    timeout-minutes: ${{ needs.plan.outputs.quick == 'true' && 4 || 20 }}
+    env:
+      WORK: ${{ github.workspace }}/run
+      VERSION: ${{ needs.plan.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          path: candidate
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -27,62 +98,84 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: python tools/combined.py public --output .test-server/mods
-      - run: python tools/combined.py curseforge --output .test-server/mods
+      - name: Prepare folders
+        # The downloader runs main's code and takes only data from the code under test.
+        run: |
+          mkdir -p "$WORK"/{pack,build,game/mods,results}
+          cp -r trusted/tools "$WORK/pack/tools"
+          for f in combined trials extras manifest lock curseforge; do
+            [ -f "candidate/$f.json" ] && [ ! -L "candidate/$f.json" ] || { echo "::error::$f.json is not a regular file"; exit 1; }
+            cp "candidate/$f.json" "$WORK/pack/"
+          done
+          cp -r --no-dereference candidate/compat "$WORK/build/compat"
+          cp "$WORK/pack/manifest.json" "$WORK/build/"
+      - name: Start building atccompat
+        run: |
+          docker run -d --name build --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+            -e HOME=/tmp -e GRADLE_USER_HOME=/tmp/gradle -v "$WORK/build:/work" -w /work \
+            gradle:8.10.2-jdk21 gradle -p compat build
+          docker pull -q python:3.12-slim > /dev/null &
+      - run: python "$WORK/pack/tools/combined.py" public --output "$WORK/game/mods"
+      - run: python "$WORK/pack/tools/combined.py" curseforge --output "$WORK/game/mods"
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-      - uses: ./.github/actions/compat
-        with:
-          mods: .test-server/mods
-      - run: python tools/smoke.py --work .test-server --accept-eula --overrides --checks tests/ingame/base.json tests/ingame/combined.json --dump ${{ github.event_name != 'workflow_dispatch' && '--quick' || '' }}
-      - name: Export client pack
-        if: ${{ !cancelled() && hashFiles('.test-server/curseforge-sources.json') != '' }}
-        run: >
-          python tools/export.py --mods .test-server/mods --sources .test-server/curseforge-sources.json
-          --compat .test-server/mods/atccompat-1.0.0.jar --version "${GITHUB_SHA::7}"
-          --output "dist/AllTheCreate-${GITHUB_SHA::7}.mrpack"
+      - name: Finish building atccompat
+        run: |
+          code=$(docker wait build)
+          stop=$(uuidgen); echo "::stop-commands::$stop"; docker logs build 2>&1 | tail -40; echo "::$stop::"
+          [ "$code" = 0 ]
+          cp --no-dereference "$WORK"/build/compat/build/libs/atccompat-*.jar "$WORK/game/mods/"
+      - name: Check the pack
+        # No key, token or host process is reachable in here. Do not add any.
+        run: |
+          stop=$(uuidgen); echo "::stop-commands::$stop"
+          code=0
+          docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+            -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e JAVA_HOME=/opt/java -e JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/cacerts -e GITHUB_STEP_SUMMARY=/results/summary.md \
+            -v "$(readlink -f "$JAVA_HOME/lib/security/cacerts"):/cacerts:ro" \
+            -v "$JAVA_HOME:/opt/java:ro" -v "$PWD/candidate:/work" -v "$WORK/game:/game" -v "$WORK/results:/results" -w /work \
+            python:3.12-slim sh -c 'PATH=/opt/java/bin:$PATH exec bash tools/full_check.sh "$@"' check \
+            /game /results "${VERSION::7}" ${{ needs.plan.outputs.quick == 'true' && '--quick' || '' }} || code=$?
+          echo "::$stop::"
+          exit "$code"
+      - name: Collect results
+        if: ${{ !cancelled() }}
+        # Uploads follow links, so keep only regular files, and never a mod JAR.
+        run: |
+          find "$WORK/results" \( ! -type f ! -type d -o -name '*.jar' \) -delete
+          [ ! -f "$WORK/results/summary.md" ] || cat "$WORK/results/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          path: dist/*.mrpack
+          path: run/results/packs/*.mrpack
           archive: false
           if-no-files-found: ignore
-      - name: Check for new data errors
-        if: ${{ !cancelled() && hashFiles('.test-server/smoke-initial.log') != '' }}
-        run: python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/server.txt
-      - name: Check Caretaker defaults
-        run: |
-          python - <<'PY'
-          import pathlib, tomllib
-          root = pathlib.Path('.test-server')
-          configs = [p for folder in ('config', 'world/serverconfig')
-                     for p in (root / folder).glob('colonycaretaker-server.toml')]
-          if not configs:
-              raise SystemExit(f"No generated Caretaker config. Found {list(root.rglob('*caretaker*.toml'))}")
-          for config in configs:
-              print('Checking', config)
-              d = tomllib.loads(config.read_text())
-              assert d['keepAlive']['keepActiveColonies'] == []
-              assert d['commands']['playerAccess'] == 'NONE'
-              assert d['commands']['extraPlayers'] == []
-              assert d['commands']['stockHookFile'] == ''
-          PY
-      - name: Build inventory
-        if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}
-        run: python tools/inventory.py .test-server --output inventory
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: inventory-combined
-          path: inventory/
+          path: run/results/inventory/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: combined-diagnostics
-          include-hidden-files: true
-          path: |
-            .test-server/*.log
-            .test-server/logs/*.log
-            .test-server/crash-reports/*.txt
+          path: run/results/logs/
           if-no-files-found: ignore
+
+  report:
+    needs: [plan, combined]
+    if: ${{ !cancelled() && needs.plan.outputs.run == 'true' && github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ needs.combined.result == 'success' && 'success' || 'failure' }}
+          SHA: ${{ needs.plan.outputs.sha }}
+          TEXT: ${{ needs.plan.outputs.quick == 'true' && 'Quick server check' || 'Server check with terrain and restart' }}
+        run: >
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="Full pack"
+          -f description="$TEXT" -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent

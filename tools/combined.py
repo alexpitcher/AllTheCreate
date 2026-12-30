@@ -55,7 +55,7 @@ if __name__ == '__main__':
         with concurrent.futures.ThreadPoolExecutor(6) as pool:
             list(pool.map(fetch, [r for r in rows if r['server'] != 'unsupported']))
         for r in extras['github']:
-            curseforge.install_file(output / r['filename'], r['url'], r['sha256'], 'sha256')
+            curseforge.install_file(output / curseforge.check_filename(r['filename']), r['url'], r['sha256'], 'sha256')
     if args.step == 'curseforge':
         aliases = {328085:'create',419699:'architectury-api',388172:'geckolib',676721:'create-aeronautics'}
         provided = {i for i,s in aliases.items() if any(r['slug']==s and (output/r['filename']).is_file() for r in rows)}
