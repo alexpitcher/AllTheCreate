@@ -325,6 +325,9 @@ element minecraft:loot_table dndecor:blocks/verdant_sheet_metal
 element minecraft:loot_table dndecor:blocks/verdant_small_deepslate_tiles
 element minecraft:loot_table dndecor:blocks/verdant_stone_metal
 element minecraft:loot_table dndecor:blocks/verdant_velvet_block
+element minecraft:loot_table tracks:blocks/suspension_track
+element minecraft:loot_table tracks:blocks/track_drive_wheel
+element minecraft:loot_table tracks:blocks/track_mount
 recipe aerocables:rs_cable
 recipe create_ironworks:misc/compat/better_smithing_upgrades/diamond_hammer_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/diamond_paxel_smithing
