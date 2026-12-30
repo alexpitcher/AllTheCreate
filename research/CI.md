@@ -22,3 +22,5 @@ python tools/smoke.py --work .combined --accept-eula
 ```
 
 Check logs for registry, mixin and recipe failures even after a clean boot. Record rejected mods and why. Before sharing a release, test client join, the actual user-facing installer, a copy of an older save, and play long enough to exercise a working network. Measure sustained tick times on representative hardware before drawing performance conclusions. CI worlds and admin shortcuts must stay out of production.
+
+For a separate local trial of Better Villagers and Villages, put the file specified in [manual.json](manual.json) in manual-mods and run `python research/manual.py` after downloading the other files, before starting the disposable server. Its SHA-1 is verified locally.
