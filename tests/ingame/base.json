@@ -2,7 +2,12 @@
   {"name": "place Create casing", "phase": "initial", "command": "setblock 8 250 8 create:andesite_casing", "expect": "Changed the block at"},
   {"name": "build villager pen", "phase": "initial", "command": "fill 18 249 18 22 253 22 minecraft:glass hollow", "expect": "Successfully filled"},
   {"name": "summon villager", "phase": "initial", "command": "summon minecraft:villager 20 250 20", "expect": "Summoned new"},
-  {"name": "tick villager", "phase": "initial", "command": "tick sprint 400", "expect": "Sprint completed with"},
+  {"name": "place motor", "phase": "initial", "command": "setblock 26 250 26 create:creative_motor[facing=up]", "expect": "Changed the block at"},
+  {"name": "place millstone", "phase": "initial", "command": "setblock 26 251 26 create:millstone", "expect": "Changed the block at"},
+  {"name": "feed millstone", "phase": "initial", "command": "setblock 26 252 26 minecraft:hopper{Items:[{Slot:0b,id:\"minecraft:wheat\",count:1}]}", "expect": "Changed the block at"},
+  {"name": "tick villager and millstone", "phase": "initial", "command": "tick sprint 400", "expect": "Sprint completed with"},
+  {"name": "millstone is powered", "phase": "initial", "command": "execute if data block 26 251 26 Speed unless data block 26 251 26 {Speed:0.0f} run say ATC_POWERED", "expect": "\\[Server\\] ATC_POWERED"},
+  {"name": "millstone made flour", "phase": "initial", "command": "execute if data block 26 251 26 OutputInventory.Items[{id:\"create:wheat_flour\"}] run say ATC_MILLED", "expect": "\\[Server\\] ATC_MILLED"},
   {"name": "villager is alive", "phase": "initial", "command": "execute positioned 18 249 18 if entity @e[type=!minecraft:item,dx=4,dy=4,dz=4] run say ATC_VILLAGER", "expect": "\\[Server\\] ATC_VILLAGER"},
   {"name": "casing survives restart", "phase": "restart", "command": "execute if block 8 250 8 create:andesite_casing run say ATC_PERSISTED", "expect": "\\[Server\\] ATC_PERSISTED"}
 ]
