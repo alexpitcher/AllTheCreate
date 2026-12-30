@@ -49,8 +49,13 @@ def run_server(work, phase):
             if phase == "initial":
                 send("forceload add 0 0 31 31")
                 wait_for(r"(Marked|marked).*chunk", 120)
+                send("setblock 8 250 8 create:andesite_casing")
+                wait_for(r"Changed the block at", 60)
                 send("save-all flush")
                 wait_for(r"Saved the game", 120)
+            else:
+                send("execute if block 8 250 8 create:andesite_casing run say ATC_PERSISTED")
+                wait_for(r"\[Server\] ATC_PERSISTED", 60)
             send("stop")
             if proc.wait(timeout=180) != 0:
                 raise RuntimeError(f"Server exit code {proc.returncode}")

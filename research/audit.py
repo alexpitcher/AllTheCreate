@@ -35,3 +35,18 @@ for slug in ['all-of-create-aeronautics','create-mega-aeronautics-edition']+[x['
     emit('Projects',[[m['id'],m['slug']] for m in json.load(urllib.request.build_opener(NoRedirect()).open(req,timeout=60))['data']])
   else:inspect(p)
  except Exception as e:emit('Problem',[slug,type(e).__name__,str(e)[:120]])
+
+# Audit additional gameplay projects from both pack manifests, including
+# competing versions of the MineColonies expansion dependencies.
+import csv
+for row in csv.DictReader(open('research/upstream.csv')):
+ if row['project'].isdigit() and row['slug'] in {
+  'create-extra-gauges','create-factory-controller','create-kart','create-stock-market',
+  'create-kinetic-grip','create-springs','create-frostworks','create-aeronautics-covers',
+  'create-fluidlogistic','create-mechanical-confection','create-tracks','create-new-furnitures'
+ }:
+  try:inspect(get('mods/'+row['project']))
+  except Exception as e:emit('Problem',[row['slug'],type(e).__name__])
+for i in (1580789,1772166,1904234):
+ for f in get(f'mods/{i}/files?gameVersion=1.21.1&modLoaderType=6&pageSize=12'):
+  emit('Option',[i,f['id'],f['fileName'],[d['modId'] for d in f['dependencies'] if d['relationType']==3],bool(f.get('downloadUrl')),next((x['value'] for x in f['hashes'] if x['algo']==1),None)])
