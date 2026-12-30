@@ -121,7 +121,8 @@ def install(output, manual_dir, extra=(), provided=(), overrides=()):
         else:
             install_file(path, info["downloadUrl"], digest, "sha1", key=key, size=info.get("fileLength"))
             sources[entry["filename"]] = info["downloadUrl"]
-        print("Verified", entry["name"], digest, flush=True)
+        # The author's setting on whether other launchers may download the file. False stops above.
+        print("Verified", entry["name"], digest, "third-party downloads:", project.get("allowModDistribution"), flush=True)
     # Public download links, so tools/export.py can point players at the same files.
     (output.parent / "curseforge-sources.json").write_text(json.dumps(sources, indent=2))
     for entry in cf["server_only"]:

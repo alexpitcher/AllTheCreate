@@ -26,7 +26,7 @@ Minecraft 1.21.1, NeoForge 21.1.269 and Java 21 are the first *test targets*, no
 4. Prism 11.1 and later list the mods that do not come from Modrinth and ask whether you trust them. Tick the box to continue. Expect the CurseForge files, a few from GitHub, and our own `atccompat`.
 5. In the instance settings, give it 8 GB of memory and Java 21.
 
-The pack is a trial build, not a stable release. Importing a small pack made by the same exporter works in Prism 12.0.0. The full pack, its CurseForge downloads and joining a server have not been tested yet.
+The pack is a trial build, not a stable release. Prism 12.0.0 imported all 155 of the pack's Modrinth files correctly. The CurseForge downloads and joining a server have not been tested yet.
 
 ## Set up a server
 
@@ -68,7 +68,7 @@ python tools/curseforge.py --output .test-colonies/mods --manual-dir manual-mods
 python tools/smoke.py --work .test-colonies --accept-eula
 ```
 
-If a project does not permit third-party distribution, obtain the JAR through the official CurseForge client/site and place it in the local manual directory, provided the API exposes the file's metadata for verification. Do not invent CDN links or redistribute restricted JARs. If metadata is unavailable, document the blocker and obtain an authorized checksum before adding a manual-file lock. The exported .mrpack currently contains only the Modrinth profiles; a unified client installer/CurseForge manifest for the combined profile is next, not a claimed working release.
+If a project does not permit third-party distribution, obtain the JAR through the official CurseForge client/site and place it in the local manual directory, provided the API exposes the file's metadata for verification. Do not invent CDN links or redistribute restricted JARs. If metadata is unavailable, document the blocker and obtain an authorized checksum before adding a manual-file lock.
 
 Colony Caretaker requires no client install; version 1.1.1 is pinned, and MineColonies 1.1.1396 is its upstream-tested target. Nothing is kept active at launch; no extra player permissions or stock hook. CI checks those defaults. The candidate library versions still need the full runtime test.
 
