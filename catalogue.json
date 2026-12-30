@@ -268,5 +268,47 @@
     "url": "https://modrinth.com/modpack/create-all-included/",
     "notes": "A useful reference for Central Kitchen, Slice & Dice, Copycats+, Deco, Interiors and other everyday additions.",
     "status": "candidate"
+  },
+  {
+    "name": "Steam 'n' Rails (1.21.1 port)",
+    "url": "https://modrinth.com/mod/create-steam-n-rails-1.21.1",
+    "notes": "Narrow, wide and monorail track, more bogeys, semaphores and conductors. Infinite Railways uses its track types, bogeys and semaphores in generated lines. Unofficial NeoForge port, beta.",
+    "status": "candidate"
+  },
+  {
+    "name": "Pantographs & Wires",
+    "url": "https://modrinth.com/mod/create-pantographs-and-wires",
+    "notes": "Masts, catenary wire and pantographs for electric trains. Infinite Railways only generates overhead wires with this or Electro Energetics installed. We already have several electricity mods, so this one. Beta.",
+    "status": "candidate"
+  },
+  {
+    "name": "Xaero's World Map",
+    "url": "https://modrinth.com/mod/xaeros-world-map",
+    "notes": "In-game map. Infinite Railways draws planned, unbuilt track on it.",
+    "status": "candidate"
+  },
+  {
+    "name": "Track Map: Fork²",
+    "url": "https://modrinth.com/mod/create-track-map-fork-squared",
+    "notes": "Live browser map of tracks, signals, stations and trains. Server only. The original Track Map uses port 3876 and neither page documents a login, so do not expose it to the internet unreviewed. Beta.",
+    "status": "candidate"
+  },
+  {
+    "name": "Jade",
+    "url": "https://modrinth.com/mod/jade",
+    "notes": "Shows what block or machine you are looking at.",
+    "status": "candidate"
+  },
+  {
+    "name": "ModernFix",
+    "url": "https://modrinth.com/mod/modernfix",
+    "notes": "Faster loading and lower memory use.",
+    "status": "candidate"
+  },
+  {
+    "name": "FerriteCore",
+    "url": "https://modrinth.com/mod/ferrite-core",
+    "notes": "Lower memory use.",
+    "status": "candidate"
   }
 ]
