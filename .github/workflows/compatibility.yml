@@ -47,6 +47,12 @@ jobs:
       - name: Check for data errors
         if: ${{ !cancelled() && matrix.profile == 'network' && hashFiles('.test-server/smoke-initial.log') != '' }}
         run: python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/network.txt
+      - name: Look for overhead wires on generated track
+        if: matrix.profile == 'network'
+        continue-on-error: true
+        run: |
+          find .test-server/config .test-server/world/serverconfig -iname '*railway*' -type f -print -exec cat {} +
+          python tools/wires.py --work .test-server --command "railway" --command "railway nearest" --command "railway build 300" --command "railway report 300"
       - run: python tools/pack.py export --profile "${{ matrix.profile }}" --output "dist/AllTheCreate-${{ matrix.profile }}.mrpack"
       - name: Build inventory
         if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}
