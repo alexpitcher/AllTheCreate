@@ -14,6 +14,8 @@ import combined
 import pack
 
 ROOT = pack.ROOT
+# CurseForge's CDN needs an API key, and Prism Launcher sends its own to this host only.
+CURSEFORGE_HOST = "edge.forgecdn.net"
 
 
 def entry(path, url, hashes=None):
@@ -33,7 +35,12 @@ def files(mods, sources, rows, github, server_only):
                    {"sha1": r["sha1"], "sha512": r["sha512"], "size": r["size"]})
              for r in rows if r["client"] != "unsupported"]
     found += [entry(mods / r["filename"], r["url"]) for r in github]
-    found += [entry(mods / name, url) for name, url in sources.items() if name not in server_only]
+    for name, url in sources.items():
+        if name in server_only:
+            continue
+        if urllib.parse.urlsplit(url).hostname != CURSEFORGE_HOST:
+            raise ValueError(f"Players could not download {name} from {url}")
+        found.append(entry(mods / name, url))
     paths = [f["path"] for f in found]
     if len(paths) != len(set(paths)):
         raise ValueError("Duplicate file in client pack")

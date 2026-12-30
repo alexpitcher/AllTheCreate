@@ -79,4 +79,4 @@ Nothing that runs on push, pull request or schedule may take more than four minu
 
 Its one fix: Rota Roads 2.6.0 looks up biomes outside the region being generated. `WorldGenRegion.getChunk` threw even though the caller treats the chunk as optional, and Minecraft built a crash report for each throw, which stalled the server until the watchdog killed it (runs [52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) and [52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363)). The mod returns no chunk for optional lookups, so Minecraft takes the biome from the world's biome source. The first time it does so, it logs `ATC compat:` with the caller's stack.
 
-Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A real server and its players need the JAR too; exported packs do not include it yet.
+Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A real server and its players need the JAR too; the client pack and the server files of a release include it.
