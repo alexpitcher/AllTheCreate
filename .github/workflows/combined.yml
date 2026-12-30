@@ -24,7 +24,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: combined-${{ github.event.workflow_run.head_branch || inputs.pr || github.ref }}-${{ github.event.workflow_run.event || 'direct' }}
+  # The repository is part of the name, so a fork cannot cancel our runs by reusing a branch name.
+  group: combined-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch || inputs.pr || github.ref }}-${{ github.event.workflow_run.event || 'direct' }}
   cancel-in-progress: true
 jobs:
   plan:
