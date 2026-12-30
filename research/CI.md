@@ -1,0 +1,24 @@
+# How we check a pack
+
+Use the same files on a fresh, disposable runner. A server alone cannot catch broken rendering, assets or client-only mixins.
+
+- [Packwiz](https://github.com/packwiz/packwiz) separates versioned metadata from downloaded files. Our existing JSON locks use the same principle. Combined dependencies are independently pinned because source manifests disagree. Keep download credentials away from game processes, and never upload a mods directory.
+- [HeadlessHQ runtime tests](https://github.com/headlesshq/mc-runtime-test/tree/5.1.0) exercise a real client under Xvfb. The client job runs offline with assets. It selects NeoForge by Minecraft version, so compare the actual loader in the log with the dedicated server before a release. A client world load does not establish multiplayer interoperability.
+- [NeoForge 1.21.1 GameTests](https://docs.neoforged.net/docs/1.21.1/misc/gametest/) use fixtures and tick-based assertions. Our initial in-world regression is a server command test which places a Create casing and checks its exact position after a clean restart. The next fixtures should test a powered shaft and processing recipe, rail topology across multiple seeds, and Caretaker status in a disposable colony. Require a nonzero test count before using GameTest results as a gate.
+- [PackTest Runner](https://github.com/marketplace/actions/packtest-runner) is an example of datapack checks. An independent vanilla datapack runner cannot cover our loader or mixins. Run those checks under the pack.
+
+## Reproduce
+
+Use Python 3.12, Java 21 and a fresh working tree. Read the Minecraft EULA before running a server. Provide the CurseForge key only to the downloader.
+
+```sh
+python -m unittest discover -s tests -v
+python tools/pack.py validate
+python tools/combined.py validate
+python tools/combined.py public
+CURSEFORGE_API_KEY="$LOCAL_CF_KEY" python tools/combined.py curseforge
+unset LOCAL_CF_KEY CURSEFORGE_API_KEY
+python tools/smoke.py --work .combined --accept-eula
+```
+
+Check logs for registry, mixin and recipe failures even after a clean boot. Record rejected mods and why. Before sharing a release, test client join, the actual user-facing installer, a copy of an older save, and play long enough to exercise a working network. Measure sustained tick times on representative hardware before drawing performance conclusions. CI worlds and admin shortcuts must stay out of production.

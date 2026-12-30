@@ -110,7 +110,7 @@ def install(output, manual_dir, extra=(), provided=(), overrides=()):
             raise SystemExit(f"{entry['name']} restricts automated downloads: obtain the file through CurseForge and place it in --manual-dir. No CDN URL guessing.")
         else:
             install_file(path, info["downloadUrl"], digest, "sha1", key=key, size=info.get("fileLength"))
-        print("Verified", entry["name"])
+        print("Verified", entry["name"], digest, flush=True)
     for entry in cf["server_only"]:
         install_file(output / entry["filename"], entry["url"], entry["sha256"], "sha256")
 
