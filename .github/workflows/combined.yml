@@ -3,9 +3,12 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/combined.yml", "tools/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json"]
+    paths: [".github/workflows/combined.yml", "tools/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/ingame/**", "tests/baseline/**"]
 permissions:
   contents: read
+concurrency:
+  group: combined-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   combined:
     # Never pass the key to PR code or deploy into a live server.
@@ -27,7 +30,10 @@ jobs:
       - run: python tools/combined.py curseforge --output .test-server/mods
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-      - run: python tools/smoke.py --work .test-server --accept-eula
+      - run: python tools/smoke.py --work .test-server --accept-eula --overrides --checks tests/ingame/base.json tests/ingame/combined.json
+      - name: Check for new data errors
+        if: ${{ !cancelled() && hashFiles('.test-server/smoke-initial.log') != '' }}
+        run: python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/server.txt
       - name: Check Caretaker defaults
         run: |
           python - <<'PY'

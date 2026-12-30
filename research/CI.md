@@ -18,7 +18,8 @@ python tools/combined.py validate
 python tools/combined.py public
 CURSEFORGE_API_KEY="$LOCAL_CF_KEY" python tools/combined.py curseforge
 unset LOCAL_CF_KEY CURSEFORGE_API_KEY
-python tools/smoke.py --work .combined --accept-eula
+python tools/smoke.py --work .test-server --accept-eula --overrides --checks tests/ingame/base.json tests/ingame/combined.json
+python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/server.txt
 ```
 
 Check logs for registry, mixin and recipe failures even after a clean boot. Record rejected mods and why. Before sharing a release, test client join, the actual user-facing installer, a copy of an older save, and play long enough to exercise a working network. Measure sustained tick times on representative hardware before drawing performance conclusions. CI worlds and admin shortcuts must stay out of production.
@@ -26,3 +27,12 @@ Check logs for registry, mixin and recipe failures even after a clean boot. Reco
 For a separate local trial of Better Villagers and Villages, put the file specified in [manual.json](manual.json) in manual-mods and run `python research/manual.py` after downloading the other files, before starting the disposable server. Its SHA-1 is verified locally.
 
 Create Modern Tech 1.1.0 from the reference packs is deferred. [Combined run](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839281274) failed during network registration when the dedicated server loaded ClientPacketHandlers.
+
+## Integration work
+
+See [overrides](../overrides/README.md) for where changes go and how to test them. The files in `tests/baseline` list the data errors the unmodified pack already produces (recipes, loot tables, advancements, tags and data maps). They are the starting backlog: a new line fails CI, and a fix should delete its line. The check reads only those message types; mixin, registry and tick-time problems still need a person to read the log.
+
+## Open: slow chunk generation on the server
+
+[Run 52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) reached `Done`, then the watchdog killed it after a 60 second tick in `forceload`. A thread dump shows Rota Roads 2.6.0 (`RoadGenerator.isWaypointInWater`) asking for a biome outside the generating region. Minecraft then builds a crash report, which runs `lshw` on Linux and is slow. This is one sample, not a count. The harness now allows 300 second ticks and prints how long each step takes, which lets the run finish but does not fix the stall. Check it before using the pack with players.
+

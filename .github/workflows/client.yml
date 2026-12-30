@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/client.yml", "tools/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json"]
+    paths: [".github/workflows/client.yml", "tools/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/baseline/**"]
 permissions:
   contents: read
 concurrency:
@@ -44,6 +44,7 @@ jobs:
                   pack.download(r,path)
           print('Client jars:',len(list(mods.glob('*.jar'))))
           PY
+          python tools/overlay.py run
       - uses: headlesshq/mc-runtime-test@1b891c928eeadfcff3009fbb169b11e15bfd29b5
         with:
           mc: '1.21.1'
@@ -55,6 +56,8 @@ jobs:
           dummy-assets: 'false'
           xvfb: 'true'
           cache-mc: 'false'
+      - name: Check loader version and new data errors
+        run: python tools/logcheck.py run/logs/latest.log --baseline tests/baseline/client.txt --loader "$(python -c "import json;print(json.load(open('manifest.json'))['neoforge'])")"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

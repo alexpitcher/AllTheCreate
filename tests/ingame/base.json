@@ -1,0 +1,4 @@
+[
+  {"name": "place Create casing", "phase": "initial", "command": "setblock 8 250 8 create:andesite_casing", "expect": "Changed the block at"},
+  {"name": "casing survives restart", "phase": "restart", "command": "execute if block 8 250 8 create:andesite_casing run say ATC_PERSISTED", "expect": "\\[Server\\] ATC_PERSISTED"}
+]
