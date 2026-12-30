@@ -54,6 +54,8 @@ def run_server(work, phase, checks, dump=False):
                     raise RuntimeError(f"Server exited before {pattern!r}: {proc.poll()}")
                 if re.search(pattern, line):
                     return
+                if "<--[HERE]" in line:
+                    raise RuntimeError(f"The server rejected a command: {line.strip()}")
             raise TimeoutError(f"Timed out waiting for {pattern!r}")
         def send(cmd):
             proc.stdin.write(cmd + "\n")
