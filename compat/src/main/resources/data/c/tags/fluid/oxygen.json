@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "petrochem:oxygen",
+      "required": false
+    },
+    {
+      "id": "petrochem:flowing_oxygen",
+      "required": false
+    },
+    {
+      "id": "solarpunk:oxygen",
+      "required": false
+    },
+    {
+      "id": "solarpunk:oxygen_flowing",
+      "required": false
+    },
+    {
+      "id": "create_submarine:oxygen",
+      "required": false
+    },
+    {
+      "id": "create_submarine:oxygen_flowing",
+      "required": false
+    }
+  ]
+}

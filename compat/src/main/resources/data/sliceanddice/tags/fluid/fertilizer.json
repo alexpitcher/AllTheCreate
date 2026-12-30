@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "solarpunk:fertilizer",
+      "required": false
+    },
+    {
+      "id": "solarpunk:fertilizer_flowing",
+      "required": false
+    },
+    {
+      "id": "solarpunk:rich_fertilizer",
+      "required": false
+    },
+    {
+      "id": "solarpunk:rich_fertilizer_flowing",
+      "required": false
+    }
+  ]
+}

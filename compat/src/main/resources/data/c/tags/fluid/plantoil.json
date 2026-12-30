@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "solarpunk:hemp_seed_oil",
+      "required": false
+    },
+    {
+      "id": "solarpunk:hemp_seed_oil_flowing",
+      "required": false
+    }
+  ]
+}

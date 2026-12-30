@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "smog:refined_oil",
+      "required": false
+    },
+    {
+      "id": "smog:flowing_refined_oil",
+      "required": false
+    }
+  ]
+}

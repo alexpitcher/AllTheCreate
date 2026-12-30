@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "northstar"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "petrochem"
+    }
+  ],
+  "fluids": [
+    "petrochem:kerosene",
+    "petrochem:flowing_kerosene"
+  ],
+  "gj_per_mb": 1.0
+}
