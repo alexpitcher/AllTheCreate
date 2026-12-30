@@ -4,6 +4,8 @@ A separate survival server for friends: start in a village, explore an existing 
 
 ## Status
 
+The [combined inventory](research/INVENTORY.md) maps the website to the cross-provider experiment. See [CI and local reproduction](research/CI.md), [source manifests](research/upstream.csv) and [combined runs](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml). The smaller profiles are controls. The combined server tries MineColonies 1.1.1448 alongside Caretaker with no active colonies. See trials.json for explicit dependency substitutions keyed by requesting version and requested version, with the selected version as value.
+
 This is a test harness, not a production-ready full modpack. The catalogue holds candidates, not compatibility claims. The initial profiles deliberately isolate failures:
 
 | Profile | Contents |
