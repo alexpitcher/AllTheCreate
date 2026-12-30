@@ -33,22 +33,7 @@ jobs:
           mods: .test-server/mods
       - run: python tools/smoke.py --work .test-server --accept-eula --dump
       - name: Check Caretaker defaults
-        run: |
-          python - <<'PY'
-          import pathlib, tomllib
-          root = pathlib.Path('.test-server')
-          configs = [p for folder in ('config', 'world/serverconfig')
-                     for p in (root / folder).glob('colonycaretaker-server.toml')]
-          if not configs:
-              raise SystemExit(f"No generated Caretaker config. Found {list(root.rglob('*caretaker*.toml'))}")
-          for config in configs:
-              print('Checking', config)
-              d = tomllib.loads(config.read_text())
-              assert d['keepAlive']['keepActiveColonies'] == []
-              assert d['commands']['playerAccess'] == 'NONE'
-              assert d['commands']['extraPlayers'] == []
-              assert d['commands']['stockHookFile'] == ''
-          PY
+        run: python tools/caretaker.py .test-server
       - name: Build inventory
         if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}
         run: python tools/inventory.py .test-server --output inventory
