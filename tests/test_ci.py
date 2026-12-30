@@ -14,10 +14,11 @@ import smoke
 class CiTests(unittest.TestCase):
     def test_signatures(self):
         text = ("\x1b[31m[x/ERROR]: Parsing error loading recipe a:b/c\n"
+                "[x/ERROR]: Parsing error loading recipe a:f: com.google.gson.JsonParseException: bad\n"
                 "Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:a:d - Unknown\n"
                 "Parsing error loading custom advancement a:e: bad\n")
         self.assertEqual(logcheck.signatures(text),
-                         {"recipe a:b/c", "element minecraft:loot_table a:d", "advancement a:e"})
+                         {"recipe a:b/c", "recipe a:f", "element minecraft:loot_table a:d", "advancement a:e"})
 
     def test_loader_mismatch(self):
         line = "NeoForge mod loading, version 21.1.2, for MC 1.21.1"
