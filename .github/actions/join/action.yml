@@ -1,6 +1,9 @@
 name: Client join
 description: Start the server in .join/server and join it with a client from .join/client
 inputs:
+  name:
+    description: Suffix that keeps the log artifacts of parallel jobs apart
+    default: full
   options:
     description: More options for tools/join.py
     default: ''
@@ -26,7 +29,7 @@ runs:
     - if: always()
       uses: actions/upload-artifact@v7
       with:
-        name: join-diagnostics
+        name: join-diagnostics-${{ inputs.name }}
         include-hidden-files: true
         path: .join/results/
         if-no-files-found: ignore
