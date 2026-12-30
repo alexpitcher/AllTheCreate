@@ -111,7 +111,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Prepare folders
+      - id: prepare
+        name: Prepare folders
         # The downloader runs main's code and takes only data from the code under test.
         run: |
           mkdir -p "$WORK"/{pack,build,game,install/mods,results}
@@ -122,16 +123,27 @@ jobs:
           done
           cp -r --no-dereference candidate/compat "$WORK/build/compat"
           cp "$WORK/pack/manifest.json" "$WORK/build/"
+          mkdir -p gradle-home
+          echo "neoforge=$(jq -r .neoforge trusted/manifest.json)" >> "$GITHUB_OUTPUT"
       - id: cache
         # Only main's own runs save this cache, so the JAR in it was built from main.
         uses: actions/cache/restore@v6
         with:
           path: compat/build/libs
           key: atccompat-${{ hashFiles('candidate/compat/src/**', 'candidate/compat/*.gradle', 'candidate/compat/gradle.properties', 'candidate/manifest.json') }}
+      - id: gradle
+        # Everything Gradle needs to build atccompat. Without it a changed compat/ takes a minute longer.
+        # Saved below by pushes to main only, so no pull request can change what others build with.
+        uses: actions/cache/restore@v6
+        with:
+          path: gradle-home
+          key: gradle-home-${{ steps.prepare.outputs.neoforge }}-${{ hashFiles('trusted/compat/*.gradle', 'trusted/compat/gradle.properties') }}
+          restore-keys: gradle-home-
       - name: Start building atccompat and installing the server
         # In the background while the mods download. Neither container sees the download folder.
         env:
-          CACHED: ${{ steps.cache.outputs.cache-hit }}
+          # Main also builds when the Gradle folder still has to be saved.
+          CACHED: ${{ steps.cache.outputs.cache-hit == 'true' && (github.event_name != 'push' || steps.gradle.outputs.cache-hit == 'true') }}
         run: |
           cat > "$WORK/sandbox" <<'SH'
           #!/usr/bin/env bash
@@ -151,7 +163,7 @@ jobs:
             cp -r compat/build/libs "$WORK/build/compat/build/libs"
             echo 0 > "$WORK/build.code"; echo "atccompat restored from cache" > "$WORK/build.log"
           else
-            background build "$WORK/sandbox" -v "$WORK/build:/work" -w /work gradle:8.10.2-jdk21 gradle -p compat build
+            background build "$WORK/sandbox" -v "$WORK/build:/work" -v "$PWD/gradle-home:/tmp/gradle" -w /work gradle:8.10.2-jdk21 gradle -p compat build
           fi
           background install "$WORK/sandbox" -v "$PWD/candidate:/work:ro" -v "$WORK/game:/game" -w /work \
             python:3.12-slim sh -c 'PATH=/opt/java/bin:$PATH exec python tools/smoke.py --work /game --accept-eula --install-only'
@@ -169,6 +181,11 @@ jobs:
           done
           [ "$failed" = 0 ]
           cp --no-dereference "$WORK"/build/compat/build/libs/atccompat-*.jar "$WORK/install/mods/"
+      - uses: actions/cache/save@v6
+        if: github.event_name == 'push' && steps.gradle.outputs.cache-hit != 'true'
+        with:
+          path: gradle-home
+          key: ${{ steps.gradle.outputs.cache-primary-key }}
       - name: Check the pack
         run: |
           stop=$(uuidgen); echo "::stop-commands::$stop"
@@ -216,7 +233,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           STATE: ${{ needs.combined.result == 'success' && 'success' || 'failure' }}
           SHA: ${{ needs.plan.outputs.sha }}
-          TEXT: ${{ needs.plan.outputs.quick == 'true' && 'Quick server check' || 'Server check with terrain and restart' }}
+          # A job over its time limit counts as cancelled.
+          TEXT: ${{ needs.combined.result == 'cancelled' && 'Ran out of time' || needs.plan.outputs.quick == 'true' && 'Quick server check' || 'Server check with terrain and restart' }}
         run: >
           gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="Full pack"
           -f description="$TEXT" -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
