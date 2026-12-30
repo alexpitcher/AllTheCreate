@@ -215,7 +215,7 @@ Modrinth counts include identified mod JARs. CurseForge counts include all manif
 | [sable](https://modrinth.com/mod/T9PomCSv/version/vmXpTRHT) | 2.0.7+mc1.21.1 | required |
 | [settlements-breezesdev](https://modrinth.com/mod/fl7ehT1j/version/8D43TrrX) | 1.0.0-beta.nightly-121326 | required |
 | [slice-and-dice](https://modrinth.com/mod/GmjmRQ0A/version/D6mQaFRW) | 4.3.4 | required |
-| [sodium](https://modrinth.com/mod/AANobbMI/version/uMOpc5uV) | mc1.21.1-0.8.13-neoforge | unsupported |
+| [sodium](https://modrinth.com/mod/AANobbMI/version/npJ9iftz) | mc1.21.1-0.8.15-neoforge | unsupported |
 | [sophisticated-backpacks](https://modrinth.com/mod/TyCTlI4b/version/6apvKKGZ) | 1.21.1-3.25.78.2107 | required |
 | [sophisticated-backpacks-create-integration](https://modrinth.com/mod/s85zLEDe/version/ljF9gEMb) | 1.21.1-0.1.8.134 | required |
 | [sophisticated-core](https://modrinth.com/mod/nmoqTijg/version/zvRSOlro) | 1.21.1-1.4.90.2299 | required |
