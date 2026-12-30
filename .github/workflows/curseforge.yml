@@ -30,12 +30,18 @@ jobs:
         run: |
           python - <<'PY'
           import pathlib, tomllib
-          config = pathlib.Path('.test-server/world/serverconfig/colonycaretaker-server.toml')
-          d = tomllib.loads(config.read_text())
-          assert d['keepAlive']['keepActiveColonies'] == []
-          assert d['commands']['playerAccess'] == 'NONE'
-          assert d['commands']['extraPlayers'] == []
-          assert d['commands']['stockHookFile'] == ''
+          root = pathlib.Path('.test-server')
+          configs = [p for folder in ('config', 'world/serverconfig')
+                     for p in (root / folder).glob('colonycaretaker-server.toml')]
+          if not configs:
+              raise SystemExit(f"No generated Caretaker config. Found {list(root.rglob('*caretaker*.toml'))}")
+          for config in configs:
+              print('Checking', config)
+              d = tomllib.loads(config.read_text())
+              assert d['keepAlive']['keepActiveColonies'] == []
+              assert d['commands']['playerAccess'] == 'NONE'
+              assert d['commands']['extraPlayers'] == []
+              assert d['commands']['stockHookFile'] == ''
           PY
       - uses: actions/upload-artifact@v4
         if: always()
