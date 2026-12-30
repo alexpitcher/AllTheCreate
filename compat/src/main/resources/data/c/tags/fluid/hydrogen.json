@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "petrochem:hydrogen",
+      "required": false
+    },
+    {
+      "id": "petrochem:flowing_hydrogen",
+      "required": false
+    },
+    {
+      "id": "solarpunk:hydrogen",
+      "required": false
+    },
+    {
+      "id": "solarpunk:hydrogen_flowing",
+      "required": false
+    }
+  ]
+}

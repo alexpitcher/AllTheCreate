@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "resourceful_refinement:coolant",
+      "required": false
+    },
+    {
+      "id": "resourceful_refinement:flowing_coolant",
+      "required": false
+    }
+  ]
+}

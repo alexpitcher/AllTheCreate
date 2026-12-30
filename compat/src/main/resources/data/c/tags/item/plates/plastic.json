@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tfmg:plastic_sheet",
+      "required": false
+    },
+    {
+      "id": "createnetworking:plastic_sheet",
+      "required": false
+    }
+  ]
+}

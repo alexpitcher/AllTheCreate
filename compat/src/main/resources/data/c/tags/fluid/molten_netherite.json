@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "createmetallurgy:molten_netherite",
+      "required": false
+    },
+    {
+      "id": "createmetallurgy:flowing_molten_netherite",
+      "required": false
+    }
+  ]
+}

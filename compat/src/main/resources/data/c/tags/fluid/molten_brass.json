@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "createmetallurgy:molten_brass",
+      "required": false
+    },
+    {
+      "id": "createmetallurgy:flowing_molten_brass",
+      "required": false
+    }
+  ]
+}
