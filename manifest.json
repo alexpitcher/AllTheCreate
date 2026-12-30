@@ -1,7 +1,7 @@
 {
   "minecraft": "1.21.1",
-  "neoforge": "21.1.251",
-  "installer_sha256": "f63d9011b89aa5db0f5cbe437bb21b2f8c2182ff0c6ac329b7bbf6c9b19bc741",
+  "neoforge": "21.1.268",
+  "installer_sha256": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff",
   "profiles": {
     "core": ["UjX6dr61"],
     "rail": ["UjX6dr61", "guWxFvi4", "ydCa8OFZ"],
