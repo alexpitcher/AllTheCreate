@@ -1,0 +1,13 @@
+# Test only: a small, dense network close to spawn, so a line is planned and built in about a minute.
+# Everything else, including overheadWires, stays at the mod's default, which is what the pack uses.
+[Network]
+useVillageNodes = false
+nodeDensity = 1000
+spawnLine = "MAIN"
+
+[MainLines]
+hubSpacing = 2000
+minStopSpacing = 0
+
+[Scanning]
+precomputeRadius = 2000

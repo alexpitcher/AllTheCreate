@@ -3,10 +3,13 @@ import argparse
 import collections
 import pathlib
 import re
+import shutil
 import subprocess
 import threading
 import time
 import zlib
+
+import smoke
 
 NAMES = re.compile(rb"(?:create|railways|pantographsandwires):[a-z0-9_/]+")
 
@@ -31,7 +34,7 @@ def count(world):
     return found
 
 
-def build(work, commands, seconds):
+def build(work, commands):
     with (work / "wires.log").open("w", encoding="utf-8") as log:
         proc = subprocess.Popen(["bash", "run.sh", "nogui"], cwd=work, stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
@@ -40,8 +43,7 @@ def build(work, commands, seconds):
         def reader():
             for line in proc.stdout:
                 log.write(line)
-                if ready.is_set():
-                    print(line, end="", flush=True)
+                print(line, end="", flush=True)
                 if "! For help, type" in line:
                     ready.set()
         thread = threading.Thread(target=reader, daemon=True)
@@ -54,9 +56,9 @@ def build(work, commands, seconds):
         try:
             if not ready.wait(120):
                 raise TimeoutError("Server did not start")
-            for command in commands:
+            for command, seconds in commands:
                 send(command)
-                time.sleep(seconds / len(commands))
+                time.sleep(seconds)
             send("save-all flush")
             send("stop")
             if proc.wait(timeout=120) != 0:
@@ -71,11 +73,18 @@ def build(work, commands, seconds):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--work", type=pathlib.Path, required=True)
-    p.add_argument("--seconds", type=int, default=60)
-    p.add_argument("--command", action="append", required=True)
+    p.add_argument("--accept-eula", action="store_true")
+    p.add_argument("--seed", type=int, default=431902)
     a = p.parse_args()
+    if not a.accept_eula:
+        p.error("Read the Minecraft EULA and explicitly pass --accept-eula for the disposable test server")
     work = a.work.resolve()
-    build(work, a.command, a.seconds)
+    if (work / "world").exists():
+        p.error("Refusing to use an existing world")
+    smoke.install(work, a.seed)
+    shutil.copytree(smoke.ROOT / "tests/wires/config", work / "config", dirs_exist_ok=True)
+    build(work, [("railway rescan", 5), ("railway report 2000", 1), ("atctest join", 25), ("railway report 2000", 1),
+                 ("atctest join", 1), ("railway build 700", 25), ("railway report 2000", 1)])
     found = count(work / "world")
     for name, chunks_with in sorted(found.items()):
         print(f"{chunks_with:6} chunks  {name}")

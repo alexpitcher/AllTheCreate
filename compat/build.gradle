@@ -18,3 +18,18 @@ neoForge {
         disableRecompilation = true
     }
 }
+
+// CI only: `gradle -p compat testmodJar`. Not part of `build`, so it never reaches a pack.
+sourceSets {
+    testmod
+}
+
+neoForge {
+    addModdingDependenciesTo(sourceSets.testmod)
+}
+
+tasks.register('testmodJar', Jar) {
+    from sourceSets.testmod.output
+    archiveBaseName = 'atctest'
+    destinationDirectory = layout.buildDirectory.dir('testmod')
+}
