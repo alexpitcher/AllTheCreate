@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "petrochem:chlorine",
+      "required": false
+    },
+    {
+      "id": "petrochem:flowing_chlorine",
+      "required": false
+    }
+  ]
+}

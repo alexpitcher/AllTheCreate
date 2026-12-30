@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 def load_checks(paths):
     checks = [c for path in paths for c in json.loads(path.read_text(encoding="utf-8"))]
     for c in checks:
-        if set(c) != {"name", "phase", "command", "expect"} or c["phase"] not in ("initial", "restart"):
+        if set(c) - {"repeat"} != {"name", "phase", "command", "expect"} or c["phase"] not in ("initial", "restart"):
             raise ValueError(f"Invalid in-game check: {c}")
         re.compile(c["expect"])
     if not any(c["phase"] == "restart" for c in checks):
@@ -54,16 +54,25 @@ def run_server(work, phase, checks, dump=False):
                     raise RuntimeError(f"Server exited before {pattern!r}: {proc.poll()}")
                 if re.search(pattern, line):
                     return
+                if "<--[HERE]" in line:
+                    raise RuntimeError(f"The server rejected a command: {line.strip()}")
             raise TimeoutError(f"Timed out waiting for {pattern!r}")
         def send(cmd):
             proc.stdin.write(cmd + "\n")
             proc.stdin.flush()
         try:
             wait_for(r'Done \([\d.]+s\)! For help', 600)
-            def step(name, command, expect, seconds):
+            def step(name, command, expect, seconds, repeat=False):
+                """With repeat, ask again every two seconds: the game may need time to get there."""
                 began = time.monotonic()
-                send(command)
-                wait_for(expect, seconds)
+                while True:
+                    send(command)
+                    try:
+                        wait_for(expect, 2 if repeat else seconds)
+                        break
+                    except TimeoutError:
+                        if not repeat or time.monotonic() - began > seconds:
+                            raise TimeoutError(f"{name}: no reply matching {expect!r}") from None
                 report = f"STEP {name}: {time.monotonic() - began:.1f}s"
                 print(report, flush=True)
                 if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -81,7 +90,7 @@ def run_server(work, phase, checks, dump=False):
                 step("forceload", "forceload add 0 0 31 31", r"(Marked|marked).*chunk", 600)
             for c in checks:
                 if c["phase"] == phase:
-                    step(c["name"], c["command"], c["expect"], 120)
+                    step(c["name"], c["command"], c["expect"], 60, c.get("repeat", False))
             if phase == "initial":
                 step("save", "save-all flush", r"Saved the game", 300)
             send("stop")

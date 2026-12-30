@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "createmetallurgy:molten_copper",
+      "required": false
+    },
+    {
+      "id": "createmetallurgy:flowing_molten_copper",
+      "required": false
+    }
+  ]
+}

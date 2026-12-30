@@ -30,7 +30,7 @@ Create Modern Tech 1.1.0 from the reference packs is deferred. [Combined run](ht
 
 ## Integration work
 
-See [overrides](../overrides/README.md) for where changes go and how to test them. The files in `tests/baseline` list the data errors the unmodified pack already produces (recipes, loot tables, advancements, tags and data maps). They are the starting backlog: a new line fails CI, and a fix should delete its line. The check reads only those message types; mixin, registry and tick-time problems still need a person to read the log.
+See [overrides](../overrides/README.md) for where changes go and how to test them. [INTEGRATIONS.md](INTEGRATIONS.md) lists the links between mods we have added. The files in `tests/baseline` list the data errors the unmodified pack already produces (recipes, loot tables, advancements, tags and data maps). They are the starting backlog: a new line fails CI, and a fix should delete its line. The check reads only those message types; mixin, registry and tick-time problems still need a person to read the log.
 
 ## Inventory artifacts
 

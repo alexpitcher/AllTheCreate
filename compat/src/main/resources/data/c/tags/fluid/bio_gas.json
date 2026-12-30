@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "ratatouille:bio_gas",
+      "required": false
+    },
+    {
+      "id": "ratatouille:flowing_bio_gas",
+      "required": false
+    }
+  ]
+}
