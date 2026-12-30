@@ -6,7 +6,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 
 | Mixin | Problem | Added for |
 |---|---|---|
-| `FrequencyNetworkHandlerMixin` | A client-only field was stripped on dedicated servers, so the mod failed to load | Create Frequency 0.7.2 |
+| `FrequencyNetworkHandlerMixin` | Client-only fields were stripped on dedicated servers, so the mod failed to load | Create Frequency 0.7.2 |
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 
 ## Adding a fix

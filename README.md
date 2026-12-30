@@ -18,6 +18,14 @@ This is a test harness, not a production-ready full modpack. The catalogue holds
 
 Minecraft 1.21.1, NeoForge 21.1.269 and Java 21 are the first *test targets*, not a final platform decision. The root versions in `manifest.json` and resolved file hashes in `lock.json` are checked into Git. `curseforge.json` pins project/file IDs; the API provides hashes and dependencies at install time. No JARs are committed or redistributed.
 
+## Install in Prism Launcher
+
+1. Download `AllTheCreate-<commit>.mrpack` from the latest [combined run](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) (GitHub sign-in needed).
+2. In Prism: **Add Instance → Import**, choose the file. Prism fetches the mods, NeoForge and Minecraft.
+3. In the instance settings, give it 8 GB of memory and Java 21.
+
+The pack is a trial build, not a release. Check the run it came from.
+
 ## Reproduce the tests
 
 With Python 3.12+ and Java 21:

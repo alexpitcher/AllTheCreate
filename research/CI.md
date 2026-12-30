@@ -49,6 +49,15 @@ Server runs upload an `inventory-<profile>` artifact for planning changes. Start
 gh run download <run-id> -n inventory-combined
 ```
 
+## Time limit
+
+Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The combined push run therefore boots once on a flat world. Two checks run only by hand:
+
+```sh
+gh workflow run combined.yml   # terrain generation and restart
+gh workflow run client.yml     # client loads the pack and opens a world
+```
+
 ## Compatibility mod
 
 [`compat/`](../compat) builds `atccompat`, our own small mod for problems between mods. Every CI game installs it.
