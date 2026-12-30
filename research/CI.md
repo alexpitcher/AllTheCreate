@@ -62,7 +62,7 @@ gh workflow run combined.yml                        # main
 gh workflow run client.yml                          # main: a client loads the pack and opens a world
 ```
 
-How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. Nothing downloaded is cached or uploaded. Two consequences:
+How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. No downloaded mod is cached or uploaded. Two consequences:
 
 - A change to `combined.yml` or to the downloader takes effect only after it is merged.
 - The check runs on the merge of the pull request with `main`, so a pull request with conflicts fails straight away.
@@ -72,6 +72,8 @@ The key lives in the `curseforge` GitHub environment, which only `main` may use,
 ## Time limit
 
 Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. Regular runs of the combined pack therefore boot once on a flat world.
+
+A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
 
 ## Compatibility mod
 
