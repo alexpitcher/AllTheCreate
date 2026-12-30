@@ -1,7 +1,10 @@
 name: Discover mods
-# On demand only: it pages through both catalogues, and only a person should spend the API quota.
+# Run by hand. It also runs when the discovery code changes on main, as a live check.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/discover.py', '.github/workflows/discover.yml']
 permissions:
   contents: read
 jobs:
