@@ -1,6 +1,8 @@
 name: Compatibility
 on:
   pull_request:
+    # Nothing tested here reads these. No check is required to merge, so skipping the run cannot block one.
+    paths-ignore: ['**.md', 'research/**']
   push:
     branches: [main]
   workflow_dispatch:
@@ -23,7 +25,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python tools/pack.py validate
   smoke:
-    needs: metadata
+    # Not waiting for metadata: it costs each pull request 15 to 30 seconds and a failure shows either way.
     runs-on: ubuntu-latest
     timeout-minutes: 4
     strategy:

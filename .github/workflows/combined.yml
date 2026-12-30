@@ -1,7 +1,7 @@
 name: Combined compatibility
 # The full pack needs the CurseForge key, so this workflow always runs main's copy of itself:
 # - a push to main checks main
-# - a pull request from this repository is checked once Compatibility passes on it
+# - a pull request from this repository is checked alongside Compatibility
 # - a manual run checks main, or a pull request by number, with terrain and a restart
 # The code under test runs in a container that never receives the key. See research/CI.md.
 on:
@@ -17,7 +17,7 @@ on:
         default: false
   workflow_run:
     workflows: [Compatibility]
-    types: [completed]
+    types: [requested]
   push:
     branches: [main]
     paths: [".github/workflows/combined.yml", "tools/**", "compat/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/ingame/**", "tests/baseline/**"]
@@ -32,7 +32,7 @@ jobs:
     # Forks never qualify: their code is not reviewed before it runs.
     if: >-
       github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -42,6 +42,7 @@ jobs:
       statuses: write
     outputs:
       sha: ${{ steps.pick.outputs.sha }}
+      candidate: ${{ steps.pick.outputs.candidate }}
       run: ${{ steps.pick.outputs.run }}
       quick: ${{ steps.pick.outputs.quick }}
     steps:
@@ -51,24 +52,34 @@ jobs:
           REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
           HEAD: ${{ github.event.workflow_run.head_sha }}
-          PR: ${{ inputs.pr }}
+          PR: ${{ inputs.pr || github.event.workflow_run.pull_requests[0].number }}
           QUICK: ${{ github.event_name != 'workflow_dispatch' || inputs.quick }}
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          sha=$GITHUB_SHA run=true status=false
-          if [ "$EVENT" = workflow_run ]; then
-            sha=$HEAD status=true
+          sha=$GITHUB_SHA candidate=$GITHUB_SHA run=true status=false
+          if [ -n "$PR" ]; then
+            [[ $PR =~ ^[0-9]+$ ]] || { echo "::error::Not a pull request number"; exit 1; }
+            # Check what a merge would give, so a branch does not have to contain main's latest commit.
+            for _ in 1 2 3 4 5 6; do
+              read -r sha from mergeable candidate < <(gh api "repos/$REPO/pulls/$PR" \
+                --jq '"\(.head.sha) \(.head.repo.full_name) \(.mergeable) \(.merge_commit_sha)"')
+              [ "$mergeable" = null ] || break
+              sleep 3
+            done
+            [ "$from" = "$REPO" ] || { echo "::error::Only branches of $REPO can be checked"; exit 1; }
+            [ "$mergeable" = true ] || { echo "::error::Pull request $PR does not merge cleanly"; exit 1; }
+            status=true
+          elif [ "$EVENT" = workflow_run ]; then
+            run=false
+          fi
+          if [ "$EVENT$run" = workflow_runtrue ]; then
+            [ "$sha" = "$HEAD" ] || run=false # A newer commit has its own run.
             files=$(gh api "repos/$REPO/compare/main...$sha" --jq '.files[].filename')
             # Tools and workflows here come from main; everything the pack is made of comes from the PR.
             grep -qE '^(tools|compat|overrides|tests/(ingame|baseline))/|^(combined|trials|extras|manifest|lock|curseforge)\.json$' <<<"$files" || run=false
-          elif [ -n "$PR" ]; then
-            [[ $PR =~ ^[0-9]+$ ]] || { echo "::error::Not a pull request number"; exit 1; }
-            status=true
-            read -r sha from < <(gh api "repos/$REPO/pulls/$PR" --jq '"\(.head.sha) \(.head.repo.full_name)"')
-            [ "$from" = "$REPO" ] || { echo "::error::Only branches of $REPO can be checked"; exit 1; }
           fi
-          printf '%s\n' "sha=$sha" "run=$run" "quick=$QUICK" >> "$GITHUB_OUTPUT"
-          echo "Checking $sha (run=$run, quick=$QUICK)" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "sha=$sha" "candidate=$candidate" "run=$run" "quick=$QUICK" >> "$GITHUB_OUTPUT"
+          echo "Checking $sha as $candidate (run=$run, quick=$QUICK)" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$status$run" = truetrue ]; then
             gh api "repos/$REPO/statuses/$sha" -f state=pending -f context="Full pack" -f target_url="$URL" --silent
           fi
@@ -89,7 +100,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.plan.outputs.sha }}
+          ref: ${{ needs.plan.outputs.candidate }}
           path: candidate
           persist-credentials: false
       - uses: actions/setup-python@v7
@@ -102,7 +113,7 @@ jobs:
       - name: Prepare folders
         # The downloader runs main's code and takes only data from the code under test.
         run: |
-          mkdir -p "$WORK"/{pack,build,game/mods,results}
+          mkdir -p "$WORK"/{pack,build,game,install/mods,results}
           cp -r trusted/tools "$WORK/pack/tools"
           for f in combined trials extras manifest lock curseforge; do
             [ -f "candidate/$f.json" ] && [ ! -L "candidate/$f.json" ] || { echo "::error::$f.json is not a regular file"; exit 1; }
@@ -110,31 +121,59 @@ jobs:
           done
           cp -r --no-dereference candidate/compat "$WORK/build/compat"
           cp "$WORK/pack/manifest.json" "$WORK/build/"
-      - name: Start building atccompat
+      - id: cache
+        # Only main's own runs save this cache, so the JAR in it was built from main.
+        uses: actions/cache/restore@v6
+        with:
+          path: compat/build/libs
+          key: atccompat-${{ hashFiles('candidate/compat/src/**', 'candidate/compat/*.gradle', 'candidate/compat/gradle.properties', 'candidate/manifest.json') }}
+      - name: Start building atccompat and installing the server
+        # In the background while the mods download. Neither container sees the download folder.
+        env:
+          CACHED: ${{ steps.cache.outputs.cache-hit }}
         run: |
-          docker run -d --name build --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
-            -e HOME=/tmp -e GRADLE_USER_HOME=/tmp/gradle -v "$WORK/build:/work" -w /work \
-            gradle:8.10.2-jdk21 gradle -p compat build
-          docker pull -q python:3.12-slim > /dev/null &
-      - run: python "$WORK/pack/tools/combined.py" public --output "$WORK/game/mods"
-      - run: python "$WORK/pack/tools/combined.py" curseforge --output "$WORK/game/mods"
+          cat > "$WORK/sandbox" <<'SH'
+          #!/usr/bin/env bash
+          # No key, token or host process is reachable in here. Do not add any.
+          exec docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+            -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e JAVA_HOME=/opt/java -e GRADLE_USER_HOME=/tmp/gradle \
+            -e JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/cacerts -e GITHUB_STEP_SUMMARY=/results/summary.md \
+            -v "$(readlink -f "$JAVA_HOME/lib/security/cacerts"):/cacerts:ro" -v "$JAVA_HOME:/opt/java:ro" "$@"
+          SH
+          chmod +x "$WORK/sandbox"
+          background() {
+            local name=$1; shift
+            nohup bash -c '"$@"; echo $? > "$0"' "$WORK/$name.code" "$@" > "$WORK/$name.log" 2>&1 &
+          }
+          if [ "$CACHED" = true ]; then
+            mkdir -p "$WORK/build/compat/build"
+            cp -r compat/build/libs "$WORK/build/compat/build/libs"
+            echo 0 > "$WORK/build.code"; echo "atccompat restored from cache" > "$WORK/build.log"
+          else
+            background build "$WORK/sandbox" -v "$WORK/build:/work" -w /work gradle:8.10.2-jdk21 gradle -p compat build
+          fi
+          background install "$WORK/sandbox" -v "$PWD/candidate:/work:ro" -v "$WORK/game:/game" -w /work \
+            python:3.12-slim sh -c 'PATH=/opt/java/bin:$PATH exec python tools/smoke.py --work /game --accept-eula --install-only'
+      - run: python "$WORK/pack/tools/combined.py" public --output "$WORK/install/mods"
+      - run: python "$WORK/pack/tools/combined.py" curseforge --output "$WORK/install/mods"
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-      - name: Finish building atccompat
+      - name: Finish atccompat and the server
         run: |
-          code=$(docker wait build)
-          stop=$(uuidgen); echo "::stop-commands::$stop"; docker logs build 2>&1 | tail -40; echo "::$stop::"
-          [ "$code" = 0 ]
-          cp --no-dereference "$WORK"/build/compat/build/libs/atccompat-*.jar "$WORK/game/mods/"
+          failed=0
+          for name in build install; do
+            until [ -s "$WORK/$name.code" ]; do sleep 1; done
+            stop=$(uuidgen); echo "::stop-commands::$stop"; tail -30 "$WORK/$name.log"; echo "::$stop::"
+            [ "$(cat "$WORK/$name.code")" = 0 ] || { echo "::error::$name failed"; failed=1; }
+          done
+          [ "$failed" = 0 ]
+          cp --no-dereference "$WORK"/build/compat/build/libs/atccompat-*.jar "$WORK/install/mods/"
       - name: Check the pack
-        # No key, token or host process is reachable in here. Do not add any.
         run: |
           stop=$(uuidgen); echo "::stop-commands::$stop"
           code=0
-          docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
-            -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e JAVA_HOME=/opt/java -e JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/cacerts -e GITHUB_STEP_SUMMARY=/results/summary.md \
-            -v "$(readlink -f "$JAVA_HOME/lib/security/cacerts"):/cacerts:ro" \
-            -v "$JAVA_HOME:/opt/java:ro" -v "$PWD/candidate:/work" -v "$WORK/game:/game" -v "$WORK/results:/results" -w /work \
+          "$WORK/sandbox" -v "$PWD/candidate:/work" -v "$WORK/game:/game" -v "$WORK/install/mods:/game/mods" \
+            -v "$WORK/install/curseforge-sources.json:/game/curseforge-sources.json" -v "$WORK/results:/results" -w /work \
             python:3.12-slim sh -c 'PATH=/opt/java/bin:$PATH exec bash tools/full_check.sh "$@"' check \
             /game /results "${VERSION::7}" ${{ needs.plan.outputs.quick == 'true' && '--quick' || '' }} || code=$?
           echo "::$stop::"
