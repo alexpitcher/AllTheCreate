@@ -53,4 +53,4 @@ gh run download <run-id> -n inventory-combined
 
 Rota Roads 2.6.0 (`RoadGenerator.isWaypointInWater`) asks for biomes outside the region being generated. Each request raises an error, and Minecraft builds a crash report that runs `lshw` on Linux. The watchdog killed the combined server in [run 52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) (60 seconds) and again in [run 52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363) (300 seconds). Both thread dumps show this path.
 
-CI replaces `lshw` with an empty stub in the combined job. That makes each error cheaper; it does not stop them. A real server with `lshw` installed would stall the same way, so fix or configure Rota Roads before using the pack with players.
+This is not fixed, and the combined server run stays red until it is. Replacing `lshw` in CI would only hide the cost; a server with players would still hit the errors.
