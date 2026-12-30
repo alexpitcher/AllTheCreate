@@ -53,7 +53,7 @@ gh run download <run-id> -n inventory-combined
 
 [Combined compatibility](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) needs the CurseForge key, so GitHub always runs `main`'s copy of it, never the pull request's.
 
-- **Automatic:** once Compatibility passes on a pull request from this repository that changes the pack, a quick check runs and reports back as the `Full pack` status. Forks are not checked.
+- **Automatic:** a quick check runs alongside Compatibility on every pull request from this repository that changes the pack, and reports back as the `Full pack` status. Forks are not checked.
 - **By hand:** run it for any pull request, with terrain generation and a restart:
 
 ```sh
@@ -65,7 +65,7 @@ gh workflow run client.yml                          # main: a client loads the p
 How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. Nothing downloaded is cached or uploaded. Two consequences:
 
 - A change to `combined.yml` or to the downloader takes effect only after it is merged.
-- A branch must contain `tools/full_check.sh`, so merge `main` into older branches first.
+- The check runs on the merge of the pull request with `main`, so a pull request with conflicts fails straight away.
 
 Anyone who can push branches here could still write a workflow that reads a repository secret. To close that gap, move `CURSEFORGE_API_KEY` into a GitHub environment that only `main` may use.
 
