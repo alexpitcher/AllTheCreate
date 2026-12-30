@@ -54,6 +54,8 @@ def run_server(work, phase, checks, dump=False):
                     raise RuntimeError(f"Server exited before {pattern!r}: {proc.poll()}")
                 if re.search(pattern, line):
                     return
+                if "<--[HERE]" in line:
+                    raise RuntimeError(f"The server rejected a command: {line.strip()}")
             raise TimeoutError(f"Timed out waiting for {pattern!r}")
         def send(cmd):
             proc.stdin.write(cmd + "\n")
@@ -103,18 +105,26 @@ def run_server(work, phase, checks, dump=False):
         raise RuntimeError("No saved world")
 
 
-def prepare(work, seed=431902, quick=False, overrides=False, extra=""):
-    """Install the pinned NeoForge server into work, next to its mods."""
-    m = json.loads((ROOT / "manifest.json").read_text())
-    version = m["neoforge"]
-    work.mkdir(parents=True, exist_ok=True)
+def install_server(work, version, digest):
     installer = work / "installer.jar"
     url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar"
     urllib.request.urlretrieve(url, installer)
     with installer.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != m["installer_sha256"]:
+        if hashlib.file_digest(f, "sha256").hexdigest() != digest:
             raise ValueError("NeoForge installer digest mismatch")
     subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
+
+
+def ensure_server(work):
+    m = json.loads((ROOT / "manifest.json").read_text())
+    version = m["neoforge"]
+    work.mkdir(parents=True, exist_ok=True)
+    if not (work / "run.sh").is_file():
+        install_server(work, version, m["installer_sha256"])
+
+
+def configure(work, seed=431902, quick=False, overrides=False, extra=""):
+    """Accept the EULA and write the settings of a disposable server."""
     (work / "eula.txt").write_text("eula=true\n")
     (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
         ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if quick else "") + extra)
@@ -130,6 +140,7 @@ def main():
     p.add_argument("--accept-eula", action="store_true")
     p.add_argument("--checks", type=pathlib.Path, nargs="+", default=[ROOT / "tests/ingame/base.json"])
     p.add_argument("--quick", action="store_true", help="One boot on a flat world: no terrain or restart checks")
+    p.add_argument("--install-only", action="store_true", help="Install the server and stop; a later run reuses it")
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ (combined pack only)")
     p.add_argument("--dump", action="store_true", help="Dump registries for inventory.py")
     a = p.parse_args()
@@ -139,7 +150,10 @@ def main():
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
     checks = load_checks(a.checks)
-    prepare(work, a.seed, a.quick, a.overrides)
+    ensure_server(work)
+    if a.install_only:
+        return
+    configure(work, a.seed, a.quick, a.overrides)
     run_server(work, "initial", checks, a.dump)
     if a.quick:
         print("Quick server check passed; terrain generation and restart were not tested")

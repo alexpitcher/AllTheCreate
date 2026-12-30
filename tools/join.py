@@ -95,7 +95,8 @@ def main():
     work, home = a.server.resolve(), a.client.resolve()
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
-    smoke.prepare(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n")
+    smoke.ensure_server(work)
+    smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n")
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)

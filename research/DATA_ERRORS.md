@@ -26,13 +26,6 @@ A datapack cannot add the missing items.
 | 9 `createbionics` organ recipes | Results use the invalid namespace `noyoudon't`. At least `organ_chimney_item` is also not registered |
 | `mechanical_botany` coffee | `createcafe:coffee_seeds` not registered |
 
-## Fixed
-
-| Entries | Fix |
-|---|---|
-| 3 `tracks` loot tables | Ids are written `Tracks:`, so the blocks dropped nothing. Replaced in [tracks_fixes](../overrides/datapacks/tracks_fixes) |
-| 3 `tracks` tag files | Same cause, so the blocks had no mining tool. The pack adds the blocks to the tags. The errors stay in the baseline, because a datapack cannot remove a mod's own tag file |
-
 ## Broken for players and not fixed yet
 
 Except for Stoneholm, the results use the old `item` key instead of `id`. A fix needs each original recipe, which the log does not show in full.
@@ -44,3 +37,10 @@ Except for Stoneholm, the results use the old `item` key instead of `id`. A fix 
 | `createsprings:sequenced_assembly/pse` | Portative steam engine cannot be assembled this way |
 | `createsprings:sequenced_assembly/punchcard` | Punchcard cannot be assembled this way |
 | `stoneholm:cleric` | Cleric chests in Stoneholm villages are empty. Uses the removed `set_nbt` loot function |
+
+## Not understood yet
+
+| Entries | What is known |
+|---|---|
+| 3 `tracks` loot tables | Ids are written `Tracks:`, so the tables fail to load. The items exist, but there is no block `tracks:suspension_track` ([run 52853968857](https://github.com/alexpitcher/AllTheCreate/actions/runs/52853968857)), so these tables may be leftovers. Next: list the mod's blocks and check what they drop |
+| 3 `tracks` tag files | Same cause. The blocks meant here may not need the right tool to mine |
