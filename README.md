@@ -11,7 +11,7 @@ This is a test harness, not a production-ready full modpack. The catalogue holds
 | core | Create |
 | rail | Core + Railways Untold + Infinite Railways |
 | exploration | Rail + Aeronautics and Discovery, generated Create structures, caravans, sea trade, and their dependencies |
-| colonies | Rail + MineColonies, four pinned CurseForge libraries and our server-only Colony Caretaker (inactive by default); manual CI run requiring CurseForge API access |
+| colonies | Rail + MineColonies, four pinned CurseForge libraries and our server-only Colony Caretaker (inactive by default); CI on relevant main changes or manual dispatch with CurseForge API access |
 
 Minecraft 1.21.1, NeoForge 21.1.251 and Java 21 are the first *test targets*, not a final platform decision. The root versions in `manifest.json` and resolved file hashes in `lock.json` are checked into Git. `curseforge.json` pins project/file IDs; the API provides hashes and dependencies at install time. No JARs are committed or redistributed.
 
@@ -60,3 +60,5 @@ Colony Caretaker requires no client install; version 1.1.1 is pinned, and MineCo
 5. Add recipe fixes, pinned configs and behavioural tests before promoting the profile to production.
 
 Next milestones: expand both catalogues from upstream listings and existing large packs; full client join and registry comparison; generated integration tests for rails, roads, village layouts; machine and recipe tests; TPS/MSPT baselines; world upgrade/backup rehearsals; combined client and server distribution.
+
+Railways Untold 1.2.4.2 broke Infinite Railways 0.3.1 at startup because SchematicPlacer.clearAreaAboveStation was missing. Keep 1.2.2 pinned until a newer pair passes the server tests.
