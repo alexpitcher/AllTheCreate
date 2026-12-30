@@ -32,7 +32,27 @@ Create Modern Tech 1.1.0 from the reference packs is deferred. [Combined run](ht
 
 See [overrides](../overrides/README.md) for where changes go and how to test them. The files in `tests/baseline` list the data errors the unmodified pack already produces (recipes, loot tables, advancements, tags and data maps). They are the starting backlog: a new line fails CI, and a fix should delete its line. The check reads only those message types; mixin, registry and tick-time problems still need a person to read the log.
 
-## Open: slow chunk generation on the server
+## Inventory artifacts
 
-[Run 52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) reached `Done`, then the watchdog killed it after a 60 second tick in `forceload`. A thread dump shows Rota Roads 2.6.0 (`RoadGenerator.isWaypointInWater`) asking for a biome outside the generating region. Minecraft then builds a crash report, which runs `lshw` on Linux and is slow. This is one sample, not a count. The harness now allows 300 second ticks and prints how long each step takes, which lets the run finish but does not fix the stall. Check it before using the pack with players.
+Server runs upload an `inventory-<profile>` artifact for planning changes. Start here before adding or integrating a mod.
 
+| File | Contents | Source |
+|---|---|---|
+| `registry.csv` | entity types, items, blocks, fluids, effects, biomes, structures and more | the running server (`/neoforge dump registry`) |
+| `mods.csv` | mod IDs, versions and JARs, including nested ones | JAR metadata |
+| `recipes.csv` | recipe type, inputs, outputs | JAR data, before load conditions |
+| `tags.csv` | tag members | JAR data |
+| `data-errors.csv` | current load errors | server log |
+| `config/`, `world/serverconfig/` | every generated mod config | the test server |
+
+```sh
+gh run download <run-id> -n inventory-combined
+```
+
+## Compatibility mod
+
+[`compat/`](../compat) builds `atccompat`, our own small mod for problems between mods. Every CI game installs it.
+
+Its one fix: Rota Roads 2.6.0 looks up biomes outside the region being generated. `WorldGenRegion.getChunk` threw even though the caller treats the chunk as optional, and Minecraft built a crash report for each throw, which stalled the server until the watchdog killed it (runs [52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) and [52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363)). The mod returns no chunk for optional lookups, so Minecraft takes the biome from the world's biome source. The first time it does so, it logs `ATC compat:` with the caller's stack.
+
+Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A real server and its players need the JAR too; exported packs do not include it yet.

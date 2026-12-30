@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "uk.alexpitcher.atccompat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["WorldGenRegionMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

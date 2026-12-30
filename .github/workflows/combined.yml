@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/combined.yml", "tools/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/ingame/**", "tests/baseline/**"]
+    paths: [".github/workflows/combined.yml", "tools/**", "compat/**", ".github/actions/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/ingame/**", "tests/baseline/**"]
 permissions:
   contents: read
 concurrency:
@@ -16,13 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -30,7 +30,10 @@ jobs:
       - run: python tools/combined.py curseforge --output .test-server/mods
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-      - run: python tools/smoke.py --work .test-server --accept-eula --overrides --checks tests/ingame/base.json tests/ingame/combined.json
+      - uses: ./.github/actions/compat
+        with:
+          mods: .test-server/mods
+      - run: python tools/smoke.py --work .test-server --accept-eula --overrides --checks tests/ingame/base.json tests/ingame/combined.json --dump
       - name: Check for new data errors
         if: ${{ !cancelled() && hashFiles('.test-server/smoke-initial.log') != '' }}
         run: python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/server.txt
@@ -51,10 +54,20 @@ jobs:
               assert d['commands']['extraPlayers'] == []
               assert d['commands']['stockHookFile'] == ''
           PY
-      - uses: actions/upload-artifact@v4
+      - name: Build inventory
+        if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}
+        run: python tools/inventory.py .test-server --output inventory
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: inventory-combined
+          path: inventory/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: combined-diagnostics
+          include-hidden-files: true
           path: |
             .test-server/*.log
             .test-server/logs/*.log
