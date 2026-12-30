@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:diorite"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:quartz"
+    }
+  ],
+  "processing_time": 50
+}

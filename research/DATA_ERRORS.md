@@ -32,15 +32,9 @@ A datapack cannot add the missing items.
 |---|---|
 | 3 `tracks` loot tables | Ids are written `Tracks:`, so the blocks dropped nothing. Replaced in [tracks_fixes](../overrides/datapacks/tracks_fixes) |
 | 3 `tracks` tag files | Same cause, so the blocks had no mining tool. The pack adds the blocks to the tags. The errors stay in the baseline, because a datapack cannot remove a mod's own tag file |
+| `create_extra_casing:washing/green_copper_casing` | Result used the old `item` key. The casing washes back to a copper casing again. In [recipe_fixes](../overrides/datapacks/recipe_fixes), like the rows below |
+| `createbionics:milling/diorite` | Same cause, and `processingTime` is now `processing_time`. Diorite mills to 2 quartz |
+| `createsprings:sequenced_assembly/pse`, `punchcard` | Same cause, and `transitionalItem` is now `transitional_item`. They load only with Create Springs installed: without it, Create stops the server because the ingredients are missing |
+| `stoneholm:cleric` | `set_nbt` is now `set_potion`. No structure in Stoneholm 2.0 uses this table and its cleric room has no chest, so players see no change |
 
-## Broken for players and not fixed yet
-
-Except for Stoneholm, the results use the old `item` key instead of `id`. A fix needs each original recipe, which the log does not show in full.
-
-| Entry | Effect |
-|---|---|
-| `create_extra_casing:washing/green_copper_casing` | Cannot wash this casing back to copper casing |
-| `createbionics:milling/diorite` | The milling recipe that gives quartz is missing |
-| `createsprings:sequenced_assembly/pse` | Portative steam engine cannot be assembled this way |
-| `createsprings:sequenced_assembly/punchcard` | Punchcard cannot be assembled this way |
-| `stoneholm:cleric` | Cleric chests in Stoneholm villages are empty. Uses the removed `set_nbt` loot function |
+Contents, amounts and chances are the mods' own. The Springs recipes were taken from the log of the run above, which prints them in full; the others from the pinned JARs. These fixes are not in the client baseline, because datapacks reach only a dedicated server.
