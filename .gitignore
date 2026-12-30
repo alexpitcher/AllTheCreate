@@ -1,0 +1,11 @@
+.test-server/
+dist/
+__pycache__/
+*.pyc
+*.jar
+*.partial
+manual-mods/
+.env
+
+.test-colonies/
+local-smoke.log

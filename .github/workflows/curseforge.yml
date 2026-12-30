@@ -1,0 +1,45 @@
+name: CurseForge colony integration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  colonies:
+    # Never pass the key to PR code or deploy into a live server.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python tools/pack.py install --profile rail --output .test-server/mods
+      - run: python tools/curseforge.py --output .test-server/mods
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      - run: python tools/smoke.py --work .test-server --accept-eula
+      - name: Check Caretaker defaults
+        run: |
+          python - <<'PY'
+          import pathlib, tomllib
+          config = pathlib.Path('.test-server/world/serverconfig/colonycaretaker-server.toml')
+          d = tomllib.loads(config.read_text())
+          assert d['keepAlive']['keepActiveColonies'] == []
+          assert d['commands']['playerAccess'] == 'NONE'
+          assert d['commands']['extraPlayers'] == []
+          assert d['commands']['stockHookFile'] == ''
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: colony-diagnostics
+          path: |
+            .test-server/*.log
+            .test-server/logs/*.log
+            .test-server/crash-reports/*.txt
+          if-no-files-found: ignore

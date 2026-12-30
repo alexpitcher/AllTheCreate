@@ -1,1 +1,62 @@
 # AllTheCreate
+
+A separate survival server for friends: start in a village, explore an existing railway network, discover working machinery, and build whatever takes our fancy. Train 3.0 is unaffected. [The plan](https://alexpitcher.co.uk/create/).
+
+## Status
+
+This is a test harness, not a production-ready full modpack. The catalogue holds candidates, not compatibility claims. The initial profiles deliberately isolate failures:
+
+| Profile | Contents |
+|---|---|
+| core | Create |
+| rail | Core + Railways Untold + Infinite Railways |
+| exploration | Rail + Aeronautics and Discovery, generated Create structures, caravans, sea trade, and their dependencies |
+| colonies | Rail + MineColonies, four pinned CurseForge libraries and our server-only Colony Caretaker (inactive by default); manual CI run requiring CurseForge API access |
+
+Minecraft 1.21.1, NeoForge 21.1.251 and Java 21 are the first *test targets*, not a final platform decision. The root versions in `manifest.json` and resolved file hashes in `lock.json` are checked into Git. `curseforge.json` pins project/file IDs; the API provides hashes and dependencies at install time. No JARs are committed or redistributed.
+
+## Reproduce the tests
+
+With Python 3.12+ and Java 21:
+
+```sh
+python -m unittest discover -s tests -v
+python tools/pack.py validate
+python tools/pack.py install --profile rail --output .test-server/mods
+# Read https://www.minecraft.net/eula and accept for the disposable test server.
+python tools/smoke.py --work .test-server --accept-eula
+python tools/pack.py export --profile rail --output dist/AllTheCreate-rail.mrpack
+```
+
+Always use a fresh test directory. The smoke script refuses an existing world, binds the server to localhost, tests initial boot, a forced chunk region, save and clean restart. It does **not** yet prove actual rail topology, NPC behaviour, multiplayer login, client rendering, recipes or machine functionality.
+
+CI runs metadata/unit tests and isolated server smoke jobs for each locked Modrinth profile. Logs are uploaded even for failures; a client pack is only uploaded after that profile passes. A successful boot is not a claim of complete compatibility. Hosted, disposable runners are used instead of executing untrusted mod JARs on a home infrastructure runner.
+
+## CurseForge
+
+CurseForge-only files must not disappear from our pack. Obtain a developer API key at [CurseForge for developers](https://console.curseforge.com/) and create the repository Actions secret `CURSEFORGE_API_KEY`. Never commit the value. [Official API documentation](https://docs.curseforge.com/rest-api/) and [download authentication](https://blog.curseforge.com/introducing-api-key-authentication-for-curseforge-file-downloads/).
+
+Then run **CurseForge colony integration** from Actions on main. It validates the exact file IDs, game/loader, required dependencies, published SHA-1 and file size, downloads into the same disposable server's mods directory, verifies Colony Caretaker's release SHA-256, and runs the exact same smoke tests. The key is scoped to the download step. The server does not receive it.
+
+Local alternative:
+
+```sh
+python tools/pack.py install --profile rail --output .test-colonies/mods
+# Export CURSEFORGE_API_KEY securely in your shell first.
+python tools/curseforge.py --output .test-colonies/mods --manual-dir manual-mods
+python tools/smoke.py --work .test-colonies --accept-eula
+```
+
+If a project does not permit third-party distribution, obtain the JAR through the official CurseForge client/site and place it in the local manual directory, provided the API exposes the file's metadata for verification. Do not invent CDN links or redistribute restricted JARs. If metadata is unavailable, document the blocker and obtain an authorized checksum before adding a manual-file lock. The exported .mrpack currently contains only the Modrinth profiles; a unified client installer/CurseForge manifest for the combined profile is next, not a claimed working release.
+
+Colony Caretaker requires no client install; version 1.1.1 is pinned, and MineColonies 1.1.1396 is its upstream-tested target. Nothing is kept active at launch; no extra player permissions or stock hook. CI checks those defaults. The candidate library versions still need the full runtime test.
+
+## Adding mods
+
+1. Add or update a candidate in `catalogue.json` with a project source.
+2. Identify its exact compatible release and loader; add roots to a test profile or CurseForge project/file IDs to the appropriate profile.
+3. Run `python tools/pack.py resolve` deliberately to refresh Modrinth lock metadata. Review all changes, including transitive dependencies.
+4. Run tests and open a PR. Use logs to diagnose actual failures; do not remove projects silently or mark a boot test as functional proof.
+5. Add recipe fixes, pinned configs and behavioural tests before promoting the profile to production.
+
+Next milestones: expand both catalogues from upstream listings and existing large packs; full client join and registry comparison; generated integration tests for rails, roads, village layouts; machine and recipe tests; TPS/MSPT baselines; world upgrade/backup rehearsals; combined client and server distribution.

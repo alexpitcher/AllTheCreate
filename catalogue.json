@@ -1,0 +1,272 @@
+[
+  {
+    "name": "Create: Infinite Railways",
+    "url": "https://modrinth.com/mod/create-infinite-railways/",
+    "notes": "Priority addition: generated railway main lines and branches connecting villages, with stations, signals, overhead wires, bridges and tunnels. Use a fresh world.",
+    "status": "candidate"
+  },
+  {
+    "name": "Railways Untold",
+    "url": "https://modrinth.com/mod/railways-untold/",
+    "notes": "Required dependency for Infinite Railways. Pin mutually compatible versions.",
+    "status": "candidate"
+  },
+  {
+    "name": "Rota Roads: Shaper",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/rota-roads-shaper",
+    "notes": "Generated roads connecting settlements, with bridges, tunnels and mountain passes. Test alongside the railway generator.",
+    "status": "candidate"
+  },
+  {
+    "name": "Create Aeronautics Discovery",
+    "url": "https://modrinth.com/mod/create-aeronautics-discovery",
+    "notes": "Naturally generated airships and balloons, passing trader aircraft and pilot NPCs. Flying structures become working physics contraptions nearby.",
+    "status": "candidate"
+  },
+  {
+    "name": "Currents of Trade",
+    "url": "https://modrinth.com/mod/currents-of-trade",
+    "notes": "Village docks, visiting sailors, harbormasters, sailing boats and automated cargo shipping.",
+    "status": "candidate"
+  },
+  {
+    "name": "Better Caravans",
+    "url": "https://modrinth.com/mod/better-caravans",
+    "notes": "Travelling merchant groups to trade with, or defend from raiders.",
+    "status": "candidate"
+  },
+  {
+    "name": "Trade Colonies",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/tradecolonies",
+    "notes": "Merchant ships, pirates and navies roaming the seas; hire crews and trade between ports. Candidate to test alongside the other maritime mods.",
+    "status": "candidate"
+  },
+  {
+    "name": "Create Aeronautics: AMBUSH",
+    "url": "https://modrinth.com/mod/9sJ2Gcnx",
+    "notes": "Optional encounters with rival factions, airships, ground vehicles and naval battles. Keep this optional so exploration can still be peaceful.",
+    "status": "candidate"
+  },
+  {
+    "name": "Create: Structures",
+    "url": "https://modrinth.com/mod/create-structures-nikrecs",
+    "notes": "Villages can generate with working windmills, watermills, granaries, sawmills and press houses.",
+    "status": "candidate"
+  },
+  {
+    "name": "Create: Structures Arise",
+    "url": "https://modrinth.com/project/create-structures-arise",
+    "notes": "Generated Create-themed structures, machinery and mechanical puzzles to explore.",
+    "status": "candidate"
+  },
+  {
+    "name": "Towns and Towers",
+    "url": "https://modrinth.com/mod/towns-and-towers",
+    "notes": "More varied villages, outposts and ships. Check compatibility with railway-linked village generation.",
+    "status": "candidate"
+  },
+  {
+    "name": "Autonomous Colonies",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/autonomous-colonies",
+    "notes": "Independent MineColonies settlements with citizens, jobs, construction and development even when players are elsewhere. First candidate to trial; still in beta.",
+    "status": "candidate"
+  },
+  {
+    "name": "MineColonies",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/minecolonies",
+    "notes": "Found and grow our own settlement if we fancy it; also required by Autonomous Colonies and Colony Caretaker.",
+    "status": "candidate"
+  },
+  {
+    "name": "Colony Caretaker",
+    "url": "https://github.com/alexpitcher/colony-caretaker",
+    "notes": "Our server-side MineColonies add-on. Include from day one but leave it unconfigured: no colonies kept active, no extra player permissions or stock hook. Later, opt in to keeping selected colonies working when nobody is online. Check MineColonies version compatibility and server performance before enabling.",
+    "status": "candidate"
+  },
+  {
+    "name": "Better Than Village",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/better-than-village",
+    "notes": "Villagers gather resources, build, trade, collect taxes and establish new settlements.",
+    "status": "candidate"
+  },
+  {
+    "name": "Settlements",
+    "url": "https://modrinth.com/project/settlements-breezesdev",
+    "notes": "Villagers with names, personalities, relationships, schedules and a shared economy. Early beta.",
+    "status": "candidate"
+  },
+  {
+    "name": "Millénaire (NeoForge port)",
+    "url": "https://github.com/Leviaria/Millenaire",
+    "notes": "Seven cultures with distinct villages, economies, trading, quests and settlements that develop over time.",
+    "status": "candidate"
+  },
+  {
+    "name": "Better Villagers and Villages",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/better-villagers-and-villages",
+    "notes": "Villagers build and expand settlements, farm, mine, defend themselves and trade via rail. Check server support and interaction with Create railways.",
+    "status": "candidate"
+  },
+  {
+    "name": "Geothermal",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/create-geothermal",
+    "notes": "Underground wells and steam turbines powered by hot rock.",
+    "status": "candidate"
+  },
+  {
+    "name": "Solarpunk",
+    "url": "https://modrinth.com/mod/create-solar-punk",
+    "notes": "Solar panels, heat storage, biofuel, hydrogen and renewable generation.",
+    "status": "candidate"
+  },
+  {
+    "name": "Turbines",
+    "url": "https://modrinth.com/mod/create-turbines",
+    "notes": "Steam and hydro turbines, pressure and fluid handling.",
+    "status": "candidate"
+  },
+  {
+    "name": "Power Grid",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/power-grid",
+    "notes": "A proper electrical distribution network.",
+    "status": "candidate"
+  },
+  {
+    "name": "Going Nuclear",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/going-nuclear",
+    "notes": "Nuclear power, control rooms, radiation and waste management.",
+    "status": "candidate"
+  },
+  {
+    "name": "New Age",
+    "url": "https://modrinth.com/mod/create-new-age",
+    "notes": "Electric motors, generators, heat and electrical machinery.",
+    "status": "candidate"
+  },
+  {
+    "name": "DataForge",
+    "url": "https://modrinth.com/mod/create-dataforge",
+    "notes": "Server racks, cooling, compute contracts and in-game digital currencies.",
+    "status": "candidate"
+  },
+  {
+    "name": "Data Centers",
+    "url": "https://modrinth.com/mod/create-data-centers",
+    "notes": "Turn electricity and cooling water into tradeable compute credits using AE2 cells.",
+    "status": "candidate"
+  },
+  {
+    "name": "Data with Centers",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/create-data-with-centers",
+    "notes": "Experimental water-cooled server rooms and factory robotics.",
+    "status": "candidate"
+  },
+  {
+    "name": "Frogport Networks",
+    "url": "https://modrinth.com/mod/frogport-networks/",
+    "notes": "Addressing, subnets and physical networking for item logistics.",
+    "status": "candidate"
+  },
+  {
+    "name": "Radiologistics",
+    "url": "https://modrinth.com/mod/create-radiologistics",
+    "notes": "Radio towers and programmable remote control of machinery.",
+    "status": "candidate"
+  },
+  {
+    "name": "Frequency",
+    "url": "https://modrinth.com/mod/create-frequency",
+    "notes": "Wireless redstone control by frequency.",
+    "status": "candidate"
+  },
+  {
+    "name": "Networking",
+    "url": "https://modrinth.com/mod/create-networking",
+    "notes": "Banks, businesses, shops, employees and protected power networks.",
+    "status": "candidate"
+  },
+  {
+    "name": "The Factory Must Grow",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/create-industry",
+    "notes": "Heavy industry, engines, steel and oil.",
+    "status": "candidate"
+  },
+  {
+    "name": "Petrochem",
+    "url": "https://modrinth.com/mod/create-petrochem",
+    "notes": "Oil extraction, refinery towers and fuels.",
+    "status": "candidate"
+  },
+  {
+    "name": "Metallurgy",
+    "url": "https://modrinth.com/mod/create-metallurgy/",
+    "notes": "Foundries, alloys and casting.",
+    "status": "candidate"
+  },
+  {
+    "name": "Resourceful Refinement",
+    "url": "https://modrinth.com/mod/lh8pcCJh",
+    "notes": "Renewable mineral extraction and industrial processing.",
+    "status": "candidate"
+  },
+  {
+    "name": "Diesel Generators",
+    "url": "https://modrinth.com/mod/create-diesel-generators",
+    "notes": "Generators, engines and fuel processing.",
+    "status": "candidate"
+  },
+  {
+    "name": "Big Pharma",
+    "url": "https://modrinth.com/project/create-big-pharma",
+    "notes": "Research laboratories and pharmaceutical production lines.",
+    "status": "candidate"
+  },
+  {
+    "name": "Smog",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/create-smog",
+    "notes": "Pollution and air filtration; destructive settings would be reviewed.",
+    "status": "candidate"
+  },
+  {
+    "name": "Aeronautics",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/create-aeronautics",
+    "notes": "Build working aircraft, airships and other physics-based vehicles.",
+    "status": "candidate"
+  },
+  {
+    "name": "Deep Seas",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/create-deep-seas",
+    "notes": "Ships and submarines.",
+    "status": "candidate"
+  },
+  {
+    "name": "Loconautics",
+    "url": "https://modrinth.com/project/loconautics",
+    "notes": "Experimental physics-based trains.",
+    "status": "candidate"
+  },
+  {
+    "name": "Northstar Redux",
+    "url": "https://modrinth.com/mod/northstar-redux",
+    "notes": "Build rockets and explore the Moon, Mars and Venus.",
+    "status": "candidate"
+  },
+  {
+    "name": "Cosmonautics",
+    "url": "https://modrinth.com/mod/micg1iTH",
+    "notes": "Physics-based rockets, orbital mechanics, asteroids and probes.",
+    "status": "candidate"
+  },
+  {
+    "name": "Create: Factory",
+    "url": "https://modrinth.com/project/create-factory",
+    "notes": "More foods to make and automate.",
+    "status": "candidate"
+  },
+  {
+    "name": "Create: All Included",
+    "url": "https://modrinth.com/modpack/create-all-included/",
+    "notes": "A useful reference for Central Kitchen, Slice & Dice, Copycats+, Deco, Interiors and other everyday additions.",
+    "status": "candidate"
+  }
+]

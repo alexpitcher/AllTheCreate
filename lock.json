@@ -1,0 +1,337 @@
+{
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.251",
+  "profiles": {
+    "core": [
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      }
+    ],
+    "rail": [
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "R7r9n6Wu",
+        "slug": "railways-untold",
+        "version": "h5GMTaNh",
+        "version_number": "1.2.4.2",
+        "filename": "railwaysuntold-1.21.1-neoforge-1.2.4.2.jar",
+        "url": "https://cdn.modrinth.com/data/R7r9n6Wu/versions/h5GMTaNh/railwaysuntold-1.21.1-neoforge-1.2.4.2.jar",
+        "sha512": "a2b62d12285bc090df4b86df6166d44dac1bddcc114c9401436c2dbcaa2274319c0e9966e9b4cdeecac0573172c3e4b3d64c0bab55af2e6a638e0386cb473a8e",
+        "sha1": "801ffc7ac9c10a2afcdb015d8db4acd1b383ad83",
+        "size": 7906255,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "vxjWPILz",
+        "slug": "create-infinite-railways",
+        "version": "ydCa8OFZ",
+        "version_number": "0.3.1",
+        "filename": "create-infinite-railways-0.3.1.jar",
+        "url": "https://cdn.modrinth.com/data/vxjWPILz/versions/ydCa8OFZ/create-infinite-railways-0.3.1.jar",
+        "sha512": "d3d4a4a1eddb9b1c99ea682000f8351e241027ca5ddcfe318903871bd2ee8729f8de8393b047a7f61a4c6c30ef92a8cd8205516a3d0848c3bc090172c0e38549",
+        "sha1": "45679e7dd7478ecace6ea399d2f5dc2f12311fa6",
+        "size": 1409892,
+        "client": "optional",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "VzdCnMqW",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "L3Jv0QZI",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "qYJdIoAx",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "R7r9n6Wu",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      }
+    ],
+    "exploration": [
+      {
+        "project": "9enMEvoc",
+        "slug": "create-structures-arise",
+        "version": "bSLlGvYn",
+        "version_number": "176.49.49",
+        "filename": "Create-Structures-Arise-1.21.1-NeoForge-176.49.49.jar",
+        "url": "https://cdn.modrinth.com/data/9enMEvoc/versions/bSLlGvYn/Create-Structures-Arise-1.21.1-NeoForge-176.49.49.jar",
+        "sha512": "e5864441b5f7ab76841057b269afd52327682aa35119c1346adab02b890b43664b5ffe13519c7f36d2e831b7b3d4d9df4ac9e8032250d704f54faadf957f973b",
+        "sha1": "05d47e5f723456ebe2058f39dd6baab1f9516f87",
+        "size": 1843340,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "AfYuWICz",
+        "slug": "better-caravans",
+        "version": "lpCnacHh",
+        "version_number": "1.3.1",
+        "filename": "bettercaravans-neoforge-1.21.1-1.3.1.jar",
+        "url": "https://cdn.modrinth.com/data/AfYuWICz/versions/lpCnacHh/bettercaravans-neoforge-1.21.1-1.3.1.jar",
+        "sha512": "8c3f548d3312a154cd73c04e314cc151fe01498e0e57dac6f0a872fcf5dc549d4b05a97b119566092e6a9d8c2a861d8c2eeff6777dd168e8ea5074498955ba48",
+        "sha1": "6494324405cc8ac7bf99594dbbdd28de1060e8c7",
+        "size": 552353,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "lhGA9TYQ",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "GUjmOTOL",
+        "slug": "create-structures-nikrecs",
+        "version": "9VT7B0NX",
+        "version_number": "1.0.0",
+        "filename": "createstructures-neoforge-1.21.1-1.0.0.jar",
+        "url": "https://cdn.modrinth.com/data/GUjmOTOL/versions/9VT7B0NX/createstructures-neoforge-1.21.1-1.0.0.jar",
+        "sha512": "e27651c383b53626232a27d064a5c91bc317b922ef3fd4c5d6e6bc010446d63c9f24f3c2196bd420f8ede667db2047386182aa55aa8d60b73c7365a62b725850",
+        "sha1": "7203d2966bf9160ea6e4ac8930624593b01df884",
+        "size": 106052,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "MtpVp9HL",
+        "slug": "create-aeronautics-discovery",
+        "version": "jhg0TABw",
+        "version_number": "2.4.0",
+        "filename": "aeronauticsdiscovery-2.4.0.jar",
+        "url": "https://cdn.modrinth.com/data/MtpVp9HL/versions/jhg0TABw/aeronauticsdiscovery-2.4.0.jar",
+        "sha512": "ebb54c59e724b3d00fc6bbdcadb0537194c703f6f69a1ccf6a82b949a6561ac72d4d0c821aa1506130f0a5aa055f0035e7346d42443548a9bd6122b164bafd2b",
+        "sha1": "b4702dd5686037a0b8eb0955ab861c5ba2e0ef7c",
+        "size": 642632,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "R7r9n6Wu",
+        "slug": "railways-untold",
+        "version": "h5GMTaNh",
+        "version_number": "1.2.4.2",
+        "filename": "railwaysuntold-1.21.1-neoforge-1.2.4.2.jar",
+        "url": "https://cdn.modrinth.com/data/R7r9n6Wu/versions/h5GMTaNh/railwaysuntold-1.21.1-neoforge-1.2.4.2.jar",
+        "sha512": "a2b62d12285bc090df4b86df6166d44dac1bddcc114c9401436c2dbcaa2274319c0e9966e9b4cdeecac0573172c3e4b3d64c0bab55af2e6a638e0386cb473a8e",
+        "sha1": "801ffc7ac9c10a2afcdb015d8db4acd1b383ad83",
+        "size": 7906255,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "T9PomCSv",
+        "slug": "sable",
+        "version": "vmXpTRHT",
+        "version_number": "2.0.7+mc1.21.1",
+        "filename": "sable-neoforge-1.21.1-2.0.7.jar",
+        "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/vmXpTRHT/sable-neoforge-1.21.1-2.0.7.jar",
+        "sha512": "3256611d44bb29e496e529adbaa00e9c7afea63b8f78241ee75bc8109d84526e32d92f040affa5491b8d4e5165d3c307474256607fe10545eb7ee130dd31f3eb",
+        "sha1": "862dac46490b223a6fa1b3034a4689161a02a44c",
+        "size": 13035732,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "qy8EtCnG",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "3KUWeVhG",
+            "file_name": null,
+            "dependency_type": "embedded"
+          }
+        ]
+      },
+      {
+        "project": "U0fBWqO3",
+        "slug": "currents-of-trade",
+        "version": "y7Ll7X1Y",
+        "version_number": "1.1.0+neoforge-1.21.1",
+        "filename": "currents_of_trade-1.1.0+neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/U0fBWqO3/versions/y7Ll7X1Y/currents_of_trade-1.1.0%2Bneoforge-1.21.1.jar",
+        "sha512": "82f971c037c46a924dfdaccffe8b76beb965a4cde9e4a4027e343f0a28de119da9f5495a23a1a552f974d5c10b29fae8f870098937deed8a7b994fc32f56c1eb",
+        "sha1": "011e081942a1e005afc2fad90c4f8d7c1276a2f1",
+        "size": 2570313,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "lhGA9TYQ",
+        "slug": "architectury-api",
+        "version": "xGfBrBzj",
+        "version_number": "13.0.12+neoforge",
+        "filename": "architectury-13.0.12-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+        "sha512": "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f",
+        "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+        "size": 584731,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "oWaK0Q19",
+        "slug": "create-aeronautics",
+        "version": "demX2roU",
+        "version_number": "1.3.3+mc1.21.1",
+        "filename": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+        "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+        "sha512": "e28026fd6447b997f2c9b81c1d939094cf26c5c8572c6194b65282106f17257729efaecec670d0f2c84c6d7b2160102b08abb4e5822cf0fc01a4f4c74e5640a8",
+        "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+        "size": 33133981,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "T9PomCSv",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "vxjWPILz",
+        "slug": "create-infinite-railways",
+        "version": "ydCa8OFZ",
+        "version_number": "0.3.1",
+        "filename": "create-infinite-railways-0.3.1.jar",
+        "url": "https://cdn.modrinth.com/data/vxjWPILz/versions/ydCa8OFZ/create-infinite-railways-0.3.1.jar",
+        "sha512": "d3d4a4a1eddb9b1c99ea682000f8351e241027ca5ddcfe318903871bd2ee8729f8de8393b047a7f61a4c6c30ef92a8cd8205516a3d0848c3bc090172c0e38549",
+        "sha1": "45679e7dd7478ecace6ea399d2f5dc2f12311fa6",
+        "size": 1409892,
+        "client": "optional",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "VzdCnMqW",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "L3Jv0QZI",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "qYJdIoAx",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "R7r9n6Wu",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      }
+    ]
+  }
+}

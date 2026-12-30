@@ -1,0 +1,109 @@
+"""Install pinned CurseForge files through its authorized API; no JAR redistribution."""
+import argparse
+import hashlib
+import json
+import os
+import pathlib
+import shutil
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+API = "https://api.curseforge.com/v1/"
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def fetch(url, key=None):
+    # Never send the API key to an arbitrary host or follow a redirect carrying it.
+    parsed = urllib.parse.urlparse(url)
+    headers = {"User-Agent": "alexpitcher/AllTheCreate"}
+    if key:
+        if parsed.scheme != "https" or parsed.hostname not in {"api.curseforge.com", "edge.forgecdn.net", "media.forgecdn.net"}:
+            raise ValueError("Refusing to send CurseForge credentials to an unexpected host")
+        headers["x-api-key"] = key
+    req = urllib.request.Request(url, headers=headers)
+    if key:
+        return urllib.request.build_opener(NoRedirect()).open(req, timeout=120)
+    return urllib.request.urlopen(req, timeout=120)
+
+
+def api(path, key):
+    with fetch(API + path, key) as r:
+        return json.load(r)["data"]
+
+
+def check_metadata(manifest, entry, info, selected):
+    if info["id"] != entry["file"] or info["modId"] != entry["project"] or info["fileName"] != entry["filename"]:
+        raise ValueError(f"CurseForge identity mismatch: {entry['name']}")
+    if manifest["minecraft"] not in info["gameVersions"] or not any(v.lower() == "neoforge" for v in info["gameVersions"]):
+        raise ValueError(f"Wrong game/loader: {entry['name']}")
+    for d in info["dependencies"]:
+        if d["relationType"] == 3 and d["modId"] not in selected:
+            raise ValueError(f"{entry['name']}: unpinned required CurseForge project {d['modId']}")
+        if d["relationType"] == 5 and d["modId"] in selected:
+            raise ValueError(f"{entry['name']}: incompatible CurseForge project {d['modId']}")
+    hashes = {h["algo"]: h["value"].lower() for h in info["hashes"]}
+    if 1 not in hashes:
+        raise ValueError(f"No SHA-1 published for {entry['name']}")
+    return hashes[1]
+
+
+def install_file(dest, url, digest, algo, key=None, local=None, size=None):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():
+        raise ValueError(f"Duplicate file: {dest.name}")
+    tmp = dest.with_suffix(".partial")
+    try:
+        if local is not None:
+            shutil.copyfile(local, tmp)
+        else:
+            with fetch(url, key) as response, tmp.open("wb") as f:
+                shutil.copyfileobj(response, f)
+        with tmp.open("rb") as f:
+            calculated = hashlib.file_digest(f, algo).hexdigest()
+        if calculated != digest or (size is not None and tmp.stat().st_size != size):
+            raise ValueError(f"Integrity mismatch: {dest.name}")
+        if not zipfile.is_zipfile(tmp):
+            raise ValueError(f"Not a JAR: {dest.name}")
+        tmp.replace(dest)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def install(output, manual_dir):
+    key = os.environ.get("CURSEFORGE_API_KEY")
+    if not key:
+        raise SystemExit("CURSEFORGE_API_KEY is required for authorized file metadata/downloads. Set the repository secret or export locally.")
+    manifest = json.loads((ROOT / "manifest.json").read_text())
+    cf = json.loads((ROOT / "curseforge.json").read_text())
+    selected = {r["project"] for r in cf["files"]}
+    if len(selected) != len(cf["files"]):
+        raise ValueError("Duplicate CurseForge project")
+    for entry in cf["files"]:
+        project = api(f"mods/{entry['project']}", key)
+        info = api(f"mods/{entry['project']}/files/{entry['file']}", key)
+        digest = check_metadata(manifest, entry, info, selected)
+        path = output / entry["filename"]
+        if manual_dir and (manual_dir / entry["filename"]).is_file():
+            install_file(path, None, digest, "sha1", local=manual_dir / entry["filename"], size=info.get("fileLength"))
+        elif project.get("allowModDistribution") is False or not info.get("downloadUrl"):
+            raise SystemExit(f"{entry['name']} restricts automated downloads: obtain the file through CurseForge and place it in --manual-dir. No CDN URL guessing.")
+        else:
+            install_file(path, info["downloadUrl"], digest, "sha1", key=key, size=info.get("fileLength"))
+        print("Verified", entry["name"])
+    for entry in cf["server_only"]:
+        install_file(output / entry["filename"], entry["url"], entry["sha256"], "sha256")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--output", required=True, type=pathlib.Path)
+    p.add_argument("--manual-dir", type=pathlib.Path)
+    a = p.parse_args()
+    install(a.output, a.manual_dir)

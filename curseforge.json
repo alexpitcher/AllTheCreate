@@ -1,0 +1,14 @@
+{
+  "profile": "colonies",
+  "base_profile": "rail",
+  "files": [
+    {"name": "MineColonies", "project": 245506, "file": 8939829, "filename": "minecolonies-1.1.1396-1.21.1-snapshot.jar"},
+    {"name": "Structurize", "project": 298744, "file": 8829722, "filename": "structurize-1.0.833-1.21.1-snapshot.jar"},
+    {"name": "Multi-Piston", "project": 303278, "file": 5783614, "filename": "multipiston-1.2.51-1.21.1-snapshot.jar"},
+    {"name": "BlockUI", "project": 522992, "file": 6367809, "filename": "blockui-1.0.199-1.21.1-snapshot.jar"},
+    {"name": "Domum Ornamentum", "project": 527361, "file": 7231908, "filename": "domum-ornamentum-1.0.223-snapshot-main.jar"}
+  ],
+  "server_only": [
+    {"name": "Colony Caretaker", "filename": "colonycaretaker-1.1.1.jar", "url": "https://github.com/alexpitcher/colony-caretaker/releases/download/v1.1.1/colonycaretaker-1.1.1.jar", "sha256": "257943d89b6c94eb0279942d5a605992d33c7f5d823347b6d61f32a0c6c9edc3"}
+  ]
+}
