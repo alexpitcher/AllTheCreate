@@ -6,6 +6,9 @@ on:
     paths: [".github/workflows/curseforge.yml", "tools/**", "manifest.json", "lock.json", "curseforge.json"]
 permissions:
   contents: read
+concurrency:
+  group: colonies-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   colonies:
     # Never pass the key to PR code or deploy into a live server.
@@ -13,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -25,7 +28,7 @@ jobs:
       - run: python tools/curseforge.py --output .test-server/mods
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-      - run: python tools/smoke.py --work .test-server --accept-eula
+      - run: python tools/smoke.py --work .test-server --accept-eula --dump
       - name: Check Caretaker defaults
         run: |
           python - <<'PY'
@@ -43,10 +46,20 @@ jobs:
               assert d['commands']['extraPlayers'] == []
               assert d['commands']['stockHookFile'] == ''
           PY
-      - uses: actions/upload-artifact@v4
+      - name: Build inventory
+        if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}
+        run: python tools/inventory.py .test-server --output inventory
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: inventory-colonies
+          path: inventory/*.csv
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: colony-diagnostics
+          include-hidden-files: true
           path: |
             .test-server/*.log
             .test-server/logs/*.log
