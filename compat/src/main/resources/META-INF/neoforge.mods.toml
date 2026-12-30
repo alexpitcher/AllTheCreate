@@ -1,0 +1,12 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "atccompat"
+version = "1.0.0"
+displayName = "AllTheCreate compatibility fixes"
+description = "Small fixes for problems between mods in the AllTheCreate pack."
+
+[[mixins]]
+config = "atccompat.mixins.json"

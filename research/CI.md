@@ -49,8 +49,10 @@ Server runs upload an `inventory-<profile>` artifact for planning changes. Start
 gh run download <run-id> -n inventory-combined
 ```
 
-## Open: Rota Roads stalls chunk generation
+## Compatibility mod
 
-Rota Roads 2.6.0 (`RoadGenerator.isWaypointInWater`) asks for biomes outside the region being generated. Each request raises an error, and Minecraft builds a crash report that runs `lshw` on Linux. The watchdog killed the combined server in [run 52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) (60 seconds) and again in [run 52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363) (300 seconds). Both thread dumps show this path.
+[`compat/`](../compat) builds `atccompat`, our own small mod for problems between mods. Every CI game installs it.
 
-This is not fixed, and the combined server run stays red until it is. Replacing `lshw` in CI would only hide the cost; a server with players would still hit the errors.
+Its one fix: Rota Roads 2.6.0 looks up biomes outside the region being generated. `WorldGenRegion.getChunk` threw even though the caller treats the chunk as optional, and Minecraft built a crash report for each throw, which stalled the server until the watchdog killed it (runs [52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) and [52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363)). The mod returns no chunk for optional lookups, so Minecraft takes the biome from the world's biome source. The first time it does so, it logs `ATC compat:` with the caller's stack.
+
+Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A real server and its players need the JAR too; exported packs do not include it yet.

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/combined.yml", "tools/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/ingame/**", "tests/baseline/**"]
+    paths: [".github/workflows/combined.yml", "tools/**", "compat/**", ".github/actions/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/ingame/**", "tests/baseline/**"]
 permissions:
   contents: read
 concurrency:
@@ -30,6 +30,9 @@ jobs:
       - run: python tools/combined.py curseforge --output .test-server/mods
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      - uses: ./.github/actions/compat
+        with:
+          mods: .test-server/mods
       - run: python tools/smoke.py --work .test-server --accept-eula --overrides --checks tests/ingame/base.json tests/ingame/combined.json --dump
       - name: Check for new data errors
         if: ${{ !cancelled() && hashFiles('.test-server/smoke-initial.log') != '' }}

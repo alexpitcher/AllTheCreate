@@ -10,3 +10,6 @@ manual-mods/
 .test-colonies/
 local-smoke.log
 .combined/
+
+.gradle/
+compat/build/

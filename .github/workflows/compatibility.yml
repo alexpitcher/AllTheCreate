@@ -39,6 +39,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: python tools/pack.py install --profile "${{ matrix.profile }}" --output .test-server/mods
+      - uses: ./.github/actions/compat
+        with:
+          mods: .test-server/mods
       - run: python tools/smoke.py --work .test-server --accept-eula --dump
       - run: python tools/pack.py export --profile "${{ matrix.profile }}" --output "dist/AllTheCreate-${{ matrix.profile }}.mrpack"
       - name: Build inventory
