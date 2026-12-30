@@ -1,0 +1,25 @@
+issue,slug,status,reason
+42,applied-energistics-2,alias,"Same project as ae2, already pinned in combined.json"
+43,irisshaders,alias,"Same project as iris, already pinned in combined.json"
+43,all-of-create-core,omitted,Reference pack core or data; issue 43 says not to copy pack configuration or branding
+43,all-of-create-data,omitted,Reference pack core or data; issue 43 says not to copy pack configuration or branding
+43,aoc-core,omitted,Reference pack core or data; issue 43 says not to copy pack configuration or branding
+43,arabic-translation-project-ar-sa,omitted,Translation pack for another language
+43,bisecthosting-server-integration-menu-neoforge,omitted,Menu for a hosting provider
+43,boatload-zh-hk-translation,omitted,Translation pack for another language
+43,brazilian-project,omitted,Translation pack for another language
+43,create-blaze-burner-fuels-zh-hk-translation,omitted,Translation pack for another language
+43,create-chocolate-fountain-zh-hk-translation,omitted,Translation pack for another language
+43,create-more-package-couriers-zh-hk-translation,omitted,Translation pack for another language
+43,create-pattern-schematics-zh-hk-translation,omitted,Translation pack for another language
+43,create-slice-dice-zh-hk-translation,omitted,Translation pack for another language
+43,create-stuff-n-additions-zh-hk-translation,omitted,Translation pack for another language
+43,create-trading-floor-zh-hk-translation,omitted,Translation pack for another language
+43,create-train-parts-zh-hk-translation,omitted,Translation pack for another language
+43,create-transmission-zh-hk-translation,omitted,Translation pack for another language
+43,create-vibrant-vaults-zh-hk-translation,omitted,Translation pack for another language
+43,createquestingunofficialzhhktranslation,omitted,Translation pack for another language
+43,createtweakedcontrollerunofficialzhhk,omitted,Translation pack for another language
+43,handcraftedunofficialzhhktranslation,omitted,Translation pack for another language
+43,idas-unofficialzhhktranslation,omitted,Translation pack for another language
+43,tradingpostzhhktranslation,omitted,Translation pack for another language
