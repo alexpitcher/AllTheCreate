@@ -33,21 +33,23 @@ hmc.files.mc=/join/minecraft
 hmc.jline.enabled=false
 hmc.launcher.crash-report-watcher=true
 CONFIG
+    # Outside every folder that a container can write to, so nothing in there can turn a log into a link.
+    logs=$(mktemp -d)
     # Three slow downloads that do not depend on each other.
-    docker build -q -t atc-client - < "$(dirname "$0")/client.Dockerfile" > "$results/logs/prepare-image.log" 2>&1 & image=$!
+    docker build -q -t atc-client - < "$(dirname "$0")/client.Dockerfile" > "$logs/image.log" 2>&1 & image=$!
     box python:3.12-slim-trixie sh -c 'PATH=/opt/java/bin:$PATH exec python /work/tools/smoke.py --work /join/server --accept-eula --install-only' \
-      > "$results/logs/prepare-server.log" 2>&1 & server=$!
+      > "$logs/server.log" 2>&1 & server=$!
     box python:3.12-slim-trixie /opt/java25/bin/java -jar headlessmc.jar version install neoforge 1.21.1 \
-      > "$results/logs/prepare-client.log" 2>&1 & client=$!
+      > "$logs/client.log" 2>&1 & client=$!
     failed=0
-    wait $image || { echo "Building the image failed"; tail -30 "$results/logs/prepare-image.log"; failed=1; }
-    wait $server || { echo "Installing the server failed"; tail -30 "$results/logs/prepare-server.log"; failed=1; }
-    wait $client || { echo "Installing the client failed"; tail -30 "$results/logs/prepare-client.log"; failed=1; }
+    wait $image || { echo "Building the image failed"; tail -30 "$logs/image.log"; failed=1; }
+    wait $server || { echo "Installing the server failed"; tail -30 "$logs/server.log"; failed=1; }
+    wait $client || { echo "Installing the client failed"; tail -30 "$logs/client.log"; failed=1; }
     exit $failed
     ;;
   run)
     box atc-client sh -c 'PATH=/opt/java/bin:$PATH
-      python /work/tools/join.py --server server --client client --headlessmc headlessmc.jar --java /opt/java25/bin/java --accept-eula "$@"
+      python3 /work/tools/join.py --server server --client client --headlessmc headlessmc.jar --java /opt/java25/bin/java --accept-eula "$@"
       code=$?
       for side in server client; do
         mkdir -p "/results/logs/$side"

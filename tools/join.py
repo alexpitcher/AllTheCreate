@@ -218,6 +218,10 @@ def main():
         for game in filter(None, (server, client)):
             text = game.path.read_text(encoding="utf-8", errors="replace").splitlines()
             print(f"== Last lines of the {game.name} log", *text[-60:], sep="\n", flush=True)
+        for folder in (home, work):
+            for path in (folder / "crash-reports").glob("*.txt"):
+                text = path.read_text(encoding="utf-8", errors="replace").splitlines()
+                print(f"== Start of {path.name}", *text[:50], sep="\n", flush=True)
         raise
     finally:
         for game in filter(None, (client, server)):
