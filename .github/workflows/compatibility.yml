@@ -14,6 +14,7 @@ concurrency:
 jobs:
   metadata:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -24,11 +25,11 @@ jobs:
   smoke:
     needs: metadata
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 4
     strategy:
       fail-fast: false
       matrix:
-        profile: [core, rail, exploration]
+        profile: [core, rail, exploration, frequency]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -42,7 +43,7 @@ jobs:
       - uses: ./.github/actions/compat
         with:
           mods: .test-server/mods
-      - run: python tools/smoke.py --work .test-server --accept-eula --dump
+      - run: python tools/smoke.py --work .test-server --accept-eula --dump --checks $(ls tests/ingame/base.json tests/ingame/${{ matrix.profile }}.json 2>/dev/null)
       - run: python tools/pack.py export --profile "${{ matrix.profile }}" --output "dist/AllTheCreate-${{ matrix.profile }}.mrpack"
       - name: Build inventory
         if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}

@@ -102,6 +102,7 @@ def main():
     p.add_argument("--seed", type=int, default=431902)
     p.add_argument("--accept-eula", action="store_true")
     p.add_argument("--checks", type=pathlib.Path, nargs="+", default=[ROOT / "tests/ingame/base.json"])
+    p.add_argument("--quick", action="store_true", help="One boot on a flat world: no terrain or restart checks")
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ (combined pack only)")
     p.add_argument("--dump", action="store_true", help="Dump registries for inventory.py")
     a = p.parse_args()
@@ -122,11 +123,15 @@ def main():
             raise ValueError("NeoForge installer digest mismatch")
     subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
     (work / "eula.txt").write_text("eula=true\n")
-    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={a.seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n")
+    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={a.seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
+        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if a.quick else ""))
     (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
     if a.overrides:
         overlay.apply(work, datapacks=True)
     run_server(work, "initial", checks, a.dump)
+    if a.quick:
+        print("Quick server check passed; terrain generation and restart were not tested")
+        return
     run_server(work, "restart", checks)
     print("Server boot, forced chunk generation, save and restart passed")
 

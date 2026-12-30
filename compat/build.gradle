@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.112'
+    id 'net.neoforged.moddev' version '2.0.152'
 }
 
 version = '1.0.0'
@@ -12,5 +12,9 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
-    version = new groovy.json.JsonSlurper().parse(file('../manifest.json')).neoforge
+    enable {
+        version = new groovy.json.JsonSlurper().parse(file('../manifest.json')).neoforge
+        // Our mixins only need Minecraft's classes, and skipping recompilation saves minutes in CI.
+        disableRecompilation = true
+    }
 }

@@ -97,6 +97,7 @@ def install(output, manual_dir, extra=(), provided=(), overrides=()):
     selected = {r["project"] for r in cf["files"]}
     if len(selected) != len(cf["files"]):
         raise ValueError("Duplicate CurseForge project")
+    sources = {}
     for entry in cf["files"]:
         project = api(f"mods/{entry['project']}", key)
         info = api(f"mods/{entry['project']}/files/{entry['file']}", key)
@@ -110,7 +111,10 @@ def install(output, manual_dir, extra=(), provided=(), overrides=()):
             raise SystemExit(f"{entry['name']} restricts automated downloads: obtain the file through CurseForge and place it in --manual-dir. No CDN URL guessing.")
         else:
             install_file(path, info["downloadUrl"], digest, "sha1", key=key, size=info.get("fileLength"))
+            sources[entry["filename"]] = info["downloadUrl"]
         print("Verified", entry["name"], digest, flush=True)
+    # Public download links, so tools/export.py can point players at the same files.
+    (output.parent / "curseforge-sources.json").write_text(json.dumps(sources, indent=2))
     for entry in cf["server_only"]:
         install_file(output / entry["filename"], entry["url"], entry["sha256"], "sha256")
 

@@ -1,9 +1,7 @@
 name: Combined client
+# Far over the four minute limit for regular runs, so only run by hand.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [".github/workflows/client.yml", "tools/**", "compat/**", ".github/actions/**", "combined.json", "trials.json", "extras.json", "manifest.json", "lock.json", "curseforge.json", "overrides/**", "tests/baseline/**"]
 permissions:
   contents: read
 concurrency:
