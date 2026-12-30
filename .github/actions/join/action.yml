@@ -2,8 +2,8 @@ name: Client join
 description: Start the server in .join/server and join it with a real client from .join/client
 inputs:
   name:
-    description: Sets the diagnostics artifact apart when a workflow joins more than once
-    default: client
+    description: Suffix that keeps the log artifacts of parallel jobs apart
+    default: full
   options:
     description: More options for tools/join.py
     default: ''

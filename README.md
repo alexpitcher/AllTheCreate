@@ -14,6 +14,7 @@ This is a test harness, not a production-ready full modpack. The catalogue holds
 | rail | Core + Railways Untold + Infinite Railways |
 | exploration | Rail + Aeronautics and Discovery, generated Create structures, caravans, sea trade, and their dependencies |
 | frequency | Core + Create Aeronautics + Create Frequency, which needs our compat mod on a dedicated server |
+| network | Rail + Steam 'n' Rails, Pantographs & Wires, Xaero's World Map and Track Map, which Infinite Railways or its generated network can use, plus Jade, ModernFix and FerriteCore |
 | logistics | Core + Create logistics add-ons: remote terminal, stock ticker, filters, package couriers, Applied Kinetics (with AE2) and Tweaked Controllers |
 | utilities | Core + minimap, inventory and HUD helpers, and performance mods |
 | decor | Core + Create food, casing, glass and trim add-ons |

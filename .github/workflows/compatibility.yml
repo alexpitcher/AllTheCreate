@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [core, rail, exploration, frequency, logistics, utilities, decor]
+        profile: [core, rail, exploration, frequency, network, logistics, utilities, decor]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -45,7 +45,10 @@ jobs:
       - uses: ./.github/actions/compat
         with:
           mods: .test-server/mods
-      - run: python tools/smoke.py --work .test-server --accept-eula --dump --checks $(ls tests/ingame/base.json tests/ingame/${{ matrix.profile }}.json 2>/dev/null)
+      - run: python tools/smoke.py --work .test-server --accept-eula --dump --checks $(ls tests/ingame/base.json tests/ingame/${{ matrix.profile }}.json 2>/dev/null) ${{ matrix.profile == 'network' && '--overrides' || '' }}
+      - name: Check for data errors
+        if: ${{ !cancelled() && matrix.profile == 'network' && hashFiles('.test-server/smoke-initial.log') != '' }}
+        run: python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/network.txt
       - run: python tools/pack.py export --profile "${{ matrix.profile }}" --output "dist/AllTheCreate-${{ matrix.profile }}.mrpack"
       - name: Build inventory
         if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}
@@ -70,6 +73,23 @@ jobs:
         with:
           name: pack-${{ matrix.profile }}
           path: dist/*.mrpack
+  wires:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python tools/pack.py install --profile network --output .test-server/mods
+      - uses: ./.github/actions/compat
+        with:
+          mods: .test-server/mods
+      - run: python tools/wires.py --work .test-server --accept-eula
   join:
     # The only regular check with a real client: it must reach the server and stay connected.
     needs: metadata
@@ -78,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [exploration, logistics, utilities, decor]
+        profile: [exploration, network, logistics, utilities, decor]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
