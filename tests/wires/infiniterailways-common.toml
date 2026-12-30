@@ -1,0 +1,7 @@
+# Test only: plans a smaller area than the pack does, so it takes seconds.
+# overheadWires is left out on purpose: the test has to see wires with the default, which the pack uses.
+[MainLines]
+hubSpacing = 2500
+
+[Scanning]
+precomputeRadius = 6000

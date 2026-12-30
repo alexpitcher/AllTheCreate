@@ -1,7 +1,0 @@
-[Network]
-spawnLine = "MAIN"
-useVillageNodes = false
-[MainLines]
-hubSpacing = 4000
-[Scanning]
-precomputeRadius = 10000

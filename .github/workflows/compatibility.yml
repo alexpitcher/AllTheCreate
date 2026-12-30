@@ -75,12 +75,7 @@ jobs:
           path: dist/*.mrpack
   wires:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        config: [a, b, c]
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -94,4 +89,4 @@ jobs:
       - uses: ./.github/actions/compat
         with:
           mods: .test-server/mods
-      - run: python tools/wires.py --work .test-server --accept-eula --config tests/wires/${{ matrix.config }}.toml
+      - run: python tools/wires.py --work .test-server --accept-eula

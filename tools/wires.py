@@ -1,6 +1,7 @@
 """Build a stretch of generated railway in a disposable server and count the overhead wire blocks in it."""
 import argparse
 import collections
+import gzip
 import json
 import pathlib
 import re
@@ -32,6 +33,17 @@ def count(world):
     for region in sorted(world.glob("region/*.mca")):
         for nbt in chunks(region):
             found.update({name.decode() for name in NAMES.findall(nbt)})
+    return found
+
+
+def wire_data(world):
+    """World data files that mention wires. The wires between masts are not blocks."""
+    found = {}
+    for path in sorted(world.rglob("*.dat")):
+        data = path.read_bytes()
+        data = gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data
+        if hits := len(re.findall(rb"(?i)wire", data)):
+            found[path.relative_to(world).as_posix()] = (hits, len(data))
     return found
 
 
@@ -95,6 +107,8 @@ def main():
     found = count(work / "world")
     for name, chunks_with in sorted(found.items()):
         print(f"{chunks_with:6} chunks  {name}")
+    for name, (hits, size) in wire_data(work / "world").items():
+        print(f"{hits:6} mentions of wires in {name} ({size} bytes)")
     track = sum(n for name, n in found.items() if "track" in name)
     wires = sum(n for name, n in found.items() if name.startswith("pantographsandwires:"))
     print(f"track: {track}, overhead wire equipment: {wires}")

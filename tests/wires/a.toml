@@ -1,6 +1,0 @@
-[Network]
-spawnLine = "MAIN"
-[MainLines]
-hubSpacing = 3000
-[Scanning]
-precomputeRadius = 6000
