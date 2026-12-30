@@ -69,6 +69,10 @@ How the key stays away from code under test: the job downloads mods with `main`'
 
 The key lives in the `curseforge` GitHub environment, which only `main` may use, so a workflow on another branch cannot read it. Every job that needs the key must have `environment: curseforge` and run on `main`. Do not add the key as a repository secret, which every branch could read. Code merged to `main` can still use the key, so review workflow changes with that in mind.
 
+## Overhead wires
+
+The `wires` job plans a railway from the server console, builds everything within 1500 blocks of spawn, and fails if the saved chunks hold no track or no Pantographs & Wires equipment. It needs no player. Two traps: `/railway build` does nothing until `/railway rescan` has finished planning, and grid stations (`useVillageNodes = false`) planned none on this seed. Infinite Railways puts wires on main lines only by default.
+
 ## Time limit
 
 Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. Regular runs of the combined pack therefore boot once on a flat world.
