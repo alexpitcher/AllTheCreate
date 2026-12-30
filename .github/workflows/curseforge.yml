@@ -13,6 +13,7 @@ jobs:
   colonies:
     # Never pass the key to PR code or deploy into a live server.
     if: github.ref == 'refs/heads/main'
+    environment: curseforge # Holds CURSEFORGE_API_KEY. Only main may use it.
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:

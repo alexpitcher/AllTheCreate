@@ -10,6 +10,7 @@ concurrency:
 jobs:
   client:
     if: github.ref == 'refs/heads/main'
+    environment: curseforge # Holds CURSEFORGE_API_KEY. Only main may use it.
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
