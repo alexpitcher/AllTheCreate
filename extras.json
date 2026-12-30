@@ -218,5 +218,49 @@
       "url": "https://github.com/Leviaria/Millenaire/releases/download/millenaire-9.0.0-dev-preview.8/millenaire-9.0.0-dev-preview.8.jar",
       "sha256": "79918e1221443abe08834375c3dccafc3651ebb5ea7fa9b798afd5064bc78b3c"
     }
+  ],
+  "overrides": [
+    {
+      "name": "minecolonies",
+      "project": 245506,
+      "file": 10458000,
+      "filename": "minecolonies-1.1.1448-1.21.1.jar",
+      "sha1": "719404c462450d50c82935823192b5321eb30091"
+    },
+    {
+      "name": "domum-ornamentum",
+      "project": 527361,
+      "file": 7789217,
+      "filename": "domum-ornamentum-1.0.231-main.jar",
+      "sha1": "a8ec9660788133676fd440ce6998d813184cd486"
+    },
+    {
+      "name": "blockui",
+      "project": 522992,
+      "file": 7541336,
+      "filename": "blockui-1.0.209-1.21.1.jar",
+      "sha1": "01cba16a7d71521b81d791a07740464e6d70d0a6"
+    },
+    {
+      "name": "structurize",
+      "project": 298744,
+      "file": 10458531,
+      "filename": "structurize-1.0.840-1.21.1.jar",
+      "sha1": "8bdb7464d30bf529703e7a78c131ee55c9bb3726"
+    },
+    {
+      "name": "towntalk",
+      "project": 900364,
+      "file": 5653504,
+      "filename": "towntalk-1.2.0.jar",
+      "sha1": "6866d898938bdde1a17fadee16983c0c6071eac6"
+    },
+    {
+      "name": "multi-piston",
+      "project": 303278,
+      "file": 7097877,
+      "filename": "multipiston-1.2.58-1.21.1.jar",
+      "sha1": "2b63be739da24247328e4052ec91c928230d0390"
+    }
   ]
 }

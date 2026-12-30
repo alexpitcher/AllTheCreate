@@ -59,4 +59,4 @@ if __name__ == '__main__':
     if args.step == 'curseforge':
         aliases = {328085:'create',419699:'architectury-api',388172:'geckolib',676721:'create-aeronautics'}
         provided = {i for i,s in aliases.items() if any(r['slug']==s and (output/r['filename']).is_file() for r in rows)}
-        curseforge.install(output, None, extras['files'], provided)
+        curseforge.install(output, None, extras['files'], provided, extras['overrides'])
