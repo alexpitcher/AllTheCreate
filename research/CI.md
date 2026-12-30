@@ -67,7 +67,7 @@ How the key stays away from code under test: the job downloads mods with `main`'
 - A change to `combined.yml` or to the downloader takes effect only after it is merged.
 - The check runs on the merge of the pull request with `main`, so a pull request with conflicts fails straight away.
 
-Anyone who can push branches here could still write a workflow that reads a repository secret. To close that gap, move `CURSEFORGE_API_KEY` into a GitHub environment that only `main` may use.
+The key lives in the `curseforge` GitHub environment, which only `main` may use, so a workflow on another branch cannot read it. Every job that needs the key must have `environment: curseforge` and run on `main`. Do not add the key as a repository secret, which every branch could read. Code merged to `main` can still use the key, so review workflow changes with that in mind.
 
 ## Time limit
 

@@ -46,7 +46,7 @@ CI runs metadata/unit tests and isolated server smoke jobs for each locked Modri
 
 ## CurseForge
 
-CurseForge-only files must not disappear from our pack. Obtain a developer API key at [CurseForge for developers](https://console.curseforge.com/) and create the repository Actions secret `CURSEFORGE_API_KEY`. Never commit the value. [Official API documentation](https://docs.curseforge.com/rest-api/) and [download authentication](https://blog.curseforge.com/introducing-api-key-authentication-for-curseforge-file-downloads/).
+CurseForge-only files must not disappear from our pack. Obtain a developer API key at [CurseForge for developers](https://console.curseforge.com/) and save it as `CURSEFORGE_API_KEY` in the repository's `curseforge` environment, limited to the `main` branch. Never commit the value. [Official API documentation](https://docs.curseforge.com/rest-api/) and [download authentication](https://blog.curseforge.com/introducing-api-key-authentication-for-curseforge-file-downloads/).
 
 Then run **CurseForge colony integration** from Actions on main. It validates the exact file IDs, game/loader, required dependencies, published SHA-1 and file size, downloads into the same disposable server's mods directory, verifies Colony Caretaker's release SHA-256, and runs the exact same smoke tests. The key is scoped to the download step. The server does not receive it.
 
