@@ -85,12 +85,14 @@ def install_file(dest, url, digest, algo, key=None, local=None, size=None):
         tmp.unlink(missing_ok=True)
 
 
-def install(output, manual_dir, extra=(), provided=()):
+def install(output, manual_dir, extra=(), provided=(), overrides=()):
     key = os.environ.get("CURSEFORGE_API_KEY")
     if not key:
         raise SystemExit("CURSEFORGE_API_KEY is required for authorized file metadata/downloads. Set the repository secret or export locally.")
     manifest = json.loads((ROOT / "manifest.json").read_text())
     cf = json.loads((ROOT / "curseforge.json").read_text())
+    replacements = {r["project"]: r for r in overrides}
+    cf["files"] = [replacements.get(r["project"],r) for r in cf["files"]]
     cf["files"].extend(extra)
     selected = {r["project"] for r in cf["files"]}
     if len(selected) != len(cf["files"]):
