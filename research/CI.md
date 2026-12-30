@@ -49,14 +49,29 @@ Server runs upload an `inventory-<profile>` artifact for planning changes. Start
 gh run download <run-id> -n inventory-combined
 ```
 
-## Time limit
+## Check the full pack before merging
 
-Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The combined push run therefore boots once on a flat world. Two checks run only by hand:
+[Combined compatibility](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) needs the CurseForge key, so GitHub always runs `main`'s copy of it, never the pull request's.
+
+- **Automatic:** once Compatibility passes on a pull request from this repository that changes the pack, a quick check runs and reports back as the `Full pack` status. Forks are not checked.
+- **By hand:** run it for any pull request, with terrain generation and a restart:
 
 ```sh
-gh workflow run combined.yml   # terrain generation and restart
-gh workflow run client.yml     # client loads the pack and opens a world
+gh workflow run combined.yml -f pr=28               # add -f quick=true to skip terrain and restart
+gh workflow run combined.yml                        # main
+gh workflow run client.yml                          # main: a client loads the pack and opens a world
 ```
+
+How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. Nothing downloaded is cached or uploaded. Two consequences:
+
+- A change to `combined.yml` or to the downloader takes effect only after it is merged.
+- A branch must contain `tools/full_check.sh`, so merge `main` into older branches first.
+
+Anyone who can push branches here could still write a workflow that reads a repository secret. To close that gap, move `CURSEFORGE_API_KEY` into a GitHub environment that only `main` may use.
+
+## Time limit
+
+Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. Regular runs of the combined pack therefore boot once on a flat world.
 
 ## Compatibility mod
 

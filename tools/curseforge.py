@@ -63,6 +63,13 @@ def check_metadata(manifest, entry, info, selected):
     return hashes[1]
 
 
+def check_filename(name):
+    """Filenames come from pack data, which may be from an unmerged branch."""
+    if pathlib.PurePosixPath(name).name != name or "\\" in name or not name.endswith(".jar"):
+        raise ValueError(f"Unsafe filename: {name}")
+    return name
+
+
 def install_file(dest, url, digest, algo, key=None, local=None, size=None):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
@@ -97,6 +104,8 @@ def install(output, manual_dir, extra=(), provided=(), overrides=()):
     selected = {r["project"] for r in cf["files"]}
     if len(selected) != len(cf["files"]):
         raise ValueError("Duplicate CurseForge project")
+    for entry in cf["files"] + cf["server_only"]:
+        check_filename(entry["filename"])
     sources = {}
     for entry in cf["files"]:
         project = api(f"mods/{entry['project']}", key)
