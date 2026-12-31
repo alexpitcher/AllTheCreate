@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import struct
 import uuid
 
@@ -43,6 +44,13 @@ def _nbt(stream):
 def load(data):
     return _nbt(io.BytesIO(data))
 
+
+
+def login_name(log):
+    names = set(re.findall(r"\b([A-Za-z0-9_]{1,16})\[[^\]\n]+\] logged in with entity id", log))
+    if len(names) != 1:
+        raise RuntimeError(f"Expected one disposable login name, found {sorted(names)}")
+    return names.pop()
 
 
 def player_id(name):
