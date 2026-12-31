@@ -51,5 +51,10 @@
   {"name": "diorite mills to quartz", "phase": "initial", "command": "execute if data block 28 251 26 OutputInventory.Items[{id:\"minecraft:quartz\",count:2}] run say ATC_QUARTZ", "expect": "\\[Server\\] ATC_QUARTZ"},
   {"name": "Springs punchcard exists", "phase": "initial", "command": "item replace block 28 252 26 container.1 with createsprings:punchcard", "expect": "Replaced a slot"},
   {"name": "Springs portative_steam_engine exists", "phase": "initial", "command": "item replace block 28 252 26 container.2 with createsprings:portative_steam_engine", "expect": "Replaced a slot"},
-  {"name": "Stoneholm cleric loot", "phase": "initial", "command": "loot spawn 8 252 8 loot stoneholm:cleric", "expect": "Dropped \\d"}
+  {"name": "Stoneholm cleric loot", "phase": "initial", "command": "loot spawn 8 252 8 loot stoneholm:cleric", "expect": "Dropped \\d"},
+  {"name": "TEMP found a colony", "phase": "initial", "command": "execute positioned 16 -60 16 run autocolony spawnat CheckColony", "expect": "created successfully"},
+  {"name": "TEMP run it", "phase": "initial", "command": "tick sprint 200", "expect": "ms per tick"},
+  {"name": "TEMP list", "phase": "initial", "command": "autocolony list", "expect": "CheckColony"},
+  {"name": "TEMP colony", "phase": "initial", "command": "colonyautopilot colony", "expect": "."},
+  {"name": "TEMP status", "phase": "initial", "command": "colonyautopilot status", "expect": "."}
 ]
