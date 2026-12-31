@@ -5,3 +5,7 @@ hubSpacing = 2500
 
 [Scanning]
 precomputeRadius = 6000
+
+# Exercise the same worker cap as the proposed full-pack override, across both CI seeds.
+[Performance]
+backgroundThreads = 2

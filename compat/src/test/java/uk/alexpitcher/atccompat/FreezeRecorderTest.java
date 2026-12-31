@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.locks.LockSupport;
 
 /** Freezes a thread and reads what was recorded, also before the freeze ends. Runs without Minecraft. */
 public final class FreezeRecorderTest {
@@ -35,14 +36,20 @@ public final class FreezeRecorderTest {
         check(quiet.contains("allocating "), "No regular summary:\n" + quiet);
         check(log.isEmpty(), "Nothing to report yet: " + log);
 
-        TASKS.add(FreezeRecorderTest::standStill);
+        TASKS.add(() -> {
+            standStill();
+            standStillElsewhere();
+        });
         Thread.sleep(2_200);
         String during = Files.readString(file);
         check(during.contains("START the world") && during.contains("standStill"), "The file must show the freeze while it lasts:\n" + during);
         check(!during.contains("END"), "The freeze had not ended:\n" + during);
         check(during.split("FreezeRecorderTest.standStill", -1).length == 2, "An unchanged stack is written once:\n" + during);
 
-        Thread.sleep(2_500);
+        Thread.sleep(3_500);
+        String after = Files.readString(file);
+        check(after.contains("standStillElsewhere") && after.contains(" of stack 1"), "The second stack must show only what is new:\n" + after);
+        check(after.split("FreezeRecorderTest.main", -1).length <= 3 && after.split("Thread.run", -1).length == 2, "Common lines are written once:\n" + after);
         check(Files.readString(file).contains("END the world did not answer for "), "The end is missing:\n" + Files.readString(file));
         check(log.size() == 2, "One message at the start and one at the end: " + log);
         check(Files.readString(file.resolveSibling("freezes-previous.log")).equals("from the last game"), "The last game's file was not kept");
@@ -67,6 +74,10 @@ public final class FreezeRecorderTest {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+    }
+
+    private static void standStillElsewhere() {
+        LockSupport.parkNanos(1_000_000_000L);
     }
 
     private static void check(boolean good, String otherwise) {
