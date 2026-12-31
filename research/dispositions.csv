@@ -72,3 +72,17 @@ issue,slug,status,reason
 42,puzzles-lib,added,Library; pinned in combined.json
 42,bookshelf-lib,added,Library; pinned in combined.json
 42,prickle,added,Library; pinned in combined.json
+42,better-advancements,added,"Better advancement screen; pinned in combined.json, client join only"
+42,cut-through,added,"Hit through grass; pinned in combined.json, client join only"
+42,chat-heads,added,"Faces in chat; pinned in combined.json, client join only"
+42,dynamic-fps,added,"Saves resources in background; pinned in combined.json, client join only"
+42,just-zoom,added,"Zoom key; pinned in combined.json, client join only"
+42,just-enough-resources-jer,added,"JEI drop and worldgen info; pinned in combined.json, client join only"
+42,justenoughbreeding,added,"JEI breeding info; pinned in combined.json, client join only"
+42,3dskinlayers,added,"3D skin layers; pinned in combined.json, client join only"
+42,not-enough-animations,added,"Third-person animations; pinned in combined.json, client join only"
+42,particular-reforged,added,"Ambient particles; pinned in combined.json, client join only"
+42,ambientsounds,added,"Ambient sound; pinned in combined.json, client join only"
+42,sound-physics-remastered,added,"Sound reverb and muffling; pinned in combined.json, client join only"
+42,creativecore,added,"Library for ambientsounds; pinned in combined.json, client join only"
+42,konkrete,added,"Library for just-zoom; pinned in combined.json, client join only"
