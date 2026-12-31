@@ -1,0 +1,160 @@
+{
+  "values": [
+    {
+      "id": "ccomunityboxes:bearing",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:box",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:brass",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:breaze",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:card",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:ccomunity",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:chell",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:choko",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:cold",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:csqrb",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:dodobox",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:dzadok",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:fox",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:kiril",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:kiril2",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:lime",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:love",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:mangtea",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:maxi",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:nikok",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:nosome",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:pelme",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:portal",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:qves",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:red",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:roulete",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:schem",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:slime",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:some",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:template1",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:template2",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:template3",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:tochn",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:tomat",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:ulter",
+      "required": false
+    },
+    {
+      "id": "create:cardboard_package_10x12",
+      "required": false
+    },
+    {
+      "id": "create:cardboard_package_10x8",
+      "required": false
+    },
+    {
+      "id": "create:cardboard_package_12x10",
+      "required": false
+    },
+    {
+      "id": "create:cardboard_package_12x12",
+      "required": false
+    }
+  ]
+}

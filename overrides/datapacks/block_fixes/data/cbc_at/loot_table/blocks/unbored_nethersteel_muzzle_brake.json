@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cbc_at"
+    }
+  ],
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": 15.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "createbigcannons:nethersteel_nugget"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:ropes",
+      "required": false
+    },
+    {
+      "id": "minecraft:lead",
+      "required": false
+    }
+  ]
+}

@@ -89,6 +89,26 @@ def inspect(data, depth=0):
     return mods, deps, other
 
 
+OLD_FOLDER = re.compile(r"data/[^/]+/(loot_tables|recipes|advancements|predicates|item_modifiers|structures|functions|"
+                        r"tags/(?:items|blocks|fluids|entity_types|game_events|functions))/.+\.\w+$")
+
+
+def unread_data(data):
+    """Files in folders that Minecraft 1.21 renamed. It skips them without a word in the log, so a copy
+    in the new folder must exist. Returns {old folder: number of files without one}."""
+    with zipfile.ZipFile(io.BytesIO(data)) as jar:
+        names = set(jar.namelist())
+    found = {}
+    for name in names:
+        match = OLD_FOLDER.match(name)
+        if match:
+            old = match[1]
+            new = "tags/entity_type" if old == "tags/entity_types" else old[:-1]
+            if name.replace(f"/{old}/", f"/{new}/", 1) not in names:
+                found[old] = found.get(old, 0) + 1
+    return dict(sorted(found.items()))
+
+
 def download(url):
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https" or parsed.hostname != "cdn.modrinth.com" or not parsed.path.endswith(".jar"):
@@ -172,6 +192,8 @@ def main(argv=None):
         try:
             data = download(target) if target.startswith("https://") else pathlib.Path(target).read_bytes()
             verdict, lines = judge(*inspect(data), installed)
+            lines += [f"UNREAD   {count} files in data/*/{folder}, which Minecraft 1.21 ignores silently. Look for blocks "
+                      "without drops, missing recipes and empty tags" for folder, count in unread_data(data).items()]
         except (OSError, ValueError, KeyError, zipfile.BadZipFile, tomllib.TOMLDecodeError) as exc:
             verdict, lines, status = "error", [f"{type(exc).__name__}: {exc}"], 1
         print(f"\n== {target.rsplit('/', 1)[-1]}: {verdict}")

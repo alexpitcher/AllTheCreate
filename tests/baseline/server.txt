@@ -1,37 +1,5 @@
 datafile create_ironworks:misc/compat/create_dd/recipe/crafting/tin_ingot_from_decompacting
 datafile create_ironworks:misc/compat/create_dd/recipe/crafting/tin_nugget_from_decompacting
-datamap create_bb:l_0100 minecraft:block
-datamap create_bb:l_0100_rot minecraft:block
-datamap create_bb:l_0120 minecraft:block
-datamap create_bb:l_0120_rot minecraft:block
-datamap create_bb:l_020 minecraft:block
-datamap create_bb:l_020_rot minecraft:block
-datamap create_bb:l_040 minecraft:block
-datamap create_bb:l_040_rot minecraft:block
-datamap create_bb:l_060 minecraft:block
-datamap create_bb:l_060_rot minecraft:block
-datamap create_bb:l_080 minecraft:block
-datamap create_bb:l_080_rot minecraft:block
-datamap create_bb:s_0100_standard minecraft:block
-datamap create_bb:s_020_offset minecraft:block
-datamap create_bb:s_020_standard minecraft:block
-datamap create_bb:s_020_trailing minecraft:block
-datamap create_bb:s_040_trailing minecraft:block
-datamap create_bb:s_060_standard minecraft:block
-datamap create_bb:s_060_trailing minecraft:block
-datamap create_bb:s_080_standard minecraft:block
-datamap create_bb:s_080_trailing minecraft:block
-datamap create_bb:xl_0100 minecraft:block
-datamap create_bb:xl_0100_rot minecraft:block
-datamap create_bb:xl_020 minecraft:block
-datamap create_bb:xl_020_rot minecraft:block
-datamap create_bb:xl_040 minecraft:block
-datamap create_bb:xl_040_rot minecraft:block
-datamap create_bb:xl_060 minecraft:block
-datamap create_bb:xl_060_rot minecraft:block
-datamap create_bb:xl_080 minecraft:block
-datamap create_bb:xl_080_rot minecraft:block
-datamap createqol:superheated_lava minecraft:fluid
 element minecraft:loot_table create_better_motors:blocks/reggarfoniteblock
 element minecraft:loot_table create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst
 element minecraft:loot_table create_connected:blocks/dye_depot_aqua_fan_dyeing_catalyst

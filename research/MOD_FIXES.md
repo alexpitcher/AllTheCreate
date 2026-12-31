@@ -15,7 +15,23 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Create Springs 1.2.1 (newest) | Portative steam engine and punchcard could not be assembled | `recipe_fixes` datapack | Fixed. Loading is tested, assembling one is not |
 | Stoneholm 2.0 | Cleric loot table fails to load. No structure uses it, so players notice nothing | `recipe_fixes` datapack | Fixed. 3.1.3 still has the bug |
 | Tracks 1.0.1 (newest) | The track mount dropped nothing and no tool was right for it | `tracks_fixes` datapack | Fixed. Three errors about the mod's own tag files stay in the log, because a datapack can add to a tag but not remove a bad file |
+| Lithium 0.15.4 (newest) with Create Confectionery 1.1.3b | One bucket of black or ruby chocolate on open ground crashed the server, again at every start. Lithium counts the blocks a fluid searches in one byte, which overflows for fluids that look 7 or more blocks ahead | `mixin.block.fluid.flow=false` in `overrides/config/lithium.properties` | Fixed. Fluids flow by Minecraft's own, slower code |
+| Create Propulsion 2.1 (newest) | One placed RCS thruster kept a server from ever shutting down | `RcsThrusterMixin` | Fixed |
+| 23 mods, mostly Big Cannons Advanced Technologies, Solarpunk, The Air Wars, Loconautics and Crafts & Additions | About 300 blocks belong to no tool, so mining them gives nothing | `block_fixes` datapack | Fixed |
+| 17 mods, mostly Big Cannons Advanced Technologies, Create: Framed, The Air Wars and Garnished | About 330 blocks have no loot table, or one in a folder that Minecraft 1.21 ignores | `block_fixes` datapack | Fixed. A fluid shell drops without its fluid, as Create Big Cannons' own does |
+| Horse Power, Interiors | The horse crank, kelp chairs, kelp seat, seatwood planks and wall-mounted table had their recipes in an ignored folder | `block_fixes` datapack | Fixed |
+| More Conveyor, Hypertube, Extra Casing, Transmission, The Air Wars, Things & Misc and others | Tags in an ignored folder: cables and chains did not count as conveyor connectors, titanium tools could not be enchanted, casings were missing from Create's casing tag | `block_fixes` datapack | Fixed |
 
 "Newest" for the CurseForge mods comes from a web search, since our cloud sessions cannot open CurseForge. Better Than Village's newest version is not known.
 
 When you update one of these mods, try the pack without the fix. If the bug is gone, delete the fix and its row. What the remaining lines in the logs mean is in [DATA_ERRORS.md](DATA_ERRORS.md).
+
+## Faults that no log shows
+
+Minecraft 1.21 renamed the data folders (`loot_tables` to `loot_table`, `recipes` to `recipe`, `tags/blocks` to `tags/block` and so on) and skips the old ones without a word. A mod that kept them starts cleanly but its blocks drop nothing. `tools/check_mod.py` prints `UNREAD` for such files.
+
+On 2026-12-31 we mined all 16,521 modded blocks of the 258 Modrinth mods on a local server with a simulated player (netherite pickaxe with and without silk touch, shovel, axe, shears). 1,702 gave nothing before `block_fixes`, 1,270 after. The rest is meant to: fluids, technical halves, cakes, vents and ore nodes, blocks whose drops depend on their state, and owner-protected or creative blocks. The CurseForge mods were not in that test.
+
+A world with one of each of those blocks also ran, stopped and started again without errors.
+
+Not fixed, because the effect is small: about 50 advancements in ignored folders (Create Metallurgy, Create Structures Arise and others), and fluids that such mods list as water.

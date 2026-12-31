@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:nuggets/gold",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "required": false
+    }
+  ]
+}
