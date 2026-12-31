@@ -21,7 +21,7 @@ The report has the result, what was lost, load messages the old server did not s
 **In GitHub Actions:** run *Upgrade and rollback* by hand on `main`. `old` is the commit of the version
 players have now. Leave `pr` empty to upgrade to `main`, or give a pull request number. It uses the whole
 pack, including the CurseForge mods, and then joins the upgraded world with a game client.
-Download the `upgrade-report` artifact.
+Download the `upgrade-report` artifact. The upgraded-world client join gives the server 6 GB of heap instead of the usual 3 GB; the client gets 6 GB.
 
 Run it before merging or releasing a change to the NeoForge or Minecraft version, a compatibility change,
 the removal or downgrade of a mod, or a risky addition.

@@ -5,7 +5,8 @@
     CURSEFORGE_API_KEY=... python tools/discover.py --modrinth --curseforge
 
 Reads metadata only: no JAR is downloaded and no pin changes. Record decisions in
-research/dispositions.json; research/candidates.csv is generated from it.
+research/dispositions.json; research/candidates.csv is generated from it and from
+the issue reviews in research/dispositions.csv.
 With --curseforge it also prints a LOOKUP line, with the filename and SHA-1, for each file in research/lookup.json.
 """
 import argparse
@@ -24,7 +25,9 @@ import pack
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIELDS = ["key", "slug", "name", "status", "version", "priority", "note"]
-STATUSES = {"pinned", "alias", "test-failed", "blocked-download", "unsuitable", "unreviewed"}
+STATUSES = {"pinned", "alias", "held", "test-failed", "blocked-download", "unsuitable", "unreviewed"}
+# The issue reviews record slugs, not project IDs. "added" needs no entry: the pins say so.
+REVIEW_STATUS = {"omitted": "unsuitable", "held": "held", "alias": "alias", "unresolved": "unreviewed"}
 QUERIES = ["create", "create aeronautics", "sable", "create electricity", "create logistics",
            "create railway", "create structures", "create minecolonies"]
 # Create, Sable and Create Aeronautics. CurseForge IDs are the ones tools/combined.py already uses.
@@ -158,8 +161,19 @@ def pins(root=ROOT):
     return rows
 
 
-def reconcile(found, pinned, dispositions, previous):
-    """Merge this run with earlier rows. Decisions beat pins, pins beat name matches."""
+def reviews(root=ROOT):
+    """Decisions from the issue reviews, keyed by comparable slug."""
+    rows = {}
+    for r in csv.DictReader((root / "research/dispositions.csv").read_text(encoding="utf-8").splitlines()):
+        if r["status"] in REVIEW_STATUS:
+            rows[normalize(r["slug"])] = {"status": REVIEW_STATUS[r["status"]],
+                                          "note": f"{r['reason']} (issue {r['issue']})"}
+    return rows
+
+
+def reconcile(found, pinned, dispositions, previous, reviewed=None):
+    """Merge this run with earlier rows. Decisions beat pins, pins beat reviews, reviews beat name matches."""
+    reviewed = reviewed or {}
     rows = {key: dict(row) for key, row in previous.items()}
     for row in found:
         old = rows.get(row["key"], {})
@@ -175,7 +189,9 @@ def reconcile(found, pinned, dispositions, previous):
                 names.setdefault(normalize(text), key)
     for key, row in sorted(rows.items()):
         row["status"], row["note"] = "unreviewed", row.get("note", "")
-        if row["note"].startswith("same name as"):
+        review = reviewed.get(normalize(row["slug"])) or reviewed.get(normalize(row["name"]))
+        # Notes this function wrote are rebuilt each run, so a withdrawn review does not linger.
+        if row["note"].startswith("same name as") or re.search(r"\(issue \d+\)$", row["note"]):
             row["note"] = ""
         decision = dispositions.get(key)
         match = names.get(normalize(row["slug"])) or names.get(normalize(row["name"]))
@@ -183,6 +199,8 @@ def reconcile(found, pinned, dispositions, previous):
             row.update(status=decision["status"], note=decision.get("note", ""))
         elif key in pinned:
             row.update(status="pinned", version=pinned[key]["version"])
+        elif review:
+            row.update(review)
         elif match and match.split(":")[0] != key.split(":")[0]:
             row.update(status="alias", note=f"same name as {match}; confirm before relying on it")
     unreviewed = {}
@@ -268,7 +286,7 @@ def main(argv=None):
         found += search_modrinth(pack.api)
         latest.update(modrinth_latest(pack.api, [k for k, d in dispositions.items()
                                                  if k.startswith("mr:") and d["status"] == "test-failed"]))
-    rows = reconcile(found, pins(), dispositions, previous)
+    rows = reconcile(found, pins(), dispositions, previous, reviews())
     target = args.output or args.catalogue
     with target.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, FIELDS, lineterminator="\n", extrasaction="ignore")

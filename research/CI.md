@@ -53,7 +53,7 @@ gh run download <run-id> -n inventory-combined
 
 [Combined compatibility](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) needs the CurseForge key, so GitHub always runs `main`'s copy of it, never the pull request's.
 
-- **Automatic:** a quick check runs alongside Compatibility on every pull request from this repository that changes the pack, and reports back as the `Full pack` status. Forks are not checked.
+- **Automatic:** a quick check on a flat world runs alongside Compatibility on every pull request from this repository that changes the pack, and reports back as the `Full pack` status. Forks are not checked.
 - **By hand:** run it for any pull request, with terrain generation and a restart:
 
 ```sh
@@ -88,6 +88,12 @@ Rendering is by software (Mesa), so this says nothing about frame rate or how th
 - **Tick time.** Every `tick sprint` step prints the milliseconds per tick, and the run's summary lists them. On 2026-12-31 an empty flat world took 2.1 to 4.5 ms per tick, and 6.1 ms with one new colony; the limit for a smooth 20 ticks per second is 50. These runners differ, no player is on and nothing is built, so use the numbers to compare runs, not to size a server.
 
 Not covered: a colony that builds, and Power Grid's own network. Power Grid logs `no powergridNative7` at startup, which only means that its faster native solver is off.
+
+## Normal terrain
+
+`tools/terrain.py` is the `terrain` part of a manual run of Combined compatibility (see above). It makes a new normal world and generates patches of 8 by 8 chunks in the Overworld, the Nether and the End, far apart so that they meet different biomes and structures. It fails if the server stops, or if a chunk never finishes. The seed is always the same, so a failure can be repeated. It does not check that terrain looks right, and it does not restart the world.
+
+It does not run by itself, because it takes about four minutes. Its first run with every mod, [52934974807](https://github.com/alexpitcher/AllTheCreate/actions/runs/52934974807), generated all 384 chunks and was then stopped by the time limit. Rota Roads alone plans its roads around spawn for a minute, which it does on every new normal world.
 
 ## Overhead wires
 

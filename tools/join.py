@@ -15,6 +15,7 @@ import threading
 import time
 
 import smoke
+import first_join
 
 PORT = 25565  # smoke.configure sets it
 GATE = 25564
@@ -279,8 +280,9 @@ def main():
     smoke.ensure_server(work)
     smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
     with (work / "user_jvm_args.txt").open("a") as f:
-        # The last -Xmx counts. The server uses about 1.5 GB here, and the client needs the rest of the machine.
-        f.write("-Xmx3G\n-Xlog:gc:file=join-gc.log\n")
+        # Upgraded normal terrain needs more headroom; leave the regular flat-world join unchanged.
+        server_memory = "6G" if a.existing else "3G"
+        f.write(f"-Xmx{server_memory}\n-Xlog:gc:file=join-gc.log\n")
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
@@ -307,6 +309,15 @@ def main():
         done("Server ready")
         wait_for(r"joined the game", a.timeout - (time.monotonic() - began), server, client)
         done("Client joined")
+        if a.quick and a.overrides and not a.existing:
+            # Measure before moving the player or exercising other mods. Save immediately afterwards
+            # so recipe and advancement fingerprints refer to the first join, not later gameplay.
+            sent = time.monotonic()
+            player = ask("list", r"There are 1 of a max of \d+ players online: ([\w]+)", 30, server, client)[1]
+            report(f"First join command latency: {time.monotonic() - sent:.2f}s")
+            ask("save-all flush", r"Saved the game", 60, server, client)
+            for kind, (count, digest) in first_join.snapshot(work / "world", player).items():
+                report(f"First join {kind}: {count} sha256={digest}")
         if a.village:
             count = visit_village(a.village, 120, server, client)
             done(f"In a village with {count} {a.village}")

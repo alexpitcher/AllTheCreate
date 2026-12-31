@@ -93,7 +93,7 @@ def run_server(work, phase, checks, dump=False):
                 step("forceload", "forceload add 0 0 31 31", r"(Marked|marked).*chunk", 600)
             for c in checks:
                 if c["phase"] == phase:
-                    step(c["name"], c["command"], c["expect"], 60, c.get("repeat", False))
+                    step(c["name"], c["command"], c["expect"], c.get("seconds", 60), c.get("repeat", False))
             if phase == "initial":
                 step("save", "save-all flush", r"Saved the game", 300)
             send("stop")
