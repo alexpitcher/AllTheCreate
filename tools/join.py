@@ -286,6 +286,14 @@ def main():
         if a.overrides:  # Only the full pack has these mods.
             check_airship(server, client)
             check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
+            try:  # TEMP: does a player online make a colony autonomous?
+                print("TEMP", ask("execute at @p positioned ~60 -60 ~60 run autocolony spawnat PlayerColony", r"(created successfully|within|not|could|fail).*", 60, server, client)[0], flush=True)
+                for _ in range(3):
+                    time.sleep(4)
+                    print("TEMP", ask("autocolony list", r"Colony \d+ .*|No .*", 30, server, client)[0], flush=True)
+                print("TEMP", *re.findall(r".*ELIGIBILITY.*PlayerColony.*", server.path.read_text(errors="replace"))[-3:], sep="\n", flush=True)
+            except TimeoutError as e:
+                print("TEMP", e, flush=True)
             done(f"Mod checks took {time.monotonic() - arrived:.0f}s of the stay, finished")
         stay(a.stay - (time.monotonic() - arrived), server, client)
         ask("list", r"There are 1 of a max", 30, server, client)

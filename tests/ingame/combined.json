@@ -81,5 +81,6 @@
   {"name": "run colony", "phase": "initial", "command": "tick sprint 200", "expect": "ms per tick"},
   {"name": "Caretaker reads the colony", "phase": "initial", "command": "colonycaretaker status 1", "expect": "colonycaretaker: CheckColony .colony 1.: [1-9]\\d* citizens"},
   {"name": "Caretaker lists the town hall", "phase": "initial", "command": "colonycaretaker buildings 1", "expect": "minecolonies:townhall L0/5 at 16, -60, 16"},
-  {"name": "Caretaker feeds the colony", "phase": "initial", "command": "colonycaretaker feed 1", "expect": "colonycaretaker: "}
+  {"name": "Caretaker feeds the colony", "phase": "initial", "command": "colonycaretaker feed 1", "expect": "colonycaretaker: "},
+  {"name": "TEMP list", "phase": "initial", "command": "autocolony list", "expect": "CheckColony"}
 ]
