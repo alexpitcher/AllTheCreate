@@ -83,6 +83,7 @@
   {"name": "Caretaker lists the town hall", "phase": "initial", "command": "colonycaretaker buildings 1", "expect": "minecolonies:townhall L0/5 at 16, -60, 16"},
   {"name": "Caretaker feeds the colony", "phase": "initial", "command": "colonycaretaker feed 1", "expect": "colonycaretaker: "},
   {"name": "atccompat loads our datapacks", "phase": "initial", "command": "datapack list enabled", "expect": "mod/atccompat:datapacks/block_fixes"},
+  {"name": "a misspelled Stoneholm villager pool now exists", "phase": "initial", "command": "place jigsaw stoneholm:villager minecraft:bottom 1 28 100 28", "expect": "Generated jigsaw"},
   {"name": "place titanium ore", "phase": "initial", "command": "setblock 2 250 30 create_the_air_wars:titanium_ore", "expect": "Changed the block at"},
   {"name": "titanium ore drops when mined", "phase": "initial", "command": "loot spawn 2 252 30 mine 2 250 30 minecraft:netherite_pickaxe", "expect": "Dropped [12] \\["},
   {"name": "a pickaxe mines titanium ore", "phase": "initial", "command": "execute if block 2 250 30 #minecraft:mineable/pickaxe run say ATC_PICK_0", "expect": "\\[Server\\] ATC_PICK_0"},

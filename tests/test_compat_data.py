@@ -34,6 +34,18 @@ class BlockFixesTests(CompatDataTests):
         for folder in (DATA.parent / "datapacks").iterdir():
             self.assertTrue((folder / "pack.mcmeta").is_file(), folder)
 
+    
+
+class WorldgenFixesTests(unittest.TestCase):
+    """Without its mod, a pool would name processors that do not exist, and that stops the game from starting."""
+
+    def test_every_pool_waits_for_its_mod(self):
+        pools = list((DATA.parent / "datapacks/worldgen_fixes/data").glob("**/*.json"))
+        self.assertTrue(pools)
+        for path in pools:
+            conditions = json.loads(path.read_text(encoding="utf-8"))["neoforge:conditions"]
+            self.assertTrue(any(c["type"] == "neoforge:mod_loaded" for c in conditions), path)
+
 
 if __name__ == "__main__":
     unittest.main()
