@@ -23,8 +23,9 @@ import smoke
 import worldscan
 
 SEED = 431902
-PROPERTIES = (f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={SEED}\nview-distance=4\n"
-              "simulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n")
+MEMORY = "-Xmx8G"  # The whole pack needs more than a smoke test does. The last -Xmx counts.
+# A block of these mods placed by command removes itself at the next load, on any version.
+UNPLACEABLE = {"mts"}
 VILLAGE = (192, 192)
 VILLAGE_COMMAND = f"place structure minecraft:village_plains {VILLAGE[0]} 100 {VILLAGE[1]}"
 # Messages that mean saved content could not be read back.
@@ -123,9 +124,10 @@ class Run:
                     shutil.copytree(carry / part, game / part)
             # Our datapacks come with the pack version, not with the world.
             shutil.rmtree(game / "world" / "datapacks", ignore_errors=True)
-        (game / "eula.txt").write_text("eula=true\n")
-        (game / "server.properties").write_text(PROPERTIES)
-        (game / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
+        smoke.configure(game, SEED)
+        with (game / "user_jvm_args.txt").open("a") as f:
+            f.write(MEMORY + "\n")
+        # Older refs kept our datapacks here. Newer ones carry them in atccompat.
         for folder, target in (("config", "config"), ("defaultconfigs", "defaultconfigs"),
                                ("datapacks", "world/datapacks")):
             source = overrides / folder
@@ -145,7 +147,8 @@ class Run:
 
     def errors(self, label):
         text = (self.logs / f"{label}.log").read_text(encoding="utf-8", errors="replace")
-        return sorted({re.sub(r"^\[[^]]*\] ", "", line)[:300] for line in text.splitlines() if LOAD_ERRORS.search(line)})
+        # Without the time and thread, so that the same message compares equal between starts.
+        return {re.sub(r"^(\[[^]]*\] ){1,2}", "", line)[:300] for line in text.splitlines() if LOAD_ERRORS.search(line)}
 
 
 def digest(path):
@@ -185,7 +188,7 @@ def upgrade(old, new, work, old_overrides, new_overrides):
     # 1. Build the fixture on the old pins and back it up.
     source = run.game("old", old, old_overrides)
     run.boot("old-generate", source, "initial", [], dump=True)
-    items, blocks = samples(source, "item", 3), samples(source, "block", 3)
+    items, blocks = samples(source, "item", 3), [b for b in samples(source, "block", 3) if b.split(":")[0] not in UNPLACEABLE]
     run.boot("old-build", source, "restart", checks(fixture(items, blocks)))
     # Spawn chunks are released so that the next server's own forceload of them succeeds.
     settle = ["tick sprint 100", "forceload remove 0 0 31 31"]
@@ -210,12 +213,15 @@ def upgrade(old, new, work, old_overrides, new_overrides):
     # 2. Upgrade a copy.
     upgraded = run.game("upgraded", new, new_overrides, carry=source)
     run.boot("upgrade-first", upgraded, "initial", [], dump=True)
-    run.boot("upgrade-restart", upgraded, "restart", checks(["tick sprint 100"]))
+    # Without forced chunks, a client can join this world with little memory to spare.
+    run.boot("upgrade-restart", upgraded, "restart", checks(["tick sprint 100", "forceload remove all"]))
     after = worldscan.scan(upgraded / "world")
     report["lost"] = worldscan.compare(before, after)
     old_ids, new_ids = registry_ids(source), registry_ids(upgraded)
     report["removed_ids"] = {r: sorted(old_ids[r] - new_ids[r]) for r in old_ids if old_ids[r] - new_ids[r]}
-    report["load_errors"] = run.errors("upgrade-first") + run.errors("upgrade-restart")
+    # The pack already logs hundreds of data errors. Only those the old server did not log are of interest.
+    known = run.errors("old-generate") | run.errors("old-settle")
+    report["new_load_errors"] = sorted((run.errors("upgrade-first") | run.errors("upgrade-restart")) - known)
     if report["lost"]:
         report["problems"].append(f"Upgrade lost saved content: {len(report['lost'])} differences")
     if report["removed_ids"]:
@@ -247,7 +253,7 @@ def summary(report):
               f"Seconds: {json.dumps(report['timings_seconds'])}", "",
               f"Disk (MiB): {json.dumps(report['disk_mib'])}", ""]
     for title, key in (("Lost by the upgrade", "lost"), ("Lost by the rollback", "rollback_lost"),
-                       ("Load errors in the upgraded server", "load_errors")):
+                       ("New load messages in the upgraded server, for a person to read", "new_load_errors")):
         if report[key]:
             lines += [f"### {title} ({len(report[key])})", *[f"- {x}" for x in report[key][:60]], ""]
     for registry, ids in report["removed_ids"].items():

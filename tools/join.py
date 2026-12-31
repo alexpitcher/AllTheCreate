@@ -268,12 +268,13 @@ def main():
     p.add_argument("--expect", metavar="REGEX", help="The server log must show this by the end")
     p.add_argument("--show", metavar="REGEX", help="Report the last match of this in the server log")
     p.add_argument("--timeout", type=int, default=600, help="Seconds from the start until the client must have joined")
+    p.add_argument("--existing", action="store_true", help="Join a world that tools/upgrade.py generated and upgraded")
     p.add_argument("--accept-eula", action="store_true")
     a = p.parse_args()
     if not a.accept_eula:
         p.error("Read the Minecraft EULA and explicitly pass --accept-eula for the disposable test server")
     work, home = a.server.resolve(), a.client.resolve()
-    if (work / "world").exists():
+    if (work / "world").exists() and not a.existing:
         p.error("Refusing to use an existing world")
     smoke.ensure_server(work)
     smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
