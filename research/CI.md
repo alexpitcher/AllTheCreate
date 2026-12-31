@@ -1,5 +1,7 @@
 # How we check a pack
 
+For the experimental dedicated runner and real-client evidence, see [test lab](TEST-LAB.md).
+
 Use the same files on a fresh, disposable runner. A server alone cannot catch broken rendering, assets or client-only mixins.
 
 - [Packwiz](https://github.com/packwiz/packwiz) separates versioned metadata from downloaded files. Our existing JSON locks use the same principle. Combined dependencies are independently pinned because source manifests disagree. Keep download credentials away from game processes, and never upload a mods directory.

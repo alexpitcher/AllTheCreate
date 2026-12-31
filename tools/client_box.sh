@@ -15,7 +15,16 @@ mkdir -p "$folder"/{server,client,HeadlessMC,minecraft} "$results/logs"
 
 box() {
   # No key, token or host process is reachable in here. Do not add any.
-  docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --shm-size 1g \
+  local opts=()
+  [ -z "${ATC_LAB_RUN_ID:-}" ] || opts+=(--label "atc.lab.run=$ATC_LAB_RUN_ID")
+  if [ "$action" = run ] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
+    # Both JVMs share loopback; no connection to the VM or estate is needed.
+    local cpus
+    cpus=$(nproc)
+    (( cpus <= 12 )) || cpus=12
+    opts+=(--network none --memory 24g --cpus "$cpus" --pids-limit 4096)
+  fi
+  docker run "${opts[@]}" --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --shm-size 1g \
     -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 -e HMC_FILES_LOCATION=/join/HeadlessMC \
     -e JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/cacerts -e GITHUB_STEP_SUMMARY=/results/summary.md \
     -v "$(readlink -f "$JAVA_HOME_21_X64/lib/security/cacerts"):/cacerts:ro" \
@@ -74,6 +83,12 @@ CONFIG
     failed=0
     install_games || failed=1
     wait $image || { echo "Building the image failed"; tail -30 "$logs/image.log"; failed=1; }
+    if [ $failed = 0 ] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
+      # Installing leaves out the sounds and languages, which the first launch fetches. `run` has no network to do that.
+      box atc-client xvfb-run -a /opt/java25/bin/java -Dhmc.xvfb.check=true -jar headlessmc.jar launch --offline --dry-run \
+        "neoforge-$(jq -r .neoforge "$source/manifest.json")" > "$logs/assets.log" 2>&1 \
+        || { echo "Fetching the client's assets failed"; tail -30 "$logs/assets.log"; failed=1; }
+    fi
     exit $failed
     ;;
   run)
