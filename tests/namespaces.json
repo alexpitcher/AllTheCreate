@@ -1,0 +1,28 @@
+{
+ "mixins": {
+   "EnderLinkClientTickMixin": "createenderlink",
+   "FrequencyEntryMixin": "create_frequency",
+   "FrequencyNetworkHandlerMixin": "create_frequency",
+   "NtglClientTickMixin": "ntgl",
+   "NtglConfigMixin": "ntgl",
+   "OrganEntityMixin": "createbionics",
+   "RcsThrusterMixin": "createpropulsion"
+ },
+ "profiles": {
+  "core": {"lock": "7b98bae66b551276", "namespaces": ["curios", "datamaps", "flywheel", "ponder", "quark", "recipe"]},
+  "rail": {"lock": "8e24080c907e46f3", "namespaces": ["curios", "datamaps", "flywheel", "infiniterailways", "ponder", "quark", "railwaysuntold", "recipe", "tfc"]},
+  "exploration": {"lock": "35aed269c97a0da5", "namespaces": ["advancements", "aeronautics", "aeronautics_bundled", "aeronauticsdiscovery", "architectury", "bettercaravans", "create_structures_arise", "createstructures", "curios", "currents_of_trade", "datamaps", "effect", "flywheel", "infiniterailways", "model", "module", "offroad", "ponder", "quark", "railwaysuntold", "recipe", "sable", "sablecompanion", "simulated", "structures_arise", "tfc", "veil"]},
+  "frequency": {"lock": "307e2ddd21230a38", "namespaces": ["advancements", "aeronautics", "aeronautics_bundled", "create_frequency", "curios", "datamaps", "effect", "flywheel", "model", "module", "offroad", "ponder", "quark", "recipe", "sable", "sablecompanion", "simulated", "veil"]},
+  "network": {"lock": "7a27f3dd60044480", "namespaces": ["accessor", "architectury", "compat", "createtrackmap", "curios", "datamaps", "dragonlib", "ferritecore", "flywheel", "geckolib", "infiniterailways", "jade", "kotlinforforge", "lang", "modernfix", "node", "pantographsandwires", "ponder", "provider", "quark", "railways", "railwaysuntold", "recipe", "recipes", "tfc", "xaerolib", "xaeroworldmap"]},
+  "logistics": {"lock": "6b0afbd705037ec3", "namespaces": ["ae2", "cmpackagecouriers", "create_ez_stock_ticker", "create_factory_abstractions", "create_tweaked_controllers", "createadditionallogistics", "createappliedkinetics", "createfiltersanywhere", "createterminal", "curios", "datamaps", "flywheel", "guideme", "ponder", "quark", "recipe"]},
+  "utilities": {"lock": "f68f267fb1ef1e33", "namespaces": ["appleskin", "controlling", "curios", "datamaps", "entityculling", "flywheel", "immediatelyfast", "lithium", "mousetweaks", "ponder", "quark", "recipe", "searchables", "spark", "xaerolib", "xaerominimap"]},
+  "decor": {"lock": "874614d77c328868", "namespaces": ["architectury", "cardboarded_conveynience", "create_dragons_plus", "create_mixed_casing", "create_trimmed", "createprism", "curios", "datamaps", "farmersdelight", "flywheel", "garnished", "mynethersdelight", "ponder", "quark", "recipe"]},
+  "moderntech": {"lock": "95ec74941bb136b8", "namespaces": ["advancements", "aeronautics", "aeronautics_bundled", "createmoderntech", "curios", "datamaps", "effect", "flywheel", "model", "module", "offroad", "ponder", "quark", "recipe", "sable", "sablecompanion", "simulated", "veil"]},
+  "automation": {"lock": "045c4ce2f750b792", "namespaces": ["betteradvancedtooltips", "conditional_mixin", "create_blueprint_tweaks", "create_configured", "createqol", "createschematicchecker", "createschematichelper", "createtoolboxtooltip", "curios", "dankstorage", "datamaps", "extendedcrafting", "flywheel", "kubejs", "kubejs_create", "polymorph", "ponder", "quark", "recipe", "rhino", "shulkerboxtooltip", "torqueapi"]},
+  "packages": {"lock": "7343dffe4ea8bd16", "namespaces": ["accessories", "carryon", "compat_manager", "create_access_denied", "create_compatible_storage", "create_factory_abstractions", "create_sophback_compat", "createmetalogistics", "createunlimitedlogistics", "curios", "datamaps", "delivery_director", "direct_chute", "flywheel", "kotlinforforge", "packagerspsic", "ponder", "quark", "recipe", "sophisticatedbackpacks", "sophisticatedcore"]},
+  "food": {"lock": "0b6e7bc606acfe6b", "namespaces": ["create_cheese", "create_chocolate_fountain", "create_cola_factory", "create_drinks", "create_mechanical_chicken", "create_things_and_misc", "createeggproduction", "createfood", "culturaldelights", "curios", "datamaps", "delightfulcreators", "farmersdelight", "flywheel", "forge", "fruitsdelight", "hearthandharvest", "mechanical_cow", "mechanicals", "mynethersdelight", "ponder", "quark", "ratatouille_fried_delights", "recipe", "rusticdelight"]},
+  "materials": {"lock": "5a2b99bfebc893b0", "namespaces": ["create_blaze_burner_fuels", "create_copper_and_zinc", "create_crushing_quartz", "create_generators", "create_oxidized", "create_wrapped", "createbacktanktrims", "createsandpapers", "createspawnerboxer", "curios", "datamaps", "flywheel", "mr_create_stones", "ponder", "quark", "recipe", "stones", "totemfactory", "waxedup"]},
+  "extras": {"lock": "11c28e5be3e1011e", "namespaces": ["betteradvancedtooltips", "create_schematic_compute", "createcmo", "createrandomizefilters", "curios", "dankstorage", "datamaps", "extendedcrafting", "flywheel", "kubejs", "mr_createccmodemfix", "ponder", "ponderjs", "quark", "recipe", "reliable_recipes", "rhino", "sable", "submarinefix"]},
+  "treats": {"lock": "b1ffede261b5118a", "namespaces": ["bookshelf", "botanypots", "conditional_mixin", "create_blockzapper_memorial", "create_classic_blaze_enchanter", "create_cyber_goggles", "create_dragons_plus", "create_enchantment_industry", "create_mob_spawners", "createchickennuggets", "createsandpapers", "crowns", "curios", "datamaps", "farmersdelight", "flexconfig", "flywheel", "formicapi", "garnished", "garnished_additions", "internal", "lang", "managers", "mynethersdelight", "ponder", "providers", "quark", "recipe", "runtime", "sable", "tag"]}
+ }
+}
