@@ -5,8 +5,9 @@ FROM ubuntu:24.04
 ARG MIRROR=http://azure.archive.ubuntu.com/ubuntu/
 RUN sed -i -E "s#http://(archive|security).ubuntu.com/ubuntu/?#$MIRROR#" /etc/apt/sources.list.d/ubuntu.sources \
  && printf 'Acquire::Retries "3";\nAcquire::http::Timeout "10";\n' > /etc/apt/apt.conf.d/80-timeouts \
+ && echo force-unsafe-io > /etc/dpkg/dpkg.cfg.d/no-sync \
  && apt-get update -qq \
- && apt-get install -y -qq --no-install-recommends python3 xvfb xauth x11-xserver-utils libgl1 libgl1-mesa-dri libglx-mesa0 \
+ && apt-get install -y -q --no-install-recommends python3 xvfb xauth x11-xserver-utils libgl1 libgl1-mesa-dri libglx-mesa0 \
       libegl1 libxrandr2 libxinerama1 libxcursor1 libxi6 libxxf86vm1 libxtst6 libxrender1 libasound2t64 \
       libfreetype6 fontconfig fonts-dejavu-core libflite1 \
  && rm -rf /var/lib/apt/lists/* \

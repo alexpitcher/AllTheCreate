@@ -18,7 +18,8 @@ import smoke
 PORT = 25565  # smoke.configure sets it
 GATE = 25564
 # The first-start screens would otherwise wait for a click and block the join.
-OPTIONS = "onboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nmaxFps:30\n"
+OPTIONS = "onboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\n" \
+    "maxFps:10\nmipmapLevels:0\ngraphicsMode:0\nao:false\nrenderClouds:\"false\"\n"  # Drawing runs on the processor
 LEFT = re.compile(r"lost connection|left the game|Encountered an unexpected exception|This crash report has been saved")
 
 
@@ -221,12 +222,15 @@ def main():
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
+    (home / "config").mkdir(exist_ok=True)
+    (home / "config/fml.toml").write_text("earlyWindowControl = false\n")
     server = client = None
     gate = Gate(GATE, PORT)
     began = time.monotonic()
     try:
-        server = Game("server", ["bash", "run.sh", "nogui"], work, work / "join-server.log")
-        client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24 +extension GLX +render -noreset",
+        # The server is ready long before the client, so the client gets the processor first.
+        server = Game("server", ["nice", "-n", "5", "bash", "run.sh", "nogui"], work, work / "join-server.log")
+        client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset",
                                  a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
                                  "--offline", "--jvm", f"-Xmx{a.client_memory} -Xlog:gc:file={home}/join-gc.log",
                                  "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", "neoforge", "1.21.1"],
