@@ -147,6 +147,12 @@ def visit_village(villager, seconds, server, client):
     raise TimeoutError(f"No {villager} appeared in the village")
 
 
+def memory(log):
+    """The largest heap before and after a collection, in MB. What is left after one is what the game needs."""
+    sizes = [tuple(map(int, m)) for m in re.findall(r"Pause .*?(\d+)M->(\d+)M\(", log.read_text(errors="replace"))] if log.is_file() else []
+    return tuple(max(s) for s in zip(*sizes)) if sizes else None
+
+
 def report(line):
     print(line, flush=True)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -211,6 +217,9 @@ def main():
             report(line)
         if a.expect and not re.search(a.expect, log):
             raise RuntimeError(f"The server log never showed {a.expect!r}")
+        for name, folder in ("server", work), ("client", home):
+            if heap := memory(folder / "join-gc.log"):
+                report(f"Largest {name} heap: {heap[0]} MB before a collection, {heap[1]} MB after one")
         server.send("stop")
         if server.proc.wait(timeout=180) != 0:
             raise RuntimeError(f"Server exit code {server.proc.returncode}")
