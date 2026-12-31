@@ -1,5 +1,7 @@
 # How we check a pack
 
+For the experimental dedicated runner and real-client evidence, see [test lab](TEST-LAB.md).
+
 Use the same files on a fresh, disposable runner. A server alone cannot catch broken rendering, assets or client-only mixins.
 
 - [Packwiz](https://github.com/packwiz/packwiz) separates versioned metadata from downloaded files. Our existing JSON locks use the same principle. Combined dependencies are independently pinned because source manifests disagree. Keep download credentials away from game processes, and never upload a mods directory.
@@ -109,6 +111,20 @@ Nothing that runs on push, pull request or schedule may take more than four minu
 
 A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
 
+## Which jobs a change needs
+
+`tools/impact.py` works out which Compatibility jobs a pull request can affect. **It only reports.** Every job still runs, and the `impact` job, which gates nothing, writes the comparison in the run's summary and keeps it as an artifact. It warns when a job failed that the plan would have skipped.
+
+- A changed profile selects the jobs of the profiles whose mods differ in `manifest.json` or `lock.json`. The lock lists every mod a profile installs, so a changed dependency counts too.
+- A changed tool selects the jobs that use it, directly or through an import. A datapack or mixin selects the profiles that have the mod it is for, from `tests/namespaces.json`. If that file is older than a profile's lock, the profile is always selected. Run `python tools/impact.py namespaces` after changing a profile.
+- A path that no rule knows selects every job.
+- `smoke (core)`, `smoke (network)` and `join (exploration)` are always selected, so no plan is empty.
+- The full-pack check is not part of this. Runs on `main`, by schedule and by hand are always complete.
+
+Replayed on 2026-12-31 over 151 earlier pull request runs, one of them incomplete: the plans would have skipped something in 57 runs and saved 1,395 of 4,547 runner minutes (31%). Sixteen of the 17 failed runs have a complete comparison. In 13 of them every job was selected, so they prove nothing. In the other three, two failures would still have been caught, and one would have been hidden: `join (packages)` in [run 52914164349](https://github.com/alexpitcher/AllTheCreate/actions/runs/52914164349), a dropped download that the change did not cause. Downloads are now tried three times.
+
+Two caught failures are too few to skip jobs on. Before doing that, collect reports from new pull requests, including failures in runs where the plan leaves jobs out, and look into every warning. A required check that is skipped counts as passed on GitHub, so a skipping version also needs one last job that compares the plan with what ran.
+
 ## Compatibility mod
 
 [`compat/`](../compat) builds `atccompat`, our own small mod for problems between mods. Every CI game installs it.
@@ -142,3 +158,20 @@ RESULTS="$PWD/results" tools/client_box.sh run "$PWD/.join" "$PWD" --overrides \
 ```
 
 Start every comparison on fresh worlds with identical settings. These are initial baseline measurements, not yet the full #111 workload: real Apple Silicon, integrated server, true tick percentiles, process RSS, repeated joins and multiple physical clients remain separate work.
+
+## Single-player
+
+`tools/single.py` starts one real client, creates a new world with normal terrain and flies over it in creative mode. The world and the client share one heap here, which no other check covers (issues 90, 121 and 134). `tests/single/explore.js` drives the game through KubeJS. It is copied into the disposable game folder and is never part of the pack.
+
+It reports heap in use after a full collection (at the main menu, just after joining and after exploring), the memory of the whole process, how much memory is allocated each second and by which threads, and the longest time the world stood still. It fails on a crash, on running out of memory, if the player did not move, and on the limits in [limits.json](../tests/single/limits.json): 7 GB of heap in use after exploring, no standstill over 10 seconds after the first 5 minutes, and at most 10% of the time spent collecting memory. The first two are proposed in issue 90, the third is ours.
+
+Run **Combined compatibility** by hand with `singleplayer=true` and `quick=false`, and a pull request number if wanted. That uses every mod, 8192 MB, the seed and distances of issue 90 and 30 minutes of flying. It only runs by hand and never counts as the full-pack check. The `single-player` artifact has the numbers.
+
+- Frames are drawn by the processor. That takes memory a graphics card would hold, so the whole process is larger than on a player's machine, and a runner with 16 GB can run out first. Passing here does not prove that a real computer plays well.
+- The world's standstill is measured on the client's clock, so one that also stops the client shows up only when it ends. The run fails if the client says nothing for two minutes.
+
+## Freezes
+
+When a world or the game window does not react for 5 seconds, `atccompat` writes `logs/atccompat-freezes.log` in the game folder: what that thread is doing, twice a second but each stack only once, which other threads are busy, and who allocates memory. A line about memory and allocation follows every 30 seconds, also without a freeze. Every line is on disk at once, so the file is complete up to the moment a game is closed. The file of the game before is kept as `atccompat-freezes-previous.log`. Ask for both when a player reports a freeze. They hold no chat, names or coordinates.
+
+ModernFix 5.29.2 has a watchdog for single-player too. It does not end the game: it logs "A single server tick has taken" after 40 seconds, and then a dump of every thread with its locks. For the locks Java goes through the whole heap, during which everything stands still.

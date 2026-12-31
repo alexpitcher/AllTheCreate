@@ -10,7 +10,8 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Create Frequency 0.7.2 (newest) | Did not load on a dedicated server | `FrequencyEntryMixin`, `FrequencyNetworkHandlerMixin` | Fixed |
 | Better Than Village 0.1.1 | Crashed the server when it met a Settlements villager | `BrainMixin` | Fixed |
 | Better Than Village 0.1.1 (newest) | The server stood still in a new world while a village looked for a building site in chunks that were still generating (issue 103) | `VillageHasChunkMixin`, `VillageIsLoadedMixin` | Fixed for the village's catch-up work. Its other jobs have the same check, not seen to freeze |
-| Create: Gears n' Kinetics 1.0m (newest) | The server stood still while a kinetic block looked for gears in a chunk that was still generating (issue 104) | `GearsPropagationMixin` | Fixed |
+| Create: Gears n' Kinetics 1.0m (newest) | The server stood still while a kinetic block looked for gears in a chunk that was still generating (issue 104) | `GearsPropagationMixin` | Fixed, from the stack dump and the code. The freeze could not be repeated, with or without the fix |
+| Create: Garnished 2.1.9.2 | Its JEI plugin failed, because it registers every category twice (issue 108) | `GarnishedJeiMixin` | Fixed |
 | Create Egg Production 1.1.0 (newest) | JEI showed neither of its recipes, because its pages use a class that Create has removed (issue 108) | `EggJeiMixin` | Fixed |
 | Create: Currency Shops 0.1.1 (newest) | Coin piles have no blockstate file: 768 warnings, and purple and black bits when one breaks (issue 93) | Blockstate and particle models in atccompat's assets | Fixed |
 | Create: Extra Casing 4.0.4 (newest) | Green copper casing could not be washed | `recipe_fixes` datapack | Fixed |
@@ -23,6 +24,7 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Lithium 0.15.4 (newest) with Create Confectionery 1.1.3b | One bucket of black or ruby chocolate on open ground crashed the server, again at every start. Lithium counts the blocks a fluid searches in one byte, which overflows for fluids that look 7 or more blocks ahead | `mixin.block.fluid.flow=false` in `overrides/config/lithium.properties` | Fixed. Fluids flow by Minecraft's own, slower code |
 | Create Propulsion 2.1 (newest) | One placed RCS thruster kept a server from ever shutting down | `RcsThrusterMixin` | Fixed |
 | NTGL 3.2.0 | Listed the same folder in every mod once per item, which added about 35 seconds to every server start with 400 mods | `NtglConfigMixin` | Fixed |
+| NTGL 3.2.0 | The client could crash while loading (`ConcurrentModificationException` in `ClientTickHandler`), seen in one full-pack join: a gun's renderer added itself to a list while a tick was going through it | `NtglClientTickMixin` | Fixed. The crash is random, so no test repeats it |
 | Quark 4.1-492 with 34,000 recipes | The server froze for about 8 seconds when a player first joined, because each unlocked recipe searched every recipe advancement again | `ServerRecipeBookMixin` in atccompat | Awaiting first-join timing and saved-data comparison |
 | Create: Ender Link 1.4.1 | The client could crash at startup (`Trying to access unbound value: createenderlink:scope_filter`), seen in one full-pack join | `EnderLinkClientTickMixin` | Fixed |
 | Create: Improve 1.4.5 with Create Mobile Packages 0.7.7 | The client crashed at startup (`createimp$tokenIsNotRealFluid` injection failure): Improve is built for Mobile Packages 0.7.8 | Mobile Packages 0.7.8 | Fixed |

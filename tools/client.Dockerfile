@@ -9,7 +9,7 @@ RUN sed -i -E "s#http://(archive|security).ubuntu.com/ubuntu/?#$MIRROR#" /etc/ap
  && apt-get update -qq \
  && apt-get install -y -q --no-install-recommends python3 xvfb xauth x11-xserver-utils libgl1 libgl1-mesa-dri libglx-mesa0 \
       libegl1 libxrandr2 libxinerama1 libxcursor1 libxi6 libxxf86vm1 libxtst6 libxrender1 libasound2t64 \
-      libfreetype6 fontconfig fonts-dejavu-core libflite1 \
+      libfreetype6 fontconfig fonts-dejavu-core libflite1 xdotool scrot \
  && rm -rf /var/lib/apt/lists/* \
  # Only root may create this folder, and the client does not run as root.
  && mkdir -p -m 1777 /tmp/.X11-unix

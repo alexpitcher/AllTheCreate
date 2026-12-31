@@ -16,6 +16,7 @@ import time
 
 import smoke
 import first_join
+import lab_evidence
 import performance
 
 PORT = 25565  # smoke.configure sets it
@@ -282,6 +283,7 @@ def main():
     p.add_argument("--show", metavar="REGEX", help="Report the last match of this in the server log")
     p.add_argument("--timeout", type=int, default=600, help="Seconds from the start until the client must have joined")
     p.add_argument("--existing", action="store_true", help="Join a world that tools/upgrade.py generated and upgraded")
+    p.add_argument("--lab-evidence", type=pathlib.Path, help="Capture screenshots and verify real keyboard movement")
     p.add_argument("--accept-eula", action="store_true")
     a = p.parse_args()
     if not a.accept_eula:
@@ -297,6 +299,8 @@ def main():
         # Upgraded normal terrain needs more headroom; leave the regular flat-world join unchanged.
         server_memory = a.server_memory or ("6G" if a.existing else "3G")
         f.write(f"-Xmx{server_memory}\n-Xlog:gc:file=join-gc.log\n")
+        if a.lab_evidence:
+            f.write("-XX:StartFlightRecording=name=atclab,settings=default,maxsize=128m\n")
         if a.quick and a.overrides and not getattr(a, "existing", False):
             f.write("-Datccompat.firstJoinProbe=true\n")
     if a.overrides:
@@ -305,6 +309,7 @@ def main():
     (home / "config").mkdir(exist_ok=True)
     (home / "config/fml.toml").write_text("earlyWindowControl = false\n")
     server = client = None
+    evidence = lab_evidence.Evidence(a.lab_evidence, home / "lab-display") if a.lab_evidence else None
     gate = Gate(GATE, PORT)
     began = time.monotonic()
     results = {"seed": a.seed, "quick": a.quick, "view_distance": a.view_distance,
@@ -315,13 +320,16 @@ def main():
     try:
         # The server is ready long before the client, so the client gets the processor first.
         server = Game("server", ["nice", "-n", "5", "bash", "run.sh", "nogui"], work, work / "join-server.log")
+        display_wrapper = ["sh", "-c", 'printf "%s\\n%s\\n" "$DISPLAY" "$XAUTHORITY" > "$1"; shift; exec "$@"',
+                           "display", str(home / "lab-display")] if evidence else []
+        recording = " -XX:StartFlightRecording=name=atclab,settings=default,maxsize=128m" if evidence else ""
         client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset",
-                                 a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
+                                 *display_wrapper, a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
                                  "--offline", "--jvm",
                                  # This collector keeps a third of the memory for new objects unless told otherwise. The
                                  # client needs more than the rest, and then collects without end until the server drops it.
-                                 f"-Xmx{a.client_memory} {' '.join(smoke.FAST_START)} -XX:NewRatio=5 -Xlog:gc:file={home}/join-gc.log",
-                                 "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", "neoforge", "1.21.1"],
+                                 f"-Xmx{a.client_memory} {' '.join(smoke.FAST_START)} -XX:NewRatio=5 -Xlog:gc:file={home}/join-gc.log{recording}",
+                                 "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", smoke.loader()],
                       home.parent, home / "join-client.log")
         def done(what):
             elapsed = time.monotonic() - began
@@ -332,6 +340,8 @@ def main():
         done("Server ready")
         wait_for(r"joined the game", a.timeout - (time.monotonic() - began), server, client)
         done("Client joined")
+        if evidence:
+            evidence.best_effort("joined")
         results["connected"] = True
         if a.quick and a.overrides and not getattr(a, "existing", False):
             # Measure before moving the player or exercising other mods. Save immediately afterwards
@@ -354,6 +364,11 @@ def main():
         if a.village:
             count = visit_village(a.village, 120, server, client)
             done(f"In a village with {count} {a.village}")
+        if evidence:
+            # Run after village generation, before a mod opens a GUI. The player
+            # may be falling after a teleport; check only horizontal movement.
+            report(f"Real keyboard movement: {evidence.walk(ask, server, client):.2f} blocks")
+            evidence.screenshot("walked")
         arrived = time.monotonic()
         if a.overrides and not a.existing:  # Only the full pack has these mods. They expect a new world.
             check_airship(server, client)
@@ -389,11 +404,16 @@ def main():
                 report(f"The {name} paused {len(full)} times for a full collection, {sum(full) / 1000:.1f}s in total")
                 # After the line above, so that this collection does not count as one of the game's own.
                 report(f"The {name} still uses {in_use(name, folder / 'join-gc.log') or 'an unknown number of'} MB after a full collection")
+        if evidence:
+            evidence.recordings(java_process)
         server.send("stop")
         if server.proc.wait(timeout=180) != 0:
             raise RuntimeError(f"Server exit code {server.proc.returncode}")
         results["success"] = True
     except BaseException as error:
+        if evidence:
+            evidence.best_effort("failure")
+            evidence.recordings(java_process)
         if isinstance(error, TimeoutError):
             print("== The client's main thread", busy_with(), sep="\n", flush=True)
         for game in filter(None, (server, client)):
