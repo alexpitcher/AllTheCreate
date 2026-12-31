@@ -131,10 +131,10 @@ def ensure_server(work):
 FAST_START = ["-XX:+UseParallelGC", "-XX:MetaspaceSize=1g", "-XX:ReservedCodeCacheSize=1g"]
 
 
-def configure(work, seed=431902, quick=False, overrides=False, extra=""):
+def configure(work, seed=431902, quick=False, overrides=False, extra="", view_distance=4, simulation_distance=4):
     """Accept the EULA and write the settings of a disposable server."""
     (work / "eula.txt").write_text("eula=true\n")
-    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
+    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={seed}\nview-distance={view_distance}\nsimulation-distance={simulation_distance}\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
         ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if quick else "") + extra)
     (work / "user_jvm_args.txt").write_text("\n".join(["-Xms1G", "-Xmx5G", *FAST_START, ""]))
     if overrides:
