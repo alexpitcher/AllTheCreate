@@ -49,3 +49,4 @@ Contents, amounts and chances are the mods' own. The Springs recipes were taken 
 15 `garnished:dye_blowing/quark` recipes named items Quark does not have (`indigo_*` and `violet_*` for blue and magenta, `purple_*` corundum for violet). [recipe_fixes](../overrides/datapacks/recipe_fixes) points them at Quark's own names.
 
 [recipe_fixes](../overrides/datapacks/recipe_fixes) also covers the first industry batch: Vintage's 85 Crafts & Additions rolling recipes use the old `input`/`result` keys, 7 Create Compressed recipes use the old item and fluid keys, and one empty recipe in More Automation and one loot table for a render-only block in Stuff 'N Additions are replaced.
+The second exploration batch adds one more: a placeholder recipe in Old Infrastructure that names an item nothing registers is turned off.
