@@ -1,0 +1,24 @@
+{
+  "type": "createaddition:rolling",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vintage"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:plates/refined_radiance"
+    }
+  ],
+  "results": [
+    {
+      "id": "vintage:refined_radiance_wire",
+      "count": 2
+    }
+  ]
+}
