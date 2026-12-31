@@ -93,3 +93,29 @@ issue,slug,status,reason
 42,some-assembly-required,added,Sandwiches; pinned in combined.json
 42,ntgl,added,Library for cgs; pinned in combined.json
 42,jade,alias,Already pinned in combined.json
+42,neruina,added,Stops a ticking entity from locking up the world; pinned in combined.json
+42,veinminer,added,Vein mining; pinned in combined.json
+42,veinminer-client,added,Vein mining hotkey; pinned in combined.json
+42,kotlin-lang-forge,added,Library for veinminer; pinned in combined.json
+42,toast-control,added,Controls toast popups; pinned in combined.json
+42,placebo,added,Library; pinned in combined.json
+42,ambient-environment,added,Ambient visuals; pinned in combined.json
+42,gallery,added,Painting selector; pinned in combined.json
+42,blueprint,added,Library for gallery; pinned in combined.json
+42,cubes-without-borders,added,Borderless fullscreen; pinned in combined.json
+42,mixintrace-reloaded,added,Names mixins in crash reports; pinned in combined.json
+42,shoulder-surfing-reloaded,added,Third-person camera; pinned in combined.json
+42,configurable,added,Library; pinned in combined.json
+42,journeymap,omitted,Duplicates the Xaero maps already pinned
+42,e4mc,omitted,Exposes LAN worlds; the pack runs on a dedicated server
+42,essential,omitted,Adds third-party accounts and hosting
+42,connector,omitted,Loader shim for Fabric mods
+42,continuity,omitted,Needs the Sinytra Connector loader shim
+42,forgified-fabric-api,omitted,Only needed by the loader shim
+42,freecam,omitted,Lets players see through walls
+42,fancymenu,omitted,No menu configuration to ship
+43,drippy-loading-screen,omitted,Needs a FancyMenu layout we do not have
+43,simple-discord-rpc,omitted,Needs a Discord application
+43,create-superflat-skyblock-crates,omitted,For superflat and skyblock worlds
+42,crash-assistant,omitted,Adds its own crash window and upload flow
+42,no-chat-reports,omitted,Changes chat signing; not asked for
