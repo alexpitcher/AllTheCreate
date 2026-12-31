@@ -57,8 +57,9 @@ def check_running(server, client):
 
 def progress(server, client):
     """Print where each side is, so that a job that gets stopped still shows what was slow."""
-    free = re.search(r"MemAvailable: *(\d+)", pathlib.Path("/proc/meminfo").read_text())
-    print(f"-- {int(free[1]) // 1024} MB of memory free", flush=True)
+    info = pathlib.Path("/proc/meminfo").read_text()
+    free, swap = (int(re.search(name + r": *(\d+)", info)[1]) // 1024 for name in ("MemAvailable", "SwapFree"))
+    print(f"-- {free} MB of memory free, and {swap} MB of swap", flush=True)
     for game in filter(None, (server, client)):
         with game.path.open("rb") as f:
             f.seek(max(0, game.path.stat().st_size - 4000))
@@ -218,7 +219,8 @@ def main():
     smoke.ensure_server(work)
     smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
     with (work / "user_jvm_args.txt").open("a") as f:
-        f.write("-Xlog:gc:file=join-gc.log\n")
+        # The last -Xmx counts. The server needs about 3 GB here, and the client needs the rest of the machine.
+        f.write("-Xmx4G\n-Xlog:gc:file=join-gc.log\n")
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
