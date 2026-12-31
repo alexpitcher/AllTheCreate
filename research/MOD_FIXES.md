@@ -34,7 +34,7 @@ When you update one of these mods, try the pack without the fix. If the bug is g
 
 Minecraft 1.21 renamed the data folders (`loot_tables` to `loot_table`, `recipes` to `recipe`, `tags/blocks` to `tags/block` and so on) and skips the old ones without a word. A mod that kept them starts cleanly but its blocks drop nothing. `tools/check_mod.py` prints `UNREAD` for such files.
 
-On 2026-12-31 we mined all 16,521 modded blocks of the 258 Modrinth mods on a local server with a simulated player (netherite pickaxe with and without silk touch, shovel, axe, shears). 1,702 gave nothing before `block_fixes`, 1,270 after. The rest is meant to: fluids, technical halves, cakes, vents and ore nodes, blocks whose drops depend on their state, and owner-protected or creative blocks. The 51 server mods that came in with PRs 51 and 60 then had the same test: 18,146 blocks, of which 1,316 give nothing. The CurseForge mods were not in either test.
+On 2026-12-31 we mined all 16,521 modded blocks of the 258 Modrinth mods on a local server with a simulated player ([tools/mine_all.js](../tools/mine_all.js): netherite pickaxe with and without silk touch, shovel, axe, shears). 1,702 gave nothing before `block_fixes`, 1,270 after. The rest is meant to: fluids, technical halves, cakes, vents and ore nodes, blocks whose drops depend on their state, and owner-protected or creative blocks. The 51 server mods that came in with PRs 51 and 60 then had the same test: 18,146 blocks, of which 1,316 give nothing. The CurseForge mods were not in either test.
 
 A world with one of each of those blocks also ran, stopped and started again without errors.
 
