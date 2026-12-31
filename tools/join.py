@@ -71,6 +71,20 @@ def progress(server, client):
         print(f"   {game.name}: {next((l for l in reversed(lines) if l.startswith('[')), '')[:200]}", flush=True)
 
 
+def names_client(arguments, folder):
+    """Whether a Java command starts the client, also when the option is in an argument file."""
+    for value in arguments:
+        if value == b"forgeclient":
+            return True
+        if value.startswith(b"@"):
+            try:
+                if "forgeclient" in (folder / os.fsdecode(value[1:])).read_text(encoding="utf-8", errors="replace"):
+                    return True
+            except OSError:
+                pass
+    return False
+
+
 def java_process(name):
     """The process id of the "server" or "client" game."""
     for folder in pathlib.Path("/proc").glob("[0-9]*"):
@@ -79,7 +93,7 @@ def java_process(name):
         except OSError:
             continue
         # NeoForge starts the server from an argument file, which stays unexpanded here.
-        if b"forgeclient" in arguments if name == "client" else any(x.startswith(b"@") and x.endswith(b"unix_args.txt") for x in arguments):
+        if names_client(arguments, folder / "cwd") if name == "client" else any(x.startswith(b"@") and x.endswith(b"unix_args.txt") for x in arguments):
             return folder.name
 
 
