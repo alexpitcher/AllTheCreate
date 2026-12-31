@@ -45,6 +45,20 @@ class CurseForgeTests(unittest.TestCase):
         cf.fetch(url, "fake-key")
         self.assertNotIn("X-api-key", download.call_args.args[0].headers)
 
+    @patch("time.sleep")
+    def test_retry(self, sleep):
+        dropped = cf.urllib.error.URLError("EOF")
+        results = [dropped, dropped, "file"]
+        def action():
+            result = results.pop(0)
+            if isinstance(result, Exception):
+                raise result
+            return result
+        self.assertEqual(cf.retry(action), "file")
+        results[:] = [cf.urllib.error.HTTPError("url", 403, "Forbidden", {}, None), "file"]
+        with self.assertRaises(cf.urllib.error.HTTPError):
+            cf.retry(action)
+
     def test_unsafe_filenames(self):
         cf.check_filename("mod 1.jar")
         for name in ("../tools/pack.jar", "a/b.jar", "..\\b.jar", "pack.py"):

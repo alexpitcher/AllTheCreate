@@ -24,15 +24,16 @@ box() {
 }
 
 build_image() {
-  local saved=${IMAGE_CACHE:+$IMAGE_CACHE/client.tar.zst} mirror
+  local saved=${IMAGE_CACHE:+$IMAGE_CACHE/client.tar.zst} mirror limit=90
   if [ -f "$saved" ] && zstd -dc "$saved" | docker load; then return; fi
   # A stalled package download once used up the whole job, so give up early and try the other mirror.
   for mirror in http://azure.archive.ubuntu.com/ubuntu/ http://archive.ubuntu.com/ubuntu/; do
-    if timeout -k 5 60 docker build --progress=plain --build-arg "MIRROR=$mirror" -t atc-client - < "$here/client.Dockerfile"; then
+    if timeout -k 5 $limit docker build --progress=plain --build-arg "MIRROR=$mirror" -t atc-client - < "$here/client.Dockerfile"; then
       [ -z "$saved" ] || { mkdir -p "$IMAGE_CACHE"; docker save atc-client | zstd -q -T0 -f -o "$saved"; }
       return
     fi
-    echo "Building with $mirror failed or took over 60 seconds"
+    echo "Building with $mirror failed or took over $limit seconds"
+    limit=60
   done
   return 1
 }

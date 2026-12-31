@@ -1257,6 +1257,1293 @@
           }
         ]
       }
+    ],
+    "automation": [
+      {
+        "project": "2M01OLQq",
+        "slug": "shulkerboxtooltip",
+        "version": "IuqNIoAi",
+        "version_number": "5.1.9+1.21.1-neoforge",
+        "filename": "shulkerboxtooltip-neoforge-5.1.9+1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/2M01OLQq/versions/IuqNIoAi/shulkerboxtooltip-neoforge-5.1.9%2B1.21.1.jar",
+        "sha512": "805e4566c63d240d9ec01fa0b785e1b6d5be323db9476a041b96cb026e19496f00d5a14d3a94ce999884e44bc5cd7e725ece6f13f7d5952acc274ffb1fc183ab",
+        "sha1": "bddbccd689529f7f7ab04479e62c5e09b0be6be5",
+        "size": 381204,
+        "client": "required",
+        "server": "optional",
+        "dependencies": []
+      },
+      {
+        "project": "Dzv48h3w",
+        "slug": "create-toolbox-tooltip",
+        "version": "9EemF0WV",
+        "version_number": "1.1.0+1.21.1-neoforge",
+        "filename": "createtoolboxtooltip-1.1.0+1.21.1-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/Dzv48h3w/versions/9EemF0WV/createtoolboxtooltip-1.1.0%2B1.21.1-neoforge.jar",
+        "sha512": "c32bdf75d8705a8330215b320443c4ef06e98d5d4f11b5085452a9a1a389c3f73d534a3c9116ac7f4047ffbf2ad639eaf3803c1f7a63606f776361774909a86a",
+        "sha1": "addebfc51c641872e108d2fae511b6d462525a56",
+        "size": 78052,
+        "client": "required",
+        "server": "unsupported",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": "IuqNIoAi",
+            "project_id": "2M01OLQq",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "M5XCScux",
+        "slug": "create-blueprint-tweaks",
+        "version": "UkwYNzWs",
+        "version_number": "1.1.1",
+        "filename": "create_blueprint_tweaks-1.1.1.jar",
+        "url": "https://cdn.modrinth.com/data/M5XCScux/versions/UkwYNzWs/create_blueprint_tweaks-1.1.1.jar",
+        "sha512": "9a61bd9828e45f324fb44aadc779ae6dc89c7f2a6da7dea6d9b262a540534b8f96e9af21486c5094bc8ca6c6e459a12dad98830b232acca3ed61e6527c409332",
+        "sha1": "1f67839aed39ab618b923f75e5fc0016d01a0652",
+        "size": 20555,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "T38eAZQC",
+        "slug": "kubejs-create",
+        "version": "1qmcLagN",
+        "version_number": "2101.3.1-build.18",
+        "filename": "kubejs-create-neoforge-2101.3.1-build.18.jar",
+        "url": "https://cdn.modrinth.com/data/T38eAZQC/versions/1qmcLagN/kubejs-create-neoforge-2101.3.1-build.18.jar",
+        "sha512": "b2c3064a06f7a06aa479c38daa72fcf88e31e753cb16c53435690b2472f71acea49fe3fcab09a1e5d6fed88b289941f9ecf3f71ba9a7b8b84397cab2b8d9801d",
+        "sha1": "f54d9ff53909771d27e4d9d135c3707cd5d5f855",
+        "size": 38629,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "umyGl7zF",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "TFEgPM26",
+        "slug": "create-configured",
+        "version": "VtFm0eBO",
+        "version_number": "1.3.5",
+        "filename": "create_configured-1.3.5.jar",
+        "url": "https://cdn.modrinth.com/data/TFEgPM26/versions/VtFm0eBO/create_configured-1.3.5.jar",
+        "sha512": "9db8c040cf4542716e214a8e3b23cae7eff1c8247b9eb3b7f9c4a525e152d027e10ff8c5b52bd40030c9e26cdd2473bee1968d45432b3618b7b00e9e857400f5",
+        "sha1": "3223d64d22f9f6f30f508201bf838ca8ad98bc9f",
+        "size": 1049567,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "L3Jv0QZI",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "ULzrAD1U",
+        "slug": "createschematicchecker",
+        "version": "65U6agwm",
+        "version_number": "1.21.1-3.34.78-6.0-neoforge",
+        "filename": "createschematicchecker-3.34.78-6.0-neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/ULzrAD1U/versions/65U6agwm/createschematicchecker-3.34.78-6.0-neoforge-1.21.1.jar",
+        "sha512": "b34848bd531b4fdbbfead57af93c359742be8298c4deca5bdb18ec31027ae3277bbb1be23df5a5c10676c5eb155dc89f68e3381564ca2d86bbb4ddc7514b8b40",
+        "sha1": "da2010d5b46f059e60d36c2059d955aa583a951d",
+        "size": 496707,
+        "client": "optional",
+        "server": "optional",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "VYRu7qmG",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "hezpkOYP",
+        "slug": "create-qol",
+        "version": "S6xZzbRg",
+        "version_number": "1.6.3-fix1",
+        "filename": "Create Quality of Life-1.21.1-1.6.3-fix1.jar",
+        "url": "https://cdn.modrinth.com/data/hezpkOYP/versions/S6xZzbRg/Create%20Quality%20of%20Life-1.21.1-1.6.3-fix1.jar",
+        "sha512": "faf6d027c4516ea091ab942c142d4ad3aa174b7a15d5614ddbc6be2256c50612f250b4f2c8f9286c69c4281d1e7acd5d25de803365213b2417b2ba666a085abf",
+        "sha1": "bc5aa6699c5dfb2e1de40c2627c11b1751caa9db",
+        "size": 1801722,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "iHLDc0eo",
+        "slug": "better-advanced-tooltips",
+        "version": "uPFbnD32",
+        "version_number": "2101.1.0-build.5",
+        "filename": "better-advanced-tooltips-2101.1.0-build.5.jar",
+        "url": "https://cdn.modrinth.com/data/iHLDc0eo/versions/uPFbnD32/better-advanced-tooltips-2101.1.0-build.5.jar",
+        "sha512": "05b5cdad948d1735eab7a67a16aaf32814678c392014ec2ada61b8341c0ed1c1ac181cab1de9da3f2c4632592f4a1a5db254bd0543e6778897c8ccd260894142",
+        "sha1": "5b73537b908764f2d3fd593a0f56a8b1b034bc50",
+        "size": 37653,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "sk9knFPE",
+        "slug": "rhino",
+        "version": "cQ4POTah",
+        "version_number": "2101.2.7-build.85+Rhino-1.21",
+        "filename": "rhino-2101.2.7-build.85.jar",
+        "url": "https://cdn.modrinth.com/data/sk9knFPE/versions/cQ4POTah/rhino-2101.2.7-build.85.jar",
+        "sha512": "0a6c7f4410281aeb03b815ec03487a8e80a4d3dae013d81282e447bf9c08144ef57318af614ea6d40b7d9a8c25031c557890ec792a5895a82467c1643116f693",
+        "sha1": "3c8d34c7efe9e42fc90506acbf9fc842d36f9a42",
+        "size": 882075,
+        "client": "optional",
+        "server": "optional",
+        "dependencies": []
+      },
+      {
+        "project": "tagwiZkJ",
+        "slug": "polymorph",
+        "version": "VEburL70",
+        "version_number": "1.1.0+1.21.1",
+        "filename": "polymorph-neoforge-1.1.0+1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/tagwiZkJ/versions/VEburL70/polymorph-neoforge-1.1.0%2B1.21.1.jar",
+        "sha512": "37358e19d8f251b7d435ea5198eded7b1361e90d5728e11fcb15aeb55786f4ee10fd8fecd14b11f34a99bd92aea01a9977c0dbc46ab6bb07af61a6c89455b6ff",
+        "sha1": "84f8c539fa326dc723ae62b7a6916d6b01982d07",
+        "size": 174972,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "umyGl7zF",
+        "slug": "kubejs",
+        "version": "GDXCpKlp",
+        "version_number": "2101.7.2-build.381",
+        "filename": "kubejs-neoforge-2101.7.2-build.381.jar",
+        "url": "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar",
+        "sha512": "f8286f9f371d0c1fb2b37e56b1dbb359dcfc5a9064a7384cbf6722450f5b5a77f05f55688d7a338b500a6f49590d51e3d3541664dfc0296e50fe573a34e5a529",
+        "sha1": "b282ba250cdd247f319c016df02ff9e600caadb1",
+        "size": 2295092,
+        "client": "optional",
+        "server": "optional",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "iHLDc0eo",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "sk9knFPE",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "vDsPXWBh",
+        "slug": "create-schematic-upload",
+        "version": "pa7HZala",
+        "version_number": "2.2.0",
+        "filename": "createschematichelper-neoforge-mc1.21.1-2.2.0.jar",
+        "url": "https://cdn.modrinth.com/data/vDsPXWBh/versions/pa7HZala/createschematichelper-neoforge-mc1.21.1-2.2.0.jar",
+        "sha512": "9585e40d4b86e7bc6810bdef38b95538eb50bb131ef3e65399e4946a8c11e5bcf9c0f430492026ee7a52b72b62d086177de2ae29c40e17c847efad93f214a0c4",
+        "sha1": "3338c199e16b443e2e5838fa62a15b8691783cf8",
+        "size": 64771,
+        "client": "required",
+        "server": "unsupported",
+        "dependencies": []
+      }
+    ],
+    "packages": [
+      {
+        "project": "2ACRRn3U",
+        "slug": "create-meta-logistics",
+        "version": "Oc3rW1dr",
+        "version_number": "0.4.7a",
+        "filename": "createmetalogistics-1.21.1-0.4.7a.jar",
+        "url": "https://cdn.modrinth.com/data/2ACRRn3U/versions/Oc3rW1dr/createmetalogistics-1.21.1-0.4.7a.jar",
+        "sha512": "cd5c4c4adeb74b1410d96b02e167d1857ea2db9a651e279b115ee7fc8ba5889992a0654da8dbf153a4ca0c5c9037d384663471e08f6cdddfd34f38b7f942dd60",
+        "sha1": "88fde3293eb8daed3995f5d01f6ee0b174311011",
+        "size": 848454,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "fRiHVvU7",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "ordsPcFz",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "5ofroZ5W",
+        "slug": "create-compatible-storage",
+        "version": "EJPTNOry",
+        "version_number": "2.14.0-mc1.21.1-neoforge",
+        "filename": "create_compatible_storage-2.14.0-mc1.21.1-neoforge.jar",
+        "url": "https://cdn.modrinth.com/data/5ofroZ5W/versions/EJPTNOry/create_compatible_storage-2.14.0-mc1.21.1-neoforge.jar",
+        "sha512": "ac77f62083c577766e22f034462063ab063aa766604479b3f07b2b707bf599782601e75bbc0d2d979c356eb9eb4cc61cb035d4da11fab0dc3cdb630b3137697f",
+        "sha1": "4aa94440483551781f24ddf54bb6fcee963e191c",
+        "size": 167365,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "twkfQtEc",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "1DWmBJVA",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "R2OftAxM",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "3JQDJrYW",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "qwbArkQk",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "tIm2nV03",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "BAscRYKm",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "qnQsVE2z",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "WuwijfrW",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "HKKqmr2p",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "fxaE37Sf",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "GyKzAh3l",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "ra7o6Sl7",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "b7NV2plI",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "oNB5jhlA",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "IQSOHVhI",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "eiktJyw1",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LTTvOp5L",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "JaCEZUhg",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "pJmCFF0p",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "ulloLmqG",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "uYwn8IP5",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "P3iIrPH3",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "TKB6INcv",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "4ZVIxU8x",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "U6GY0xp0",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "9q4wtMjp",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "Q4Ryr1WL",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "rv1sovni",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "6J6KHZBf",
+        "slug": "create-unlimited-logistics",
+        "version": "VUopkqc0",
+        "version_number": "1.2.1",
+        "filename": "createunlimitedlogistics-1.2.1.jar",
+        "url": "https://cdn.modrinth.com/data/6J6KHZBf/versions/VUopkqc0/createunlimitedlogistics-1.2.1.jar",
+        "sha512": "7060355f011f752cc14eb574b43eabb2b4fc3f272805eadfdae7767a9d23ce9cc11aaba21c667a0cf548ea3d770ae44aefdb71b25891b9e6b8fc30d55fd32bca",
+        "sha1": "92402aa80d505bc4b5aad49fcc1770ea985c36b4",
+        "size": 11374,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "BAEkFrvn",
+        "slug": "create-sophisticated-backpacks-compat",
+        "version": "MGpIgh9e",
+        "version_number": "1.0",
+        "filename": "create_sophback_compat-1.0.jar",
+        "url": "https://cdn.modrinth.com/data/BAEkFrvn/versions/MGpIgh9e/create_sophback_compat-1.0.jar",
+        "sha512": "93f18ab387f7c889e9e16d9df6089ec54a1db8e1be8a3404ddeb825dc8f6ccbc736e920a1a5f854951d0f6a7eaf105b936629d6b20d976d6160d3a1e22dae09d",
+        "sha1": "401e8b83ab79c13bf71ba6209f4c8c487c001b38",
+        "size": 679850,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "TyCTlI4b",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "MAWWVb2i",
+        "slug": "packagerspsic",
+        "version": "8w43nCQ5",
+        "version_number": "1.0.1",
+        "filename": "packagerspsic-1.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/MAWWVb2i/versions/8w43nCQ5/packagerspsic-1.0.1.jar",
+        "sha512": "bf772dcc41ff2a89cf96a1c8c045b39e387ced27a1d78808be6d684825bd61eb0def816a9889583854b2d23cb3c4c60322c857efd67541e50af5c244b8ba2084",
+        "sha1": "c7ba14f6561017ef406e848235a640dd5838babe",
+        "size": 702518,
+        "client": "unsupported",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "TyCTlI4b",
+        "slug": "sophisticated-backpacks",
+        "version": "6apvKKGZ",
+        "version_number": "1.21.1-3.25.78.2107",
+        "filename": "sophisticatedbackpacks-1.21.1-3.25.78.2107.jar",
+        "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/6apvKKGZ/sophisticatedbackpacks-1.21.1-3.25.78.2107.jar",
+        "sha512": "c2c9bc314068eb4a216dc8cd0826e7763ffa49f948595c9454a42ac80b1d0bd8e83a40752c6ee374ca5cdaafbf34be0577105b77947d7c2e60e1e7695630f7b7",
+        "sha1": "74192fd0039ead9680a5ede09889dae5b8f19ca7",
+        "size": 1172245,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "nmoqTijg",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "BAscRYKm",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "WRaRZdTd",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "DMu0oBKf",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "vvuO3ImH",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "vRYk0bv7",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "b1fMg6sH",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "l7OfHLkp",
+        "slug": "create-access-denied",
+        "version": "g0JvLmzZ",
+        "version_number": "0.0.4+c6.0.10.mc1.21.1",
+        "filename": "create-access-denied-0.0.4+c6.0.10.mc1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/l7OfHLkp/versions/g0JvLmzZ/create-access-denied-0.0.4%2Bc6.0.10.mc1.21.1.jar",
+        "sha512": "11f371e3ed28e25d1878a438cdaec43e06dc4a7f5d5d24e5b5bff9be8c5b67c0af5acd7c86ba9e4efa0c128ab1ef4a6909cae920c4e2c8b60a30275e13197bf2",
+        "sha1": "73f9956e6be9261ab61be81a647ba5030d877bc8",
+        "size": 91053,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "nmoqTijg",
+        "slug": "sophisticated-core",
+        "version": "zvRSOlro",
+        "version_number": "1.21.1-1.4.90.2299",
+        "filename": "sophisticatedcore-1.21.1-1.4.90.2299.jar",
+        "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/zvRSOlro/sophisticatedcore-1.21.1-1.4.90.2299.jar",
+        "sha512": "aa335c59b20d93aedb88e59ec85c04121fa682fab1ea4a080d7b88d7b545db83ef7c019f2334f0aee5605da2a6997c442e58a295cf9656b57bba986bf2427104",
+        "sha1": "a7ab80bc6a5f069388325f552c8348a735dd6afb",
+        "size": 1687195,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "ordsPcFz",
+        "slug": "kotlin-for-forge",
+        "version": "uhJhCT7X",
+        "version_number": "5.12.0",
+        "filename": "kotlinforforge-5.12.0-all.jar",
+        "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/uhJhCT7X/kotlinforforge-5.12.0-all.jar",
+        "sha512": "b8c3942f4d33179edf3f102f3d870b99dd436f8b8236dbbd31aa51b888162c692cfd88927295f24dc8b4375232f4c6c17360c5d6c4823f93cbcd7cf4bdc8bd14",
+        "sha1": "d10d062caf1aad9aec82d7852f2fee1781735c1f",
+        "size": 7279264,
+        "client": "optional",
+        "server": "optional",
+        "dependencies": []
+      },
+      {
+        "project": "qRL8MwMB",
+        "slug": "delivery-director",
+        "version": "h8uBCjnS",
+        "version_number": "1.0.1",
+        "filename": "delivery_director-1.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/qRL8MwMB/versions/h8uBCjnS/delivery_director-1.0.1.jar",
+        "sha512": "a883150b22c8ec130f368381c06c031b0e5e275ea1184747689e732560ea8db82603cc7b936f796ea137c20c2bcbfca59047911bbb49b71ef7438fe4ce55fc0d",
+        "sha1": "b402bc1c2e4aa9f9928043a7b42819852af34daf",
+        "size": 71664,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "wKK8BgBy",
+        "slug": "direct-chute",
+        "version": "oIWHOm1B",
+        "version_number": "1.1.1",
+        "filename": "direct_chute-1.1.1.jar",
+        "url": "https://cdn.modrinth.com/data/wKK8BgBy/versions/oIWHOm1B/direct_chute-1.1.1.jar",
+        "sha512": "591a422560bcad6e50f5095122ee24f357f8c00296a71ccfe5b65352c0fe1a695859a845911fd5f0153439ce30b56fee04a513322044c60745dd27d189132bdd",
+        "sha1": "da4b9c252a9534e46d1778d3430a7b437aced29c",
+        "size": 830639,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      }
+    ],
+    "food": [
+      {
+        "project": "4HnO3el1",
+        "slug": "create-food",
+        "version": "EiBkEYIv",
+        "version_number": "3.2.0",
+        "filename": "createfood-neoforge-1.21.1-3.2.0.jar",
+        "url": "https://cdn.modrinth.com/data/4HnO3el1/versions/EiBkEYIv/createfood-neoforge-1.21.1-3.2.0.jar",
+        "sha512": "bd9696ec5c00d76567134b4bcce09052571223d68a0a86a280a8a5dfb49a88b6c1073e3ea671301b170e2a3db2cb0b2e1d50ec28a745c977f6c38ae6f17bbb24",
+        "sha1": "ccf03590bd01405b30a5098f5b84e4f480f6f6c3",
+        "size": 12645700,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "EoG8jJjT",
+        "slug": "create-mechanical-chicken",
+        "version": "q7FyC3m8",
+        "version_number": "1.21.1-1.4.2-6.0.10",
+        "filename": "create_mechanical_chicken-1.21.1-1.4.2-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/EoG8jJjT/versions/q7FyC3m8/create_mechanical_chicken-1.21.1-1.4.2-6.0.10.jar",
+        "sha512": "374dfd7f4aac587fca2cfa7be947dc9693d609d1cdd90b3aa5383efc0f009970fa19e8b9f9fc45d3a4792511809f51e8791a4e101471cc4b252ad7d2f78e1ef0",
+        "sha1": "4d85f05f0a4a56cf589fa5ae9113b3eb7b9cd9bc",
+        "size": 207396,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "ProvjTA7",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "ProvjTA7",
+        "slug": "mechanicals-lib",
+        "version": "GBSlpwLT",
+        "version_number": "1.21.1-1.1.6",
+        "filename": "mechanicals-1.21.1-1.1.6.jar",
+        "url": "https://cdn.modrinth.com/data/ProvjTA7/versions/GBSlpwLT/mechanicals-1.21.1-1.1.6.jar",
+        "sha512": "84bfcd2cbd061eb1516fc2adbca0e599a38372b80ef9f5713de70be48d072243b1c5cb84c13177c35f333b6bcf16aa1f70dbd0964ed18e14c2bff733c531c6bc",
+        "sha1": "65818a9a904983c39acfd7b2da3fe784bd35e83b",
+        "size": 2022181,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "umyGl7zF",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "Xo9yXF2c",
+        "slug": "create-drinks-vidtdm",
+        "version": "gO5GI4F9",
+        "version_number": "0.1.0",
+        "filename": "create_drinks-0.1.0.jar",
+        "url": "https://cdn.modrinth.com/data/Xo9yXF2c/versions/gO5GI4F9/create_drinks-0.1.0.jar",
+        "sha512": "d1beb36cb49668e701e137afa52f02b534fa70a96ea837464d11a5e44e9a98899b2cdc631e835222c6e0a47a9cd235ba2fcc7dce6ab9af2be2557e76a75b0888",
+        "sha1": "39d67860ac3de64a9f8ae424dbb54f7e3c0c679a",
+        "size": 262172,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "cVconmno",
+        "slug": "createegg-production",
+        "version": "ix0sktZJ",
+        "version_number": "1.1.0",
+        "filename": "create_egg_production-1.1.0.jar",
+        "url": "https://cdn.modrinth.com/data/cVconmno/versions/ix0sktZJ/create_egg_production-1.1.0.jar",
+        "sha512": "02921508a71d3c2a0dbc2cfb60495483bf07bd0c4eaea836fc6a863f1f8ce2bbcc6033e843de319a3205835f0855a36d2c8f4184e4d00bd038d1dcef89cb8e19",
+        "sha1": "8592263b563830c1706c03d6ec0121f9a05eb757",
+        "size": 248166,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "mdJuXlKN",
+        "slug": "create-cheese",
+        "version": "nCBJh4ds",
+        "version_number": "1.5.1",
+        "filename": "create_cheese_factory-1.5.1-neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/mdJuXlKN/versions/nCBJh4ds/create_cheese_factory-1.5.1-neoforge-1.21.1.jar",
+        "sha512": "59ed6d82856fc14cc61662b3705887f8a20209ac5eca710bcaf438f503e02d4e8a6b2bd9aa78d1f4741bc168b60ef764166ef57cfee558782a2be9906d45305d",
+        "sha1": "163064aeebddf7908825eae1ccedd084ff353d0c",
+        "size": 365693,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "t3qEwmQm",
+        "slug": "create-cola-factory",
+        "version": "ga0Rg0Hy",
+        "version_number": "1.4",
+        "filename": "create_cola_factory-1.4-neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/t3qEwmQm/versions/ga0Rg0Hy/create_cola_factory-1.4-neoforge-1.21.1.jar",
+        "sha512": "b6eb48bc439be434593d73c9aa7a1c9e820615d9e77f792fd7c939fb1a056d0ecd6dc8880095312f11ef9442bc6a36f07d71c1360307680c22d11829e6ea45fd",
+        "sha1": "dc161f7ee44887a0d3914490b1519f968005f036",
+        "size": 571152,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "uAn01eey",
+        "slug": "create-chocolate-fountain",
+        "version": "mBNDwtat",
+        "version_number": "1.21.1-1.1.0",
+        "filename": "create_chocolate_fountain-1.21.1-1.1.0.jar",
+        "url": "https://cdn.modrinth.com/data/uAn01eey/versions/mBNDwtat/create_chocolate_fountain-1.21.1-1.1.0.jar",
+        "sha512": "d40c4e833431609e0ecf81a708691a2c264ed86f151444e3f0194237a42b8f6a40689654dad4e806c6320acd7b4d33e1f17b796fe261e2c50d220173f628ccec",
+        "sha1": "9b748bf4fcb8b5a3b345763c73c4f60f0b981085",
+        "size": 67464,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": "YqPoqXIx",
+            "project_id": "iUheEnjm",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": "m9KI739R",
+            "project_id": "WPE5gRs9",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "uWrs8XlB",
+        "slug": "create-misc-and-things",
+        "version": "zfExofVB",
+        "version_number": "4.1.1",
+        "filename": "create_things_and_misc-4.1.1-neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/uWrs8XlB/versions/zfExofVB/create_things_and_misc-4.1.1-neoforge-1.21.1.jar",
+        "sha512": "3e4530d97403cd8efabd3ac0dddfc2360b3c94b0cfc061ed36546a56d8857d1a4d95094c92087387c87904e117d3c05fd415d0f0062b9e3f83de7c663efb87b8",
+        "sha1": "d483dc9564ec37db97dfca306e439c998a7366bb",
+        "size": 1055815,
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "zRNN7mYy",
+        "slug": "create-mechanical-cow",
+        "version": "Y7TQA9Sd",
+        "version_number": "1.21.1-1.2.2-6.0.10",
+        "filename": "mechanical_cow-1.21.1-1.2.2-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/zRNN7mYy/versions/Y7TQA9Sd/mechanical_cow-1.21.1-1.2.2-6.0.10.jar",
+        "sha512": "3b111054cf0732db90eff679edf807c8b542a372df3bfb69f04fa7e1f1eb3d24f9febb8f42fbbb6a4bba7dc1dcd4b0ef397744fdb88be6e52e27aaac17549102",
+        "sha1": "c382a07fece23912cb1f6d864fcb84ce369e607f",
+        "size": 187279,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "ProvjTA7",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "project": "23nOkgI0",
+        "slug": "create-sandpaper-overhaul",
+        "version": "g7YPRJZ0",
+        "version_number": "2.0.0",
+        "filename": "createsandpapers-2.0.0.jar",
+        "url": "https://cdn.modrinth.com/data/23nOkgI0/versions/g7YPRJZ0/createsandpapers-2.0.0.jar",
+        "sha512": "9168050db8f44e82c08f0d13c5748be3cbc3ee9df2ee11da9e5820e7eca0224ddfb486e842c8a418f25d82b33207e4024af0b0613d4ca8c5b0436529dddb98c3",
+        "sha1": "08b9bfe8730d873547776195fa45ce36a600dfa7",
+        "size": 92238,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "5a0NMZaT",
+        "slug": "create-crushing-quartz",
+        "version": "clWCg1w8",
+        "version_number": "1.0.2",
+        "filename": "create_crushing_quartz-neoforge-1.21.1-1.0.2.jar",
+        "url": "https://cdn.modrinth.com/data/5a0NMZaT/versions/clWCg1w8/create_crushing_quartz-neoforge-1.21.1-1.0.2.jar",
+        "sha512": "f2ad8ab18c87a51f619ce3aaa48dc094c5fa44711c7d31b4bd8037fe3cb688e279c44857e0400fc05e6648646ea03f5b58b192d39499735c55137453b4827c45",
+        "sha1": "8dd7a0b736ee25dad43eafab315989d7869294b7",
+        "size": 43414,
+        "client": "optional",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "6a7EdMt1",
+        "slug": "create-waxed-up",
+        "version": "zrcnvXo1",
+        "version_number": "1.0.0",
+        "filename": "create-waxed-up-1.21.1-neoforge-1.0.0.jar",
+        "url": "https://cdn.modrinth.com/data/6a7EdMt1/versions/zrcnvXo1/create-waxed-up-1.21.1-neoforge-1.0.0.jar",
+        "sha512": "a6b16cb2154cd0888e8be7710846bae7b3578dcbe9969b1f1fe2f601210020c635bafcdb3538f8d7cc497f2a7506d5c7be3f44c9e93c7297c5522adf94134409",
+        "sha1": "f8e8522e38bc0d03bff059270afc83b393fcfe50",
+        "size": 39973,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "93UfVKfq",
+        "slug": "create-wrapped",
+        "version": "nIjl2se6",
+        "version_number": "1.0.3",
+        "filename": "create_wrapped-1.0.3-neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/93UfVKfq/versions/nIjl2se6/create_wrapped-1.0.3-neoforge-1.21.1.jar",
+        "sha512": "bbe850805f4ba30bc6828972cdf2ace69506bb03df907b97f62468e19385824973525aad3d38d0279d13835bdca08a9c13e42101a52f967839bf63e186f349f2",
+        "sha1": "5c2a8d32c7b20bc596ac9339bc529d2688f86c57",
+        "size": 724898,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "u6dRKJwZ",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "KKlx33Ch",
+        "slug": "create-stones",
+        "version": "ndmghTMU",
+        "version_number": "2.0.1+mod",
+        "filename": "create-stones-2.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/KKlx33Ch/versions/ndmghTMU/create-stones-2.0.1.jar",
+        "sha512": "dc2ff19f57f6a627fd1d924c97257b329047fb79d0f82eec481046ecd39d40e390a3abfb0c854551554182a8573b417fe64e40aaf2d4c1fb934e0e60e88cee6e",
+        "sha1": "80e327f4f791b511e5197409dccafac0a76cdf39",
+        "size": 219969,
+        "client": "optional",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "KKlx33Ch",
+            "file_name": null,
+            "dependency_type": "optional"
+          }
+        ]
+      },
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "MutgVePM",
+        "slug": "create-spawnerboxer",
+        "version": "Sh8W9EM9",
+        "version_number": "0.1.1+forge-1.21.1-18",
+        "filename": "CreateSpawnerBoxer-0.1.1+forge-1.21.1-18.jar",
+        "url": "https://cdn.modrinth.com/data/MutgVePM/versions/Sh8W9EM9/CreateSpawnerBoxer-0.1.1%2Bforge-1.21.1-18.jar",
+        "sha512": "0b24ff7f24da9480bfc9cc363515069ac7f02ea13b293d12b8ae899da177aeaf6dca0d9e88f5554f8d78cf155ecb5e304dca100ec9969f45aa6ea9379a95f73e",
+        "sha1": "10c9de7c47cf130fc6c5b4a1e4efe135e4d8f635",
+        "size": 102396,
+        "client": "optional",
+        "server": "optional",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "X9kjRZeX",
+        "slug": "create_oxidized",
+        "version": "z8PFRVBs",
+        "version_number": "0.1.3",
+        "filename": "create_oxidized-0.1.3.jar",
+        "url": "https://cdn.modrinth.com/data/X9kjRZeX/versions/z8PFRVBs/create_oxidized-0.1.3.jar",
+        "sha512": "e13c938efe11bf23360d6e23b9186cd374e08ab099159eaa51fb1531561ee9c8702cf649280068bd07be3874776dd0866c93fdea7e709d4937bc5a11db7744ca",
+        "sha1": "fe93a9575174b4993cf3fb5f2aed4dd4431096ee",
+        "size": 121297,
+        "client": "unsupported",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "ae2lDuIP",
+        "slug": "create-totem-factory",
+        "version": "YsRIzAhz",
+        "version_number": "1.1.2+mc1.21.1-NeoForge",
+        "filename": "TotemFactory-1.1.2+mc1.21.1-NeoForge.jar",
+        "url": "https://cdn.modrinth.com/data/ae2lDuIP/versions/YsRIzAhz/TotemFactory-1.1.2%2Bmc1.21.1-NeoForge.jar",
+        "sha512": "61016f2105abffea09f57a9ad047e192d67c8ac9faea62f6d2d6af3228edabc353dba5638704eafb638375b72b51c98790de7d2d89e4629ce403c36b82187598",
+        "sha1": "0a79d87477f50a2db17589fb7720c24bb1dff1a8",
+        "size": 281151,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "JWGBpFUP",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "aeW9oim1",
+        "slug": "create-stone-generators",
+        "version": "V6LRJNSI",
+        "version_number": "1.2.5",
+        "filename": "create_generators-1.2.5-neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/aeW9oim1/versions/V6LRJNSI/create_generators-1.2.5-neoforge-1.21.1.jar",
+        "sha512": "8085cfd285e090b80e8a3724314620cb2ff7bc21a8bbb29b8397ccdbfccefb2b24215e1e609fc7a5e9a211767447156647b02c83fb00366a4f4eadf4e4a61cac",
+        "sha1": "8aa74f352530af34cd5e2d88f27349bb828fbe20",
+        "size": 215204,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "aqYNR6rI",
+        "slug": "create-copper-zinc",
+        "version": "1Z1LCW5Z",
+        "version_number": "2.0.0",
+        "filename": "create_copper_and_zinc-2.0.0-neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/aqYNR6rI/versions/1Z1LCW5Z/create_copper_and_zinc-2.0.0-neoforge-1.21.1.jar",
+        "sha512": "c7aa3c1c35ff7aa232c0627fc9552b845f834c0319c24bf313539bac755c2f3e3a7454f34b7fd6114b7738598b3aaeb0018775914d3bcbc03f68b797060d3fa9",
+        "sha1": "de1f363ef0ec8aeb6a9dedc1f3d8b3e224400895",
+        "size": 98709,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "f3wjDYg6",
+        "slug": "create-blaze-burner-fuels",
+        "version": "ANSLqvOI",
+        "version_number": "1.0.3",
+        "filename": "create_blaze_burner_fuels-1.0.3-neoforge-1.21.1.jar",
+        "url": "https://cdn.modrinth.com/data/f3wjDYg6/versions/ANSLqvOI/create_blaze_burner_fuels-1.0.3-neoforge-1.21.1.jar",
+        "sha512": "df4fd0d510ef06c4adbd842667f1e0e0e4cf698327f25ec3250346c494d7e965223b4349209e0f8bfc8599c15565f8f261ca08769ff9fbb07b3a98e34a99ce0a",
+        "sha1": "876f9c8bc703189d60859903df04479633d8bacf",
+        "size": 768926,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      {
+        "project": "yxqh0Zmh",
+        "slug": "create-backtank-trims",
+        "version": "nMOCJpau",
+        "version_number": "1.2.1",
+        "filename": "createbacktanktrims-1.2.0.jar",
+        "url": "https://cdn.modrinth.com/data/yxqh0Zmh/versions/nMOCJpau/createbacktanktrims-1.2.0.jar",
+        "sha512": "0ebd33f984c34879b505bc51e72c98ecf2b28b8da5bbc697fc557493a50c9e1be0aa12d891b6a294f9a0599cea305a94ff8a547b35c0a51360330d2f8d2db909",
+        "sha1": "b0db5ce7695dc5296be2366a83f375fb4c9ae58b",
+        "size": 46147,
+        "client": "required",
+        "server": "optional",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      }
     ]
   }
 }

@@ -1,0 +1,24 @@
+{
+  "type": "createaddition:rolling",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vintage"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "vintage:andesite_rod",
+      "count": 2
+    }
+  ]
+}
