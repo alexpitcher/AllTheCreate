@@ -10,6 +10,8 @@ What the lines in [the server baseline](../tests/baseline/server.txt) mean in pl
 | 8 `create_ironworks` smithing recipes | Need Better Smithing Upgrades |
 | 2 `create_ironworks` data files | Malformed JSON for Create: Dreams and Desires |
 | `createcafe` altar and mana infusion recipes | Need Blood Magic and Botania |
+| 10 `idas` chest loot tables | Items from Ars Nouveau and Ice and Fire, which we do not have. They belong to structures or variants named for those mods |
+| 4 `idas:has_structure` biome tags | Biomes from mods we do not have |
 | `createcafe:mixing/blood_tea_mixing` | Uses `c:foods/blood_orange` as an item id. Blood oranges come from another mod |
 
 ## Unfinished in the mod: nothing to repair
@@ -39,3 +41,7 @@ Contents, amounts and chances are the mods' own. The Springs recipes were taken 
 | Entries | Why |
 |---|---|
 | 3 `tracks` tag files | Ids are written `Tracks:`. Our `tracks_fixes` datapack adds the right ones, but the mod's own files still log an error |
+
+15 `garnished:dye_blowing/quark` recipes named items Quark does not have (`indigo_*` and `violet_*` for blue and magenta, `purple_*` corundum for violet). [recipe_fixes](../overrides/datapacks/recipe_fixes) points them at Quark's own names.
+
+[recipe_fixes](../overrides/datapacks/recipe_fixes) also covers the first industry batch: Vintage's 85 Crafts & Additions rolling recipes use the old `input`/`result` keys, 7 Create Compressed recipes use the old item and fluid keys, and one empty recipe in More Automation and one loot table for a render-only block in Stuff 'N Additions are replaced.

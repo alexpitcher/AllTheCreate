@@ -18,7 +18,8 @@ import smoke
 PORT = 25565  # smoke.configure sets it
 GATE = 25564
 # The first-start screens would otherwise wait for a click and block the join.
-OPTIONS = "onboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nmaxFps:30\n"
+OPTIONS = "onboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\n" \
+    "maxFps:10\nmipmapLevels:0\ngraphicsMode:0\nao:false\nrenderClouds:\"false\"\n"  # Drawing runs on the processor
 LEFT = re.compile(r"lost connection|left the game|Encountered an unexpected exception|This crash report has been saved")
 
 
@@ -56,8 +57,9 @@ def check_running(server, client):
 
 def progress(server, client):
     """Print where each side is, so that a job that gets stopped still shows what was slow."""
-    free = re.search(r"MemAvailable: *(\d+)", pathlib.Path("/proc/meminfo").read_text())
-    print(f"-- {int(free[1]) // 1024} MB of memory free", flush=True)
+    info = pathlib.Path("/proc/meminfo").read_text()
+    free, swap = (int(re.search(name + r": *(\d+)", info)[1]) // 1024 for name in ("MemAvailable", "SwapFree"))
+    print(f"-- {free} MB of memory free, and {swap} MB of swap", flush=True)
     for game in filter(None, (server, client)):
         with game.path.open("rb") as f:
             f.seek(max(0, game.path.stat().st_size - 4000))
@@ -65,19 +67,36 @@ def progress(server, client):
         print(f"   {game.name}: {next((l for l in reversed(lines) if l.startswith('[')), '')[:200]}", flush=True)
 
 
-def busy_with():
-    """What the client's main thread is doing, for a client that does not get anywhere."""
+def java_process(name):
+    """The process id of the "server" or "client" game."""
     for folder in pathlib.Path("/proc").glob("[0-9]*"):
         try:
-            if b"forgeclient" not in (folder / "cmdline").read_bytes():
-                continue
+            arguments = (folder / "cmdline").read_bytes().split(b"\0")
         except OSError:
             continue
-        dump = subprocess.run(["jstack", folder.name], capture_output=True, text=True, timeout=30).stdout
+        # NeoForge starts the server from an argument file, which stays unexpanded here.
+        if b"forgeclient" in arguments if name == "client" else any(x.startswith(b"@") and x.endswith(b"unix_args.txt") for x in arguments):
+            return folder.name
+
+
+def busy_with():
+    """What the client's main thread is doing, for a client that does not get anywhere."""
+    if process := java_process("client"):
+        dump = subprocess.run(["jstack", process], capture_output=True, text=True, timeout=30).stdout
         for block in dump.split("\n\n"):
             if block.startswith('"Render thread"'):
                 return "\n".join(block.splitlines()[:40])
     return "No client process found"
+
+
+def in_use(name, log):
+    """MB of heap that a full collection cannot free, or None. A figure to record, so it never fails the join."""
+    try:
+        subprocess.run(["jcmd", java_process(name), "GC.run"], capture_output=True, timeout=60, check=True)
+    except (OSError, TypeError, subprocess.SubprocessError):
+        return None
+    full = re.findall(r"Pause Full \(Diagnostic Command\) \d+M->(\d+)M\(", log.read_text(errors="replace")) if log.is_file() else []
+    return int(full[-1]) if full else None
 
 
 def wait_for(pattern, seconds, server, client=None):
@@ -217,16 +236,20 @@ def main():
     smoke.ensure_server(work)
     smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
     with (work / "user_jvm_args.txt").open("a") as f:
-        f.write("-Xlog:gc:file=join-gc.log\n")
+        # The last -Xmx counts. The server needs about 3 GB here, and the client needs the rest of the machine.
+        f.write("-Xmx4G\n-Xlog:gc:file=join-gc.log\n")
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
+    (home / "config").mkdir(exist_ok=True)
+    (home / "config/fml.toml").write_text("earlyWindowControl = false\n")
     server = client = None
     gate = Gate(GATE, PORT)
     began = time.monotonic()
     try:
-        server = Game("server", ["bash", "run.sh", "nogui"], work, work / "join-server.log")
-        client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24 +extension GLX +render -noreset",
+        # The server is ready long before the client, so the client gets the processor first.
+        server = Game("server", ["nice", "-n", "5", "bash", "run.sh", "nogui"], work, work / "join-server.log")
+        client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset",
                                  a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
                                  "--offline", "--jvm", f"-Xmx{a.client_memory} -Xlog:gc:file={home}/join-gc.log",
                                  "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", "neoforge", "1.21.1"],
@@ -259,6 +282,8 @@ def main():
         for name, folder in ("server", work), ("client", home):
             if heap := memory(folder / "join-gc.log"):
                 report(f"Largest {name} heap: {heap[0]} MB before a collection, {heap[1]} MB after one")
+                # After the line above, so that this collection does not count as one of the game's own.
+                report(f"The {name} still uses {in_use(name, folder / 'join-gc.log') or 'an unknown number of'} MB after a full collection")
         server.send("stop")
         if server.proc.wait(timeout=180) != 0:
             raise RuntimeError(f"Server exit code {server.proc.returncode}")
