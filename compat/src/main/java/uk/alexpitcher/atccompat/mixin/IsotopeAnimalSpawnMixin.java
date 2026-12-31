@@ -3,7 +3,7 @@ package uk.alexpitcher.atccompat.mixin;
 import com.mojang.logging.LogUtils;
 import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.world.entity.MobSpawnType;
-import net.neoforged.neoforge.event.entity.living.MobSpawnEvent.FinalizeSpawn;
+import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,9 +21,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class IsotopeAnimalSpawnMixin {
     @Unique private static final AtomicBoolean atccompat$reported = new AtomicBoolean();
 
-    @Inject(method = "onFinalizeSpawn(Lnet/neoforged/neoforge/event/entity/living/MobSpawnEvent$FinalizeSpawn;)V",
+    @Inject(method = "onFinalizeSpawn(Lnet/neoforged/neoforge/event/entity/living/FinalizeSpawnEvent;)V",
             at = @At("HEAD"), cancellable = true)
-    private static void atccompat$skipGenerationVeto(FinalizeSpawn event, CallbackInfo ci) {
+    private static void atccompat$skipGenerationVeto(FinalizeSpawnEvent event, CallbackInfo ci) {
         MobSpawnType type = event.getSpawnType();
         if (type == MobSpawnType.CHUNK_GENERATION
                 || (type == MobSpawnType.NATURAL && !event.getLevel().getLevel().getServer().isSameThread())) {
