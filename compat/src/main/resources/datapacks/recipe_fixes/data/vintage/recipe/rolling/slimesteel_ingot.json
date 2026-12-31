@@ -1,0 +1,28 @@
+{
+  "type": "createaddition:rolling",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vintage"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:ingots/slimesteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "vintage:slimesteel_rod",
+      "count": 2
+    }
+  ]
+}

@@ -12,13 +12,30 @@ runs:
       with:
         path: compat/build/libs
         key: atccompat-${{ hashFiles('compat/src/**', 'compat/*.gradle', 'compat/gradle.properties', 'manifest.json') }}
+    # Gradle and all it needs, saved by combined.yml on main. Nothing is saved here: a copy from each of
+    # about 40 jobs filled the repository's cache space, and GitHub then deleted the caches that matter.
     - if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: gradle-home
+        key: gradle-home-2-newest
+        restore-keys: gradle-home-2-
+    - id: gradle
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: '[ ! -x gradle-home/gradle/bin/gradle ] || echo "found=true" >> "$GITHUB_OUTPUT"'
+    - if: steps.cache.outputs.cache-hit != 'true' && steps.gradle.outputs.found != 'true'
       uses: gradle/actions/setup-gradle@v5
       with:
         gradle-version: '8.10.2'
+        cache-disabled: true
     - if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
-      run: gradle -p compat build
+      run: |
+        if [ -x gradle-home/gradle/bin/gradle ]; then
+          export GRADLE_USER_HOME="$PWD/gradle-home" PATH="$PWD/gradle-home/gradle/bin:$PATH"
+        fi
+        gradle -p compat build
     - shell: bash
       env:
         MODS: ${{ inputs.mods }}

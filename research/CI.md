@@ -26,7 +26,7 @@ Check logs for registry, mixin and recipe failures even after a clean boot. Reco
 
 For a separate local trial of Better Villagers and Villages, put the file specified in [manual.json](manual.json) in manual-mods and run `python research/manual.py` after downloading the other files, before starting the disposable server. Its SHA-1 is verified locally.
 
-Create Modern Tech 1.1.0 from the reference packs is deferred. [Combined run](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839281274) failed during network registration when the dedicated server loaded ClientPacketHandlers.
+Create Modern Tech 1.1.0 failed during network registration when a dedicated server loaded ClientPacketHandlers ([run](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839281274)). We pin 1.2.0, whose changelog says it fixes that. The `moderntech` profile checks it.
 
 ## Integration work
 
@@ -59,7 +59,7 @@ gh run download <run-id> -n inventory-combined
 ```sh
 gh workflow run combined.yml -f pr=28               # add -f quick=true to skip terrain and restart
 gh workflow run combined.yml                        # main
-gh workflow run client.yml                          # main: a client joins a server, and opens a world
+gh workflow run client.yml                          # main: a client opens a single-player world
 ```
 
 How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. No downloaded mod is cached or uploaded. Two consequences:
@@ -71,16 +71,31 @@ The key lives in the `curseforge` GitHub environment, which only `main` may use,
 
 ## Client join
 
-`tools/join.py` starts a dedicated server, starts a real client with [HeadlessMC](https://github.com/headlesshq/headlessmc), joins, and fails if the player is disconnected or either side stops.
+`tools/join.py` starts a dedicated server and an automated client ([HeadlessMC](https://github.com/headlesshq/headlessmc)) at the same time, takes the player to a generated village, and fails if the player is disconnected, either side stops, or no villager is there. `tools/client_box.sh` runs both in a container without credentials.
 
-- **Every pull request:** the exploration profile on a flat world, connected for 30 seconds.
-- **By hand:** `client.yml` does it with the full pack and normal terrain, connected for two minutes. A second job opens a single-player world and checks for new data errors.
+- **Every pull request:** the exploration and network profiles on a flat world, 30 seconds in the village.
+- **Pull requests that change `tools/`, `compat/`, `overrides/` or the mod lists:** the full pack with that pull request's mods on both sides, as the `client` part of Combined compatibility. It stays 75 seconds in a village of Settlements villagers, which is what crashed the server in issue 27. During that time an airship must appear without freezing the server for 10 seconds, and each command in `tests/ingame/client.json` must open its screen on the client.
+- **By hand:** a manual combined run joins with normal terrain. `client.yml` opens a single-player world and checks for new data errors.
 
-Rendering is by software (Mesa), so this says nothing about frame rate or how things look.
+Rendering is by software (Mesa), so this says nothing about frame rate or how things look. `join-gc.log` in the diagnostics shows each side's memory use.
+
+## In-game checks of the full pack
+
+`tests/ingame/combined.json` runs from the server console, without a player. Besides fuels and recipes it checks:
+
+- **Generators.** A Crafts & Additions alternator powers a New Age energiser, a TFMG accumulator and a Data Center, and a New Age generator charges a Crafts & Additions accumulator. The alternator hands its power out unevenly, so the Data Center has an alternator of its own.
+- **Colony Caretaker.** `/autocolony spawnat`, a command of Autonomous Colonies, founds a colony with a town hall and one citizen without a player. Caretaker must read, list and feed it. `tools/caretaker.py` then checks that Caretaker's own settings are still the inactive defaults. MineColonies logs two harmless "fakeplayer" warnings.
+- **Tick time.** Every `tick sprint` step prints the milliseconds per tick, and the run's summary lists them. On 2026-12-31 an empty flat world took 2.1 to 4.5 ms per tick, and 6.1 ms with one new colony; the limit for a smooth 20 ticks per second is 50. These runners differ, no player is on and nothing is built, so use the numbers to compare runs, not to size a server.
+
+Not covered: a colony that builds, and Power Grid's own network. Power Grid logs `no powergridNative7` at startup, which only means that its faster native solver is off.
+
+## Overhead wires
+
+The `wires` job plans a railway from the server console, once each for seed 431902 (1500 blocks around spawn) and seed 7 (700 blocks). It builds everything in that radius and fails if a hop failed, a main line ends nowhere, two lines share one exit, or the saved chunks hold no track or no Pantographs & Wires equipment. It needs no player. Two traps: `/railway build` does nothing until `/railway rescan` has finished planning, and grid stations (`useVillageNodes = false`) planned none on this seed. Infinite Railways puts wires on main lines only by default.
 
 ## Time limit
 
-Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. Regular runs of the combined pack therefore boot once on a flat world.
+Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: eight minutes, because loading the client alone takes almost three. Regular runs of the combined pack therefore boot once on a flat world.
 
 A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
 
@@ -91,3 +106,12 @@ A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. T
 Its one fix: Rota Roads 2.6.0 looks up biomes outside the region being generated. `WorldGenRegion.getChunk` threw even though the caller treats the chunk as optional, and Minecraft built a crash report for each throw, which stalled the server until the watchdog killed it (runs [52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) and [52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363)). The mod returns no chunk for optional lookups, so Minecraft takes the biome from the world's biome source. The first time it does so, it logs `ATC compat:` with the caller's stack.
 
 Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A real server and its players need the JAR too; the client pack and the server files of a release include it.
+
+## The download
+
+[download.yml](../.github/workflows/download.yml) runs after every passed Combined compatibility run and keeps one draft release up to date. A build qualifies when main's own run passed and a client has joined with the same pack:
+
+- After a successful full-pack join, combined.yml uploads `joined-<fingerprint>`: the name and SHA-1 of every JAR the client had. The fingerprint covers the lock files, `overrides/` and `compat/`.
+- `tools/download.py` takes the newest passed push run on main whose fingerprint has such an artifact, and compares the list with the `.mrpack` file by file.
+
+The client joins the merge of a pull request with main, not main itself. **So test a pull request on top of the newest main before merging it.** If another pack change is merged in between, main holds a mix that no client has joined, and the download stays at the previous build.

@@ -17,6 +17,8 @@ Data that makes the pack's mods accept each other's materials. It lives in [`com
 | `c:dyes/<colour>` → `c:<colour>_dyes` | Interiors chairs can be redyed |
 | `c:glass_blocks` → `c:glass` | Bells & Whistles metro windows can be crafted |
 
+The full pack's in-game checks run a diesel engine on hemp seed oil, a Northstar engine on Petrochem and on Solarpunk hydrogen, a firebox on Petrochem kerosene, a liquid burner on bio-gas and a sprinkler on Solarpunk fertiliser. The Loconautics engine, rocket, breathing and Data Centers cooling links are only checked as data.
+
 Links run one way: Metallurgy's own recipes name its own fluids, so it does not take other mods' molten metal.
 
 TFMG deliberately turns off pressing molten metal into ingots in a basin, including for Big Cannons. Use a casting machine.

@@ -1,0 +1,1200 @@
+{
+  "values": [
+    {
+      "id": "ae2_create_economy:auto_exchanger",
+      "required": false
+    },
+    {
+      "id": "ae2_create_economy:data_center",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:andesite_encased_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:andesite_encased_large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:brass_encased_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:brass_encased_large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:industrial_iron_encased_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:industrial_iron_encased_large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:weathered_iron_encased_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:weathered_iron_encased_large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "cbbees:schematic_deployer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_fume_extractor",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_heavy_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_heavy_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_heavy_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_heavy_autocannon_qfbreech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_heavy_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_heavy_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_rocket_pod_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_rocket_pod_rail",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_vert_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_vert_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_vert_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_vert_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:bronze_vert_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:built_up_nethersteel_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:built_up_nethersteel_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:built_up_steel_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:built_up_steel_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_fume_extractor",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_heavy_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_heavy_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_heavy_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_heavy_autocannon_qfbreech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_heavy_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_heavy_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_rocket_pod_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_rocket_pod_rail",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_vert_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_vert_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_vert_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_vert_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:cast_iron_vert_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:nethersteel_fume_extractor",
+      "required": false
+    },
+    {
+      "id": "cbc_at:nethersteel_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:nethersteel_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:nethersteel_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_fume_extractor",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_heavy_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_heavy_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_heavy_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_heavy_autocannon_qfbreech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_heavy_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_heavy_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_rocket_pod_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_rocket_pod_rail",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_vert_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_vert_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_vert_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_vert_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:steel_vert_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_fume_extractor",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_heavy_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_heavy_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_heavy_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_heavy_autocannon_qfbreech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_heavy_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_heavy_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_rocket_pod_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_rocket_pod_rail",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_vert_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_vert_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_vert_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_vert_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_bronze_vert_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_fume_extractor",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_heavy_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_heavy_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_heavy_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_heavy_autocannon_qfbreech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_heavy_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_heavy_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_rocket_pod_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_rocket_pod_rail",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_vert_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_vert_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_vert_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_vert_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_cast_iron_vert_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_nethersteel_fume_extractor",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_nethersteel_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_nethersteel_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_nethersteel_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_fume_extractor",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_heavy_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_heavy_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_heavy_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_heavy_autocannon_qfbreech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_heavy_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_heavy_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_rifled_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_rocket_pod_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_rocket_pod_rail",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_vert_twin_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_vert_twin_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_vert_twin_autocannon_muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_vert_twin_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "cbc_at:unbored_steel_vert_twin_autocannon_silencer",
+      "required": false
+    },
+    {
+      "id": "cbc_at:wrought_iron_medium_rocket_rail",
+      "required": false
+    },
+    {
+      "id": "cbc_at:wrought_iron_medium_rocket_rail_breech",
+      "required": false
+    },
+    {
+      "id": "ccomunityboxes:painter",
+      "required": false
+    },
+    {
+      "id": "create_aero_radar:mechanical_pitch_controller",
+      "required": false
+    },
+    {
+      "id": "create_aero_radar:mechanical_yaw_controller",
+      "required": false
+    },
+    {
+      "id": "create_beamline:smart_display_link",
+      "required": false
+    },
+    {
+      "id": "create_high_seas:anchor",
+      "required": false
+    },
+    {
+      "id": "create_high_seas:boat_engine",
+      "required": false
+    },
+    {
+      "id": "create_optical:optical_sensor",
+      "required": false
+    },
+    {
+      "id": "create_submarine:decompression_chamber",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:amalgam_ore",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:anti_aircraft_launcher",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:camera",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:deep_state_amalgam_ore",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:deepdlatesulfurore",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:deepslatetitaniumore",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:gyro_stabilizer",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:heattrap",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:monitor",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:rocket_data_link",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:rocket_engine",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:sulfur_ore",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:titanium_ore",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:titaniumblock",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:vihr",
+      "required": false
+    },
+    {
+      "id": "create_the_air_wars:x25ml",
+      "required": false
+    },
+    {
+      "id": "createaddition:barbed_wire",
+      "required": false
+    },
+    {
+      "id": "createaddition:connector",
+      "required": false
+    },
+    {
+      "id": "createaddition:digital_adapter",
+      "required": false
+    },
+    {
+      "id": "createaddition:electrum_block",
+      "required": false
+    },
+    {
+      "id": "createaddition:large_connector",
+      "required": false
+    },
+    {
+      "id": "createaddition:modular_accumulator",
+      "required": false
+    },
+    {
+      "id": "createaddition:portable_energy_interface",
+      "required": false
+    },
+    {
+      "id": "createaddition:redstone_relay",
+      "required": false
+    },
+    {
+      "id": "createaddition:small_light_connector",
+      "required": false
+    },
+    {
+      "id": "createaddition:tesla_coil",
+      "required": false
+    },
+    {
+      "id": "createendertransmission:chunk_loader",
+      "required": false
+    },
+    {
+      "id": "createendertransmission:fluid_transmitter",
+      "required": false
+    },
+    {
+      "id": "createendertransmission:item_transmitter",
+      "required": false
+    },
+    {
+      "id": "createnetherindustry:crimson_nylium_farmland",
+      "required": false
+    },
+    {
+      "id": "createnetherindustry:warped_nylium_farmland",
+      "required": false
+    },
+    {
+      "id": "createnetworking:compact_fuse",
+      "required": false
+    },
+    {
+      "id": "createnetworking:contract_anchor",
+      "required": false
+    },
+    {
+      "id": "createnetworking:currency_validator",
+      "required": false
+    },
+    {
+      "id": "createnetworking:network_limiter",
+      "required": false
+    },
+    {
+      "id": "createtransmission:andesite_encased_transmission_chain",
+      "required": false
+    },
+    {
+      "id": "createtransmission:brass_encased_transmission_chain",
+      "required": false
+    },
+    {
+      "id": "createtransmission:transmission_chain",
+      "required": false
+    },
+    {
+      "id": "frogportnetworks:computer",
+      "required": false
+    },
+    {
+      "id": "frogportnetworks:nas",
+      "required": false
+    },
+    {
+      "id": "frogportnetworks:network_bridge",
+      "required": false
+    },
+    {
+      "id": "frogportnetworks:network_gateway",
+      "required": false
+    },
+    {
+      "id": "frogportnetworks:network_monitor",
+      "required": false
+    },
+    {
+      "id": "frogportnetworks:network_port",
+      "required": false
+    },
+    {
+      "id": "frogportnetworks:router",
+      "required": false
+    },
+    {
+      "id": "frogportnetworks:terminal",
+      "required": false
+    },
+    {
+      "id": "loconautics:black_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:blue_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:brown_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:cyan_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:gray_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:green_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:light_blue_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:light_gray_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:lime_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:magenta_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:orange_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:pink_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:purple_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:white_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "loconautics:yellow_small_combustion_engine",
+      "required": false
+    },
+    {
+      "id": "northstar:mercury_shelf_fungus_block",
+      "required": false
+    },
+    {
+      "id": "powergrid:copper_plating_slab",
+      "required": false
+    },
+    {
+      "id": "powergrid:copper_plating_stairs",
+      "required": false
+    },
+    {
+      "id": "powergrid:solar_panel",
+      "required": false
+    },
+    {
+      "id": "powergrid:solar_panel_bearing",
+      "required": false
+    },
+    {
+      "id": "solarpunk:ashen_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:ashen_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:black_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:black_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:blue_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:blue_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:brown_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:brown_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:clay_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:clay_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:cyan_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:cyan_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:gray_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:gray_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:green_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:green_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:light_blue_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:light_blue_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:light_gray_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:light_gray_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:lime_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:lime_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:magenta_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:magenta_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:muddy_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:muddy_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:orange_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:orange_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:pink_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:pink_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:purple_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:purple_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:red_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:red_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:red_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:red_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:ruined_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:ruined_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:salty_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:salty_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:sandy_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:sandy_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:white_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:white_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "solarpunk:yellow_terracotta_rammed_earth",
+      "required": false
+    },
+    {
+      "id": "solarpunk:yellow_terracotta_rammed_earth_bricks",
+      "required": false
+    },
+    {
+      "id": "totemfactory:tumbaga_casing",
+      "required": false
+    },
+    {
+      "id": "trainutilities:ch_platform_block",
+      "required": false
+    },
+    {
+      "id": "turbines:green_nentia_block",
+      "required": false
+    },
+    {
+      "id": "turbines:hydro_turbine",
+      "required": false
+    },
+    {
+      "id": "turbines:open_air_turbine",
+      "required": false
+    },
+    {
+      "id": "turbines:steam_ejector",
+      "required": false
+    }
+  ]
+}

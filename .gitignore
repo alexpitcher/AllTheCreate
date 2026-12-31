@@ -15,3 +15,5 @@ local-smoke.log
 
 .gradle/
 compat/build/
+client-image/
+gradle-home/

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "s_a_b"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "s_a_b:lightsteelblock"
+    },
+    {
+      "item": "s_a_b:lightsteelblock"
+    }
+  ],
+  "results": [
+    {
+      "id": "s_a_b:steelblock",
+      "count": 1
+    }
+  ],
+  "heat_requirement": "heated"
+}

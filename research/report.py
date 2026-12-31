@@ -13,7 +13,7 @@ def render():
     names['millenaire']=names['millénaire']
     names['colony-caretaker']=names['colony caretaker']
     names['create-industry']='Community Edition substitution — '+names['tfmg-community-edition']
-    names['better-villagers-and-villages']='Manual only — CurseForge returned no download URL for file 10737094.'
+    names['better-villagers-and-villages']='Left out — CurseForge gives no download link for file 10737094, so players could not install the pack in one step. See manual.json for a local trial.'
     names['create-all-included']='Reference pack, contents audited separately.'
     counts={}
     for row in csv.DictReader((root/'research/upstream.csv').read_text().splitlines()):

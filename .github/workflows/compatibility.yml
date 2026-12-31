@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [core, rail, exploration, frequency]
+        profile: [core, rail, exploration, frequency, network, logistics, utilities, decor, moderntech, automation, packages, food, materials, extras, treats]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -45,7 +45,10 @@ jobs:
       - uses: ./.github/actions/compat
         with:
           mods: .test-server/mods
-      - run: python tools/smoke.py --work .test-server --accept-eula --dump --checks $(ls tests/ingame/base.json tests/ingame/${{ matrix.profile }}.json 2>/dev/null)
+      - run: python tools/smoke.py --work .test-server --accept-eula --dump --checks $(ls tests/ingame/base.json tests/ingame/${{ matrix.profile }}.json 2>/dev/null) ${{ matrix.profile == 'network' && '--overrides' || '' }}
+      - name: Check for data errors
+        if: ${{ !cancelled() && matrix.profile == 'network' && hashFiles('.test-server/smoke-initial.log') != '' }}
+        run: python tools/logcheck.py .test-server/smoke-initial.log --baseline tests/baseline/network.txt
       - run: python tools/pack.py export --profile "${{ matrix.profile }}" --output "dist/AllTheCreate-${{ matrix.profile }}.mrpack"
       - name: Build inventory
         if: ${{ !cancelled() && hashFiles('.test-server/dumps/**') != '' }}
@@ -70,20 +73,59 @@ jobs:
         with:
           name: pack-${{ matrix.profile }}
           path: dist/*.mrpack
+  wires:
+    # Generated railways differ by seed, so plan and build them in two worlds.
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: 431902, radius: 1500}
+          - {seed: 7, radius: 700}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python tools/pack.py install --profile network --output .test-server/mods
+      - uses: ./.github/actions/compat
+        with:
+          mods: .test-server/mods
+      - run: python tools/wires.py --work .test-server --accept-eula --seed ${{ matrix.seed }} --radius ${{ matrix.radius }}
   join:
     # The only regular check with a real client: it must reach the server and stay connected.
     needs: metadata
     runs-on: ubuntu-latest
     timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [exploration, network, logistics, utilities, decor, moderntech, automation, packages, food, materials, extras, treats]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: |
-          python tools/pack.py install --profile exploration --output .join/server/mods
+          python tools/pack.py install --profile "${{ matrix.profile }}" --output .join/server/mods
           mkdir -p .join/client
           cp -r .join/server/mods .join/client/mods
+          # install skips client-only mods, and the client must not load server-only ones
+          PYTHONPATH=tools python - <<'PY'
+          import pathlib, pack
+          mods = pathlib.Path(".join/client/mods")
+          for r in pack.read_json(pack.ROOT / "lock.json")["profiles"]["${{ matrix.profile }}"]:
+              if r["server"] == "unsupported":
+                  pack.download(r, mods / r["filename"])
+              elif r["client"] == "unsupported":
+                  (mods / r["filename"]).unlink()
+          PY
       - uses: ./.github/actions/join
         with:
-          options: --quick --stay 30
+          name: ${{ matrix.profile }}
+          options: --quick --stay 30 --village minecraft:villager

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "s_a_b"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SWS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "s_a_b:doublesteelblock"
+    },
+    "W": {
+      "item": "minecraft:short_grass"
+    }
+  },
+  "result": {
+    "id": "s_a_b:doublesteelblockcamoplains",
+    "count": 8
+  }
+}

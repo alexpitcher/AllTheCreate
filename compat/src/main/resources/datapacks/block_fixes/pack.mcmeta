@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Blocks that gave nothing when mined, and data that mods keep in folders Minecraft 1.21 does not read"
+  }
+}

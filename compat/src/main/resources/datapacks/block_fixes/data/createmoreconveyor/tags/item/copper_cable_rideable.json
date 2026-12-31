@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:nuggets/copper",
+      "required": false
+    },
+    {
+      "id": "create:copper_nugget",
+      "required": false
+    }
+  ]
+}
