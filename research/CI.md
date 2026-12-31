@@ -125,3 +125,20 @@ Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A rea
 - `tools/download.py` takes the newest passed push run on main whose fingerprint has such an artifact, and compares the list with the `.mrpack` file by file.
 
 The client joins the merge of a pull request with main, not main itself. **So test a pull request on top of the newest main before merging it.** If another pack change is merged in between, main holds a mix that no client has joined, and the download stays at the previous build.
+
+## On-demand join performance (issue #111)
+
+After the workflow change reaches main, run **Combined compatibility** manually with `performance=true` and `quick=false`, optionally specifying a same-repository PR. It uses the reported real-client seed, normal terrain, view distance 8, simulation distance 6 and a 30-minute connected workload (including existing village, airship and UI checks). The job has a 45-minute ceiling, is never a regular PR job, and does not publish the release-qualifying join artifact or change the Full pack status. Compare main and the candidate separately on the same runner class; repeat runs before drawing conclusions.
+
+Download `dedicated-join-performance` for structured elapsed stages, GC pause distributions, heap values at collection boundaries, accumulated server lag warnings and sampled console command round-trip latency. Console latency includes polling and queueing; it is **not** MSPT. The client runs software rendering at 10 FPS/4 chunks and shares the CI host with the server; neither GPU performance nor the separate physical host experience is measured. A failed run still attempts to record measurements; a killed runner may not upload an artifact.
+
+The same arguments can be used locally against fresh prepared server/client folders (see `tools/client_box.sh`):
+
+```sh
+RESULTS="$PWD/results" tools/client_box.sh run "$PWD/.join" "$PWD" --overrides \
+  --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 \
+  --client-memory 6G --server-memory 3G --village settlements:base_villager \
+  --stay 1800 --perf-output /results/performance.json
+```
+
+Start every comparison on fresh worlds with identical settings. These are initial baseline measurements, not yet the full #111 workload: real Apple Silicon, integrated server, true tick percentiles, process RSS, repeated joins and multiple physical clients remain separate work.
