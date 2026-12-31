@@ -705,6 +705,14 @@
       "required": false
     },
     {
+      "id": "create_simulated_additions:ckbg_mid_drive_engine",
+      "required": false
+    },
+    {
+      "id": "create_stats:fe_battery_controller",
+      "required": false
+    },
+    {
       "id": "create_submarine:decompression_chamber",
       "required": false
     },
