@@ -1,0 +1,164 @@
+name: Temporary upgrade trial
+# Builds a world with an older version of the pack, upgrades a copy, then restores the backup.
+# It takes far longer than the four minute limit for regular runs, so only run it by hand.
+# See research/UPGRADES.md.
+on:
+  push:
+    branches: [claude/project-thread-5horfg]
+permissions:
+  contents: read
+concurrency:
+  group: upgrade-${{ inputs.pr || 'main' }}
+  cancel-in-progress: true
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      WORK: ${{ github.workspace }}/run
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: trusted
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pick the two versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OLD: ${{ github.sha }}
+          PR: ''
+        run: |
+          old=$(git -C trusted rev-parse --verify --end-of-options "$OLD^{commit}")
+          git -C trusted merge-base --is-ancestor "$old" HEAD || { echo "::error::The old version must be on main"; exit 1; }
+          candidate=$GITHUB_SHA
+          if [ -n "$PR" ]; then
+            [[ $PR =~ ^[0-9]+$ ]] || { echo "::error::Not a pull request number"; exit 1; }
+            for _ in 1 2 3 4 5 6; do
+              read -r from mergeable candidate < <(gh api "repos/$REPO/pulls/$PR" \
+                --jq '"\(.head.repo.full_name) \(.mergeable) \(.merge_commit_sha)"')
+              [ "$mergeable" = null ] || break
+              sleep 3
+            done
+            [ "$from" = "$REPO" ] || { echo "::error::Only branches of $REPO can be checked"; exit 1; }
+            [ "$mergeable" = true ] || { echo "::error::Pull request $PR does not merge cleanly"; exit 1; }
+          fi
+          echo "OLD_SHA=$old" >> "$GITHUB_ENV"
+          echo "CANDIDATE_SHA=$candidate" >> "$GITHUB_ENV"
+          echo "Upgrading ${old:0:7} to ${candidate:0:7}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.OLD_SHA }}
+          path: old
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          path: new
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # The client's launcher needs 25. The last one becomes the default.
+          java-version: |
+            25
+            21
+      - name: Prepare folders
+        # main's tools run everything. Only data and atccompat come from the two versions.
+        run: |
+          mkdir -p "$WORK/results"
+          for side in old new; do
+            mkdir -p "$WORK/$side"/{pack,server/mods,overrides}
+            cp -r trusted/tools trusted/tests "$WORK/$side/pack/"
+            for f in combined trials extras manifest lock curseforge; do
+              [ -f "$side/$f.json" ] && [ ! -L "$side/$f.json" ] || { echo "::error::$f.json of the $side version is not a regular file"; exit 1; }
+              cp "$side/$f.json" "$WORK/$side/pack/"
+            done
+            cp -r --no-dereference "$side/compat" "$WORK/$side/pack/compat"
+            cp -r --no-dereference "$side/overrides/." "$WORK/$side/overrides/"
+          done
+          # tools/join.py reads the settings it applies from next to itself.
+          cp -r --no-dereference "$WORK/new/overrides" "$WORK/new/pack/overrides"
+          cat > "$WORK/sandbox" <<'SH'
+          #!/usr/bin/env bash
+          # No key, token or host process is reachable in here. Do not add any.
+          exec docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+            -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 -e JAVA_HOME=/opt/java -e GRADLE_USER_HOME=/tmp/gradle \
+            -e JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/cacerts -e GITHUB_STEP_SUMMARY=/results/summary.md \
+            -v "$(readlink -f "$JAVA_HOME_21_X64/lib/security/cacerts"):/cacerts:ro" -v "$JAVA_HOME_21_X64:/opt/java:ro" "$@"
+          SH
+          chmod +x "$WORK/sandbox"
+      - name: Build atccompat and install both servers
+        run: |
+          for side in old new; do
+            "$WORK/sandbox" -v "$WORK/$side/pack:/work" -w /work gradle:8.10.2-jdk21 gradle -p compat build
+            "$WORK/sandbox" -v "$WORK/$side/pack:/work:ro" -v "$WORK/$side/server:/game" -w /work \
+              python:3.12-slim sh -c 'PATH=/opt/java/bin:$PATH exec python tools/smoke.py --work /game --accept-eula --install-only'
+          done
+      - name: Download both sets of mods
+        run: |
+          for side in old new; do
+            python "$WORK/$side/pack/tools/combined.py" public --output "$WORK/$side/server/mods"
+          done
+      - name: Upgrade and roll back
+        # The servers need no network, so they get none.
+        run: |
+          for side in old new; do
+            cp --no-dereference "$WORK/$side"/pack/compat/build/libs/atccompat-*.jar "$WORK/$side/server/mods/"
+          done
+          stop=$(uuidgen); echo "::stop-commands::$stop"
+          code=0
+          "$WORK/sandbox" --network none -v "$WORK/new/pack:/work:ro" -v "$WORK/old/server:/old:ro" \
+            -v "$WORK/new/server:/new:ro" -v "$WORK/old/overrides:/old-overrides:ro" \
+            -v "$WORK/new/overrides:/new-overrides:ro" -v "$WORK/results:/results" -w /work python:3.12-slim \
+            sh -c 'PATH=/opt/java/bin:$PATH exec python tools/upgrade.py --accept-eula --old /old --new /new \
+              --old-overrides /old-overrides --new-overrides /new-overrides --work /results/upgrade' || code=$?
+          echo "::$stop::"
+          exit "$code"
+      - name: Join the upgraded server with a client
+        run: |
+          join="$WORK/join"
+          RESULTS="$WORK/results/join" trusted/tools/client_box.sh prepare "$join" "$WORK/new/pack"
+          mkdir -p "$WORK/sides"
+          cp -r "$WORK/new/server/mods" "$WORK/sides/server"
+          cp -r "$WORK/new/server/mods" "$WORK/sides/client"
+          # No CurseForge key here: stand-ins for the files the next command deletes.
+          jq -r '.server_only[].filename' "$WORK/new/pack/curseforge.json" | while read -r f; do touch "$WORK/sides/client/$f"; done
+          python "$WORK/new/pack/tools/combined.py" client --output "$WORK/sides/client"
+          cp --no-dereference "$WORK"/new/pack/compat/build/libs/atccompat-*.jar "$WORK/sides/client/"
+          for side in server client; do
+            rm -rf "$join/$side/mods"
+            mv "$WORK/sides/$side" "$join/$side/mods"
+          done
+          for part in world config defaultconfigs; do
+            [ ! -d "$WORK/results/upgrade/upgraded/$part" ] || cp -r --no-dereference "$WORK/results/upgrade/upgraded/$part" "$join/server/"
+          done
+          stop=$(uuidgen); echo "::stop-commands::$stop"
+          code=0
+          RESULTS="$WORK/results/join" trusted/tools/client_box.sh run "$join" "$WORK/new/pack" \
+            --existing --overrides --client-memory 6G --stay 120 || code=$?
+          echo "::$stop::"
+          exit "$code"
+      - name: Collect results
+        if: ${{ !cancelled() }}
+        # Uploads follow links, so keep only regular files, and never a mod JAR or a world.
+        run: |
+          mkdir -p "$WORK/upload"
+          [ ! -f "$WORK/results/summary.md" ] || { cat "$WORK/results/summary.md" >> "$GITHUB_STEP_SUMMARY"; }
+          for f in report.md report.json logs; do
+            [ ! -e "$WORK/results/upgrade/$f" ] || cp -r --no-dereference "$WORK/results/upgrade/$f" "$WORK/upload/"
+          done
+          [ ! -d "$WORK/results/join/logs" ] || cp -r --no-dereference "$WORK/results/join/logs" "$WORK/upload/join"
+          find "$WORK/upload" \( ! -type f ! -type d -o -name '*.jar' \) -delete
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: upgrade-report
+          path: run/upload/
+          if-no-files-found: ignore
