@@ -23,9 +23,9 @@ final class ColonyShopChannel {
     }
 
     static void register(RegisterPayloadHandlersEvent event) {
-        // Another version may register it itself, and NeoForge stops the game if a channel is registered twice.
-        boolean affected = FMLEnvironment.dist.isDedicatedServer() && ModList.get().getModContainerById(MOD)
-                .filter(mod -> mod.getModInfo().getVersion().toString().equals("0.4.4")).isPresent();
+        // The 0.4.4 file calls itself 0.1.0, so its version can't be checked. If an update registers this channel
+        // itself, NeoForge stops the server at startup: then delete this class.
+        boolean affected = FMLEnvironment.dist.isDedicatedServer() && ModList.get().isLoaded(MOD);
         if (!affected) {
             return;
         }
