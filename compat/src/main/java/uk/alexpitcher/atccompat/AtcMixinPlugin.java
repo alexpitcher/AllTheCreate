@@ -147,6 +147,9 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".GearsRemap")) {
             return LoadingModList.get().getModFileById("gnkinetics") != null;
         }
+        if (mixinClassName.endsWith(".IsotopePlantMixin")) {
+            return LoadingModList.get().getModFileById("isotope") != null;
+        }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;
         }
