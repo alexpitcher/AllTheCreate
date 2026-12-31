@@ -1,9 +1,4 @@
 {
-  "mr:maiVPGYD": {
-    "status": "test-failed",
-    "version": "QUpv1JyQ",
-    "note": "Create Modern Tech 1.1.0: dedicated server loaded ClientPacketHandlers. Run 52839281274. Issue 24."
-  },
   "mr:9GHpcCjV": {
     "status": "test-failed",
     "version": "UixsaJrT",
