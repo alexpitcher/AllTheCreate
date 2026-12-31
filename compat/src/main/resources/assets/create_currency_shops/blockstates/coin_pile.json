@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "coin_type=copper": {
+      "model": "create_currency_shops:block/coin_pile/copper"
+    },
+    "coin_type=iron": {
+      "model": "create_currency_shops:block/coin_pile/iron"
+    },
+    "coin_type=zinc": {
+      "model": "create_currency_shops:block/coin_pile/zinc"
+    },
+    "coin_type=brass": {
+      "model": "create_currency_shops:block/coin_pile/brass"
+    },
+    "coin_type=gold": {
+      "model": "create_currency_shops:block/coin_pile/gold"
+    },
+    "coin_type=netherite": {
+      "model": "create_currency_shops:block/coin_pile/netherite"
+    }
+  }
+}
