@@ -186,8 +186,8 @@ issue,slug,status,reason
 41,create-classic-blaze-enchanter,added,Pinned in the treats profile
 41,create-mob-spawners,added,Pinned in the treats profile
 41,create-crowns,added,Pinned in the treats profile
-40,createaddoncompatibility,held,Pulls in Almost Unified which rewrites recipes pack-wide
-40,almostunified,held,Rewrites recipes pack-wide; needs agreement and its own trial
+40,createaddoncompatibility,omitted,"Alex said to leave it out (2026-12-31). Pulls in Almost Unified which rewrites recipes pack-wide"
+40,almostunified,omitted,"Alex said to leave it out (2026-12-31). Rewrites recipes pack-wide; needs agreement and its own trial"
 40,create-more-pipe-bombs-in-packages,omitted,Lets packages damage terrain; griefing risk on a shared server
 41,createmechanical-confection,alias,Already pinned from CurseForge as create-mechanical-confection
 41,create-chromatic-return,held,About twenty recipes need mods that are not in the pack
@@ -267,9 +267,9 @@ issue,slug,status,reason
 39,colorful-catalysts,added,Recipes fixed in atccompat
 39,create-dynamic-lights,added,fml.toml drops its mod-ID check
 37,aeroscapes-islands,added,With Lithostitched which it needs; the server creates its world
-37,biomes-o-plenty,held,Changes terrain generation and adds 22 MB to a client that is near its join time limit
-37,irons-spells-n-spellbooks,held,A whole magic system (14 MB); held for the client join time limit and Alex's call on theme
-37,waystones,held,Teleporting undercuts rail travel; Alex's call
+37,biomes-o-plenty,omitted,"Alex said to leave it out (2026-12-31). Changes terrain generation and adds 22 MB to a client that is near its join time limit"
+37,irons-spells-n-spellbooks,omitted,"Alex said to leave it out (2026-12-31). A whole magic system (14 MB); held for the client join time limit and Alex's call on theme"
+37,waystones,omitted,"Alex said to leave it out (2026-12-31). Teleporting undercuts rail travel; Alex's call"
 37,tofucraftreload,omitted,Food mod of 11 MB; the pack already has several
 37,backpacked,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
 37,create-advancement-plagues,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
@@ -279,7 +279,7 @@ issue,slug,status,reason
 39,create-arbitrary,omitted,Small recipe extras that repeat other add-ons
 39,create-armored-constructs,omitted,Military building parts; Create Big Cannons and the gun mods cover this
 39,create-better-pumps,omitted,Beta 0.0.3 pump variants that repeat existing pumps
-39,create-broken-bad-fabric,held,Drug production theme; Alex's call
+39,create-broken-bad-fabric,omitted,"Alex said to leave it out (2026-12-31). Drug production theme; Alex's call"
 39,create-cold-sweat,omitted,"Only does something with Cold Sweat, which is not in the pack"
 39,create-compression,omitted,"Compressed blocks, which Create Compressed already adds"
 39,create-electro-energetics,omitted,Overlaps the electricity mods already in the pack
@@ -289,12 +289,12 @@ issue,slug,status,reason
 39,create-metalwork,omitted,Competes with brass alloying: the Metallurgy alloy check failed with it
 39,create-mortar-mango-edition,omitted,Compatibility recipes only
 39,create-originium-industry,omitted,Niche crossover theme
-39,create-realism,held,Changes how trains behave; needs a play test first
+39,create-realism,omitted,"Alex said to leave it out (2026-12-31). Changes how trains behave; needs a play test first"
 39,create-reforged-foundations,omitted,Recipe set aimed at skyblock and flat worlds
 39,create-rocked-and-decadent,omitted,Small recipe extras
 39,create-simple-ore-doubling,omitted,"Raises ore yield, which pinned processing add-ons already do"
-39,create-teleporters,held,Teleporting undercuts rail travel; Alex's call
-39,create-wizardry,held,"Needs Iron's Spells, which is held"
+39,create-teleporters,omitted,"Alex said to leave it out (2026-12-31). Teleporting undercuts rail travel; Alex's call"
+39,create-wizardry,omitted,"Alex said to leave it out (2026-12-31). Needs Iron's Spells, which is held"
 39,create_ore_factory,omitted,Recipe extras that repeat ore processing
 39,createbutter-cat,omitted,Novelty power source
 39,createdefensive,omitted,Military add-on; Create Big Cannons and the gun mods cover this
