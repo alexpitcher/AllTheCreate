@@ -88,7 +88,6 @@ issue,slug,status,reason
 41,create-waxed-up,added,Pinned in the materials profile
 41,create-wrapped,added,Pinned in the materials profile
 41,create-backtank-trims,added,Pinned in the materials profile
-41,created-music-discs,added,Pinned in the materials profile
 41,create-sandpaper-overhaul,added,Pinned in the materials profile
 41,create-blaze-burner-fuels,added,Pinned in the materials profile
 41,create-crushing-quartz,added,Pinned in the materials profile
@@ -97,3 +96,4 @@ issue,slug,status,reason
 41,create-ratatouille-fried-delights,held,Requires a newer exact Create version than the pack pins
 41,create-netherite-additions,held,Requires Create Stuff and Additions which is not in the pack
 41,create-cardboard-things,held,Needs Curios 9.6.1 and the pack pins 9.5.1
+41,created-music-discs,held,Ships hundreds of recipes for absent mods that each fail to load

@@ -1260,13 +1260,13 @@
         "dependencies": [
           {
             "version_id": null,
-            "project_id": "LNytGWDc",
+            "project_id": "umyGl7zF",
             "file_name": null,
             "dependency_type": "required"
           },
           {
             "version_id": null,
-            "project_id": "umyGl7zF",
+            "project_id": "LNytGWDc",
             "file_name": null,
             "dependency_type": "required"
           }
@@ -1287,15 +1287,15 @@
         "dependencies": [
           {
             "version_id": null,
-            "project_id": "L3Jv0QZI",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
             "project_id": "LNytGWDc",
             "file_name": null,
             "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "L3Jv0QZI",
+            "file_name": null,
+            "dependency_type": "optional"
           }
         ]
       },
@@ -1763,19 +1763,13 @@
         "dependencies": [
           {
             "version_id": null,
-            "project_id": "BAscRYKm",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
             "project_id": "nmoqTijg",
             "file_name": null,
             "dependency_type": "required"
           },
           {
             "version_id": null,
-            "project_id": "vvuO3ImH",
+            "project_id": "BAscRYKm",
             "file_name": null,
             "dependency_type": "optional"
           },
@@ -1793,7 +1787,13 @@
           },
           {
             "version_id": null,
-            "project_id": "b1fMg6sH",
+            "project_id": "vvuO3ImH",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "vRYk0bv7",
             "file_name": null,
             "dependency_type": "optional"
           },
@@ -1805,7 +1805,7 @@
           },
           {
             "version_id": null,
-            "project_id": "vRYk0bv7",
+            "project_id": "b1fMg6sH",
             "file_name": null,
             "dependency_type": "optional"
           }
@@ -2234,20 +2234,6 @@
         ]
       },
       {
-        "project": "7nX5EvcX",
-        "slug": "applications",
-        "version": "z3r8QA0K",
-        "version_number": "neoforge-8.2.0",
-        "filename": "[NeoForge 1.21.1]MomentariyModder'Applications[8.2.0].jar",
-        "url": "https://cdn.modrinth.com/data/7nX5EvcX/versions/z3r8QA0K/%5BNeoForge%201.21.1%5DMomentariyModder%27Applications%5B8.2.0%5D.jar",
-        "sha512": "dca42a037fddfe7a0eac82c61160d1cbaa8e697e58ae522f271252e0dc12a87475147535b0caa74a5e3e6f4964181985572923b6130124867ea347102fe562c4",
-        "sha1": "553fde3bfccda4544c5b8c77a49507a83178c1a3",
-        "size": 4099930,
-        "client": "required",
-        "server": "required",
-        "dependencies": []
-      },
-      {
         "project": "93UfVKfq",
         "slug": "create-wrapped",
         "version": "nIjl2se6",
@@ -2372,15 +2358,15 @@
         "dependencies": [
           {
             "version_id": null,
-            "project_id": "LNytGWDc",
-            "file_name": null,
-            "dependency_type": "required"
-          },
-          {
-            "version_id": null,
             "project_id": "JWGBpFUP",
             "file_name": null,
             "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
           }
         ]
       },
@@ -2442,27 +2428,6 @@
           {
             "version_id": null,
             "project_id": "LNytGWDc",
-            "file_name": null,
-            "dependency_type": "required"
-          }
-        ]
-      },
-      {
-        "project": "x63tCwHi",
-        "slug": "created-music-discs",
-        "version": "uS6l0f2i",
-        "version_number": "neoforge-6.1.0",
-        "filename": "[NeoForge 1.21.1]Created Music Discs[6.1.0].jar",
-        "url": "https://cdn.modrinth.com/data/x63tCwHi/versions/uS6l0f2i/%5BNeoForge%201.21.1%5DCreated%20Music%20Discs%5B6.1.0%5D.jar",
-        "sha512": "367f97c4ab49bb130391ff5ea7ade2b6aa223dc4081c4643560c8c335b3d48462fb035f105fec9909f98021449ee779abc7e73d7d904e479bd3fc590b216951d",
-        "sha1": "e9dfc3bbdafffd8eb2ff6dea252780aeeab30416",
-        "size": 4172153,
-        "client": "required",
-        "server": "required",
-        "dependencies": [
-          {
-            "version_id": null,
-            "project_id": "7nX5EvcX",
             "file_name": null,
             "dependency_type": "required"
           }
