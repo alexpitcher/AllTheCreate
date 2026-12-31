@@ -37,10 +37,13 @@ class JoinTests(unittest.TestCase):
     def test_village(self):
         server = self.game("server", """
 import sys
+asked = 0
 for line in sys.stdin:
     if line.startswith("locate"): print("The nearest village is at [-16, ~, 32] (35 blocks away)")
     if line == "tp @a -16 120 32\\n": print("Teleported Offline to -16, 120, 32")
-    if line.startswith("execute"): print("Test passed, count: 5")
+    if line.startswith("execute"):
+        asked += 1
+        if asked > 1: print("Test passed, count: 5")  # Silence means no villager yet
 """)
         client = self.game("client", "import time; time.sleep(60)")
         self.assertEqual(join.visit_village("minecraft:villager", 10, server, client), 5)

@@ -91,6 +91,8 @@ def wait_for(pattern, seconds, server, client=None):
         seen += server.new_text()
         if re.search(pattern, seen):
             return time.monotonic() - began
+        if lost := LEFT.search(seen):
+            raise RuntimeError(f"The server refused or lost the player: {lost[0]}")
         check_running(server, client)
         time.sleep(0.5)
     raise TimeoutError(f"The server log never showed {pattern!r}")
@@ -169,11 +171,12 @@ def visit_village(villager, seconds, server, client):
     ask(f"tp @a {where[1]} 120 {where[2]}", "Teleported ", seconds, server, client)
     end = time.monotonic() + seconds
     while time.monotonic() < end:
-        found = ask(f"execute at @p if entity @e[type={villager},distance=..256]",
-                    r"Test passed, count: (\d+)|Test (?:passed|failed)", seconds, server, client)
-        if found[1]:
+        try:
+            found = ask(f"execute at @p if entity @e[type={villager},distance=..256]",
+                        r"Test passed, count: (\d+)", 2, server, client)
             return int(found[1])
-        time.sleep(2)
+        except TimeoutError:
+            pass  # After "at", the game says nothing when the test fails, so ask again.
     raise TimeoutError(f"No {villager} appeared in the village")
 
 
@@ -257,8 +260,11 @@ def main():
         if isinstance(error, TimeoutError):
             print("== The client's main thread", busy_with(), sep="\n", flush=True)
         for game in filter(None, (server, client)):
-            text = game.path.read_text(encoding="utf-8", errors="replace").splitlines()
-            print(f"== Last lines of the {game.name} log", *text[-100:], sep="\n", flush=True)
+            text = game.path.read_text(encoding="utf-8", errors="replace")
+            print(f"== {game.name}: what our mod reported", *re.findall(r".*ATC compat: .*", text), sep="\n", flush=True)
+            # Stack traces of harmless warnings would otherwise fill the whole tail.
+            lines = [line for line in text.splitlines() if not line.startswith("\tat ")]
+            print(f"== Last lines of the {game.name} log", *lines[-100:], sep="\n", flush=True)
         for folder in (home, work):
             for path in (folder / "crash-reports").glob("*.txt"):
                 text = path.read_text(encoding="utf-8", errors="replace").splitlines()
