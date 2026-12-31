@@ -1,7 +1,6 @@
-import gzip
 import json
+import re
 import pathlib
-import struct
 import tempfile
 import sys
 import unittest
@@ -16,21 +15,27 @@ class FirstJoinTest(unittest.TestCase):
         self.assertNotEqual(first_join.fingerprint([("a", "b")]), first_join.fingerprint([("b", "a")]))
 
     def test_snapshot(self):
-        def text(value):
-            return struct.pack(">H", len(value)) + value.encode()
-        body = b"\x0a" + text("") + b"\x0a" + text("recipeBook") + b"\x09" + text("recipes")
-        body += b"\x08" + struct.pack(">i", 2) + text("a:b") + text("a:c") + b"\x00\x00"
         with tempfile.TemporaryDirectory() as temp:
             world = pathlib.Path(temp)
             player = first_join.player_id("Notch")
-            (world / "playerdata").mkdir()
             (world / "advancements").mkdir()
-            (world / "playerdata" / f"{player}.dat").write_bytes(gzip.compress(body))
             (world / "advancements" / f"{player}.json").write_text(json.dumps(
                 {"a:recipes/b": {"criteria": {"has_b": "timestamp"}}, "DataVersion": 3955}))
             result = first_join.snapshot(world, "Notch")
-            self.assertEqual(result["recipes"], first_join.fingerprint(["a:b", "a:c"]))
             self.assertEqual(result["recipe criteria"], first_join.fingerprint([("a:recipes/b", "has_b")]))
+
+    def test_live_recipe_state(self):
+        match = re.search(first_join.RECIPE_STATE, "ATC_FIRST_JOIN_RECIPES available=34567:" + "a" * 64
+                          + " known=0:" + "b" * 64)
+        self.assertEqual(first_join.recipe_state(match), {"available recipes": (34567, "a" * 64),
+                                                           "known recipes": (0, "b" * 64)})
+        with tempfile.TemporaryDirectory() as temp:
+            folder = pathlib.Path(temp)
+            (folder / "config").mkdir()
+            config = folder / "config" / "recipeessentials.json"
+            self.assertFalse(first_join.show_all(folder))
+            config.write_text(json.dumps({"recipebookShowAll": {"recipebookShowAll": True}}))
+            self.assertTrue(first_join.show_all(folder))
 
     def test_login_name_ignores_display_prefix(self):
         log = ("[Server thread/INFO] [minecraft/PlayerList]: Offline[/127.0.0.1:60968] logged in with entity id 85\n"

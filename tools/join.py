@@ -283,6 +283,8 @@ def main():
         # Upgraded normal terrain needs more headroom; leave the regular flat-world join unchanged.
         server_memory = "6G" if a.existing else "3G"
         f.write(f"-Xmx{server_memory}\n-Xlog:gc:file=join-gc.log\n")
+        if a.quick and a.overrides and not getattr(a, "existing", False):
+            f.write("-Datccompat.firstJoinProbe=true\n")
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
@@ -309,13 +311,21 @@ def main():
         done("Server ready")
         wait_for(r"joined the game", a.timeout - (time.monotonic() - began), server, client)
         done("Client joined")
-        if a.quick and a.overrides and not a.existing:
+        if a.quick and a.overrides and not getattr(a, "existing", False):
             # Measure before moving the player or exercising other mods. Save immediately afterwards
             # so recipe and advancement fingerprints refer to the first join, not later gameplay.
             sent = time.monotonic()
             ask("list", r"There are 1 of a max", 30, server, client)
             report(f"First join command latency: {time.monotonic() - sent:.2f}s")
             player = first_join.login_name(server.path.read_text(encoding="utf-8", errors="replace"))
+            match = ask("atccompat-first-join", first_join.RECIPE_STATE, 30, server, client)
+            state = first_join.recipe_state(match)
+            for kind, (count, digest) in state.items():
+                report(f"First join {kind}: {count} sha256={digest}")
+            if state["known recipes"][0] == 0:
+                if not (first_join.show_all(work) and first_join.show_all(home)):
+                    raise RuntimeError("Empty server recipe book without Recipe Essentials show-all on both sides")
+                report("First join: Recipe Essentials show-all enabled on both sides (empty server book is expected)")
             ask("save-all flush", r"Saved the game", 60, server, client)
             for kind, (count, digest) in first_join.snapshot(work / "world", player).items():
                 report(f"First join {kind}: {count} sha256={digest}")
