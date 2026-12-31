@@ -1,0 +1,1 @@
+{"selector":"#createdeco:shipping_containers","priority":4000,"properties":{"sable:mass":4.0,"sable:volume":2.0,"sable:fragile":false},"overrides":{"large=false":{"sable:mass":3.0}}}
