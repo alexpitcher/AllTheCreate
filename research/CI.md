@@ -96,3 +96,12 @@ A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. T
 Its one fix: Rota Roads 2.6.0 looks up biomes outside the region being generated. `WorldGenRegion.getChunk` threw even though the caller treats the chunk as optional, and Minecraft built a crash report for each throw, which stalled the server until the watchdog killed it (runs [52839716485](https://github.com/alexpitcher/AllTheCreate/actions/runs/52839716485) and [52842181363](https://github.com/alexpitcher/AllTheCreate/actions/runs/52842181363)). The mod returns no chunk for optional lookups, so Minecraft takes the biome from the world's biome source. The first time it does so, it logs `ATC compat:` with the caller's stack.
 
 Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A real server and its players need the JAR too; the client pack and the server files of a release include it.
+
+## The download
+
+[download.yml](../.github/workflows/download.yml) runs after every passed Combined compatibility run and keeps one draft release up to date. A build qualifies when main's own run passed and a client has joined with the same pack:
+
+- After a successful full-pack join, combined.yml uploads `joined-<fingerprint>`: the name and SHA-1 of every JAR the client had. The fingerprint covers the lock files, `overrides/` and `compat/`.
+- `tools/download.py` takes the newest passed push run on main whose fingerprint has such an artifact, and compares the list with the `.mrpack` file by file.
+
+The client joins the merge of a pull request with main, not main itself. **So test a pull request on top of the newest main before merging it.** If another pack change is merged in between, main holds a mix that no client has joined, and the download stays at the previous build.
