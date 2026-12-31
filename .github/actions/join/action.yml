@@ -20,7 +20,14 @@ runs:
     - uses: ./.github/actions/compat
       with:
         mods: .join/server/mods
+    # Holds Ubuntu packages only. combined.yml restores what main saved here.
+    - uses: actions/cache@v6
+      with:
+        path: client-image
+        key: client-image-${{ hashFiles('tools/client.Dockerfile') }}
     - shell: bash
+      env:
+        IMAGE_CACHE: client-image
       run: |
         cp .join/server/mods/atccompat-*.jar .join/client/mods/
         tools/client_box.sh prepare .join .
