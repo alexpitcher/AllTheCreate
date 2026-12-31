@@ -15,6 +15,9 @@ This is a test harness, not a production-ready full modpack. The catalogue holds
 | exploration | Rail + Aeronautics and Discovery, generated Create structures, caravans, sea trade, and their dependencies |
 | frequency | Core + Create Aeronautics + Create Frequency, which needs our compat mod on a dedicated server |
 | network | Rail + Steam 'n' Rails, Pantographs & Wires, Xaero's World Map and Track Map, which Infinite Railways or its generated network can use, plus Jade, ModernFix and FerriteCore |
+| logistics | Core + Create logistics add-ons: remote terminal, stock ticker, filters, package couriers, Applied Kinetics (with AE2) and Tweaked Controllers |
+| utilities | Core + minimap, inventory and HUD helpers, and performance mods |
+| decor | Core + Create food, casing, glass and trim add-ons |
 | moderntech | Core + Create Aeronautics + Modern Tech, whose 1.1.0 release crashed dedicated servers |
 | colonies | Rail + MineColonies, five pinned CurseForge dependencies including TownTalk and our server-only Colony Caretaker (inactive by default); CI on relevant main changes or manual dispatch with CurseForge API access |
 

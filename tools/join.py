@@ -1,4 +1,4 @@
-"""Join a disposable dedicated server with a real game client and stay connected.
+"""Join a disposable dedicated server with an automated game client and stay connected.
 
 HeadlessMC starts the client with an offline account, so the server runs in offline mode and listens on
 localhost only. Never point this at a live world.
@@ -8,12 +8,15 @@ import os
 import pathlib
 import re
 import signal
+import socket
 import subprocess
+import threading
 import time
 
 import smoke
 
-ADDRESS = "127.0.0.1:25565"
+PORT = 25565  # smoke.configure sets it
+GATE = 25564
 # The first-start screens would otherwise wait for a click and block the join.
 OPTIONS = "onboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nmaxFps:30\n"
 LEFT = re.compile(r"lost connection|left the game|Encountered an unexpected exception|This crash report has been saved")
@@ -45,6 +48,12 @@ class Game:
         self.out.close()
 
 
+def check_running(server, client):
+    for game in filter(None, (server, client)):
+        if game.proc.poll() is not None:
+            raise RuntimeError(f"The {game.name} exited with code {game.proc.returncode}")
+
+
 def wait_for(pattern, seconds, server, client=None):
     """Wait for a server log line; stop early if either side goes away."""
     began, end, seen = time.monotonic(), time.monotonic() + seconds, ""
@@ -52,9 +61,7 @@ def wait_for(pattern, seconds, server, client=None):
         seen += server.new_text()
         if re.search(pattern, seen):
             return time.monotonic() - began
-        for game in filter(None, (server, client)):
-            if game.proc.poll() is not None:
-                raise RuntimeError(f"The {game.name} exited with code {game.proc.returncode} before {pattern!r}")
+        check_running(server, client)
         time.sleep(0.5)
     raise TimeoutError(f"The server log never showed {pattern!r}")
 
@@ -65,10 +72,79 @@ def stay(seconds, server, client):
         lost = LEFT.search(server.new_text())
         if lost:
             raise RuntimeError(f"The player did not stay connected: {lost[0]}")
-        for game in (server, client):
-            if game.proc.poll() is not None:
-                raise RuntimeError(f"The {game.name} exited with code {game.proc.returncode} while connected")
+        check_running(server, client)
         time.sleep(1)
+
+
+class Gate:
+    """The address the client joins. It holds the connection until the server is ready.
+
+    Both can then load at the same time: a client that finds no server gives up instead of waiting.
+    """
+    def __init__(self, port, target):
+        self.target, self.ready = target, threading.Event()
+        self.listener = socket.create_server(("127.0.0.1", port))
+        self.port = self.listener.getsockname()[1]
+        threading.Thread(target=self.accept, daemon=True).start()
+
+    def accept(self):
+        while True:
+            try:
+                client, _ = self.listener.accept()
+            except OSError:
+                return
+            threading.Thread(target=self.connect, args=(client,), daemon=True).start()
+
+    def connect(self, client):
+        self.ready.wait()
+        server = socket.create_connection(("127.0.0.1", self.target))
+        for a, b in ((client, server), (server, client)):
+            a.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            threading.Thread(target=self.copy, args=(a, b), daemon=True).start()
+
+    @staticmethod
+    def copy(source, target):
+        try:
+            while data := source.recv(65536):
+                target.sendall(data)
+        except OSError:
+            pass
+        for s in (source, target):
+            try:
+                s.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+
+
+def ask(command, pattern, seconds, server, client):
+    """Send a server command and return the match in what the server logs next."""
+    read = lambda: server.path.read_text(encoding="utf-8", errors="replace")
+    before, end = len(read()), time.monotonic() + seconds
+    server.send(command)
+    while time.monotonic() < end:
+        text = read()[before:]
+        if match := re.search(pattern, text):
+            return match
+        if lost := LEFT.search(text):
+            raise RuntimeError(f"The player did not stay connected: {lost[0]}")
+        check_running(server, client)
+        time.sleep(0.2)
+    raise TimeoutError(f"No answer to {command!r}")
+
+
+def visit_village(villager, seconds, server, client):
+    """Generate a village around the player and wait for its villagers: they act only near a player."""
+    where = ask("locate structure #minecraft:village", r"is at \[(-?\d+), ~, (-?\d+)\]", seconds, server, client)
+    server.send("gamemode creative @a")  # No fall damage
+    ask(f"tp @a {where[1]} 120 {where[2]}", "Teleported ", seconds, server, client)
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        found = ask(f"execute at @p if entity @e[type={villager},distance=..256]",
+                    r"Test passed, count: (\d+)|Test (?:passed|failed)", seconds, server, client)
+        if found[1]:
+            return int(found[1])
+        time.sleep(2)
+    raise TimeoutError(f"No {villager} appeared in the village")
 
 
 def report(line):
@@ -88,6 +164,9 @@ def main():
     p.add_argument("--stay", type=int, default=60, help="Seconds to stay connected")
     p.add_argument("--quick", action="store_true", help="Flat world")
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ to both sides")
+    p.add_argument("--village", metavar="VILLAGER", help="Take the player to a village and expect this entity type there")
+    p.add_argument("--expect", metavar="REGEX", help="The server log must show this by the end")
+    p.add_argument("--timeout", type=int, default=600, help="Seconds that each side may take to load")
     p.add_argument("--accept-eula", action="store_true")
     a = p.parse_args()
     if not a.accept_eula:
@@ -96,24 +175,42 @@ def main():
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
     smoke.ensure_server(work)
-    smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n")
+    smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
+    with (work / "user_jvm_args.txt").open("a") as f:
+        f.write("-Xlog:gc:file=join-gc.log\n")
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
     server = client = None
+    gate = Gate(GATE, PORT)
+    began = time.monotonic()
     try:
         server = Game("server", ["bash", "run.sh", "nogui"], work, work / "join-server.log")
-        report(f"Server ready after {wait_for(r'Done [(][0-9.]+s[)]! For help', 600, server):.0f}s")
         client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24 +extension GLX +render -noreset",
                                  a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
-                                 "--offline", "--jvm", f"-Xmx{a.client_memory}",
-                                 "--game", f"--quickPlayMultiplayer {ADDRESS}", "neoforge", "1.21.1"],
+                                 "--offline", "--jvm", f"-Xmx{a.client_memory} -Xlog:gc:file={home}/join-gc.log",
+                                 "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", "neoforge", "1.21.1"],
                       home.parent, home / "join-client.log")
-        report(f"Client joined after {wait_for(r'joined the game', 600, server, client):.0f}s")
+        def done(what):
+            report(f"{what} after {time.monotonic() - began:.0f}s")
+        wait_for(r"Done [(][0-9.]+s[)]! For help", a.timeout, server, client)
+        gate.ready.set()
+        done("Server ready")
+        wait_for(r"joined the game", a.timeout, server, client)
+        done("Client joined")
+        if a.village:
+            count = visit_village(a.village, 120, server, client)
+            done(f"In a village with {count} {a.village}")
         stay(a.stay, server, client)
-        server.send("list")
-        wait_for(r"There are 1 of a max", 30, server, client)
-        report(f"Client stayed connected for {a.stay}s")
+        ask("list", r"There are 1 of a max", 30, server, client)
+        if a.village:
+            ask(f"execute at @p if entity @e[type={a.village},distance=..256]", r"Test passed", 30, server, client)
+        done(f"Still connected {a.stay}s later,")
+        log = server.path.read_text(encoding="utf-8", errors="replace")
+        for line in sorted(set(re.findall(r"ATC compat: .*", log))):
+            report(line)
+        if a.expect and not re.search(a.expect, log):
+            raise RuntimeError(f"The server log never showed {a.expect!r}")
         server.send("stop")
         if server.proc.wait(timeout=180) != 0:
             raise RuntimeError(f"Server exit code {server.proc.returncode}")
@@ -121,10 +218,15 @@ def main():
         for game in filter(None, (server, client)):
             text = game.path.read_text(encoding="utf-8", errors="replace").splitlines()
             print(f"== Last lines of the {game.name} log", *text[-60:], sep="\n", flush=True)
+        for folder in (home, work):
+            for path in (folder / "crash-reports").glob("*.txt"):
+                text = path.read_text(encoding="utf-8", errors="replace").splitlines()
+                print(f"== Start of {path.name}", *text[:50], sep="\n", flush=True)
         raise
     finally:
         for game in filter(None, (client, server)):
             game.stop()
+        gate.listener.close()
 
 
 if __name__ == "__main__":

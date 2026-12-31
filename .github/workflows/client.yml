@@ -56,27 +56,3 @@ jobs:
             run/logs/latest.log
             run/crash-reports/*.txt
           if-no-files-found: ignore
-  join:
-    # A real client joins a dedicated server with the full pack and stays connected.
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: curseforge
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-      - run: python tools/combined.py public --output .join/server/mods
-      - run: python tools/combined.py curseforge --output .join/server/mods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-      - run: |
-          mkdir -p .join/client
-          cp -r .join/server/mods .join/client/mods
-          python tools/combined.py client --output .join/client/mods
-      - uses: ./.github/actions/join
-        with:
-          options: --overrides --stay 120 --client-memory 7G

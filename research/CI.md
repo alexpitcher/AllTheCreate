@@ -59,7 +59,7 @@ gh run download <run-id> -n inventory-combined
 ```sh
 gh workflow run combined.yml -f pr=28               # add -f quick=true to skip terrain and restart
 gh workflow run combined.yml                        # main
-gh workflow run client.yml                          # main: a client joins a server, and opens a world
+gh workflow run client.yml                          # main: a client opens a single-player world
 ```
 
 How the key stays away from code under test: the job downloads mods with `main`'s tools and takes only JSON pins from the pull request. The pull request's own code (the `atccompat` build, `tools/full_check.sh` and the game) runs in containers that receive no key, token or access to other processes. No downloaded mod is cached or uploaded. Two consequences:
@@ -71,12 +71,13 @@ The key lives in the `curseforge` GitHub environment, which only `main` may use,
 
 ## Client join
 
-`tools/join.py` starts a dedicated server, starts a real client with [HeadlessMC](https://github.com/headlesshq/headlessmc), joins, and fails if the player is disconnected or either side stops.
+`tools/join.py` starts a dedicated server and an automated client ([HeadlessMC](https://github.com/headlesshq/headlessmc)) at the same time, takes the player to a generated village, and fails if the player is disconnected, either side stops, or no villager is there. `tools/client_box.sh` runs both in a container without credentials.
 
-- **Every pull request:** the exploration and network profiles on a flat world, connected for 30 seconds.
-- **By hand:** `client.yml` does it with the full pack and normal terrain, connected for two minutes. A second job opens a single-player world and checks for new data errors.
+- **Every pull request:** the exploration and network profiles on a flat world, 30 seconds in the village.
+- **Pull requests that change `tools/`, `compat/`, `overrides/` or the mod lists:** the full pack with that pull request's mods on both sides, as the `client` part of Combined compatibility. It stays 75 seconds in a village of Settlements villagers, which is what crashed the server in issue 27.
+- **By hand:** a manual combined run joins with normal terrain. `client.yml` opens a single-player world and checks for new data errors.
 
-Rendering is by software (Mesa), so this says nothing about frame rate or how things look.
+Rendering is by software (Mesa), so this says nothing about frame rate or how things look. `join-gc.log` in the diagnostics shows each side's memory use.
 
 ## Overhead wires
 
@@ -84,7 +85,7 @@ The `wires` job plans a railway from the server console, builds everything withi
 
 ## Time limit
 
-Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. Regular runs of the combined pack therefore boot once on a flat world.
+Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: eight minutes, because loading the client alone takes almost three. Regular runs of the combined pack therefore boot once on a flat world.
 
 A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
 
