@@ -44,7 +44,7 @@ cf:1216624,create-dragons-plus,create-dragons-plus,alias,8567534,,same name as m
 cf:1217518,create-better-fps,create-better-fps,unreviewed,7951368,,same name as mr:lMYIHZNH; review them together
 cf:1219053,particular-reforged,particular-reforged,alias,8275091,,same name as mr:pYFUU6cq; confirm before relying on it
 cf:1226755,sophisticated-storage-create-integration,sophisticated-storage-create-integration,alias,8503147,,same name as mr:MJ0hdevs; confirm before relying on it
-cf:1231381,create-ultimine,create-ultimine,unreviewed,8086425,,in create-mega-aeronautics-edition
+cf:1231381,create-ultimine,create-ultimine,unsuitable,8086425,,"Needs FTB Ultimine, which is not on Modrinth; the server stops without it (issue 39)"
 cf:1232926,create-chocolate-fountain,create-chocolate-fountain,alias,7651561,,same name as mr:uAn01eey; confirm before relying on it
 cf:1232978,create-mobile-packages,create-mobile-packages,alias,8502329,,same name as mr:1vXRfEHZ; confirm before relying on it
 cf:1233526,create-ender-link,create-ender-link,alias,6691249,,same name as mr:DjbTLY77; confirm before relying on it
@@ -89,13 +89,8 @@ cf:1400987,create-configurable-machine-outputs,create-configurable-machine-outpu
 cf:1403841,create-springs,create-springs,pinned,8450442,,in all-of-create-aeronautics
 cf:1414670,steam-n-rails-neoforge,steam-n-rails-neoforge,unreviewed,8243336,infrastructure,in create-mega-aeronautics-edition
 cf:1414959,reliable-recipes,reliable-recipes,alias,10171166,,same name as mr:Hl4ARA1z; confirm before relying on it
-<<<<<<< HEAD
-cf:1420447,reliable-remover,reliable-remover,unreviewed,10171113,,in all-of-create-aeronautics
-cf:1425758,create-rubberworks,create-rubberworks,alias,8572299,,same name as mr:v2rl0YB8; confirm before relying on it
-=======
 cf:1420447,reliable-remover,reliable-remover,unsuitable,10171113,,Only useful with a list of items to remove (issue 42)
-cf:1425758,create-rubberworks,create-rubberworks,unreviewed,8572299,,in create-mega-aeronautics-edition
->>>>>>> origin/main
+cf:1425758,create-rubberworks,create-rubberworks,alias,8572299,,same name as mr:v2rl0YB8; confirm before relying on it
 cf:1426984,vs-hose-connectors,vs-hose-connectors,unreviewed,10325619,,in all-of-create-aeronautics
 cf:1443327,create-electro-energetics,create-electro-energetics,unreviewed,9173792,,same name as mr:qYJdIoAx; review them together
 cf:1446673,create-easy-stone-generators-no-obsidian-gen,create-easy-stone-generators-no-obsidian-gen,unreviewed,7537707,infrastructure power,in all-of-create-aeronautics
@@ -172,11 +167,7 @@ cf:1837766,iris-additions,iris-additions,unsuitable,10019456,,Needs CurseForge I
 cf:1840426,create-aeronautics-more-gyroscopes,create-aeronautics-more-gyroscopes,unreviewed,10356519,,in all-of-create-aeronautics
 cf:1856936,createdatawithcenters,create-data-with-centers,pinned,10698751,automation,
 cf:1858816,create-split-the-atom,create-split-the-atom,unreviewed,10309927,,in all-of-create-aeronautics
-<<<<<<< HEAD
-cf:1862541,titam-library,titam-library,unreviewed,10400882,,in all-of-create-aeronautics
-=======
 cf:1862541,titam-library,titam-library,unreviewed,10400882,,No Modrinth project under this name; CurseForge build not checked (issue 42)
->>>>>>> origin/main
 cf:1867567,ruminate,ruminate,pinned,10248201,,in all-of-create-aeronautics
 cf:1904234,creategeothermal,create-geothermal,pinned,10609975,,
 cf:223794,applied-energistics-2,applied-energistics-2,alias,7027323,,"Same project as ae2, already pinned in combined.json (issue 42)"
@@ -214,13 +205,8 @@ cf:316582,corpse,corpse,alias,9289316,,same name as mr:WrpuIfhw; confirm before 
 cf:317780,xaeros-world-map,xaeros-world-map,alias,9067277,,same name as mr:NcUtCpym; confirm before relying on it
 cf:320163,ambient-environment,ambient-environment,alias,5799489,,same name as mr:DyTvM1dv; confirm before relying on it
 cf:322506,bsl-shaders,bsl-shaders,unsuitable,7588844,,Shader pack; Iris is in the pack and each player can add one (issue 43).
-<<<<<<< HEAD
-cf:32274,journeymap,journeymap,unreviewed,8584487,,in create-mega-aeronautics-edition
-cf:324717,jade,jade,alias,8591319,,same name as mr:nvQzSEkH; confirm before relying on it
-=======
 cf:32274,journeymap,journeymap,unsuitable,8584487,,Duplicates the Xaero maps already pinned (issue 42)
 cf:324717,jade,jade,alias,8591319,,Already pinned in combined.json (issue 42)
->>>>>>> origin/main
 cf:326652,cupboard,cupboard,pinned,10414983,,in all-of-create-aeronautics
 cf:328085,create,create,alias,7963363,,same name as mr:LNytGWDc; confirm before relying on it
 cf:335493,dynamic-fps,dynamic-fps,alias,7546938,,same name as mr:LQ3K71Q1; confirm before relying on it
@@ -234,11 +220,7 @@ cf:353554,stay-true,stay-true,unsuitable,5493450,,Resource pack; optional look t
 cf:360438,lithium,lithium,alias,8330365,,same name as mr:gvQqBUqZ; confirm before relying on it
 cf:361579,spark,spark,alias,6225208,,same name as mr:l6YH9Als; confirm before relying on it
 cf:363363,extreme-sound-muffler,extreme-sound-muffler,pinned,7895926,,in create-mega-aeronautics-edition
-<<<<<<< HEAD
-cf:367706,fancymenu,fancymenu,unreviewed,10203525,,in all-of-create-aeronautics
-=======
 cf:367706,fancymenu,fancymenu,unsuitable,10203525,,No menu configuration to ship (issue 42)
->>>>>>> origin/main
 cf:368825,inventory-essentials,inventory-essentials,alias,8362286,,same name as mr:Boon8xwi; confirm before relying on it
 cf:377835,create-goggles,create-goggles,alias,6776826,,same name as mr:L1RT5SJc; confirm before relying on it
 cf:378609,toms-storage,toms-storage,alias,8501301,,same name as mr:XZNI4Cpy; confirm before relying on it
@@ -358,15 +340,9 @@ cf:867328,create-applied-kinetics,create-applied-kinetics,alias,7220195,,same na
 cf:869316,create-diesel-generators,create-diesel-generators,alias,8542167,infrastructure power,same name as mr:ZM3tt6p1; confirm before relying on it
 cf:870545,create-immersive-aircrafts-data-pack,create-immersive-aircrafts-data-pack,unsuitable,7568078,automation,Another pack's own core or data files (issue 43).
 cf:882495,fix-gpu-memory-leak,fix-gpu-memory-leak,pinned,5513549,,in all-of-create-aeronautics
-<<<<<<< HEAD
-cf:885449,epherolib,epherolib,unreviewed,5872111,,in all-of-create-aeronautics
-cf:888790,client-crafting,client-crafting,pinned,7920161,,in all-of-create-aeronautics
-cf:889079,forgified-fabric-api,forgified-fabric-api,unreviewed,9195559,,same name as mr:Aqlf1Shp; review them together
-=======
 cf:885449,epherolib,epherolib,unsuitable,5872111,,Library; added only when a pinned mod needs it (issue 42)
 cf:888790,client-crafting,client-crafting,pinned,7920161,,in all-of-create-aeronautics
 cf:889079,forgified-fabric-api,forgified-fabric-api,unsuitable,9195559,,Only needed by the loader shim (issue 42)
->>>>>>> origin/main
 cf:889722,numismatics,numismatics,alias,7948018,,same name as mr:Jdbbtt0i; confirm before relying on it
 cf:889915,ftb-xmod-compat,ftb-xmod-compat,unsuitable,10118842,,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta) (issue 42)
 cf:890127,sinytra-connector,sinytra-connector,alias,8654089,,Same project as connector (issue 42)
@@ -388,11 +364,7 @@ cf:936015,lithostitched,lithostitched,unsuitable,9170709,,Library; added only wh
 cf:936020,create-power-loader,create-power-loader,alias,8126570,power,same name as mr:wPQ6GgFE; confirm before relying on it
 cf:938643,melody,melody,unsuitable,5453382,,Library; added only when a pinned mod needs it (issue 42)
 cf:938959,create-ui,create-ui,unreviewed,6475177,,in all-of-create-aeronautics
-<<<<<<< HEAD
-cf:940057,terrablender-neoforge,terrablender-neoforge,unreviewed,6054947,,same name as mr:kkmrDlKT; review them together
-=======
 cf:940057,terrablender-neoforge,terrablender-neoforge,unsuitable,6054947,,Library; added only when a pinned mod needs it (issue 42)
->>>>>>> origin/main
 cf:943925,ftb-filter-system,ftb-filter-system,pinned,9698388,,in all-of-create-aeronautics
 cf:945095,create-quests,create-quests,unsuitable,5180585,,Quest book: CurseForge only and no quests written for this pack (issue 43).
 cf:945479,what-are-they-up-to,what-are-they-up-to,unreviewed,6418577,,in all-of-create-aeronautics
@@ -436,7 +408,7 @@ mr:2M01OLQq,shulkerboxtooltip,shulkerboxtooltip,pinned,IuqNIoAi,,in allofcreate-
 mr:2aBDweGI,createtools-n-weapons,createtools-n-weapons,unreviewed,fd0dltow,,in allofcreate-neoforge
 mr:2ecVyZ49,ksyxis,ksyxis,pinned,kzLBJQLn,,
 mr:2x0ULgTj,better-library,better-library,pinned,AmVIVNAC,,in allofcreate-neoforge
-mr:3ADr1McV,colorful-catalysts,colorful-catalysts,unreviewed,iKHXs3Gb,,in allofcreate-neoforge
+mr:3ADr1McV,colorful-catalysts,colorful-catalysts,unsuitable,iKHXs3Gb,,Its Dye Depot recipes have no load condition and replace every vanilla concrete powder recipe with a broken one (issue 39)
 mr:3H1Rxv8i,create-item-drawers,create-item-drawers,unsuitable,dxh7dD71,,Storage overlaps Sophisticated Storage and Tom's Storage (issue 40)
 mr:3amPkQUO,create-salvage,create-salvage,pinned,awgRqnIz,,in allofcreate-neoforge
 mr:3i1BRLA9,createbutter-cat,createbutter-cat,unreviewed,ancqxeG4,,in allofcreate-neoforge
@@ -487,7 +459,7 @@ mr:970O29as,createdefensive,createdefensive,unreviewed,GDnqwMYI,,in allofcreate-
 mr:98tjHawH,creator-sword,creator-sword,pinned,zloCywRR,,in allofcreate-neoforge
 mr:9GHpcCjV,create-chemistry,create-chemistry,test-failed,UixsaJrT,,Create Chemistry: loader range capped at 21.1.248 (issue 39). No run linked.
 mr:9MEmQKkF,create-more-drill-heads,create-more-drill-heads,pinned,CSXCxG3F,,in allofcreate-neoforge
-mr:9Pk89J3g,justenoughbreeding,justenoughbreeding,pinned,tnIqG3cu,,
+mr:9Pk89J3g,justenoughbreeding,justenoughbreeding,pinned,lVl2kVwh,,
 mr:9PsdRq7Q,create-big-cannons-equally-opposite,create-big-cannons-equally-opposite,pinned,NHXvaWNX,,in allofcreate-neoforge
 mr:9Qm19XSM,create-horse-power,create-horse-power,pinned,yj7NF0iZ,power,in allofcreate-neoforge
 mr:9SyaPzp7,create-aquatic-ambitions,create-aquatic-ambitions,pinned,DoI3PpXj,,in allofcreate-neoforge
@@ -753,7 +725,7 @@ mr:eWiBLJ9R,power-grid,power-grid,pinned,jCkPHjmP,power,in allofcreate-neoforge
 mr:eYbO4GyQ,create-buzzy-bees,create-buzzy-bees,pinned,CpMnMjEV,,in allofcreate-neoforge
 mr:en3HEaOT,create-hangars,create-hangars,pinned,3IYW39g2,,in allofcreate-neoforge
 mr:eqrvp4NK,create-enchantable-machinery,create-enchantable-machinery,pinned,Cw5k6c0a,,in allofcreate-neoforge
-mr:evMQRxqV,create-dynamic-lights,create-dynamic-lights,unreviewed,ltFc9AWJ,,in allofcreate-neoforge
+mr:evMQRxqV,create-dynamic-lights,create-dynamic-lights,unsuitable,ltFc9AWJ,,Needs Sodium Dynamic Lights 1.0.0 or newer; the client stops without it (issue 39)
 mr:evsgEBNC,create-petrochem,create-petrochem,pinned,R57nr2K7,,
 mr:exLPXAoq,create-ca,create-ca,pinned,6SvDFvET,,in allofcreate-neoforge
 mr:f3wjDYg6,create-blaze-burner-fuels,create-blaze-burner-fuels,pinned,ANSLqvOI,,in allofcreate-neoforge
@@ -797,13 +769,8 @@ mr:iKfRewvO,create-big-pharma,create-big-pharma,pinned,X0pTOp4r,,
 mr:ib8iIkX3,create-more-additions,create-more-additions,pinned,PIEUyOJw,,in allofcreate-neoforge
 mr:ihpnEd80,create-cobblestone,create-cobblestone,pinned,srFLj2Ch,,in allofcreate-neoforge
 mr:ik2WZkTZ,petrolpark,petrolpark,unreviewed,OpfPig4I,,in allofcreate-neoforge
-<<<<<<< HEAD
 mr:inKFQSzo,create-graphs-power,create-graphs-power,pinned,l3jw2bCj,power,in allofcreate-neoforge
-mr:ix1qq8Ux,crash-assistant,crash-assistant,unreviewed,zCFm5qmH,,in create-all-included
-=======
-mr:inKFQSzo,create-graphs-power,create-graphs-power,unreviewed,pFmjFOtq,power,in allofcreate-neoforge
 mr:ix1qq8Ux,crash-assistant,crash-assistant,unsuitable,zCFm5qmH,,Adds its own crash window and upload flow (issue 42)
->>>>>>> origin/main
 mr:ix2S0LbR,create-rail-grinding,create-rail-grinding,pinned,CXkzFrZ9,infrastructure,in allofcreate-neoforge
 mr:izssR7oN,createccmodemfix,createccmodemfix,pinned,3tXTx9tK,,in allofcreate-neoforge
 mr:j4ARnQwY,blocks-bogies,blocks-bogies,pinned,nC19ZMKK,,in allofcreate-neoforge
@@ -886,13 +853,8 @@ mr:r018adCw,create-sifting,create-sifting,pinned,Z5bTlA6P,,in allofcreate-neofor
 mr:r4Knci2k,interiors,interiors,pinned,gBrfZy6S,,in create-all-included
 mr:r7X3Zi4H,create-fantastic-weapons,create-fantastic-weapons,unreviewed,D92ktGJa,,in allofcreate-neoforge
 mr:rOUBggPv,supermartijn642s-core-lib,supermartijn642s-core-lib,pinned,81s25oaA,,in create-all-included
-<<<<<<< HEAD
 mr:rlv7S1aF,create-simulated-additions,create-simulated-additions,pinned,tP7OCy3K,,in allofcreate-neoforge
-mr:s3dmwKy5,glitchcore,glitchcore,unreviewed,S2TfWrZR,,in create-all-included
-=======
-mr:rlv7S1aF,create-simulated-additions,create-simulated-additions,unreviewed,tP7OCy3K,,in allofcreate-neoforge
 mr:s3dmwKy5,glitchcore,glitchcore,unsuitable,S2TfWrZR,,Library; added only when a pinned mod needs it (issue 42)
->>>>>>> origin/main
 mr:s4OWxYQQ,irons-spells-n-spellbooks,irons-spells-n-spellbooks,unreviewed,slKLosTb,,in allofcreate-neoforge
 mr:s85zLEDe,sophisticated-backpacks-create-integration,sophisticated-backpacks-create-integration,pinned,ljF9gEMb,,in allofcreate-neoforge
 mr:sH9tXU9f,create-liquid-fuel,create-liquid-fuel,pinned,7oNrI3y9,,in create-all-included
@@ -906,7 +868,7 @@ mr:sdaSaQEz,almostunified,almostunified,held,e8iYxxI3,,Rewrites recipes pack-wid
 mr:sk9knFPE,rhino,rhino,pinned,cQ4POTah,,in allofcreate-neoforge
 mr:t3qEwmQm,create-cola-factory,create-cola-factory,pinned,ga0Rg0Hy,automation,in allofcreate-neoforge
 mr:tCkE8p2N,placebo,placebo,pinned,B5zbSVlT,,
-mr:tGVwBATM,aeroscapes-islands,aeroscapes-islands,unreviewed,bzJ2edxy,,in allofcreate-neoforge
+mr:tGVwBATM,aeroscapes-islands,aeroscapes-islands,unsuitable,bzJ2edxy,,"The full-pack server hung while creating the world with it in the pack (run 52928691356); suspected, not proven (issue 37)"
 mr:tagwiZkJ,polymorph,polymorph,pinned,VEburL70,,
 mr:tlmPPRct,create-firefighting-additions,create-firefighting-additions,unreviewed,s0eGgxnc,,in allofcreate-neoforge
 mr:tptzZZl3,create-aeronautics-physics-gantry,create-aeronautics-physics-gantry,pinned,8IcRtSU0,,in allofcreate-neoforge
