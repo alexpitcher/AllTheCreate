@@ -18,7 +18,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 3. List a new mixin in `src/main/resources/atccompat.mixins.json`. `defaultRequire` is 1, so a target that no longer exists stops the game instead of being skipped.
 4. Fix behaviour in our code. Do not copy or modify another mod's JAR.
 5. Add a row above, and an in-game check in [tests/ingame](../tests/ingame) if a command can show the fix.
-6. Add the bug to [UPSTREAM_REPORTS.md](../research/UPSTREAM_REPORTS.md), and delete the fix once the mod or Minecraft no longer needs it.
+6. Delete the fix once the mod or Minecraft no longer needs it.
 
 ## Build
 
