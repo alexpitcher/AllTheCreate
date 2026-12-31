@@ -384,6 +384,10 @@ def main():
             text = game.path.read_text(encoding="utf-8", errors="replace")
             for line in sorted(set(re.findall(r"ATC compat: .*", text))):
                 report(f"{game.name}: {line}")
+        # A mod whose JEI plugin fails is missing from the recipe book, and nothing else shows it.
+        jei = re.findall(r"Caught an error from mod plugin.*|Starting JEI took.*", client.path.read_text(encoding="utf-8", errors="replace"))
+        for line in dict.fromkeys(jei) or ["JEI did not finish starting"]:
+            report(f"client: {line[:200]}")
         if a.show:
             shown = [m[0] for m in re.finditer(a.show, log)]
             report(f"server: {shown[-1] if shown else f'nothing matched {a.show!r}'}")

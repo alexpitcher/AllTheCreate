@@ -121,7 +121,7 @@ jobs:
           mods = pathlib.Path(".join/client/mods")
           for r in pack.read_json(pack.ROOT / "lock.json")["profiles"]["${{ matrix.profile }}"]:
               if r["server"] == "unsupported":
-                  pack.download(r, mods / r["filename"])
+                  pack.fetch(r, mods / r["filename"])
               elif r["client"] == "unsupported":
                   (mods / r["filename"]).unlink()
           PY
@@ -129,3 +129,35 @@ jobs:
         with:
           name: ${{ matrix.profile }}
           options: --quick --stay 30 --village minecraft:villager
+  impact:
+    # A report only: which of the jobs above this change needed, and whether skipping the rest would have hidden a
+    # failure. Nothing is skipped. See research/CI.md, "Which jobs a change needs".
+    needs: [metadata, smoke, wires, join]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # The merge with main, and main itself
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/impact.py plan --base HEAD^1 --output plan.json > /dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" \
+            --jq '[.jobs[] | select(.completed_at and .started_at) | {name, conclusion, seconds: ((.completed_at | fromdate) - (.started_at | fromdate))}]' > jobs.json
+          python tools/impact.py report --plan plan.json --jobs jobs.json | tee report.md
+          grep -v '^::' report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: impact
+          path: |
+            plan.json
+            jobs.json

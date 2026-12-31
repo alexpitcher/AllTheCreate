@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import time
 import urllib.parse
 import urllib.request
 import zipfile
@@ -143,6 +144,18 @@ def export_pack(manifest, records, profile, output):
         z.writestr("modrinth.index.json", json.dumps(index, indent=2))
 
 
+def fetch(record, dest, attempts=3):
+    """Download again after a dropped connection."""
+    for attempt in range(attempts):
+        try:
+            return download(record, dest)
+        except OSError as error:
+            if attempt == attempts - 1:
+                raise
+            print(f"Trying {dest.name} again after {error}", flush=True)
+            time.sleep(2 ** attempt)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("command", choices=["resolve", "validate", "install", "export"])
@@ -167,7 +180,7 @@ def main():
         for r in records:
             if r["server"] != "unsupported":
                 print("Download", r["filename"], flush=True)
-                download(r, args.output / r["filename"])
+                fetch(r, args.output / r["filename"])
     elif args.command == "export":
         if args.output is None:
             p.error("--output required")
