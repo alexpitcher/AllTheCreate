@@ -15,6 +15,7 @@ import threading
 import time
 
 import smoke
+import first_join
 
 PORT = 25565  # smoke.configure sets it
 GATE = 25564
@@ -306,6 +307,15 @@ def main():
         done("Server ready")
         wait_for(r"joined the game", a.timeout - (time.monotonic() - began), server, client)
         done("Client joined")
+        if a.quick and a.overrides:
+            # Measure before moving the player or exercising other mods. Save immediately afterwards
+            # so recipe and advancement fingerprints refer to the first join, not later gameplay.
+            sent = time.monotonic()
+            player = ask("list", r"There are 1 of a max of \d+ players online: ([\w]+)", 30, server, client)[1]
+            report(f"First join command latency: {time.monotonic() - sent:.2f}s")
+            ask("save-all flush", r"Saved the game", 60, server, client)
+            for kind, (count, digest) in first_join.snapshot(work / "world", player).items():
+                report(f"First join {kind}: {count} sha256={digest}")
         if a.village:
             count = visit_village(a.village, 120, server, client)
             done(f"In a village with {count} {a.village}")
