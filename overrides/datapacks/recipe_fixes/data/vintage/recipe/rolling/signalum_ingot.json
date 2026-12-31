@@ -1,0 +1,31 @@
+{
+  "type": "createaddition:rolling",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/signalum"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vintage"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:ingots/signalum"
+    }
+  ],
+  "results": [
+    {
+      "id": "vintage:signalum_rod",
+      "count": 2
+    }
+  ]
+}
