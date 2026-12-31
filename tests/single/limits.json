@@ -1,0 +1,5 @@
+{
+  "max_heap_mb": 7168,
+  "max_stall_seconds": 10,
+  "max_gc_percent": 10
+}

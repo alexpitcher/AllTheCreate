@@ -16,6 +16,8 @@ import time
 
 import smoke
 import first_join
+import lab_evidence
+import performance
 
 PORT = 25565  # smoke.configure sets it
 GATE = 25564
@@ -124,13 +126,19 @@ def wait_for(pattern, seconds, server, client=None):
     raise TimeoutError(f"The server log never showed {pattern!r}")
 
 
-def stay(seconds, server, client):
+def stay(seconds, server, client, samples=None):
     end = time.monotonic() + seconds
+    next_sample = time.monotonic()
     while time.monotonic() < end:
         lost = LEFT.search(server.new_text())
         if lost:
             raise RuntimeError(f"The player did not stay connected: {lost[0]}")
         check_running(server, client)
+        if samples is not None and time.monotonic() >= next_sample:
+            sent = time.monotonic()
+            ask("list", r"There are 1 of a max", 60, server, client, poll=0.02)
+            samples.append((time.monotonic() - sent) * 1000)
+            next_sample = time.monotonic() + 5
         time.sleep(1)
 
 
@@ -174,7 +182,7 @@ class Gate:
                 pass
 
 
-def ask(command, pattern, seconds, server, client):
+def ask(command, pattern, seconds, server, client, poll=0.2):
     """Send a server command and return the match in what the server logs next."""
     read = lambda: server.path.read_text(encoding="utf-8", errors="replace")
     before, end = len(read()), time.monotonic() + seconds
@@ -186,7 +194,7 @@ def ask(command, pattern, seconds, server, client):
         if lost := LEFT.search(text):
             raise RuntimeError(f"The player did not stay connected: {lost[0]}")
         check_running(server, client)
-        time.sleep(0.2)
+        time.sleep(poll)
     raise TimeoutError(f"No answer to {command!r}")
 
 
@@ -262,6 +270,11 @@ def main():
     p.add_argument("--headlessmc", type=pathlib.Path, required=True, help="headlessmc.jar")
     p.add_argument("--java", default="java", help="Java that runs HeadlessMC")
     p.add_argument("--client-memory", default="4G")
+    p.add_argument("--seed", type=int, default=431902)
+    p.add_argument("--view-distance", type=int, choices=range(4, 13), default=4)
+    p.add_argument("--simulation-distance", type=int, choices=range(4, 13), default=4)
+    p.add_argument("--server-memory", help="Override server heap (e.g. 5G), for disposable tests")
+    p.add_argument("--perf-output", type=pathlib.Path, help="Write opt-in benchmark JSON, including failed runs")
     p.add_argument("--stay", type=int, default=60, help="Seconds to stay connected")
     p.add_argument("--quick", action="store_true", help="Flat world")
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ to both sides")
@@ -270,6 +283,7 @@ def main():
     p.add_argument("--show", metavar="REGEX", help="Report the last match of this in the server log")
     p.add_argument("--timeout", type=int, default=600, help="Seconds from the start until the client must have joined")
     p.add_argument("--existing", action="store_true", help="Join a world that tools/upgrade.py generated and upgraded")
+    p.add_argument("--lab-evidence", type=pathlib.Path, help="Capture screenshots and verify real keyboard movement")
     p.add_argument("--accept-eula", action="store_true")
     a = p.parse_args()
     if not a.accept_eula:
@@ -278,11 +292,15 @@ def main():
     if (work / "world").exists() and not a.existing:
         p.error("Refusing to use an existing world")
     smoke.ensure_server(work)
-    smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
+    if a.server_memory and not re.fullmatch(r"[1-9][0-9]*[GM]", a.server_memory):
+        p.error("--server-memory must be an integer followed by G or M")
+    smoke.configure(work, seed=a.seed, view_distance=a.view_distance, simulation_distance=a.simulation_distance, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
     with (work / "user_jvm_args.txt").open("a") as f:
         # Upgraded normal terrain needs more headroom; leave the regular flat-world join unchanged.
-        server_memory = "6G" if a.existing else "3G"
+        server_memory = a.server_memory or ("6G" if a.existing else "3G")
         f.write(f"-Xmx{server_memory}\n-Xlog:gc:file=join-gc.log\n")
+        if a.lab_evidence:
+            f.write("-XX:StartFlightRecording=name=atclab,settings=default,maxsize=128m\n")
         if a.quick and a.overrides and not getattr(a, "existing", False):
             f.write("-Datccompat.firstJoinProbe=true\n")
     if a.overrides:
@@ -291,26 +309,40 @@ def main():
     (home / "config").mkdir(exist_ok=True)
     (home / "config/fml.toml").write_text("earlyWindowControl = false\n")
     server = client = None
+    evidence = lab_evidence.Evidence(a.lab_evidence, home / "lab-display") if a.lab_evidence else None
     gate = Gate(GATE, PORT)
     began = time.monotonic()
+    results = {"seed": a.seed, "quick": a.quick, "view_distance": a.view_distance,
+               "simulation_distance": a.simulation_distance, "server_heap": server_memory,
+               "client_heap": a.client_memory, "requested_stay_seconds": a.stay,
+               "connected": False, "success": False, "elapsed_seconds": {}}
+    samples = []
     try:
         # The server is ready long before the client, so the client gets the processor first.
         server = Game("server", ["nice", "-n", "5", "bash", "run.sh", "nogui"], work, work / "join-server.log")
+        display_wrapper = ["sh", "-c", 'printf "%s\\n%s\\n" "$DISPLAY" "$XAUTHORITY" > "$1"; shift; exec "$@"',
+                           "display", str(home / "lab-display")] if evidence else []
+        recording = " -XX:StartFlightRecording=name=atclab,settings=default,maxsize=128m" if evidence else ""
         client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset",
-                                 a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
+                                 *display_wrapper, a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
                                  "--offline", "--jvm",
                                  # This collector keeps a third of the memory for new objects unless told otherwise. The
                                  # client needs more than the rest, and then collects without end until the server drops it.
-                                 f"-Xmx{a.client_memory} {' '.join(smoke.FAST_START)} -XX:NewRatio=5 -Xlog:gc:file={home}/join-gc.log",
-                                 "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", "neoforge", "1.21.1"],
+                                 f"-Xmx{a.client_memory} {' '.join(smoke.FAST_START)} -XX:NewRatio=5 -Xlog:gc:file={home}/join-gc.log{recording}",
+                                 "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", smoke.loader()],
                       home.parent, home / "join-client.log")
         def done(what):
-            report(f"{what} after {time.monotonic() - began:.0f}s")
+            elapsed = time.monotonic() - began
+            results["elapsed_seconds"][what] = round(elapsed, 2)
+            report(f"{what} after {elapsed:.0f}s")
         wait_for(r"Done [(][0-9.]+s[)]! For help", a.timeout, server, client)
         gate.ready.set()
         done("Server ready")
         wait_for(r"joined the game", a.timeout - (time.monotonic() - began), server, client)
         done("Client joined")
+        if evidence:
+            evidence.best_effort("joined")
+        results["connected"] = True
         if a.quick and a.overrides and not getattr(a, "existing", False):
             # Measure before moving the player or exercising other mods. Save immediately afterwards
             # so recipe and advancement fingerprints refer to the first join, not later gameplay.
@@ -332,12 +364,17 @@ def main():
         if a.village:
             count = visit_village(a.village, 120, server, client)
             done(f"In a village with {count} {a.village}")
+        if evidence:
+            # Run after village generation, before a mod opens a GUI. The player
+            # may be falling after a teleport; check only horizontal movement.
+            report(f"Real keyboard movement: {evidence.walk(ask, server, client):.2f} blocks")
+            evidence.screenshot("walked")
         arrived = time.monotonic()
         if a.overrides and not a.existing:  # Only the full pack has these mods. They expect a new world.
             check_airship(server, client)
             check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
             done(f"Mod checks took {time.monotonic() - arrived:.0f}s of the stay, finished")
-        stay(a.stay - (time.monotonic() - arrived), server, client)
+        stay(a.stay - (time.monotonic() - arrived), server, client, samples if a.perf_output else None)
         ask("list", r"There are 1 of a max", 30, server, client)
         if a.village:
             ask(f"execute at @p if entity @e[type={a.village},distance=..256]", r"Test passed", 30, server, client)
@@ -347,22 +384,36 @@ def main():
             text = game.path.read_text(encoding="utf-8", errors="replace")
             for line in sorted(set(re.findall(r"ATC compat: .*", text))):
                 report(f"{game.name}: {line}")
+        # A mod whose JEI plugin fails is missing from the recipe book, and nothing else shows it.
+        jei = re.findall(r"Caught an error from mod plugin.*|Starting JEI took.*", client.path.read_text(encoding="utf-8", errors="replace"))
+        for line in dict.fromkeys(jei) or ["JEI did not finish starting"]:
+            report(f"client: {line[:200]}")
         if a.show:
             shown = [m[0] for m in re.finditer(a.show, log)]
             report(f"server: {shown[-1] if shown else f'nothing matched {a.show!r}'}")
         if a.expect and not re.search(a.expect, log):
             raise RuntimeError(f"The server log never showed {a.expect!r}")
         for name, folder in ("server", work), ("client", home):
+            if a.perf_output:
+                # Snapshot before the existing diagnostic forced GC changes the results.
+                gc = folder / "join-gc.log"
+                results[name + "_gc"] = performance.gc_summary(gc.read_text(errors="replace")) if gc.is_file() else None
             if heap := memory(folder / "join-gc.log"):
                 report(f"Largest {name} heap: {heap[0]} MB before a collection, {heap[1]} MB after one")
                 full = [float(ms) for ms in re.findall(r"Pause Full .* ([0-9.]+)ms", (folder / "join-gc.log").read_text(errors="replace"))]
                 report(f"The {name} paused {len(full)} times for a full collection, {sum(full) / 1000:.1f}s in total")
                 # After the line above, so that this collection does not count as one of the game's own.
                 report(f"The {name} still uses {in_use(name, folder / 'join-gc.log') or 'an unknown number of'} MB after a full collection")
+        if evidence:
+            evidence.recordings(java_process)
         server.send("stop")
         if server.proc.wait(timeout=180) != 0:
             raise RuntimeError(f"Server exit code {server.proc.returncode}")
+        results["success"] = True
     except BaseException as error:
+        if evidence:
+            evidence.best_effort("failure")
+            evidence.recordings(java_process)
         if isinstance(error, TimeoutError):
             print("== The client's main thread", busy_with(), sep="\n", flush=True)
         for game in filter(None, (server, client)):
@@ -385,6 +436,16 @@ def main():
         for game in filter(None, (client, server)):
             game.stop()
         gate.listener.close()
+        if a.perf_output:
+            results["console_latency"] = performance.latency_summary(samples)
+            if server:
+                results["server_lag"] = performance.stalls(server.path.read_text(errors="replace"))
+            for name, folder in ("server", work), ("client", home):
+                gc = folder / "join-gc.log"
+                if name + "_gc" not in results:
+                    results[name + "_gc"] = performance.gc_summary(gc.read_text(errors="replace")) if gc.is_file() else None
+            a.perf_output.parent.mkdir(parents=True, exist_ok=True)
+            a.perf_output.write_text(json.dumps(results, indent=2) + "\n")
 
 
 if __name__ == "__main__":

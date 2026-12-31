@@ -5,10 +5,13 @@ import java.util.Set;
 
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
+import org.objectweb.asm.commons.ClassRemapper;
+import org.objectweb.asm.commons.SimpleRemapper;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
@@ -24,7 +27,58 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             removeConfigScreen(target);
         } else if (mixinClassName.endsWith(".OrganEntityMixin")) {
             removeHeadPose(target);
+        } else if (mixinClassName.endsWith(".EggJeiMixin")) {
+            replaceClass(target, "com/simibubi/create/foundation/fluid/FluidIngredient", "uk/alexpitcher/atccompat/EggWater");
+        } else if (mixinClassName.endsWith(".RegistrateListenersMixin")) {
+            serializeRegistrateListeners(target);
+        } else if (mixinClassName.endsWith(".GarnishedJeiMixin")) {
+            registerOnce(target);
         }
+    }
+
+    /**
+     * Registrate 1.3.0+67 queues mod listeners in a shared HashBasedTable. Azimuth's HEAD injection
+     * flushes that table per owner, using a shared HashSet and a non-atomic check/add. Parallel mod
+     * construction can corrupt these collections or flush the same owner twice. Take the class
+     * monitor at method entry, before any HEAD injection, including Azimuth's. The three-argument
+     * overload delegates here and the recursive load-complete registration is reentrant.
+     */
+    static void serializeRegistrateListeners(ClassNode target) {
+        String descriptor = "(Lcom/tterrag/registrate/AbstractRegistrate;"
+                + "Lnet/neoforged/bus/api/EventPriority;Ljava/lang/Class;Ljava/util/function/Consumer;)V";
+        for (MethodNode method : target.methods) {
+            if (method.name.equals("addModListener") && method.desc.equals(descriptor)
+                    && (method.access & Opcodes.ACC_STATIC) != 0
+                    && (method.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE)) == 0) {
+                method.access |= Opcodes.ACC_SYNCHRONIZED;
+                return;
+            }
+        }
+        throw new IllegalStateException("ATC compat: Registrate listener registration changed; review the race fix");
+    }
+
+    /** Drops the second {@code registration.addRecipeCategories(categories)}, together with its two arguments. */
+    private static void registerOnce(ClassNode target) {
+        for (MethodNode method : target.methods) {
+            if (!method.name.equals("registerCategories")) {
+                continue;
+            }
+            for (AbstractInsnNode node : method.instructions.toArray()) {
+                if (node instanceof MethodInsnNode call && call.name.equals("addRecipeCategories")) {
+                    method.instructions.set(node, new InsnNode(Opcodes.POP2));
+                    return;
+                }
+            }
+        }
+        throw new IllegalStateException("ATC compat: Garnished no longer registers its JEI categories twice; delete this fix");
+    }
+
+    /** Makes every field and method of the target use another class of the same shape. */
+    private static void replaceClass(ClassNode target, String from, String to) {
+        ClassNode changed = new ClassNode();
+        target.accept(new ClassRemapper(changed, new SimpleRemapper(from, to)));
+        target.fields = changed.fields;
+        target.methods = changed.methods;
     }
 
     /**

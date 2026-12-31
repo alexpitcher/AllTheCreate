@@ -3,8 +3,8 @@
   "package": "uk.alexpitcher.atccompat.mixin",
   "plugin": "uk.alexpitcher.atccompat.AtcMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["BrainMixin", "CriterionTriggerAccessor", "ForcedChunkManagerMixin", "NetworkFailureMixin", "NtglConfigMixin", "RcsThrusterMixin", "ServerRecipeBookMixin", "WorldGenRegionMixin"],
-  "client": ["EnderLinkClientTickMixin"],
+  "mixins": ["BrainMixin", "CriterionTriggerAccessor", "ForcedChunkManagerMixin", "GearsPropagationMixin", "NetworkFailureMixin", "NtglConfigMixin", "RegistrateListenersMixin", "RcsThrusterMixin", "ServerRecipeBookMixin", "VillageHasChunkMixin", "VillageIsLoadedMixin", "WorldGenRegionMixin"],
+  "client": ["EggJeiMixin", "EnderLinkClientTickMixin", "GarnishedJeiMixin", "NtglClientTickMixin"],
   "server": ["FrequencyEntryMixin", "FrequencyNetworkHandlerMixin", "OrganEntityMixin"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -17,4 +17,21 @@ neoForge {
         // Our mixins only need Minecraft's classes, and skipping recompilation saves minutes in CI.
         disableRecompilation = true
     }
+    // ModDev normally only attaches NeoForge/ASM/Mixin to main.
+    addModdingDependenciesTo(sourceSets.test)
+}
+
+// Run the standalone ASM regression with the same dependencies as the compat mod.
+tasks.register('registrateRegression', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.RegistrateListenerRegression'
+}
+tasks.register('freezeRecorderTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.FreezeRecorderTest'
+}
+tasks.named('check') {
+    dependsOn tasks.named('registrateRegression'), tasks.named('freezeRecorderTest')
 }

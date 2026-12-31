@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Join a server with a game client, in a container without credentials, because it runs the code under test.
-# Usage: tools/client_box.sh prepare|run <folder with server/mods and client/mods> <repository under test> [join.py options]
+# Usage: tools/client_box.sh prepare|run|single <folder with server/mods and client/mods> <repository under test> [join.py or single.py options]
 # `prepare` fetches the client and installs the server. It may run while the mods are still downloading.
 # Needs JAVA_HOME_21_X64 for the game and JAVA_HOME_25_X64 for HeadlessMC. Logs go to $RESULTS/logs.
 # $IMAGE_CACHE is an optional folder that keeps the container image and both installs between runs.
@@ -15,7 +15,16 @@ mkdir -p "$folder"/{server,client,HeadlessMC,minecraft} "$results/logs"
 
 box() {
   # No key, token or host process is reachable in here. Do not add any.
-  docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --shm-size 1g \
+  local opts=()
+  [ -z "${ATC_LAB_RUN_ID:-}" ] || opts+=(--label "atc.lab.run=$ATC_LAB_RUN_ID")
+  if [ "$action" = run ] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
+    # Both JVMs share loopback; no connection to the VM or estate is needed.
+    local cpus
+    cpus=$(nproc)
+    (( cpus <= 12 )) || cpus=12
+    opts+=(--network none --memory 24g --cpus "$cpus" --pids-limit 4096)
+  fi
+  docker run "${opts[@]}" --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --shm-size 1g \
     -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 -e HMC_FILES_LOCATION=/join/HeadlessMC \
     -e JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/cacerts -e GITHUB_STEP_SUMMARY=/results/summary.md \
     -v "$(readlink -f "$JAVA_HOME_21_X64/lib/security/cacerts"):/cacerts:ro" \
@@ -74,6 +83,12 @@ CONFIG
     failed=0
     install_games || failed=1
     wait $image || { echo "Building the image failed"; tail -30 "$logs/image.log"; failed=1; }
+    if [ $failed = 0 ] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
+      # Installing leaves out the sounds and languages, which the first launch fetches. `run` has no network to do that.
+      box atc-client xvfb-run -a /opt/java25/bin/java -Dhmc.xvfb.check=true -jar headlessmc.jar launch --offline --dry-run \
+        "neoforge-$(jq -r .neoforge "$source/manifest.json")" > "$logs/assets.log" 2>&1 \
+        || { echo "Fetching the client's assets failed"; tail -30 "$logs/assets.log"; failed=1; }
+    fi
     exit $failed
     ;;
   run)
@@ -82,9 +97,18 @@ CONFIG
       code=$?
       for side in server client; do
         mkdir -p "/results/logs/$side"
-        cp "$side"/join-*.log "$side"/logs/latest.log "$side"/crash-reports/*.txt "/results/logs/$side/" 2>/dev/null
+        cp "$side"/join-*.log "$side"/logs/latest.log "$side"/logs/atccompat-freezes.log "$side"/crash-reports/*.txt "/results/logs/$side/" 2>/dev/null
       done
       exit $code' join "$@"
+    ;;
+  single)
+    # One game, with the world in it. See tools/single.py.
+    box atc-client sh -c 'PATH=/opt/java/bin:$PATH
+      python3 /work/tools/single.py --client client --headlessmc headlessmc.jar --java /opt/java25/bin/java "$@"
+      code=$?
+      mkdir -p /results/logs/client
+      cp client/join-*.log client/logs/latest.log client/logs/atccompat-freezes.log client/logs/kubejs/client.log client/crash-reports/*.txt /results/logs/client/ 2>/dev/null
+      exit $code' single "$@"
     ;;
   *) echo "Unknown action: $action"; exit 2 ;;
 esac

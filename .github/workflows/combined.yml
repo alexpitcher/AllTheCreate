@@ -13,6 +13,14 @@ on:
         description: Pull request number (empty checks main)
         type: string
         default: ''
+      performance:
+        description: Normal terrain, reported seed, 30-minute client join benchmark (no release artifact)
+        type: boolean
+        default: false
+      singleplayer:
+        description: New single-player world at 8 GB, 30 minutes of flying (no release artifact)
+        type: boolean
+        default: false
       quick:
         description: Skip the terrain and restart checks
         type: boolean
@@ -57,12 +65,17 @@ jobs:
           HEAD: ${{ github.event.workflow_run.head_sha }}
           PR: ${{ inputs.pr || github.event.workflow_run.pull_requests[0].number }}
           QUICK: ${{ github.event_name != 'workflow_dispatch' || inputs.quick }}
+          PERFORMANCE: ${{ inputs.performance || inputs.singleplayer }}
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           sha=$GITHUB_SHA candidate=$GITHUB_SHA run=true status=false checks='["server"]'
           [ "$EVENT" != workflow_dispatch ] || checks='["server","client"]'
           # Terrain takes about four minutes, so it only runs by hand.
           [ "$QUICK" = true ] || checks='["server","terrain","client"]'
+          if [ "$PERFORMANCE" = true ]; then
+            [ "$QUICK" != true ] || { echo '::error::Performance and single-player require normal terrain (quick=false)'; exit 1; }
+            checks='["client"]'
+          fi
           if [ -n "$PR" ]; then
             [[ $PR =~ ^[0-9]+$ ]] || { echo "::error::Not a pull request number"; exit 1; }
             # Check what a merge would give, so a branch does not have to contain main's latest commit.
@@ -75,6 +88,8 @@ jobs:
             [ "$from" = "$REPO" ] || { echo "::error::Only branches of $REPO can be checked"; exit 1; }
             [ "$mergeable" = true ] || { echo "::error::Pull request $PR does not merge cleanly"; exit 1; }
             status=true
+            # The benchmark is not a substitute for the full-pack compatibility status.
+            [ "$PERFORMANCE" != true ] || status=false
           elif [ "$EVENT" = workflow_run ]; then
             run=false
           fi
@@ -101,7 +116,7 @@ jobs:
       matrix:
         check: ${{ fromJSON(needs.plan.outputs.checks) }}
     # Regular runs must finish within four minutes, or eight with a client.
-    timeout-minutes: ${{ needs.plan.outputs.quick != 'true' && 20 || matrix.check == 'client' && 8 || 4 }}
+    timeout-minutes: ${{ inputs.singleplayer && 60 || inputs.performance && 45 || needs.plan.outputs.quick != 'true' && 20 || matrix.check == 'client' && 8 || 4 }}
     env:
       WORK: ${{ github.workspace }}/run
       VERSION: ${{ needs.plan.outputs.sha }}
@@ -237,6 +252,10 @@ jobs:
       - name: Join with a client
         id: join
         if: matrix.check == 'client'
+        env:
+          PERFORMANCE: ${{ inputs.performance }}
+          SINGLE: ${{ inputs.singleplayer }}
+          QUICK: ${{ needs.plan.outputs.quick }}
         # The village is what crashed the server in issue 27, about a minute after it was generated.
         run: |
           for side in server client; do
@@ -247,12 +266,28 @@ jobs:
           done
           stop=$(uuidgen); echo "::stop-commands::$stop"
           code=0
+          if [ "$SINGLE" = true ]; then
+            RESULTS="$WORK/results" trusted/tools/client_box.sh single "$WORK/join" candidate --overrides \
+              --memory 8192m --explore 1800 --limits /work/tests/single/limits.json --output /results/single.json || code=$?
+            echo "::$stop::"
+            exit "$code"
+          fi
+          args=()
+          if [ "$PERFORMANCE" = true ]; then
+            args=(--stay 1800 --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 --perf-output /results/performance.json)
+          elif [ "$QUICK" = true ]; then
+            args=(--quick --stay 75 --timeout 330)
+          else
+            args=(--stay 180)
+          fi
           RESULTS="$WORK/results" trusted/tools/client_box.sh run "$WORK/join" candidate --overrides \
             --client-memory 6G --village settlements:base_villager --expect 'Registered generated vanilla village' \
             --show 'Mapa vetorial de estradas .*rotas' \
-            ${{ needs.plan.outputs.quick == 'true' && '--quick --stay 75 --timeout 330' || '--stay 180' }} || code=$?
+            "${args[@]}" || code=$?
           echo "::$stop::"
-          echo "joined=joined-$(python trusted/tools/download.py fingerprint candidate)" >> "$GITHUB_OUTPUT"
+          if [ "$PERFORMANCE" != true ]; then
+            echo "joined=joined-$(python trusted/tools/download.py fingerprint candidate)" >> "$GITHUB_OUTPUT"
+          fi
           exit "$code"
       - uses: actions/upload-artifact@v7
         # Only after a successful join: download.yml offers a pack only if this exists for it.
@@ -291,6 +326,18 @@ jobs:
           find "$WORK/results" \( ! -type f ! -type d -o -name '*.jar' \) -delete
           [ ! -f "$WORK/results/summary.md" ] || cat "$WORK/results/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && inputs.performance }}
+        with:
+          name: dedicated-join-performance
+          path: run/results/performance.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && inputs.singleplayer }}
+        with:
+          name: single-player
+          path: run/results/single.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           path: run/results/packs/*.mrpack
@@ -311,7 +358,7 @@ jobs:
 
   report:
     needs: [plan, combined]
-    if: ${{ !cancelled() && needs.plan.outputs.run == 'true' && github.event_name != 'push' }}
+    if: ${{ !cancelled() && needs.plan.outputs.run == 'true' && github.event_name != 'push' && !inputs.performance && !inputs.singleplayer }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     permissions:
