@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "s_a_b"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "s_a_b:cyanhardsteelblock"
+    },
+    {
+      "item": "s_a_b:lightgrayhardsteelblock"
+    }
+  ],
+  "result": {
+    "id": "s_a_b:hardsteelblockcolored_31",
+    "count": 2
+  }
+}
