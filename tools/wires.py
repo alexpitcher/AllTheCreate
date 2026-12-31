@@ -1,4 +1,4 @@
-"""Build a stretch of generated railway in a disposable server and count the overhead wire blocks in it."""
+"""Build a stretch of generated railway in a disposable server and check the network and its overhead wires."""
 import argparse
 import collections
 import gzip
@@ -47,8 +47,22 @@ def wire_data(world):
     return found
 
 
+def problems(log):
+    """What the railway mod's last report says is wrong with the network it planned."""
+    found = []
+    for pattern in (r"Main hops: .* (\d+) failed", r"Branch hops: .* (\d+) failed", r"(\d+) main dead end",
+                    r"Main stations with two lines out of one exit: (\d+)"):
+        numbers = re.findall(pattern, log)
+        if not numbers or int(numbers[-1]):
+            found.append(f"{pattern}: {numbers[-1] if numbers else 'not reported'}")
+    if not re.search(r"Railway build done: built [1-9]\d* segment", log):
+        found.append("no track was built")
+    return found
+
+
 def build(work, steps):
-    """Run each command and wait for the reply that shows it has finished."""
+    """Run each command, wait for the reply that shows it has finished, and return the log."""
+    log = []
     proc = subprocess.Popen(["bash", "run.sh", "nogui"], cwd=work, stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
     watchdog = threading.Timer(sum(seconds for _, _, seconds in steps), proc.kill)
@@ -57,6 +71,7 @@ def build(work, steps):
     def wait_for(expect):
         for line in proc.stdout:
             print(line, end="", flush=True)
+            log.append(line)
             if re.search(expect, line):
                 return
         raise RuntimeError(f"Server stopped or timed out before {expect!r}")
@@ -69,9 +84,11 @@ def build(work, steps):
             wait_for(expect)
         proc.stdin.write("stop\n")
         proc.stdin.flush()
-        print(proc.stdout.read(), end="")
+        log.append(proc.stdout.read())
+        print(log[-1], end="")
         if proc.wait(timeout=60) != 0:
             raise RuntimeError(f"Server exit code {proc.returncode}")
+        return "".join(log)
     finally:
         watchdog.cancel()
         if proc.poll() is None:
@@ -102,8 +119,8 @@ def main():
     (work / "config").mkdir(exist_ok=True)
     shutil.copy(a.config, work / "config/infiniterailways-common.toml")
     report = ("railway report 10000", "fewer main lines built than planned", 10)
-    build(work, [(None, r"Done \([\d.]+s\)! For help", 120), ("railway rescan", "Rail network planning finished", 180),
-                 report, (f"railway build {a.radius}", "Railway build done", 120), report])
+    log = build(work, [(None, r"Done \([\d.]+s\)! For help", 120), ("railway rescan", "Rail network planning finished", 180),
+                       report, (f"railway build {a.radius}", "Railway build done", 120), report])
     found = count(work / "world")
     for name, chunks_with in sorted(found.items()):
         print(f"{chunks_with:6} chunks  {name}")
@@ -112,6 +129,8 @@ def main():
     track = sum(n for name, n in found.items() if "track" in name)
     wires = sum(n for name, n in found.items() if name.startswith("pantographsandwires:"))
     print(f"track: {track}, overhead wire equipment: {wires}")
+    if wrong := problems(log):
+        raise SystemExit("The railway network has problems: " + "; ".join(wrong))
     if not track or not wires:
         raise SystemExit("No generated track with overhead wires")
 

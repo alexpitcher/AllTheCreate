@@ -2,6 +2,40 @@
 
 A separate survival server for friends: start in a village, explore an existing railway network, discover working machinery, and build whatever takes our fancy. Train 3.0 is unaffected. [The plan](https://alexpitcher.co.uk/create/).
 
+## Download
+
+**[Get the latest tested pack](https://github.com/alexpitcher/AllTheCreate/releases)**: the entry at the top, "Download AllTheCreate …", with its version and mod count.
+
+Until the first release is published it is a draft, so sign in to GitHub with an account that can edit this repository. The draft always holds main's newest build that passed the server checks and that an automated client joined with every mod in it. If the page is empty, no build has passed both yet.
+
+### Play
+
+1. Download `AllTheCreate-<version>.mrpack`.
+2. Update Prism Launcher to 11.0.3 or later. CurseForge downloads have needed an API key since July 2026, and [older versions do not send one](https://github.com/PrismLauncher/PrismLauncher/releases).
+3. In Prism: **Add Instance → Import**, choose the file. Prism fetches the mods, NeoForge and Minecraft.
+4. Prism 11.1 and later list the mods that do not come from Modrinth and ask whether you trust them. Tick the box to continue. Expect the CurseForge files, a few from GitHub, and our own `atccompat`.
+5. In the instance settings, give it 8 GB of memory and Java 21. Do not go below 6 GB: in our test the game itself held about 4 GB minutes after joining, at a view distance of 4 on a flat world.
+
+Prism 12.0.0 imported all of the pack's Modrinth files correctly. Its CurseForge downloads have not been tried yet, and no person has played this build.
+
+### Host a server
+
+1. Import the client pack into Prism as above.
+2. Download `AllTheCreate-server-<version>.zip` from the same place and extract it into an empty folder. It holds `atccompat`, our configs and datapacks, and a list of the other mods.
+3. With Python 3 and Java 21 installed, run this in that folder. It copies the mods from the client, downloads the server-only ones, checks every file and installs NeoForge:
+
+   ```sh
+   python3 install.py --mods-from "<Prism instance>/minecraft/mods"
+   ```
+
+4. Read the [Minecraft EULA](https://www.minecraft.net/eula), accept it in `eula.txt`, and start `run.sh` or `run.bat`. The server gets 8 GB of memory; change `-Xmx` in `user_jvm_args.txt` if you need to. In our test it held about 2 GB with one player on a flat world, so real terrain and builds are what use the rest.
+
+Without a client, set `CURSEFORGE_API_KEY` to your own key and leave out `--mods-from`. Keep the world folder's name, `world`: our datapacks are in it.
+
+### Publish a release
+
+In Actions, run [Release](https://github.com/alexpitcher/AllTheCreate/actions/workflows/release.yml) on main. The draft's last line gives the two inputs. It publishes the same files as a pre-release that everyone can see, and does not rebuild the client pack.
+
 ## Status
 
 The [combined inventory](research/INVENTORY.md) maps the website to the cross-provider experiment. See [CI and local reproduction](research/CI.md), [source manifests](research/upstream.csv) and [combined runs](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml). The smaller profiles are controls. The combined server tries MineColonies 1.1.1448 alongside Caretaker with no active colonies. See trials.json for explicit dependency substitutions keyed by requesting version and requested version, with the selected version as value.
@@ -18,27 +52,14 @@ This is a test harness, not a production-ready full modpack. The catalogue holds
 | logistics | Core + Create logistics add-ons: remote terminal, stock ticker, filters, package couriers, Applied Kinetics (with AE2) and Tweaked Controllers |
 | utilities | Core + minimap, inventory and HUD helpers, and performance mods |
 | decor | Core + Create food, casing, glass and trim add-ons |
+| moderntech | Core + Create Aeronautics + Modern Tech, whose 1.1.0 release crashed dedicated servers |
+| automation | Core + KubeJS with its Create bridge, and schematic, blueprint and quality-of-life add-ons |
+| packages | Core + Create storage and package logistics add-ons |
+| food | Core + Create food and drink add-ons |
+| materials | Core + Create building materials, stone generation and small utility add-ons |
 | colonies | Rail + MineColonies, five pinned CurseForge dependencies including TownTalk and our server-only Colony Caretaker (inactive by default); CI on relevant main changes or manual dispatch with CurseForge API access |
 
 Minecraft 1.21.1, NeoForge 21.1.269 and Java 21 are the first *test targets*, not a final platform decision. The root versions in `manifest.json` and resolved file hashes in `lock.json` are checked into Git. `curseforge.json` pins project/file IDs; the API provides hashes and dependencies at install time. No JARs are committed or redistributed.
-
-## Install in Prism Launcher
-
-1. Download `AllTheCreate-<version>.mrpack` from the [latest release](https://github.com/alexpitcher/AllTheCreate/releases). If there is no release yet, take `AllTheCreate-<commit>.mrpack` from a passed [combined run](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) (GitHub sign-in needed).
-2. Update Prism Launcher to 11.0.3 or later. CurseForge downloads have needed an API key since July 2026, and [older versions do not send one](https://github.com/PrismLauncher/PrismLauncher/releases).
-3. In Prism: **Add Instance → Import**, choose the file. Prism fetches the mods, NeoForge and Minecraft.
-4. Prism 11.1 and later list the mods that do not come from Modrinth and ask whether you trust them. Tick the box to continue. Expect the CurseForge files, a few from GitHub, and our own `atccompat`.
-5. In the instance settings, give it 8 GB of memory and Java 21.
-
-The pack is a trial build, not a stable release. Importing a small pack made by the same exporter works in Prism 12.0.0. The full pack, its CurseForge downloads and joining a server have not been tested yet.
-
-## Set up a server
-
-Install the mods with `tools/combined.py` as described in [CI and local reproduction](research/CI.md). Then extract `AllTheCreate-server-<version>.zip` from the same release into the server's folder. It adds `atccompat`, our configs and our datapacks. It contains no other mods. If the server's world folder is not called `world`, move the datapacks to that folder's `datapacks`.
-
-## Publish a release
-
-In Actions, run **Release** on main with the id of a passed combined run on main, and a version such as `0.1.0`. It publishes the pack that run tested, the server files and `SHA256SUMS` as a pre-release. It does not rebuild anything.
 
 ## Reproduce the tests
 
@@ -72,7 +93,7 @@ python tools/curseforge.py --output .test-colonies/mods --manual-dir manual-mods
 python tools/smoke.py --work .test-colonies --accept-eula
 ```
 
-If a project does not permit third-party distribution, obtain the JAR through the official CurseForge client/site and place it in the local manual directory, provided the API exposes the file's metadata for verification. Do not invent CDN links or redistribute restricted JARs. If metadata is unavailable, document the blocker and obtain an authorized checksum before adding a manual-file lock. The exported .mrpack currently contains only the Modrinth profiles; a unified client installer/CurseForge manifest for the combined profile is next, not a claimed working release.
+If a project does not permit third-party distribution, obtain the JAR through the official CurseForge client/site and place it in the local manual directory, provided the API exposes the file's metadata for verification. Do not invent CDN links or redistribute restricted JARs. If metadata is unavailable, document the blocker and obtain an authorized checksum before adding a manual-file lock.
 
 Colony Caretaker requires no client install; version 1.1.1 is pinned, and MineColonies 1.1.1396 is its upstream-tested target. Nothing is kept active at launch; no extra player permissions or stock hook. CI checks those defaults. The candidate library versions still need the full runtime test.
 

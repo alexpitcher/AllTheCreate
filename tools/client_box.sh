@@ -3,7 +3,9 @@
 # Usage: tools/client_box.sh prepare|run <folder with server/mods and client/mods> <repository under test> [join.py options]
 # `prepare` fetches the client and installs the server. It may run while the mods are still downloading.
 # Needs JAVA_HOME_21_X64 for the game and JAVA_HOME_25_X64 for HeadlessMC. Logs go to $RESULTS/logs.
+# $IMAGE_CACHE is an optional folder that keeps the container image between runs.
 set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
 action=$1 folder=$(realpath -m "$2") source=$(realpath "$3")
 shift 3
 results=${RESULTS:-$folder/results}
@@ -21,6 +23,21 @@ box() {
     -v "$source:/work:ro" -v "$folder:/join" -v "$results:/results" -w /join "$@"
 }
 
+build_image() {
+  local saved=${IMAGE_CACHE:+$IMAGE_CACHE/client.tar.zst} mirror limit=90
+  if [ -f "$saved" ] && zstd -dc "$saved" | docker load; then return; fi
+  # A stalled package download once used up the whole job, so give up early and try the other mirror.
+  for mirror in http://azure.archive.ubuntu.com/ubuntu/ http://archive.ubuntu.com/ubuntu/; do
+    if timeout -k 5 $limit docker build --progress=plain --build-arg "MIRROR=$mirror" -t atc-client - < "$here/client.Dockerfile"; then
+      [ -z "$saved" ] || { mkdir -p "$IMAGE_CACHE"; docker save atc-client | zstd -q -T0 -f -o "$saved"; }
+      return
+    fi
+    echo "Building with $mirror failed or took over $limit seconds"
+    limit=60
+  done
+  return 1
+}
+
 case $action in
   prepare)
     curl -fsSL --retry 3 -o "$folder/headlessmc.jar" "$headlessmc"
@@ -36,7 +53,7 @@ CONFIG
     # Outside every folder that a container can write to, so nothing in there can turn a log into a link.
     logs=$(mktemp -d)
     # Three slow downloads that do not depend on each other.
-    docker build -q -t atc-client - < "$(dirname "$0")/client.Dockerfile" > "$logs/image.log" 2>&1 & image=$!
+    build_image > "$logs/image.log" 2>&1 & image=$!
     box python:3.12-slim-trixie sh -c 'PATH=/opt/java/bin:$PATH exec python /work/tools/smoke.py --work /join/server --accept-eula --install-only' \
       > "$logs/server.log" 2>&1 & server=$!
     box python:3.12-slim-trixie /opt/java25/bin/java -jar headlessmc.jar version install neoforge 1.21.1 \

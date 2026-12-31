@@ -1,10 +1,12 @@
 """Install pinned CurseForge files through its authorized API; no JAR redistribution."""
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import pathlib
 import shutil
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -42,9 +44,24 @@ def fetch(url, key=None):
     return urllib.request.urlopen(req, timeout=120)
 
 
+def retry(action, attempts=4):
+    """Repeat a download that a dropped connection or a busy server interrupted."""
+    for attempt in range(attempts):
+        try:
+            return action()
+        except (OSError, http.client.HTTPException) as exc:
+            refused = isinstance(exc, urllib.error.HTTPError) and exc.code < 500 and exc.code != 429
+            if refused or attempt == attempts - 1:
+                raise
+            print(f"Trying again after: {exc}", flush=True)
+            time.sleep(2 ** attempt)
+
+
 def api(path, key):
-    with fetch(API + path, key) as r:
-        return json.load(r)["data"]
+    def read():
+        with fetch(API + path, key) as r:
+            return json.load(r)["data"]
+    return retry(read)
 
 
 def check_metadata(manifest, entry, info, selected):
@@ -79,8 +96,10 @@ def install_file(dest, url, digest, algo, key=None, local=None, size=None):
         if local is not None:
             shutil.copyfile(local, tmp)
         else:
-            with fetch(url, key) as response, tmp.open("wb") as f:
-                shutil.copyfileobj(response, f)
+            def download():
+                with fetch(url, key) as response, tmp.open("wb") as f:
+                    shutil.copyfileobj(response, f)
+            retry(download)
         with tmp.open("rb") as f:
             calculated = hashlib.file_digest(f, algo).hexdigest()
         if calculated != digest or (size is not None and tmp.stat().st_size != size):
@@ -121,7 +140,8 @@ def install(output, manual_dir, extra=(), provided=(), overrides=()):
         else:
             install_file(path, info["downloadUrl"], digest, "sha1", key=key, size=info.get("fileLength"))
             sources[entry["filename"]] = info["downloadUrl"]
-        print("Verified", entry["name"], digest, flush=True)
+        # The author's setting on whether other launchers may download the file. False stops above.
+        print("Verified", entry["name"], digest, "third-party downloads:", project.get("allowModDistribution"), flush=True)
     # Public download links, so tools/export.py can point players at the same files.
     (output.parent / "curseforge-sources.json").write_text(json.dumps(sources, indent=2))
     for entry in cf["server_only"]:

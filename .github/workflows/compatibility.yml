@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [core, rail, exploration, frequency, network, logistics, utilities, decor]
+        profile: [core, rail, exploration, frequency, network, logistics, utilities, decor, moderntech, automation, packages, food, materials]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -74,8 +74,15 @@ jobs:
           name: pack-${{ matrix.profile }}
           path: dist/*.mrpack
   wires:
+    # Generated railways differ by seed, so plan and build them in two worlds.
     runs-on: ubuntu-latest
     timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: 431902, radius: 1500}
+          - {seed: 7, radius: 700}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -89,7 +96,7 @@ jobs:
       - uses: ./.github/actions/compat
         with:
           mods: .test-server/mods
-      - run: python tools/wires.py --work .test-server --accept-eula
+      - run: python tools/wires.py --work .test-server --accept-eula --seed ${{ matrix.seed }} --radius ${{ matrix.radius }}
   join:
     # The only regular check with a real client: it must reach the server and stay connected.
     needs: metadata
@@ -98,7 +105,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [exploration, network, logistics, utilities, decor]
+        profile: [exploration, network, logistics, utilities, decor, moderntech, automation, packages, food, materials]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
