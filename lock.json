@@ -1168,6 +1168,96 @@
         "dependencies": []
       }
     ],
+    "moderntech": [
+      {
+        "project": "LNytGWDc",
+        "slug": "create",
+        "version": "UjX6dr61",
+        "version_number": "6.0.10+mc1.21.1",
+        "filename": "create-1.21.1-6.0.10.jar",
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "size": 19123767,
+        "client": "optional",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "T9PomCSv",
+        "slug": "sable",
+        "version": "vmXpTRHT",
+        "version_number": "2.0.7+mc1.21.1",
+        "filename": "sable-neoforge-1.21.1-2.0.7.jar",
+        "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/vmXpTRHT/sable-neoforge-1.21.1-2.0.7.jar",
+        "sha512": "3256611d44bb29e496e529adbaa00e9c7afea63b8f78241ee75bc8109d84526e32d92f040affa5491b8d4e5165d3c307474256607fe10545eb7ee130dd31f3eb",
+        "sha1": "862dac46490b223a6fa1b3034a4689161a02a44c",
+        "size": 13035732,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "qy8EtCnG",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "3KUWeVhG",
+            "file_name": null,
+            "dependency_type": "embedded"
+          }
+        ]
+      },
+      {
+        "project": "maiVPGYD",
+        "slug": "create-modern-tech",
+        "version": "62gdiCy0",
+        "version_number": "1.2.0",
+        "filename": "createmoderntech-1.2.0.jar",
+        "url": "https://cdn.modrinth.com/data/maiVPGYD/versions/62gdiCy0/createmoderntech-1.2.0.jar",
+        "size": 14617078,
+        "sha1": "cc0a510ce4c25ab46cf3c50cb8869e07df1aa6c4",
+        "sha512": "13a3ea1f4bad98d9995c62eae6ba331542250d6fd89e7914725f510bd5bba5e888e0af64d59ff9e021770529003fdcefe13abd63fcecc5dc2f1f5acf0987cb05",
+        "client": "required",
+        "server": "required",
+        "dependencies": []
+      },
+      {
+        "project": "oWaK0Q19",
+        "slug": "create-aeronautics",
+        "version": "demX2roU",
+        "version_number": "1.3.3+mc1.21.1",
+        "filename": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+        "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+        "sha512": "e28026fd6447b997f2c9b81c1d939094cf26c5c8572c6194b65282106f17257729efaecec670d0f2c84c6d7b2160102b08abb4e5822cf0fc01a4f4c74e5640a8",
+        "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+        "size": 33133981,
+        "client": "required",
+        "server": "required",
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "T9PomCSv",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      }
+    ],
     "automation": [
       {
         "project": "2M01OLQq",
@@ -1260,13 +1350,13 @@
         "dependencies": [
           {
             "version_id": null,
-            "project_id": "umyGl7zF",
+            "project_id": "LNytGWDc",
             "file_name": null,
             "dependency_type": "required"
           },
           {
             "version_id": null,
-            "project_id": "LNytGWDc",
+            "project_id": "umyGl7zF",
             "file_name": null,
             "dependency_type": "required"
           }
@@ -1287,15 +1377,15 @@
         "dependencies": [
           {
             "version_id": null,
-            "project_id": "LNytGWDc",
-            "file_name": null,
-            "dependency_type": "required"
-          },
-          {
-            "version_id": null,
             "project_id": "L3Jv0QZI",
             "file_name": null,
             "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
           }
         ]
       },
@@ -1485,37 +1575,7 @@
         "dependencies": [
           {
             "version_id": null,
-            "project_id": "LTTvOp5L",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "JaCEZUhg",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
             "project_id": "twkfQtEc",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "Q4Ryr1WL",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "LNytGWDc",
-            "file_name": null,
-            "dependency_type": "required"
-          },
-          {
-            "version_id": null,
-            "project_id": "U6GY0xp0",
             "file_name": null,
             "dependency_type": "optional"
           },
@@ -1527,19 +1587,7 @@
           },
           {
             "version_id": null,
-            "project_id": "WuwijfrW",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "uYwn8IP5",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "oNB5jhlA",
+            "project_id": "R2OftAxM",
             "file_name": null,
             "dependency_type": "optional"
           },
@@ -1551,19 +1599,49 @@
           },
           {
             "version_id": null,
-            "project_id": "P3iIrPH3",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "R2OftAxM",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
             "project_id": "qwbArkQk",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "tIm2nV03",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "BAscRYKm",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "qnQsVE2z",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "WuwijfrW",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "HKKqmr2p",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LNytGWDc",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "fxaE37Sf",
             "file_name": null,
             "dependency_type": "optional"
           },
@@ -1581,7 +1659,13 @@
           },
           {
             "version_id": null,
-            "project_id": "fxaE37Sf",
+            "project_id": "b7NV2plI",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "oNB5jhlA",
             "file_name": null,
             "dependency_type": "optional"
           },
@@ -1593,7 +1677,19 @@
           },
           {
             "version_id": null,
-            "project_id": "TKB6INcv",
+            "project_id": "eiktJyw1",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "LTTvOp5L",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "JaCEZUhg",
             "file_name": null,
             "dependency_type": "optional"
           },
@@ -1605,25 +1701,25 @@
           },
           {
             "version_id": null,
-            "project_id": "eiktJyw1",
+            "project_id": "ulloLmqG",
             "file_name": null,
             "dependency_type": "optional"
           },
           {
             "version_id": null,
-            "project_id": "qnQsVE2z",
+            "project_id": "uYwn8IP5",
             "file_name": null,
             "dependency_type": "optional"
           },
           {
             "version_id": null,
-            "project_id": "b7NV2plI",
+            "project_id": "P3iIrPH3",
             "file_name": null,
             "dependency_type": "optional"
           },
           {
             "version_id": null,
-            "project_id": "tIm2nV03",
+            "project_id": "TKB6INcv",
             "file_name": null,
             "dependency_type": "optional"
           },
@@ -1635,31 +1731,25 @@
           },
           {
             "version_id": null,
+            "project_id": "U6GY0xp0",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
             "project_id": "9q4wtMjp",
             "file_name": null,
             "dependency_type": "optional"
           },
           {
             "version_id": null,
+            "project_id": "Q4Ryr1WL",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
             "project_id": "rv1sovni",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "HKKqmr2p",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "BAscRYKm",
-            "file_name": null,
-            "dependency_type": "optional"
-          },
-          {
-            "version_id": null,
-            "project_id": "ulloLmqG",
             "file_name": null,
             "dependency_type": "optional"
           }

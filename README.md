@@ -52,6 +52,7 @@ This is a test harness, not a production-ready full modpack. The catalogue holds
 | logistics | Core + Create logistics add-ons: remote terminal, stock ticker, filters, package couriers, Applied Kinetics (with AE2) and Tweaked Controllers |
 | utilities | Core + minimap, inventory and HUD helpers, and performance mods |
 | decor | Core + Create food, casing, glass and trim add-ons |
+| moderntech | Core + Create Aeronautics + Modern Tech, whose 1.1.0 release crashed dedicated servers |
 | automation | Core + KubeJS with its Create bridge, and schematic, blueprint and quality-of-life add-ons |
 | packages | Core + Create storage and package logistics add-ons |
 | food | Core + Create food and drink add-ons |
