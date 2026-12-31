@@ -197,7 +197,8 @@ def check_screens(path, server, client):
     """Run commands that open a screen, and look for that screen in the client's memory."""
     for check in json.loads(path.read_text(encoding="utf-8")):
         server.send(check["command"])
-        end = time.monotonic() + 60  # JEI blocks the client while it builds its recipe list after joining.
+        # The client can need more than a minute after joining before it handles what the server sends.
+        end = time.monotonic() + 100
         while not (screen := re.search(check["screen"], classes := inspect_client("jcmd", "GC.class_histogram", "-all"))):
             check_running(server, client)
             if time.monotonic() > end:
