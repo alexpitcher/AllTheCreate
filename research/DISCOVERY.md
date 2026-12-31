@@ -21,7 +21,7 @@ Give `version` (Modrinth version ID or CurseForge file ID) for failures: discove
 
 ## Refresh from both services
 
-Run [Discover mods](https://github.com/alexpitcher/AllTheCreate/actions/workflows/discover.yml) on `main`. The job summary lists new and retestable candidates, and the `candidates` artifact is the new `candidates.csv` to commit. It changes no pins. Modrinth alone needs no key: `python tools/discover.py --modrinth`.
+Run [Discover mods](https://github.com/alexpitcher/AllTheCreate/actions/workflows/discover.yml) on `main`. The job summary lists new and retestable candidates, and the `candidates` artifact holds the full catalogue. Each run starts from the last successful run's catalogue, so "new" means new since then; the committed `candidates.csv` is only the fallback. It changes no pins. Modrinth alone needs no key: `python tools/discover.py --modrinth`.
 
 Neither service offers a "what depends on Create" query, so this is text and category search, filtered to projects that require Create, Sable or Aeronautics or name them. An add-on with an unrelated name whose latest version does not declare the dependency can be missed. Same-name matching across services can be wrong in both directions.
 
