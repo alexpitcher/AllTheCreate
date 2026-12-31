@@ -7,6 +7,7 @@ What the lines in [the server baseline](../tests/baseline/server.txt) mean in pl
 | Entries | Cause |
 |---|---|
 | 256 `dndecor`, 16 `create_connected` loot tables | Dye Depot colours. Those blocks are not registered without Dye Depot |
+| `createqol:superheated_lava` data map entry | Portable Engine Liquid Fuel ships fuel data for Create QoL, which we do not have |
 | 31 `create_bb` data map entries | Bogey blocks that are not registered |
 | 8 `create_ironworks` smithing recipes | Need Better Smithing Upgrades |
 | 2 `create_ironworks` data files | Malformed JSON for Create: Dreams and Desires |
