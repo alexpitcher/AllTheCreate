@@ -303,7 +303,9 @@ def main():
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
     (home / "config").mkdir(exist_ok=True)
-    (home / "config/fml.toml").write_text("earlyWindowControl = false\n")
+    # Keep what overrides/ put there. The top-level key has to come before its tables.
+    fml = home / "config/fml.toml"
+    fml.write_text("earlyWindowControl = false\n" + (fml.read_text() if fml.is_file() else ""))
     server = client = None
     gate = Gate(GATE, PORT)
     began = time.monotonic()
