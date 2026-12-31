@@ -1,5 +1,6 @@
 """Install pinned CurseForge files through its authorized API; no JAR redistribution."""
 import argparse
+import concurrent.futures
 import hashlib
 import http.client
 import json
@@ -126,7 +127,8 @@ def install(output, manual_dir, extra=(), provided=(), overrides=()):
     for entry in cf["files"] + cf["server_only"]:
         check_filename(entry["filename"])
     sources = {}
-    for entry in cf["files"]:
+
+    def add(entry):
         project = api(f"mods/{entry['project']}", key)
         info = api(f"mods/{entry['project']}/files/{entry['file']}", key)
         digest = check_metadata(manifest, entry, info, selected | set(provided))
@@ -142,8 +144,11 @@ def install(output, manual_dir, extra=(), provided=(), overrides=()):
             sources[entry["filename"]] = info["downloadUrl"]
         # The author's setting on whether other launchers may download the file. False stops above.
         print("Verified", entry["name"], digest, "third-party downloads:", project.get("allowModDistribution"), flush=True)
+
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        list(pool.map(add, cf["files"]))
     # Public download links, so tools/export.py can point players at the same files.
-    (output.parent / "curseforge-sources.json").write_text(json.dumps(sources, indent=2))
+    (output.parent / "curseforge-sources.json").write_text(json.dumps(sources, indent=2, sort_keys=True))
     for entry in cf["server_only"]:
         install_file(output / entry["filename"], entry["url"], entry["sha256"], "sha256")
 
