@@ -37,6 +37,7 @@ datamap create_bb:xl_060 minecraft:block
 datamap create_bb:xl_060_rot minecraft:block
 datamap create_bb:xl_080 minecraft:block
 datamap create_bb:xl_080_rot minecraft:block
+datamap createqol:superheated_lava minecraft:fluid
 element minecraft:loot_table create_better_motors:blocks/reggarfoniteblock
 element minecraft:loot_table create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst
 element minecraft:loot_table create_connected:blocks/dye_depot_aqua_fan_dyeing_catalyst
