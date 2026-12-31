@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [core, rail, exploration, frequency, network, logistics, utilities, decor]
+        profile: [core, rail, exploration, frequency, network, logistics, utilities, decor, moderntech]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -105,7 +105,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [exploration, network, logistics, utilities, decor]
+        profile: [exploration, network, logistics, utilities, decor, moderntech]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
