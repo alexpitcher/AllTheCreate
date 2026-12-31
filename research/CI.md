@@ -158,3 +158,20 @@ RESULTS="$PWD/results" tools/client_box.sh run "$PWD/.join" "$PWD" --overrides \
 ```
 
 Start every comparison on fresh worlds with identical settings. These are initial baseline measurements, not yet the full #111 workload: real Apple Silicon, integrated server, true tick percentiles, process RSS, repeated joins and multiple physical clients remain separate work.
+
+## Single-player
+
+`tools/single.py` starts one real client, creates a new world with normal terrain and flies over it in creative mode. The world and the client share one heap here, which no other check covers (issues 90, 121 and 134). `tests/single/explore.js` drives the game through KubeJS. It is copied into the disposable game folder and is never part of the pack.
+
+It reports heap in use after a full collection (at the main menu, just after joining and after exploring), the memory of the whole process, how much memory is allocated each second and by which threads, and the longest time the world stood still. It fails on a crash, on running out of memory, if the player did not move, and on the limits in [limits.json](../tests/single/limits.json): 7 GB of heap in use after exploring, no standstill over 10 seconds after the first 5 minutes, and at most 10% of the time spent collecting memory. The first two are proposed in issue 90, the third is ours.
+
+Run **Combined compatibility** by hand with `singleplayer=true` and `quick=false`, and a pull request number if wanted. That uses every mod, 8192 MB, the seed and distances of issue 90 and 30 minutes of flying. It only runs by hand and never counts as the full-pack check. The `single-player` artifact has the numbers.
+
+- Frames are drawn by the processor. That takes memory a graphics card would hold, so the whole process is larger than on a player's machine, and a runner with 16 GB can run out first. Passing here does not prove that a real computer plays well.
+- The world's standstill is measured on the client's clock, so one that also stops the client shows up only when it ends. The run fails if the client says nothing for two minutes.
+
+## Freezes
+
+When a world or the game window stands still for 5 seconds, `atccompat` writes `logs/atccompat-freezes.log` in the game folder: what that thread is doing, twice a second but each stack only once, which other threads are busy, and who allocates memory. A line about memory and allocation follows every 30 seconds, also without a freeze. Every line is on disk at once, so the file is complete up to the moment a game is closed. The file of the game before is kept as `atccompat-freezes-previous.log`. Ask for both when a player reports a freeze. They hold no chat, names or coordinates.
+
+ModernFix 5.29.2 has a watchdog for single-player too. It does not end the game: it logs "A single server tick has taken" after 40 seconds, and then a dump of every thread with its locks. For the locks Java goes through the whole heap, during which everything stands still.

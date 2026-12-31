@@ -1,0 +1,3 @@
+[
+  {"name": "stand still for 7 seconds", "phase": "initial", "command": "atccompat-test-freeze", "expect": "ATC compat: the world stood still for [67]\\."}
+]

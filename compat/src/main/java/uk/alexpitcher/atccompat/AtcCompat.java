@@ -13,6 +13,7 @@ public class AtcCompat {
     public AtcCompat(IEventBus bus) {
         bus.addListener(ColonyShopChannel::register);
         bus.addListener(FixPacks::add);
+        Freezes.register();
         if (Boolean.getBoolean("atccompat.firstJoinProbe")) {
             NeoForge.EVENT_BUS.addListener(FirstJoinProbe::register);
         }
