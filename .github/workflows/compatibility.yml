@@ -121,4 +121,4 @@ jobs:
       - uses: ./.github/actions/join
         with:
           name: ${{ matrix.profile }}
-          options: --quick --stay 30
+          options: --quick --stay 30 --village minecraft:villager

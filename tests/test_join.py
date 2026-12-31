@@ -1,4 +1,5 @@
 import pathlib
+import socket
 import sys
 import tempfile
 import unittest
@@ -32,6 +33,34 @@ class JoinTests(unittest.TestCase):
         client = self.game("client", "raise SystemExit(3)")
         with self.assertRaisesRegex(RuntimeError, "client exited with code 3"):
             join.wait_for("joined the game", 10, server, client)
+
+    def test_village(self):
+        server = self.game("server", """
+import sys
+for line in sys.stdin:
+    if line.startswith("locate"): print("The nearest village is at [-16, ~, 32] (35 blocks away)")
+    if line == "tp @a -16 120 32\\n": print("Teleported Offline to -16, 120, 32")
+    if line.startswith("execute"): print("Test passed, count: 5")
+""")
+        client = self.game("client", "import time; time.sleep(60)")
+        self.assertEqual(join.visit_village("minecraft:villager", 10, server, client), 5)
+
+    def test_gate_holds_the_client_until_the_server_is_ready(self):
+        with socket.create_server(("127.0.0.1", 0)) as server:
+            gate = join.Gate(0, server.getsockname()[1])
+            self.addCleanup(gate.listener.close)
+            with socket.create_connection(("127.0.0.1", gate.port), timeout=10) as client:
+                client.sendall(b"hello")
+                server.settimeout(0.3)
+                with self.assertRaises(TimeoutError):
+                    server.accept()
+                gate.ready.set()
+                server.settimeout(10)
+                with server.accept()[0] as peer:
+                    peer.settimeout(10)
+                    self.assertEqual(peer.recv(5), b"hello")
+                    peer.sendall(b"there")
+                    self.assertEqual(client.recv(5), b"there")
 
 
 if __name__ == "__main__":
