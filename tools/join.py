@@ -347,6 +347,9 @@ def main():
             gc = game.path.with_name("join-gc.log")
             print(f"== {game.name}: last garbage collections", *(gc.read_text(errors="replace").splitlines()[-15:] if gc.is_file() else ()), sep="\n", flush=True)
             print(f"== {game.name}: what our mod reported", *re.findall(r".*ATC compat: .*", text), sep="\n", flush=True)
+            # A crash that ends the process early can leave the report empty and its cause above the tail.
+            causes = re.findall(r"^(?:.*/FATAL\].*|Description: .*|Caused by: .*|[\w.$]+(?:Exception|Error)\b.*)$", text, re.M)
+            print(f"== {game.name}: errors by name", *(line[:600] for line in causes[-40:]), sep="\n", flush=True)
             # Stack traces of harmless warnings would otherwise fill the whole tail.
             lines = [line[:600] for line in text.splitlines() if not re.match(r"\s+(at |\.\.\. )", line)]
             print(f"== Last lines of the {game.name} log", *lines[-100:], sep="\n", flush=True)
