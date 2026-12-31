@@ -30,19 +30,7 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
       - name: Apply client side selections
         run: |
-          PYTHONPATH=tools python - <<'PY'
-          import json,pathlib,pack
-          mods=pathlib.Path('run/mods')
-          for r in json.load(open('curseforge.json'))['server_only']:
-              (mods/r['filename']).unlink()
-          for r in json.load(open('combined.json')):
-              path=mods/r['filename']
-              if r['client']=='unsupported':
-                  path.unlink(missing_ok=True)
-              elif not path.exists():
-                  pack.download(r,path)
-          print('Client jars:',len(list(mods.glob('*.jar'))))
-          PY
+          python tools/combined.py client --output run/mods
           python tools/overlay.py run
       - uses: ./.github/actions/compat
         with:

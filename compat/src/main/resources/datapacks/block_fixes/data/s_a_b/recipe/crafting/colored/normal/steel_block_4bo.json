@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "s_a_b"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "s_a_b:greensteelblock"
+    },
+    {
+      "item": "s_a_b:limesteelblock"
+    }
+  ],
+  "result": {
+    "id": "s_a_b:steelblock_4bo",
+    "count": 2
+  }
+}

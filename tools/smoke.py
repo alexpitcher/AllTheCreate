@@ -53,7 +53,7 @@ def run_server(work, phase, checks, dump=False):
                 if line is None:
                     raise RuntimeError(f"Server exited before {pattern!r}: {proc.poll()}")
                 if re.search(pattern, line):
-                    return
+                    return line
                 if "<--[HERE]" in line:
                     raise RuntimeError(f"The server rejected a command: {line.strip()}")
             raise TimeoutError(f"Timed out waiting for {pattern!r}")
@@ -68,12 +68,15 @@ def run_server(work, phase, checks, dump=False):
                 while True:
                     send(command)
                     try:
-                        wait_for(expect, 2 if repeat else seconds)
+                        answer = wait_for(expect, 2 if repeat else seconds)
                         break
                     except TimeoutError:
                         if not repeat or time.monotonic() - began > seconds:
                             raise TimeoutError(f"{name}: no reply matching {expect!r}") from None
                 report = f"STEP {name}: {time.monotonic() - began:.1f}s"
+                # What `tick sprint` measured. A world without players on a shared runner: compare runs, not servers.
+                if speed := re.search(r"[\d.]+ ms per tick", answer):
+                    report += f", {speed[0]}"
                 print(report, flush=True)
                 if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
                     with open(summary, "a", encoding="utf-8") as out:
@@ -115,6 +118,29 @@ def install_server(work, version, digest):
     subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
 
 
+def ensure_server(work):
+    m = json.loads((ROOT / "manifest.json").read_text())
+    version = m["neoforge"]
+    work.mkdir(parents=True, exist_ok=True)
+    if not (work / "run.sh").is_file():
+        install_server(work, version, m["installer_sha256"])
+
+
+# For test games only. Starting the full pack takes 40 to 50 seconds less with this collector than with Java's default.
+# With the default sizes, loading that many classes also forces about eight full collections before the game is ready.
+FAST_START = ["-XX:+UseParallelGC", "-XX:MetaspaceSize=1g", "-XX:ReservedCodeCacheSize=1g"]
+
+
+def configure(work, seed=431902, quick=False, overrides=False, extra=""):
+    """Accept the EULA and write the settings of a disposable server."""
+    (work / "eula.txt").write_text("eula=true\n")
+    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
+        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if quick else "") + extra)
+    (work / "user_jvm_args.txt").write_text("\n".join(["-Xms1G", "-Xmx5G", *FAST_START, ""]))
+    if overrides:
+        overlay.apply(work)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--work", type=pathlib.Path, required=True)
@@ -132,19 +158,10 @@ def main():
     if (work / "world").exists():
         p.error("Refusing to use an existing world")
     checks = load_checks(a.checks)
-    m = json.loads((ROOT / "manifest.json").read_text())
-    version = m["neoforge"]
-    work.mkdir(parents=True, exist_ok=True)
-    if not (work / "run.sh").is_file():
-        install_server(work, version, m["installer_sha256"])
+    ensure_server(work)
     if a.install_only:
         return
-    (work / "eula.txt").write_text("eula=true\n")
-    (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={a.seed}\nview-distance=4\nsimulation-distance=4\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
-        ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if a.quick else ""))
-    (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n")
-    if a.overrides:
-        overlay.apply(work, datapacks=True)
+    configure(work, a.seed, a.quick, a.overrides)
     run_server(work, "initial", checks, a.dump)
     if a.quick:
         print("Quick server check passed; terrain generation and restart were not tested")

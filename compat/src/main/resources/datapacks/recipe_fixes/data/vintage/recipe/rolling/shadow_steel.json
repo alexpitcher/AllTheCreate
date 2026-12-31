@@ -1,0 +1,24 @@
+{
+  "type": "createaddition:rolling",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vintage"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:ingots/shadow_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "vintage:shadow_steel_rod",
+      "count": 2
+    }
+  ]
+}

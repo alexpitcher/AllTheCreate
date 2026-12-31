@@ -1,0 +1,144 @@
+{
+  "values": [
+    {
+      "id": "s_a_b:blackdoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:bluedoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:browndoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:cyandoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblock_4bo",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcamodesert",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcamoforest",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcamojungle",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcamomesa",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcamoplains",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcamosnow",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcamoswamp",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcamotaiga",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcolored_29",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcolored_31",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcolored_32",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcolored_33",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockcoloredparade",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockgelb",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockpanzergrau",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockrotbraun",
+      "required": false
+    },
+    {
+      "id": "s_a_b:doublesteelblockshipbottom",
+      "required": false
+    },
+    {
+      "id": "s_a_b:graydoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:greendoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightbluedoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightgraydoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:limedoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:magentadoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:orangedoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:pinkdoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:purpledoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:reddoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:whitedoublesteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:yellowdoublesteelblock",
+      "required": false
+    }
+  ]
+}

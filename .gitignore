@@ -1,4 +1,6 @@
 .test-server/
+.join/
+HeadlessMC/
 dist/
 __pycache__/
 *.pyc
@@ -13,3 +15,5 @@ local-smoke.log
 
 .gradle/
 compat/build/
+client-image/
+gradle-home/

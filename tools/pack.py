@@ -10,6 +10,10 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 API = "https://api.modrinth.com/v2/"
 HEADERS = {"User-Agent": "alexpitcher/AllTheCreate (GitHub CI)"}
+# Modrinth lists these as server only, but they change items, recipes or worlds, which a client also needs
+# in single player. Without Create Cafe's items it cannot join a server either.
+BOTH_SIDES = {"create-additional-crafts", "create-cafe", "create-cc-total-logistics", "create-liquid-fuel",
+              "create-structures-overhaul"}
 
 
 def read_json(path):
@@ -72,7 +76,7 @@ def resolve(manifest, roots):
             "project": p, "slug": project["slug"], "version": v["id"],
             "version_number": v["version_number"], "filename": f["filename"],
             "url": f["url"], "sha512": f["hashes"]["sha512"], "sha1": f["hashes"]["sha1"],
-            "size": f["size"], "client": project["client_side"], "server": project["server_side"],
+            "size": f["size"], "client": "required" if project["slug"] in BOTH_SIDES else project["client_side"], "server": project["server_side"],
             "dependencies": v["dependencies"],
         })
     validate(manifest, roots, records)

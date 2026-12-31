@@ -6,6 +6,17 @@
     "core": ["UjX6dr61"],
     "rail": ["UjX6dr61", "guWxFvi4", "ydCa8OFZ"],
     "exploration": ["UjX6dr61", "guWxFvi4", "ydCa8OFZ", "demX2roU", "jhg0TABw", "9VT7B0NX", "bSLlGvYn", "lpCnacHh", "y7Ll7X1Y"],
-    "frequency": ["UjX6dr61", "J5OunPT6", "demX2roU"]
+    "frequency": ["UjX6dr61", "J5OunPT6", "demX2roU"],
+    "network": ["UjX6dr61", "guWxFvi4", "ydCa8OFZ", "czVeSmZo", "CbRqaEft", "SnQ4SoDe", "GdmOm0aT", "j3kLnyzH", "sKWZJdbL", "x7kQWVju", "x376YU9w", "k7D9pAsm", "xGfBrBzj", "uhJhCT7X"],
+    "logistics": ["UjX6dr61", "csCe2v7f", "7XWamjKE", "soesZiME", "aG9jHA8l", "QbAj26pf", "oFnfsNlI", "1nkYMksD", "kfyIqgJ6"],
+    "utilities": ["UjX6dr61", "uAKA6Laj", "9I21YYxf", "oxEkNE0l", "irjR7dHk", "v5qtqRQi", "DDUrRVCA", "pp9lpd91", "I578nxbz"],
+    "decor": ["UjX6dr61", "gKqw2akx", "P1pdTwvn", "DkktDPvc", "EKUHxs6i", "xo79epr6", "xGfBrBzj"],
+    "moderntech": ["UjX6dr61", "demX2roU", "vmXpTRHT", "62gdiCy0"],
+    "automation": ["UjX6dr61", "GDXCpKlp", "1qmcLagN", "S6xZzbRg", "UkwYNzWs", "pa7HZala", "65U6agwm", "VtFm0eBO", "9EemF0WV", "VEburL70"],
+    "packages": ["UjX6dr61", "Oc3rW1dr", "h8uBCjnS", "g0JvLmzZ", "VUopkqc0", "oIWHOm1B", "8w43nCQ5", "EJPTNOry", "MGpIgh9e", "6apvKKGZ", "zvRSOlro", "uhJhCT7X"],
+    "food": ["UjX6dr61", "EiBkEYIv", "zfExofVB", "nCBJh4ds", "mBNDwtat", "gO5GI4F9", "q7FyC3m8", "Y7TQA9Sd", "ga0Rg0Hy", "ix0sktZJ", "GBSlpwLT"],
+    "materials": ["UjX6dr61", "ndmghTMU", "V6LRJNSI", "1Z1LCW5Z", "z8PFRVBs", "zrcnvXo1", "nIjl2se6", "nMOCJpau", "g7YPRJZ0", "ANSLqvOI", "clWCg1w8", "YsRIzAhz", "Sh8W9EM9"],
+    "extras": ["UjX6dr61", "9LUKMhCi", "3tXTx9tK", "ycFZHTiY", "l9hwlpNV", "GpYwrARe", "3B3OMuqH", "BqhDf7W8", "GDXCpKlp", "uPFbnD32", "cQ4POTah"],
+    "treats": ["UjX6dr61", "LQmwlSCg", "TadGJkFc", "gvoVYo9c", "7RGkKVSt", "unGZH8Fs", "F4kiUDOO", "WxOTJbZI", "oXIJWFli", "ASyjJTVL", "U3tvQkHl", "EKUHxs6i"]
   }
 }

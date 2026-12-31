@@ -1,0 +1,144 @@
+{
+  "values": [
+    {
+      "id": "s_a_b:blacklightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:bluelightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:brownlightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:cyanlightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:graylightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:greenlightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightbluelightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightgraylightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblock_4bo",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockcamoplains",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockcolored_29",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockcolored_31",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockcolored_32",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockcolored_33",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockcoloredparade",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockgelb",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockpanzergrau",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockrotbraun",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelblockshipbottom",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelcamodesert",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelcamoforest",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelcamojungle",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelcamomesa",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelcamosnow",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelcamoswamp",
+      "required": false
+    },
+    {
+      "id": "s_a_b:lightsteelcamotaiga",
+      "required": false
+    },
+    {
+      "id": "s_a_b:limelightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:magentalightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:orangelightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:pinklightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:purplelightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:redlightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:whitelightsteelblock",
+      "required": false
+    },
+    {
+      "id": "s_a_b:yellowlightsteelblock",
+      "required": false
+    }
+  ]
+}

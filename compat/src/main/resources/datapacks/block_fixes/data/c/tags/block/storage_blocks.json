@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "pantographsandwires:coal_coke_block",
+      "required": false
+    },
+    {
+      "id": "pantographsandwires:graphite_block",
+      "required": false
+    }
+  ]
+}

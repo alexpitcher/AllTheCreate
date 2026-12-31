@@ -1,56 +1,5 @@
-advancement createbionics:recipes/misc/anole_body_item
-advancement createbionics:recipes/misc/anole_head_item
-advancement createbionics:recipes/misc/anole_item
-advancement createbionics:recipes/misc/anole_leg_item
-advancement createbionics:recipes/misc/anole_tail_item
-advancement createbionics:recipes/misc/simple_engine
 datafile create_ironworks:misc/compat/create_dd/recipe/crafting/tin_ingot_from_decompacting
 datafile create_ironworks:misc/compat/create_dd/recipe/crafting/tin_nugget_from_decompacting
-datamap create_bb:l_0100 minecraft:block
-datamap create_bb:l_0100_rot minecraft:block
-datamap create_bb:l_0120 minecraft:block
-datamap create_bb:l_0120_rot minecraft:block
-datamap create_bb:l_020 minecraft:block
-datamap create_bb:l_020_rot minecraft:block
-datamap create_bb:l_040 minecraft:block
-datamap create_bb:l_040_rot minecraft:block
-datamap create_bb:l_060 minecraft:block
-datamap create_bb:l_060_rot minecraft:block
-datamap create_bb:l_080 minecraft:block
-datamap create_bb:l_080_rot minecraft:block
-datamap create_bb:s_0100_standard minecraft:block
-datamap create_bb:s_020_offset minecraft:block
-datamap create_bb:s_020_standard minecraft:block
-datamap create_bb:s_020_trailing minecraft:block
-datamap create_bb:s_040_trailing minecraft:block
-datamap create_bb:s_060_standard minecraft:block
-datamap create_bb:s_060_trailing minecraft:block
-datamap create_bb:s_080_standard minecraft:block
-datamap create_bb:s_080_trailing minecraft:block
-datamap create_bb:xl_0100 minecraft:block
-datamap create_bb:xl_0100_rot minecraft:block
-datamap create_bb:xl_020 minecraft:block
-datamap create_bb:xl_020_rot minecraft:block
-datamap create_bb:xl_040 minecraft:block
-datamap create_bb:xl_040_rot minecraft:block
-datamap create_bb:xl_060 minecraft:block
-datamap create_bb:xl_060_rot minecraft:block
-datamap create_bb:xl_080 minecraft:block
-datamap create_bb:xl_080_rot minecraft:block
-datamap railways:doubleaxle_bogey minecraft:block
-datamap railways:invisible_bogey minecraft:block
-datamap railways:invisible_mono_bogey minecraft:block
-datamap railways:large_platform_doubleaxle_bogey minecraft:block
-datamap railways:medium_bogey minecraft:block
-datamap railways:mono_bogey minecraft:block
-datamap railways:narrow_double_scotch_bogey minecraft:block
-datamap railways:narrow_scotch_bogey minecraft:block
-datamap railways:narrow_small_bogey minecraft:block
-datamap railways:singleaxle_bogey minecraft:block
-datamap railways:tripleaxle_bogey minecraft:block
-datamap railways:wide_comically_large_bogey minecraft:block
-datamap railways:wide_doubleaxle_bogey minecraft:block
-datamap railways:wide_scotch_bogey minecraft:block
 element minecraft:loot_table create_better_motors:blocks/reggarfoniteblock
 element minecraft:loot_table create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst
 element minecraft:loot_table create_connected:blocks/dye_depot_aqua_fan_dyeing_catalyst
@@ -68,7 +17,6 @@ element minecraft:loot_table create_connected:blocks/dye_depot_slate_fan_dyeing_
 element minecraft:loot_table create_connected:blocks/dye_depot_tan_fan_dyeing_catalyst
 element minecraft:loot_table create_connected:blocks/dye_depot_teal_fan_dyeing_catalyst
 element minecraft:loot_table create_connected:blocks/dye_depot_verdant_fan_dyeing_catalyst
-element minecraft:loot_table createbionics:entities/anole
 element minecraft:loot_table dndecor:blocks/amber_cogwheel
 element minecraft:loot_table dndecor:blocks/amber_container
 element minecraft:loot_table dndecor:blocks/amber_dark_metal_block
@@ -325,9 +273,16 @@ element minecraft:loot_table dndecor:blocks/verdant_sheet_metal
 element minecraft:loot_table dndecor:blocks/verdant_small_deepslate_tiles
 element minecraft:loot_table dndecor:blocks/verdant_stone_metal
 element minecraft:loot_table dndecor:blocks/verdant_velvet_block
-element minecraft:loot_table tracks:blocks/suspension_track
-element minecraft:loot_table tracks:blocks/track_drive_wheel
-element minecraft:loot_table tracks:blocks/track_mount
+element minecraft:loot_table idas:chests/archmages_tower/archmages_tower
+element minecraft:loot_table idas:chests/archmages_tower/archmages_tower_library
+element minecraft:loot_table idas:chests/archmages_tower/archmages_tower_treasure
+element minecraft:loot_table idas:chests/dread_citadel/dread_citadel
+element minecraft:loot_table idas:chests/dread_citadel/dread_citadel_library
+element minecraft:loot_table idas:chests/dread_citadel/dread_citadel_throne
+element minecraft:loot_table idas:chests/enchantingtower/enchantingtower_basic_ars
+element minecraft:loot_table idas:chests/enchantingtower/enchantingtower_top_ars
+element minecraft:loot_table idas:chests/haunted_manor/if_haunted_manor
+element minecraft:loot_table idas:chests/labyrinth/if_labyrinth_tomb
 recipe aerocables:rs_cable
 recipe create_ironworks:misc/compat/better_smithing_upgrades/diamond_hammer_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/diamond_paxel_smithing
@@ -337,22 +292,16 @@ recipe create_ironworks:misc/compat/better_smithing_upgrades/iron_hammer_smithin
 recipe create_ironworks:misc/compat/better_smithing_upgrades/iron_paxel_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/netherite_hammer_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/netherite_paxel_smithing
-recipe createbionics:mechanical_crafting/organ_bellows_item
-recipe createbionics:mechanical_crafting/organ_chest_item
-recipe createbionics:mechanical_crafting/organ_chimney_item
-recipe createbionics:mechanical_crafting/organ_foot_item
-recipe createbionics:mechanical_crafting/organ_head_item
-recipe createbionics:mechanical_crafting/organ_neck_item
-recipe createbionics:mechanical_crafting/organ_tail_base_item
-recipe createbionics:mechanical_crafting/organ_tail_end_item
-recipe createbionics:organ_piston_item
-recipe createbionics:simple_engine
 recipe createcafe:compat/altar/blood_orange
 recipe createcafe:compat/altar/blood_orange2
 recipe createcafe:compat/mana_infusion/mana_berries
 recipe createcafe:mixing/blood_tea_mixing
 recipe mechanical_botany:insolating/integration/createcafe/coffee
 tag c:raw_materials/reggarfonite
+tag idas:has_structure/bopmohogany_biomes
+tag idas:has_structure/bopredwood_biomes
+tag idas:has_structure/byg_redwood_biomes
+tag idas:has_structure/bygmohogany_biomes
 taglist create:safe_nbt mod/tracks
 taglist minecraft:mineable/axe mod/tracks
 taglist minecraft:mineable/pickaxe mod/tracks
