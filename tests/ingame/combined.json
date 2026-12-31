@@ -59,5 +59,15 @@
   {"name": "Tracks mount drops itself", "phase": "initial", "command": "loot spawn 6 252 12 mine 6 250 12 minecraft:iron_pickaxe", "expect": "Dropped 1 "},
   {"name": "Tracks mount is mined with a pickaxe", "phase": "initial", "command": "execute if block 6 250 12 #minecraft:mineable/pickaxe run say ATC_TRACK_TOOL", "expect": "\\[Server\\] ATC_TRACK_TOOL"},
   {"name": "place bottle chest", "phase": "initial", "command": "setblock 6 250 14 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:glass_bottle\",count:1}]}", "expect": "Changed the block at"},
-  {"name": "bottles stand upright on belts", "phase": "initial", "command": "execute if items block 6 250 14 container.0 #create:upright_on_belt run say ATC_UPRIGHT", "expect": "\\[Server\\] ATC_UPRIGHT"}
+  {"name": "bottles stand upright on belts", "phase": "initial", "command": "execute if items block 6 250 14 container.0 #create:upright_on_belt run say ATC_UPRIGHT", "expect": "\\[Server\\] ATC_UPRIGHT"},
+  {"name": "TEMP help all", "phase": "initial", "command": "help", "expect": "/xp|/worldborder"},
+  {"name": "TEMP help mc", "phase": "initial", "command": "help mc", "expect": "/mc|Unknown"},
+  {"name": "TEMP help mc colony", "phase": "initial", "command": "help mc colony", "expect": "/mc|Unknown"},
+  {"name": "TEMP help minecolonies", "phase": "initial", "command": "help minecolonies", "expect": "/minecolonies|Unknown"},
+  {"name": "TEMP help colonycaretaker", "phase": "initial", "command": "help colonycaretaker", "expect": "/colony|Unknown"},
+  {"name": "TEMP help caretaker", "phase": "initial", "command": "help caretaker", "expect": "/caretaker|Unknown"},
+  {"name": "TEMP help cc", "phase": "initial", "command": "help cc", "expect": "/cc|Unknown"},
+  {"name": "TEMP help rota", "phase": "initial", "command": "help rota", "expect": "/rota|Unknown"},
+  {"name": "TEMP help autonomouscolonies", "phase": "initial", "command": "help autonomouscolonies", "expect": "/auto|Unknown"},
+  {"name": "TEMP help autocolony", "phase": "initial", "command": "help autocolony", "expect": "/auto|Unknown"}
 ]
