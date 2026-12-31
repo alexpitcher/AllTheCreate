@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Drops Steam 'n' Rails loot tables for wood types from mods we do not have"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "railways",
+        "path": "^loot_table/blocks/track_(biomesoplenty|blue_skies|byg|create_dd|hexcasting|natures_spirit|quark|tfc|twilightforest)_"
+      }
+    ]
+  }
+}

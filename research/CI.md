@@ -73,10 +73,14 @@ The key lives in the `curseforge` GitHub environment, which only `main` may use,
 
 `tools/join.py` starts a dedicated server, starts a real client with [HeadlessMC](https://github.com/headlesshq/headlessmc), joins, and fails if the player is disconnected or either side stops.
 
-- **Every pull request:** the exploration profile on a flat world, connected for 30 seconds.
+- **Every pull request:** the exploration and network profiles on a flat world, connected for 30 seconds.
 - **By hand:** `client.yml` does it with the full pack and normal terrain, connected for two minutes. A second job opens a single-player world and checks for new data errors.
 
 Rendering is by software (Mesa), so this says nothing about frame rate or how things look.
+
+## Overhead wires
+
+The `wires` job plans a railway from the server console, builds everything within 1500 blocks of spawn, and fails if the saved chunks hold no track or no Pantographs & Wires equipment. It needs no player. Two traps: `/railway build` does nothing until `/railway rescan` has finished planning, and grid stations (`useVillageNodes = false`) planned none on this seed. Infinite Railways puts wires on main lines only by default.
 
 ## Time limit
 

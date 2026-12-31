@@ -8,7 +8,7 @@ ANSI = re.compile(r"\x1b\[[0-9;]*m")
 PATTERNS = [
     ("element", re.compile(r"Couldn't parse element ResourceKey\[minecraft:root / ([^\]]+)\]:(\S+)")),
     ("advancement", re.compile(r"Parsing error loading custom advancement ([a-z0-9_.-]+:[a-z0-9_./-]+)")),
-    ("recipe", re.compile(r"Parsing error loading recipe (\S+)")),
+    ("recipe", re.compile(r"Parsing error loading recipe ([a-z0-9_.-]+:[a-z0-9_./-]+)")),
     ("datafile", re.compile(r"Couldn't parse data file (\S+) from")),
     ("tag", re.compile(r"Couldn't load tag (\S+)")),
     ("taglist", re.compile(r"Couldn't read tag list (\S+) from \S+ in data pack (\S+)")),
