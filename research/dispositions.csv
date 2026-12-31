@@ -210,7 +210,7 @@ issue,slug,status,reason
 42,terrablender-neoforge,alias,Same project as terrablender
 42,sinytra-connector,alias,Same project as connector
 42,better-compatibility-checker,omitted,Needs a hand-kept pack version in its config
-42,alltheleaks,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,alltheleaks,added,CurseForge file pinned in extras.json
 42,anvilcore,omitted,Library; added only when a pinned mod needs it
 42,bad-wither-no-cookie-reloaded,added,Keeps boss sounds local (bad-wither-no-cookie); pinned in combined.json
 42,bagus-lib,omitted,Library; added only when a pinned mod needs it
@@ -218,30 +218,30 @@ issue,slug,status,reason
 42,bookshelf,omitted,Library; added only when a pinned mod needs it
 42,caelus,omitted,Library; added only when a pinned mod needs it
 42,chunk-activity-tracker,omitted,Library; added only when a pinned mod needs it
-42,client-crafting,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,client-crafting,added,CurseForge file pinned in extras.json
 42,codechicken-lib-1-8,unresolved,No Modrinth project under this name; CurseForge build not checked
 42,collective,omitted,Library; added only when a pinned mod needs it
 42,configured-defaults,omitted,Library; added only when a pinned mod needs it
-42,connectivity,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,connectivity,added,CurseForge file pinned in extras.json
 42,coroutil,omitted,Library; added only when a pinned mod needs it
 42,craterlib,omitted,Library; added only when a pinned mod needs it
-42,cupboard,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,cupboard,added,Library for several CurseForge mods; pinned in extras.json
 42,distant-horizons,omitted,Far-view rendering is memory hungry and the full-pack client is already near its limit; enable deliberately
 42,epherolib,omitted,Library; added only when a pinned mod needs it
 42,euphoria-patches,omitted,Shader add-on; the pack ships no shader pack
-42,extreme-sound-muffler,unresolved,No Modrinth project under this name; CurseForge build not checked
-42,fix-gpu-memory-leak,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,extreme-sound-muffler,added,CurseForge file pinned in extras.json
+42,fix-gpu-memory-leak,added,CurseForge file pinned in extras.json
 42,formicapi,omitted,Library; added only when a pinned mod needs it
 42,framework,unresolved,No Modrinth project under this name; CurseForge build not checked
-42,ftb-filter-system,unresolved,No Modrinth project under this name; CurseForge build not checked
-42,ftb-ultimine-forge,unresolved,No Modrinth project under this name; CurseForge build not checked
-42,ftb-xmod-compat,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,ftb-filter-system,added,CurseForge file pinned in extras.json
+42,ftb-ultimine-forge,added,CurseForge file pinned in extras.json
+42,ftb-xmod-compat,omitted,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta)
 42,glitchcore,omitted,Library; added only when a pinned mod needs it
-42,iris-additions,unresolved,No Modrinth project under this name; CurseForge build not checked
-42,iris-search,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,iris-additions,omitted,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it
+42,iris-search,omitted,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it
 42,irons-lib,omitted,Library; added only when a pinned mod needs it
 42,ldlib,omitted,Library; added only when a pinned mod needs it
-42,leaky,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,leaky,added,CurseForge file pinned in extras.json
 42,lithostitched,omitted,Library; added only when a pinned mod needs it
 42,lmft,omitted,Hides broken tag entries that our data checks should report
 42,melody,omitted,Library; added only when a pinned mod needs it
@@ -249,14 +249,14 @@ issue,slug,status,reason
 42,patchouli,omitted,Library; added only when a pinned mod needs it
 42,paxi-neoforge,unresolved,No Modrinth project under this name; CurseForge build not checked
 42,r-ui-lib,unresolved,No Modrinth project under this name; CurseForge build not checked
-42,recipe-essentials-forge-fabric,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,recipe-essentials-forge-fabric,added,CurseForge file pinned in extras.json
 42,reliable-remover,omitted,Only useful with a list of items to remove
 42,resourceful-lib,omitted,Library; added only when a pinned mod needs it
-42,ritchies-projectile-library,unresolved,No Modrinth project under this name; CurseForge build not checked
-42,ruminate,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,ritchies-projectile-library,alias,"Same mod as rpl, already pinned"
+42,ruminate,added,CurseForge file pinned in extras.json
 42,selene,omitted,Library; added only when a pinned mod needs it
 42,server-browser,omitted,Server discovery menu; not needed for a private server
-42,smooth-chunk-save,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,smooth-chunk-save,added,CurseForge file pinned in extras.json
 42,snassets-library,unresolved,No Modrinth project under this name; CurseForge build not checked
 42,terrablender,omitted,Library; added only when a pinned mod needs it
 42,titam-library,unresolved,No Modrinth project under this name; CurseForge build not checked

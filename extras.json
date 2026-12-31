@@ -207,6 +207,90 @@
       "file": 10609975,
       "filename": "create_hotrock-1.21.1-0.1.0.jar",
       "sha1": "2139296a7299b35d1f754c564509efb356245e68"
+    },
+    {
+      "name": "alltheleaks",
+      "project": 1091339,
+      "file": 9498307,
+      "filename": "alltheleaks-1.1.16-1.21.1-neoforge.jar",
+      "sha1": "216772b6278e0d99208517a9207721318903f1e5"
+    },
+    {
+      "name": "client-crafting",
+      "project": 888790,
+      "file": 7920161,
+      "filename": "clientcrafting-1.21-2.1.jar",
+      "sha1": "ed816decf1ce06bd17b3a446b4fddd33b07ace40"
+    },
+    {
+      "name": "connectivity",
+      "project": 470193,
+      "file": 9008904,
+      "filename": "connectivity-1.21.1-7.7.jar",
+      "sha1": "b4900c9a46123e2c7d6bfd653abbced92aab560b"
+    },
+    {
+      "name": "extreme-sound-muffler",
+      "project": 363363,
+      "file": 7895926,
+      "filename": "ExtremeSoundMuffler-3.56_NeoForge-1.21.jar",
+      "sha1": "f8b558f8c464f202f4a88a44332b3a495c0dc727"
+    },
+    {
+      "name": "fix-gpu-memory-leak",
+      "project": 882495,
+      "file": 5513549,
+      "filename": "gpumemleakfix-1.21-1.8.jar",
+      "sha1": "1894d2f0dd0c275aea0f1a6265ebd5715569c208"
+    },
+    {
+      "name": "ftb-filter-system",
+      "project": 943925,
+      "file": 9698388,
+      "filename": "ftb-filter-system-neoforge-21.1.5.jar",
+      "sha1": "77181915b5850f6e6685f4a3145b0dce84e01f73"
+    },
+    {
+      "name": "ftb-ultimine-forge",
+      "project": 386134,
+      "file": 8231400,
+      "filename": "ftb-ultimine-neoforge-2101.1.15.jar",
+      "sha1": "c96a7cc0b52bf919660ea61c1536cebd9d5773b3"
+    },
+    {
+      "name": "leaky",
+      "project": 856906,
+      "file": 9408843,
+      "filename": "leaky-1.21-3.8.jar",
+      "sha1": "6585c141043a3420fce97da841179fe8faeed53d"
+    },
+    {
+      "name": "recipe-essentials-forge-fabric",
+      "project": 907856,
+      "file": 8463998,
+      "filename": "recipeessentials-1.21.1-4.7.jar",
+      "sha1": "77c1796d445683b237b7391fe277388cd2ea0ee7"
+    },
+    {
+      "name": "ruminate",
+      "project": 1867567,
+      "file": 10248201,
+      "filename": "ruminate-0.7.1.jar",
+      "sha1": "ba0eb992acf8a3314e1248ce1e4dfeac8e42a354"
+    },
+    {
+      "name": "smooth-chunk-save",
+      "project": 582327,
+      "file": 9255092,
+      "filename": "smoothchunk-1.21-4.4.jar",
+      "sha1": "b6c0da613301b9bfa4487bac9743f66c5a9e2711"
+    },
+    {
+      "name": "cupboard",
+      "project": 326652,
+      "file": 10414983,
+      "filename": "cupboard-1.21.1-4.4.jar",
+      "sha1": "2a2edafd91e922b76ef976a7edefa66f3aaa6f5f"
     }
   ],
   "github": [

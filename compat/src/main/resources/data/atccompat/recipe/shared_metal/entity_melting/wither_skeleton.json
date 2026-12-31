@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blazinghot"
+    }
+  ],
+  "type": "createmetallurgy:entity_melting",
+  "entity": {
+    "type": "minecraft:wither_skeleton",
+    "damage": 4
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:molten_iron"
+      },
+      "subtracted": {
+        "fluid": "createmetallurgy:molten_iron"
+      },
+      "amount": 270
+    }
+  ],
+  "minHeatRequirement": 9,
+  "results": [
+    {
+      "amount": 270,
+      "id": "createmetallurgy:molten_steel"
+    }
+  ]
+}
