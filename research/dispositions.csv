@@ -171,3 +171,22 @@ issue,slug,status,reason
 42,mixintrace-reloaded,added,Names mixins in crash reports; pinned in combined.json
 42,shoulder-surfing-reloaded,added,Third-person camera; pinned in combined.json
 42,configurable,added,Library; pinned in combined.json
+42,amendments,added,Vanilla block improvements; pinned in combined.json
+42,sodium-extra,added,Extra video options; pinned in combined.json
+42,reeses-sodium-options,added,Video options menu; pinned in combined.json
+42,sodium-dynamic-lights,added,Held light sources; pinned in combined.json
+42,item-highlighter,added,Marks new items; pinned in combined.json
+42,entitytexturefeatures,added,Lets resource packs vary entity textures; pinned in combined.json
+42,entity-model-features,added,Lets resource packs change entity models; pinned in combined.json
+42,iceberg,added,Library; pinned in combined.json
+42,txnilib,added,Library; pinned in combined.json
+42,sodium-options-api,added,Library; pinned in combined.json
+42,colorwheel,omitted,"Declares itself incompatible with iris-flw-compat, which the pack already pins"
+42,colorwheel-patcher,omitted,Only patches shaders for Colorwheel
+42,jade-addons,alias,Same project as jade-addons-forge
+42,skin-layers-3d,alias,Same project as 3dskinlayers
+42,entity-texture-features-fabric,alias,Same project as entitytexturefeatures
+42,ferritecore,alias,Same project as ferrite-core
+42,terrablender-neoforge,alias,Same project as terrablender
+42,sinytra-connector,alias,Same project as connector
+42,better-compatibility-checker,omitted,Needs a hand-kept pack version in its config
