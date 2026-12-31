@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blazinghot"
+    }
+  ],
+  "type": "createmetallurgy:alloying",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:molten_iron"
+      },
+      "subtracted": {
+        "fluid": "createmetallurgy:molten_iron"
+      },
+      "amount": 20
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 10,
+      "fluid": "createmetallurgy:molten_nickel"
+    }
+  ],
+  "processing_time": 40,
+  "results": [
+    {
+      "amount": 30,
+      "id": "createmetallurgy:molten_invar"
+    }
+  ]
+}

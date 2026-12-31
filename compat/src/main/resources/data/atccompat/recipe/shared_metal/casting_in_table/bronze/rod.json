@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:rods/bronze"
+      }
+    }
+  ],
+  "type": "createmetallurgy:casting_in_table",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:molten_bronze"
+      },
+      "subtracted": {
+        "fluid": "createmetallurgy:molten_bronze"
+      },
+      "amount": 45
+    },
+    {
+      "item": "createmetallurgy:graphite_rod_mold"
+    }
+  ],
+  "processing_time": 30,
+  "result": {
+    "tag": "c:rods/bronze"
+  }
+}

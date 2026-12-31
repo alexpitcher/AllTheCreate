@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blazinghot"
+    }
+  ],
+  "type": "createmetallurgy:alloying",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:coal_coke"
+    },
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:molten_iron"
+      },
+      "subtracted": {
+        "fluid": "createmetallurgy:molten_iron"
+      },
+      "amount": 270
+    }
+  ],
+  "processing_time": 40,
+  "results": [
+    {
+      "amount": 270,
+      "id": "createmetallurgy:molten_steel"
+    }
+  ]
+}
