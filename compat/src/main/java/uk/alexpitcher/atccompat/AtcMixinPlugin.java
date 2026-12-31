@@ -29,9 +29,32 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             removeHeadPose(target);
         } else if (mixinClassName.endsWith(".EggJeiMixin")) {
             replaceClass(target, "com/simibubi/create/foundation/fluid/FluidIngredient", "uk/alexpitcher/atccompat/EggWater");
+        } else if (mixinClassName.endsWith(".RegistrateListenersMixin")) {
+            serializeRegistrateListeners(target);
         } else if (mixinClassName.endsWith(".GarnishedJeiMixin")) {
             registerOnce(target);
         }
+    }
+
+    /**
+     * Registrate 1.3.0+67 queues mod listeners in a shared HashBasedTable. Azimuth's HEAD injection
+     * flushes that table per owner, using a shared HashSet and a non-atomic check/add. Parallel mod
+     * construction can corrupt these collections or flush the same owner twice. Take the class
+     * monitor at method entry, before any HEAD injection, including Azimuth's. The three-argument
+     * overload delegates here and the recursive load-complete registration is reentrant.
+     */
+    static void serializeRegistrateListeners(ClassNode target) {
+        String descriptor = "(Lcom/tterrag/registrate/AbstractRegistrate;"
+                + "Lnet/neoforged/bus/api/EventPriority;Ljava/lang/Class;Ljava/util/function/Consumer;)V";
+        for (MethodNode method : target.methods) {
+            if (method.name.equals("addModListener") && method.desc.equals(descriptor)
+                    && (method.access & Opcodes.ACC_STATIC) != 0
+                    && (method.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE)) == 0) {
+                method.access |= Opcodes.ACC_SYNCHRONIZED;
+                return;
+            }
+        }
+        throw new IllegalStateException("ATC compat: Registrate listener registration changed; review the race fix");
     }
 
     /** Drops the second {@code registration.addRecipeCategories(categories)}, together with its two arguments. */
