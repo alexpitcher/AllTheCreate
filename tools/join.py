@@ -200,6 +200,27 @@ def check_screens(path, server, client):
         report(f"{check['name']}: yes")
 
 
+def check_airship(server, client):
+    """Send an airship past the player. Its chunks must load without freezing the server."""
+    pause, end, asked = 0, time.monotonic() + 90, 0
+    while True:
+        if time.monotonic() > asked + 30:  # The mod silently gives up when it finds no clear path.
+            asked = time.monotonic()
+            ask("discovery flyover @p airplane", r"Enqueued flyover", 60, server, client)
+            report(f"Airship requested, answered after {time.monotonic() - asked:.1f}s")
+        sent = time.monotonic()
+        answer = ask("discovery flyover list", r"No active flyovers|ALIVE|REMOVED", 60, server, client)
+        pause = max(pause, time.monotonic() - sent)
+        if answer[0] == "ALIVE":
+            break
+        if time.monotonic() > end:
+            raise RuntimeError("No airship appeared")
+        time.sleep(0.2)
+    report(f"Airship flying, longest server pause {pause:.1f}s")
+    if pause > 10:
+        raise RuntimeError("Loading the airship's chunks froze the server")
+
+
 def report(line):
     print(line, flush=True)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -261,6 +282,7 @@ def main():
         done(f"Still connected {a.stay}s later,")
         if a.overrides:  # Only the full pack has these mods.
             check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
+            check_airship(server, client)
         log = server.path.read_text(encoding="utf-8", errors="replace")
         for game in server, client:
             text = game.path.read_text(encoding="utf-8", errors="replace")
