@@ -4,6 +4,7 @@ HeadlessMC starts the client with an offline account, so the server runs in offl
 localhost only. Never point this at a live world.
 """
 import argparse
+import json
 import os
 import pathlib
 import re
@@ -186,6 +187,19 @@ def memory(log):
     return tuple(max(s) for s in zip(*sizes)) if sizes else None
 
 
+def check_screens(path, server, client):
+    """Run commands that open a screen, and look for the mod in what the client then draws."""
+    for check in json.loads(path.read_text(encoding="utf-8")):
+        server.send(check["command"])
+        end = time.monotonic() + 15
+        while not re.search(check["screen"], stack := busy_with()):
+            check_running(server, client)
+            if time.monotonic() > end:
+                raise RuntimeError(f"{check['name']}: the screen never appeared\n{stack}")
+            time.sleep(0.3)
+        report(f"{check['name']}: yes")
+
+
 def report(line):
     print(line, flush=True)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -245,6 +259,8 @@ def main():
         if a.village:
             ask(f"execute at @p if entity @e[type={a.village},distance=..256]", r"Test passed", 30, server, client)
         done(f"Still connected {a.stay}s later,")
+        if a.overrides:  # Only the full pack has these mods.
+            check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
         log = server.path.read_text(encoding="utf-8", errors="replace")
         for game in server, client:
             text = game.path.read_text(encoding="utf-8", errors="replace")
