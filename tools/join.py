@@ -67,19 +67,36 @@ def progress(server, client):
         print(f"   {game.name}: {next((l for l in reversed(lines) if l.startswith('[')), '')[:200]}", flush=True)
 
 
-def busy_with():
-    """What the client's main thread is doing, for a client that does not get anywhere."""
+def java_process(name):
+    """The process id of the "server" or "client" game."""
     for folder in pathlib.Path("/proc").glob("[0-9]*"):
         try:
-            if b"forgeclient" not in (folder / "cmdline").read_bytes():
-                continue
+            arguments = (folder / "cmdline").read_bytes().split(b"\0")
         except OSError:
             continue
-        dump = subprocess.run(["jstack", folder.name], capture_output=True, text=True, timeout=30).stdout
+        # NeoForge starts the server from an argument file, which stays unexpanded here.
+        if b"forgeclient" in arguments if name == "client" else any(x.startswith(b"@") and x.endswith(b"unix_args.txt") for x in arguments):
+            return folder.name
+
+
+def busy_with():
+    """What the client's main thread is doing, for a client that does not get anywhere."""
+    if process := java_process("client"):
+        dump = subprocess.run(["jstack", process], capture_output=True, text=True, timeout=30).stdout
         for block in dump.split("\n\n"):
             if block.startswith('"Render thread"'):
                 return "\n".join(block.splitlines()[:40])
     return "No client process found"
+
+
+def in_use(name, log):
+    """MB of heap that a full collection cannot free, or None. A figure to record, so it never fails the join."""
+    try:
+        subprocess.run(["jcmd", java_process(name), "GC.run"], capture_output=True, timeout=60, check=True)
+    except (OSError, TypeError, subprocess.SubprocessError):
+        return None
+    full = re.findall(r"Pause Full \(Diagnostic Command\) \d+M->(\d+)M\(", log.read_text(errors="replace")) if log.is_file() else []
+    return int(full[-1]) if full else None
 
 
 def wait_for(pattern, seconds, server, client=None):
@@ -265,6 +282,8 @@ def main():
         for name, folder in ("server", work), ("client", home):
             if heap := memory(folder / "join-gc.log"):
                 report(f"Largest {name} heap: {heap[0]} MB before a collection, {heap[1]} MB after one")
+                # After the line above, so that this collection does not count as one of the game's own.
+                report(f"The {name} still uses {in_use(name, folder / 'join-gc.log') or 'an unknown number of'} MB after a full collection")
         server.send("stop")
         if server.proc.wait(timeout=180) != 0:
             raise RuntimeError(f"Server exit code {server.proc.returncode}")
