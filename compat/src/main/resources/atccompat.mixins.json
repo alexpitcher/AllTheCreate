@@ -4,6 +4,7 @@
   "plugin": "uk.alexpitcher.atccompat.AtcMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["BrainMixin", "ForcedChunkManagerMixin", "NetworkFailureMixin", "RcsThrusterMixin", "WorldGenRegionMixin"],
+  "client": ["EnderLinkClientTickMixin"],
   "server": ["FrequencyEntryMixin", "FrequencyNetworkHandlerMixin", "OrganEntityMixin"],
   "injectors": { "defaultRequire": 1 }
 }
