@@ -4,6 +4,7 @@ HeadlessMC starts the client with an offline account, so the server runs in offl
 localhost only. Never point this at a live world.
 """
 import argparse
+import json
 import os
 import pathlib
 import re
@@ -79,13 +80,18 @@ def java_process(name):
             return folder.name
 
 
+def inspect_client(*command):
+    """Run a JDK tool on the client's Java process."""
+    if process := java_process("client"):
+        return subprocess.run([command[0], process, *command[1:]], capture_output=True, text=True, timeout=30).stdout
+    return ""
+
+
 def busy_with():
     """What the client's main thread is doing, for a client that does not get anywhere."""
-    if process := java_process("client"):
-        dump = subprocess.run(["jstack", process], capture_output=True, text=True, timeout=30).stdout
-        for block in dump.split("\n\n"):
-            if block.startswith('"Render thread"'):
-                return "\n".join(block.splitlines()[:40])
+    for block in inspect_client("jstack").split("\n\n"):
+        if block.startswith('"Render thread"'):
+            return "\n".join(block.splitlines()[:40])
     return "No client process found"
 
 
@@ -205,6 +211,42 @@ def memory(log):
     return tuple(max(s) for s in zip(*sizes)) if sizes else None
 
 
+def check_screens(path, server, client):
+    """Run commands that open a screen, and look for that screen in the client's memory."""
+    for check in json.loads(path.read_text(encoding="utf-8")):
+        server.send(check["command"])
+        # The client can need more than a minute after joining before it handles what the server sends.
+        end = time.monotonic() + 100
+        while not (screen := re.search(check["screen"], classes := inspect_client("jcmd", "GC.class_histogram", "-all"))):
+            check_running(server, client)
+            if time.monotonic() > end:
+                mod = [line for line in classes.splitlines() if check["mod"] in line]
+                raise RuntimeError("\n".join([f"{check['name']}: the screen never appeared. The mod's objects in the client:", *mod]))
+            time.sleep(1)
+        report(f"{check['name']}: {screen[0]}")
+
+
+def check_airship(server, client):
+    """Send an airship past the player. Its chunks must load without freezing the server."""
+    pause, end, asked = 0, time.monotonic() + 90, 0
+    while True:
+        if time.monotonic() > asked + 30:  # The mod silently gives up when it finds no clear path.
+            asked = time.monotonic()
+            ask("discovery flyover @p airplane", r"Enqueued flyover", 60, server, client)
+            report(f"Airship requested, answered after {time.monotonic() - asked:.1f}s")
+        sent = time.monotonic()
+        answer = ask("discovery flyover list", r"No active flyovers|ALIVE|REMOVED", 60, server, client)
+        pause = max(pause, time.monotonic() - sent)
+        if answer[0] == "ALIVE":
+            break
+        if time.monotonic() > end:
+            raise RuntimeError("No airship appeared")
+        time.sleep(0.2)
+    report(f"Airship flying, longest server pause {pause:.1f}s")
+    if pause > 10:
+        raise RuntimeError("Loading the airship's chunks froze the server")
+
+
 def report(line):
     print(line, flush=True)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -264,7 +306,12 @@ def main():
         if a.village:
             count = visit_village(a.village, 120, server, client)
             done(f"In a village with {count} {a.village}")
-        stay(a.stay, server, client)
+        arrived = time.monotonic()
+        if a.overrides:  # Only the full pack has these mods.
+            check_airship(server, client)
+            check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
+            done(f"Mod checks took {time.monotonic() - arrived:.0f}s of the stay, finished")
+        stay(a.stay - (time.monotonic() - arrived), server, client)
         ask("list", r"There are 1 of a max", 30, server, client)
         if a.village:
             ask(f"execute at @p if entity @e[type={a.village},distance=..256]", r"Test passed", 30, server, client)
