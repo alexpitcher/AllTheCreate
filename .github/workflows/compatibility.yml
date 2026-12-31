@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [core, rail, exploration, frequency, network]
+        profile: [core, rail, exploration, frequency, network, logistics, utilities, decor]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -98,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [exploration, network]
+        profile: [exploration, network, logistics, utilities, decor]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -108,13 +108,17 @@ jobs:
           python tools/pack.py install --profile "${{ matrix.profile }}" --output .join/server/mods
           mkdir -p .join/client
           cp -r .join/server/mods .join/client/mods
-          python - <<'PY'
-          import json, pathlib
-          for r in json.load(open("lock.json"))["profiles"]["${{ matrix.profile }}"]:
-              if r["client"] == "unsupported":
-                  pathlib.Path(".join/client/mods", r["filename"]).unlink()
+          # install skips client-only mods, and the client must not load server-only ones
+          PYTHONPATH=tools python - <<'PY'
+          import pathlib, pack
+          mods = pathlib.Path(".join/client/mods")
+          for r in pack.read_json(pack.ROOT / "lock.json")["profiles"]["${{ matrix.profile }}"]:
+              if r["server"] == "unsupported":
+                  pack.download(r, mods / r["filename"])
+              elif r["client"] == "unsupported":
+                  (mods / r["filename"]).unlink()
           PY
       - uses: ./.github/actions/join
         with:
           name: ${{ matrix.profile }}
-          options: --quick --stay 30
+          options: --quick --stay 30 --village minecraft:villager
