@@ -31,7 +31,7 @@ cf:1162995,create-new-furnitures,create-new-furnitures,pinned,10436144,,in creat
 cf:1166576,gears-n-kinetics,gears-n-kinetics,unreviewed,7449378,,in all-of-create-aeronautics
 cf:1173553,gallery,gallery,alias,10153688,,same name as mr:EOA6vv83; confirm before relying on it
 cf:1173950,guideme,guideme,alias,8420861,,same name as mr:Ck4E7v7R; confirm before relying on it
-cf:1175578,create-mob-spawners,create-mob-spawners,unreviewed,8439680,,same name as mr:bklciXlt; review them together
+cf:1175578,create-mob-spawners,create-mob-spawners,alias,8439680,,same name as mr:bklciXlt; confirm before relying on it
 cf:1179503,create-no-touching,create-no-touching,unreviewed,8221371,,in create-mega-aeronautics-edition
 cf:1180196,create-big-cannons-advanced-technologies,create-big-cannons-advanced-technologies,alias,8025674,,same name as mr:pTfszyXD; confirm before relying on it
 cf:1191080,despawn-tweaks,despawn-tweaks,unreviewed,10148819,,in all-of-create-aeronautics
@@ -88,7 +88,7 @@ cf:1398383,create-bits-n-bobs,create-bits-n-bobs,alias,7591460,,same name as mr:
 cf:1400987,create-configurable-machine-outputs,create-configurable-machine-outputs,unreviewed,8188631,,in create-mega-aeronautics-edition
 cf:1403841,create-springs,create-springs,pinned,8450442,,in all-of-create-aeronautics
 cf:1414670,steam-n-rails-neoforge,steam-n-rails-neoforge,unreviewed,8243336,infrastructure,in create-mega-aeronautics-edition
-cf:1414959,reliable-recipes,reliable-recipes,unreviewed,10171166,,in all-of-create-aeronautics
+cf:1414959,reliable-recipes,reliable-recipes,alias,10171166,,same name as mr:Hl4ARA1z; confirm before relying on it
 cf:1420447,reliable-remover,reliable-remover,unreviewed,10171113,,in all-of-create-aeronautics
 cf:1425758,create-rubberworks,create-rubberworks,unreviewed,8572299,,in create-mega-aeronautics-edition
 cf:1426984,vs-hose-connectors,vs-hose-connectors,unreviewed,10325619,,in all-of-create-aeronautics
@@ -396,7 +396,7 @@ mr:15fFZ3f4,create-framed,create-framed,pinned,yioQUGiO,,in create-all-included
 mr:16DuAG4k,create-bitterballen,create-bitterballen,pinned,15wUZ9Rw,,in allofcreate-neoforge
 mr:1IjD5062,continuity,continuity,unreviewed,eXGUs5sy,,in create-all-included
 mr:1WQdyUFV,create-filters-anywhere,create-filters-anywhere,pinned,7XWamjKE,,in allofcreate-neoforge
-mr:1bUvJALH,create-schematic-compute,create-schematic-compute,unreviewed,bkewNScb,,in allofcreate-neoforge
+mr:1bUvJALH,create-schematic-compute,create-schematic-compute,pinned,GpYwrARe,,in allofcreate-neoforge
 mr:1bokaNcj,xaeros-minimap,xaeros-minimap,pinned,irjR7dHk,,in allofcreate-neoforge
 mr:1s5x833P,neruina,neruina,pinned,hpM91Ux0,,
 mr:1sKEbgoN,create-sky-village,create-sky-village,pinned,W6ckOMnh,exploration,in allofcreate-neoforge
@@ -423,7 +423,7 @@ mr:4I1XuqiY,entity-model-features,entity-model-features,unreviewed,PAYgk63v,,in 
 mr:4cnrKlAs,simply-create-model-mod,simply-create-model-mod,unreviewed,TT5I7reD,,in allofcreate-neoforge
 mr:4hoqvPkW,create-more-linked-remote,create-more-linked-remote,pinned,NtJF029e,,in allofcreate-neoforge
 mr:56HdtrNh,create-no-entities,create-no-entities,unreviewed,uIbrkYX2,,in allofcreate-neoforge
-mr:5A34Stj8,ponder-kjs,ponder-kjs,unreviewed,BqhDf7W8,,in allofcreate-neoforge
+mr:5A34Stj8,ponder-kjs,ponder-kjs,pinned,BqhDf7W8,,in allofcreate-neoforge
 mr:5ZwdcRci,immediatelyfast,immediatelyfast,pinned,I578nxbz,,in allofcreate-neoforge
 mr:5a0NMZaT,create-crushing-quartz,create-crushing-quartz,pinned,clWCg1w8,,in allofcreate-neoforge
 mr:5bgqgixq,emi-create-schematics,emi-create-schematics,unreviewed,opyfkMHl,,in allofcreate-neoforge
@@ -494,7 +494,7 @@ mr:BdlILXeV,create-currency-shops,create-currency-shops,pinned,es6cmiau,,in allo
 mr:Bh37bMuy,reeses-sodium-options,reeses-sodium-options,unreviewed,KYgu9tXl,,in allofcreate-neoforge
 mr:Boon8xwi,inventory-essentials,inventory-essentials,pinned,B2gBjJSj,,
 mr:Bug7e6Xo,create-colorful-pipes,create-colorful-pipes,pinned,eYgbemlq,,in allofcreate-neoforge
-mr:CS8giPH1,create-blockzapper-memorial,create-blockzapper-memorial,unreviewed,unGZH8Fs,,in allofcreate-neoforge
+mr:CS8giPH1,create-blockzapper-memorial,create-blockzapper-memorial,pinned,unGZH8Fs,,in allofcreate-neoforge
 mr:CZaz7aje,create-additional-logistics,create-additional-logistics,pinned,soesZiME,automation,in allofcreate-neoforge
 mr:Ck4E7v7R,guideme,guideme,pinned,QeYKsstN,,in allofcreate-neoforge
 mr:CnOG2wlS,toast-control,toast-control,pinned,jXHDAUrd,,
@@ -506,7 +506,7 @@ mr:D6BYqCtP,create-balanced-recipes,create-balanced-recipes,unreviewed,MhQu1WWb,
 mr:DFKpjlu6,create-synthetic-pressure,create-synthetic-pressure,pinned,S3pAqL5x,,in allofcreate-neoforge
 mr:DdAlVT8M,create-aeronautics-encased-fluid-pipes,create-aeronautics-encased-fluid-pipes,pinned,pKFEfjEB,,in allofcreate-neoforge
 mr:DebMSCVn,create-fast-schematic-cannon,create-fast-schematic-cannon,pinned,ijjPHGdo,,in allofcreate-neoforge
-mr:DezW5mUP,create-classic-blaze-enchanter,create-classic-blaze-enchanter,unreviewed,F4kiUDOO,,in allofcreate-neoforge
+mr:DezW5mUP,create-classic-blaze-enchanter,create-classic-blaze-enchanter,pinned,F4kiUDOO,,in allofcreate-neoforge
 mr:DjLobEOy,towns-and-towers,towns-and-towers,pinned,DZxwgj6V,,in create-all-included
 mr:DjbTLY77,create-ender-link,create-ender-link,pinned,M0PjrPHF,,in allofcreate-neoforge
 mr:Dk6su9JN,cut-through,cut-through,pinned,5P5tLHSh,,
@@ -539,6 +539,7 @@ mr:Gxj4Ihed,create-aero-radars,create-aero-radars,pinned,uDnC1TSw,,in allofcreat
 mr:H6bJ8Ju4,create-tweaked-controllers,create-tweaked-controllers,pinned,csCe2v7f,,in allofcreate-neoforge
 mr:HLbPoouI,create-aeronautics-portable-engine-liquid-fuel,create-aeronautics-portable-engine-liquid-fuel,pinned,L6KPVFxI,,in allofcreate-neoforge
 mr:HXF82T3G,biomes-o-plenty,biomes-o-plenty,unreviewed,BtZKRp69,,in create-all-included
+mr:Hl4ARA1z,reliable-recipes,reliable-recipes,pinned,3B3OMuqH,,
 mr:IJH796i7,flames-create-netherrack,flames-create-netherrack,unreviewed,oN2GQl3M,,in allofcreate-neoforge
 mr:IxTis4hc,create-renewable-diamonds,create-renewable-diamonds,unreviewed,YbXuduVa,,in allofcreate-neoforge
 mr:J7eSzkL7,create-steam-powered,create-steam-powered,pinned,w3zLn2Kv,power,in allofcreate-neoforge
@@ -582,18 +583,18 @@ mr:NHh2cWu8,custom-machinery-create,custom-machinery-create,unreviewed,MnNuPMTK,
 mr:NNAgCjsB,entityculling,entityculling,pinned,pp9lpd91,,in create-all-included
 mr:NUmfxgJQ,create-originium-industry,create-originium-industry,unreviewed,j3JQrz4c,,in allofcreate-neoforge
 mr:NcUtCpym,xaeros-world-map,xaeros-world-map,pinned,SnQ4SoDe,,in allofcreate-neoforge
-mr:NgqP2RZb,create-deep-seas-lava-fix,create-deep-seas-lava-fix,unreviewed,9LUKMhCi,,in allofcreate-neoforge
+mr:NgqP2RZb,create-deep-seas-lava-fix,create-deep-seas-lava-fix,pinned,9LUKMhCi,,in allofcreate-neoforge
 mr:NimDX7iQ,packforge,packforge,unreviewed,CyFX4XVR,,in allofcreate-neoforge
 mr:Nz9jiNeA,create-sound-of-steam-tuning-wrench,create-sound-of-steam-tuning-wrench,unreviewed,eSBB1Bvs,,in allofcreate-neoforge
 mr:O3hKBfwC,create-cafe,create-cafe,pinned,5CZzXBed,,in allofcreate-neoforge
 mr:OZBR5JT5,easy-anvils,easy-anvils,pinned,fSQSKhdF,,
 mr:OeGdeWEj,create-wizardry,create-wizardry,unreviewed,K1xkNKKf,,in allofcreate-neoforge
 mr:OhduvhIc,veinminer,veinminer,pinned,hVrwHlYt,,in create-all-included
-mr:OjmR0ibL,create-chicken-nuggets,create-chicken-nuggets,unreviewed,LQmwlSCg,,in allofcreate-neoforge
+mr:OjmR0ibL,create-chicken-nuggets,create-chicken-nuggets,pinned,LQmwlSCg,,in allofcreate-neoforge
 mr:OrB5XFtI,custom-machinery,custom-machinery,unreviewed,CK9aNyfU,,in allofcreate-neoforge
 mr:OsZiaDHq,creativecore,creativecore,pinned,Z1K0Wxbf,,
 mr:P26k79kP,create-aeroworks,create-aeroworks,pinned,6kk7ruR3,,in allofcreate-neoforge
-mr:PM1NaPZg,create-more-sandpapers,create-more-sandpapers,unreviewed,gvoVYo9c,,in allofcreate-neoforge
+mr:PM1NaPZg,create-more-sandpapers,create-more-sandpapers,pinned,gvoVYo9c,,in allofcreate-neoforge
 mr:PdKAm3tu,create-essential-recipes,create-essential-recipes,unreviewed,DLqyLZSM,,in allofcreate-neoforge
 mr:ProvjTA7,mechanicals-lib,mechanicals-lib,pinned,GBSlpwLT,,in allofcreate-neoforge
 mr:PsdnrXan,overbalanced,overbalanced,unsuitable,CqxebqMo,,Recipe datapack that changes balance; adds no content.
@@ -609,7 +610,7 @@ mr:QgrK9rtJ,createaddoncompatibility,createaddoncompatibility,unreviewed,tL1Tayu
 mr:R1ZmAXtb,clockware,clockware,pinned,6jyoB7x3,,in allofcreate-neoforge
 mr:R2OftAxM,farmers-delight,farmers-delight,pinned,XTVZDOol,,in allofcreate-neoforge
 mr:R7r9n6Wu,railways-untold,railways-untold,pinned,guWxFvi4,infrastructure,
-mr:RCsqeVSp,create-crowns,create-crowns,unreviewed,oXIJWFli,,in allofcreate-neoforge
+mr:RCsqeVSp,create-crowns,create-crowns,pinned,oXIJWFli,,in allofcreate-neoforge
 mr:RV1qfVQ8,explorers-compass,explorers-compass,pinned,hIJ2Ev1Q,exploration,
 mr:RYJzdkDr,create-threaded-trains,create-threaded-trains,unsuitable,ry1hvo4l,,Moves railway calculations to another thread; too risky with Steam n Rails and generated railways without play-testing.
 mr:ResbpANg,create-ore-excavation,create-ore-excavation,pinned,tivxiPTo,,in create-all-included
@@ -627,7 +628,7 @@ mr:T8bvmqVZ,create-bits-n-bobs,create-bits-n-bobs,pinned,wkaZQqvJ,,in allofcreat
 mr:T9PomCSv,sable,sable,pinned,vmXpTRHT,,in create-all-included
 mr:TAs7EWEs,create-towed,create-towed,pinned,cVpH244Y,,in allofcreate-neoforge
 mr:TFEgPM26,create-configured,create-configured,pinned,VtFm0eBO,,in allofcreate-neoforge
-mr:TlQAWQCY,create-cyber-goggles,create-cyber-goggles,unreviewed,8ANSaSj7,,in allofcreate-neoforge
+mr:TlQAWQCY,create-cyber-goggles,create-cyber-goggles,pinned,7RGkKVSt,,in allofcreate-neoforge
 mr:TyCTlI4b,sophisticated-backpacks,sophisticated-backpacks,pinned,6apvKKGZ,,in create-all-included
 mr:U0fBWqO3,currents-of-trade,currents-of-trade,pinned,y7Ll7X1Y,,
 mr:U6zRs93u,create-droid-netherrack,create-droid-netherrack,unreviewed,eqTHdkts,,in allofcreate-neoforge
@@ -655,7 +656,7 @@ mr:WROfLLvn,create-trading-floor,create-trading-floor,pinned,K3nIvcWT,,in allofc
 mr:WZfuGM1m,create-ccbr,create-ccbr,unreviewed,UcvDwdvO,,in allofcreate-neoforge
 mr:Wb5oqrBJ,chat-heads,chat-heads,pinned,xfM5BDSy,,
 mr:Wnxd13zP,clumps,clumps,pinned,jo7lDoK4,,
-mr:Wun33LcK,formicapi,formicapi,unreviewed,KFLSWnM1,,in allofcreate-neoforge
+mr:Wun33LcK,formicapi,formicapi,pinned,9uQCmlUA,,in allofcreate-neoforge
 mr:X6JWoJ2m,create-solar-powered,create-solar-powered,pinned,mvAuvXi9,power,in allofcreate-neoforge
 mr:X9kjRZeX,create_oxidized,create_oxidized,pinned,z8PFRVBs,,in allofcreate-neoforge
 mr:XDDw6edF,create-new-beginnings,create-new-beginnings,unreviewed,UfZFVKXQ,,in allofcreate-neoforge
@@ -666,7 +667,7 @@ mr:XeEZ3fK2,freecam,freecam,unreviewed,ROfcbxxe,,in create-all-included
 mr:Xo9yXF2c,create-drinks-vidtdm,create-drinks-vidtdm,pinned,gO5GI4F9,,in allofcreate-neoforge
 mr:XxWD5pD3,ae2,ae2,pinned,kfyIqgJ6,,in allofcreate-neoforge
 mr:Y1dq5ioE,create-aeronautics-transmission-linkage,create-aeronautics-transmission-linkage,pinned,WoUjC6d4,,in allofcreate-neoforge
-mr:Y3R5jiC8,create-randomize-filters,create-randomize-filters,unreviewed,l9hwlpNV,,in allofcreate-neoforge
+mr:Y3R5jiC8,create-randomize-filters,create-randomize-filters,pinned,l9hwlpNV,,in allofcreate-neoforge
 mr:YCPmkFAm,dynamic-village,dynamic-village,pinned,9maBydxx,exploration,
 mr:YL57xq9U,iris,iris,pinned,KduFYu4t,,in allofcreate-neoforge
 mr:YbNLIWOy,sable-far-and-wide,sable-far-and-wide,pinned,NWXrimD0,,in allofcreate-neoforge
@@ -692,7 +693,7 @@ mr:aeW9oim1,create-stone-generators,create-stone-generators,pinned,V6LRJNSI,infr
 mr:aq9qUUQG,create-stuff-additions,create-stuff-additions,pinned,jsZVY2a0,,in create-all-included
 mr:aqYNR6rI,create-copper-zinc,create-copper-zinc,pinned,1Z1LCW5Z,,in allofcreate-neoforge
 mr:bgEPzFnZ,create-compression,create-compression,unreviewed,Kk4MkVdu,,in allofcreate-neoforge
-mr:bklciXlt,create-mob-spawners,create-mob-spawners,unreviewed,WxOTJbZI,,in allofcreate-neoforge
+mr:bklciXlt,create-mob-spawners,create-mob-spawners,pinned,WxOTJbZI,,in allofcreate-neoforge
 mr:btq68HMO,create-central-kitchen,create-central-kitchen,pinned,qZxkZR8W,,in create-all-included
 mr:bx3EyygU,create-more-features,create-more-features,pinned,SyTIf1MB,,in allofcreate-neoforge
 mr:c47YxuuI,create-nowheel,create-nowheel,unreviewed,o6pOoO0m,,in allofcreate-neoforge
@@ -761,7 +762,7 @@ mr:ik2WZkTZ,petrolpark,petrolpark,unreviewed,OpfPig4I,,in allofcreate-neoforge
 mr:inKFQSzo,create-graphs-power,create-graphs-power,unreviewed,pFmjFOtq,power,in allofcreate-neoforge
 mr:ix1qq8Ux,crash-assistant,crash-assistant,unreviewed,zCFm5qmH,,in create-all-included
 mr:ix2S0LbR,create-rail-grinding,create-rail-grinding,pinned,CXkzFrZ9,infrastructure,in allofcreate-neoforge
-mr:izssR7oN,createccmodemfix,createccmodemfix,unreviewed,3tXTx9tK,,in allofcreate-neoforge
+mr:izssR7oN,createccmodemfix,createccmodemfix,pinned,3tXTx9tK,,in allofcreate-neoforge
 mr:j4ARnQwY,blocks-bogies,blocks-bogies,pinned,nC19ZMKK,,in allofcreate-neoforge
 mr:j6Zt3N7W,create-factory,create-factory,pinned,OA9Dvj5m,automation,in allofcreate-neoforge
 mr:j7JwAZIL,create-droid-diamond,create-droid-diamond,unreviewed,KmzhWJQP,,in allofcreate-neoforge
@@ -824,7 +825,7 @@ mr:pJmCFF0p,handcrafted,handcrafted,pinned,JfqnpP2Z,,
 mr:pLu6875x,saros-create,saros-create,unreviewed,5Ygqb4Pb,,in allofcreate-neoforge
 mr:pTfszyXD,create-big-cannons-advanced-technologies,create-big-cannons-advanced-technologies,pinned,ds01YFge,,in allofcreate-neoforge
 mr:pYFUU6cq,particular-reforged,particular-reforged,pinned,uxteaTuj,,
-mr:pd8eLyMu,create-configurable-crushing-wheel,create-configurable-crushing-wheel,unreviewed,ycFZHTiY,,in allofcreate-neoforge
+mr:pd8eLyMu,create-configurable-crushing-wheel,create-configurable-crushing-wheel,pinned,ycFZHTiY,,in allofcreate-neoforge
 mr:pdB0yy0r,create-data-centers,create-data-centers,pinned,lEyKuvMx,automation,
 mr:pwPEdvXO,create-guardian-beam-defense,create-guardian-beam-defense,unreviewed,lobV4ut5,,in allofcreate-neoforge
 mr:q5i9RTSJ,create-metalwork,create-metalwork,unreviewed,cQiPf5no,,in allofcreate-neoforge
@@ -847,7 +848,7 @@ mr:s85zLEDe,sophisticated-backpacks-create-integration,sophisticated-backpacks-c
 mr:sH9tXU9f,create-liquid-fuel,create-liquid-fuel,pinned,7oNrI3y9,,in create-all-included
 mr:sHO3MhQx,strut-your-stuff,strut-your-stuff,pinned,Nrn7hYca,,in allofcreate-neoforge
 mr:sMvUb4Rb,create-deco,create-deco,pinned,gpYsjYWc,,in create-all-included
-mr:sNUaI7Ge,garnished-additions,garnished-additions,unreviewed,TadGJkFc,,in allofcreate-neoforge
+mr:sNUaI7Ge,garnished-additions,garnished-additions,pinned,TadGJkFc,,in allofcreate-neoforge
 mr:sOekynIc,create-more-pipe-bombs-in-packages,create-more-pipe-bombs-in-packages,unreviewed,VcrQU0xe,,in allofcreate-neoforge
 mr:sPg2LVAd,create-more-girder,create-more-girder,pinned,24zvpwoC,,in allofcreate-neoforge
 mr:sbIsGaOV,dragonlib,dragonlib,pinned,x376YU9w,,in allofcreate-neoforge
