@@ -18,3 +18,13 @@ neoForge {
         disableRecompilation = true
     }
 }
+
+// Run the standalone ASM regression with the same dependencies as the compat mod.
+tasks.register('registrateRegression', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.RegistrateListenerRegression'
+}
+tasks.named('check') {
+    dependsOn tasks.named('registrateRegression')
+}
