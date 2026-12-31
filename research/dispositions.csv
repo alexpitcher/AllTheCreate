@@ -107,3 +107,67 @@ issue,slug,status,reason
 41,create-droid-diamond,omitted,Adds a renewable resource shortcut that has not been agreed
 41,create-droid-netherrack,omitted,Adds a renewable resource shortcut that has not been agreed
 41,flames-create-netherrack,omitted,Adds a renewable resource shortcut that has not been agreed
+42,clumps,added,Merges XP orbs; pinned in combined.json
+42,inventory-essentials,added,Inventory sorting and transfer shortcuts; pinned in combined.json
+42,netherportalfix,added,Correct portal return destinations; pinned in combined.json
+42,shulkerboxtooltip,added,Shulker contents in tooltips; pinned in combined.json
+42,enchantment-descriptions,added,Explains enchantments; pinned in combined.json
+42,jade-addons-forge,added,Extra Jade tooltips; pinned in combined.json
+42,visual-workbench,added,Items stay in crafting tables; pinned in combined.json
+42,pick-up-notifier,added,Shows picked-up items; pinned in combined.json
+42,easy-anvils,added,Anvil quality of life; pinned in combined.json
+42,easy-magic,added,"Enchanting table keeps items, rerolls; pinned in combined.json"
+42,mech-trowel,added,Block placing tool; pinned in combined.json
+42,packet-fixer,added,"Raises packet limits, useful in large packs; pinned in combined.json"
+42,ksyxis,added,Faster world loading; pinned in combined.json
+42,balm,added,Library for inventory-essentials and netherportalfix; pinned in combined.json
+42,puzzles-lib,added,Library; pinned in combined.json
+42,bookshelf-lib,added,Library; pinned in combined.json
+42,prickle,added,Library; pinned in combined.json
+42,journeymap,omitted,Duplicates the Xaero maps already pinned
+42,e4mc,omitted,Exposes LAN worlds; the pack runs on a dedicated server
+42,essential,omitted,Adds third-party accounts and hosting
+42,connector,omitted,Loader shim for Fabric mods
+42,continuity,omitted,Needs the Sinytra Connector loader shim
+42,forgified-fabric-api,omitted,Only needed by the loader shim
+42,freecam,omitted,Lets players see through walls
+42,fancymenu,omitted,No menu configuration to ship
+43,drippy-loading-screen,omitted,Needs a FancyMenu layout we do not have
+43,simple-discord-rpc,omitted,Needs a Discord application
+43,create-superflat-skyblock-crates,omitted,For superflat and skyblock worlds
+42,crash-assistant,omitted,Adds its own crash window and upload flow
+42,no-chat-reports,omitted,Changes chat signing; not asked for
+42,better-advancements,added,"Better advancement screen; pinned in combined.json, client join only"
+42,cut-through,added,"Hit through grass; pinned in combined.json, client join only"
+42,chat-heads,added,"Faces in chat; pinned in combined.json, client join only"
+42,dynamic-fps,added,"Saves resources in background; pinned in combined.json, client join only"
+42,just-zoom,added,"Zoom key; pinned in combined.json, client join only"
+42,just-enough-resources-jer,added,"JEI drop and worldgen info; pinned in combined.json, client join only"
+42,justenoughbreeding,added,"JEI breeding info; pinned in combined.json, client join only"
+42,3dskinlayers,added,"3D skin layers; pinned in combined.json, client join only"
+42,not-enough-animations,added,"Third-person animations; pinned in combined.json, client join only"
+42,particular-reforged,added,"Ambient particles; pinned in combined.json, client join only"
+42,ambientsounds,added,"Ambient sound; pinned in combined.json, client join only"
+42,sound-physics-remastered,added,"Sound reverb and muffling; pinned in combined.json, client join only"
+42,creativecore,added,"Library for ambientsounds; pinned in combined.json, client join only"
+42,konkrete,added,"Library for just-zoom; pinned in combined.json, client join only"
+42,extended-wrenches,added,Wrench skins; its dye recipe names an unregistered serializer and is disabled; pinned in combined.json
+42,creator-sword,added,Create weapon; pinned in combined.json
+42,cgs,added,Create: Gunsmithing weapons (library ntgl); pinned in combined.json
+42,sab,added,Steel armor blocks for Big Cannons; its glass armor recipe gives a removed item and is disabled; pinned in combined.json
+42,some-assembly-required,added,Sandwiches; pinned in combined.json
+42,ntgl,added,Library for cgs; pinned in combined.json
+42,jade,alias,Already pinned in combined.json
+42,neruina,added,Stops a ticking entity from locking up the world; pinned in combined.json
+42,veinminer,added,Vein mining; pinned in combined.json
+42,veinminer-client,added,Vein mining hotkey; pinned in combined.json
+42,kotlin-lang-forge,added,Library for veinminer; pinned in combined.json
+42,toast-control,added,Controls toast popups; pinned in combined.json
+42,placebo,added,Library; pinned in combined.json
+42,ambient-environment,added,Ambient visuals; pinned in combined.json
+42,gallery,added,Painting selector; pinned in combined.json
+42,blueprint,added,Library for gallery; pinned in combined.json
+42,cubes-without-borders,added,Borderless fullscreen; pinned in combined.json
+42,mixintrace-reloaded,added,Names mixins in crash reports; pinned in combined.json
+42,shoulder-surfing-reloaded,added,Third-person camera; pinned in combined.json
+42,configurable,added,Library; pinned in combined.json
