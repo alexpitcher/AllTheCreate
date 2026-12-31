@@ -157,6 +157,7 @@ jobs:
         with:
           path: client-image
           key: client-image-${{ hashFiles('trusted/tools/client.Dockerfile') }}
+          restore-keys: client-image- # An older image is fine, and nothing is saved here.
       - name: Start building atccompat and installing the server
         # In the background while the mods download. Neither container sees the download folder.
         env:
