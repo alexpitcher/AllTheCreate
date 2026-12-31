@@ -212,11 +212,14 @@ jobs:
           path: gradle-home
           key: ${{ steps.gradle.outputs.cache-primary-key }}
       - name: Join with a client
+        id: join
         if: matrix.check == 'client'
         # The village is what crashed the server in issue 27, about a minute after it was generated.
         run: |
           for side in server client; do
             cp --no-dereference "$WORK"/install/mods/atccompat-*.jar "$WORK/sides/$side/"
+            # What the client is about to play with, kept where no container can change it. See tools/download.py.
+            [ "$side" = server ] || python trusted/tools/download.py list "$WORK/sides/client" > "$WORK/joined.txt"
             mv "$WORK/sides/$side" "$WORK/join/$side/mods"
           done
           stop=$(uuidgen); echo "::stop-commands::$stop"
@@ -225,7 +228,14 @@ jobs:
             --client-memory 6G --village settlements:base_villager --expect 'Registered generated vanilla village' \
             ${{ needs.plan.outputs.quick == 'true' && '--quick --stay 75 --timeout 300' || '--stay 180' }} || code=$?
           echo "::$stop::"
+          echo "joined=joined-$(python trusted/tools/download.py fingerprint candidate)" >> "$GITHUB_OUTPUT"
           exit "$code"
+      - uses: actions/upload-artifact@v7
+        # Only after a successful join: download.yml offers a pack only if this exists for it.
+        if: steps.join.outputs.joined
+        with:
+          name: ${{ steps.join.outputs.joined }}
+          path: run/joined.txt
       - name: Check the pack
         if: matrix.check == 'server'
         run: |
