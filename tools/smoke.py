@@ -28,7 +28,7 @@ def load_checks(paths):
     return checks
 
 
-def show_freezes(folder, name, limit=60_000):
+def show_freezes(folder, name, limit=200_000):
     """Print atccompat's record of what stood still, see research/CI.md. A log is all a cloud session can read."""
     path = folder / "logs/atccompat-freezes.log"
     if path.is_file() and " START " in (found := path.read_text(encoding="utf-8", errors="replace")):
