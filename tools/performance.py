@@ -29,3 +29,44 @@ def stalls(text):
     # 'Can't keep up' reports accumulated lag, not one individual tick.
     lag = [int(x) for x in re.findall(r"Can't keep up!.*?Running (\d+)ms", text)]
     return {"warnings": len(lag), "max_reported_lag_ms": max(lag, default=None)}
+
+
+# JEI's own timer logs completed plugin callbacks taking more than 10 ms.
+_JEI_TIME = re.compile(
+    r"\b(Registering [A-Za-z ]{1,50}|Sending runtime to plugins): "
+    r"([a-z0-9_.-]+:[a-z0-9_./-]+) took "
+    r"([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?) "
+    r"(nanoseconds|microseconds|milliseconds|seconds|minutes|hours|days)\s*$", re.M)
+_SECONDS = {"nanoseconds": 1e-9, "microseconds": 1e-6, "milliseconds": 1e-3,
+            "seconds": 1, "minutes": 60, "hours": 3600, "days": 86400}
+
+
+def jei_timings(text):
+    """Completed logged callbacks, not exclusive CPU time or all plugins."""
+    rows = [{"phase": phase, "plugin": plugin,
+             "ms": round(float(value) * _SECONDS[unit] * 1000, 3)}
+            for phase, plugin, value, unit in _JEI_TIME.findall(text)]
+    return sorted(rows, key=lambda row: row["ms"], reverse=True)
+
+
+def freeze_summary(text):
+    """Recorder responsiveness, not individual tick durations. Retain unfinished freezes."""
+    active = {}
+    completed = {}
+    whole = []
+    for line in text.splitlines():
+        match = re.search(r"\b(START|END) the (world|game window) (?:has not answered|did not answer) for (\d+(?:\.\d+)?)s\s*$", line)
+        if match:
+            event, target, value = match.groups()
+            if event == "START":
+                active[target] = active.get(target, 0) + 1
+            else:
+                completed.setdefault(target, []).append(float(value) * 1000)
+                active[target] = max(0, active.get(target, 0) - 1)
+        match = re.search(r"\bEverything in the game stood still for (\d+(?:\.\d+)?)s,", line)
+        if match:
+            whole.append(float(match[1]) * 1000)
+    return {"targets": {target: {"completed": latency_summary(completed.get(target, [])),
+                                  "unfinished": active.get(target, 0)}
+                        for target in ("world", "game window")},
+            "whole_game_pauses": latency_summary(whole)}

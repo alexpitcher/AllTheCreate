@@ -455,11 +455,29 @@ def main():
         for name, folder in ("server", work), ("client", home):
             smoke.show_freezes(folder, name)
         gate.listener.close()
+        # Even if a join fails, retain callback timings already printed.
+        if client and client.path.is_file():
+            results["jei_plugin_callbacks"] = performance.jei_timings(client.path.read_text(errors="replace"))
+            rows = results["jei_plugin_callbacks"]
+            # Some launchers filter the console; use the actual client log as fallback.
+            latest = home / "logs/latest.log"
+            if not rows and latest.is_file():
+                rows = performance.jei_timings(latest.read_text(errors="replace"))
+                results["jei_plugin_callbacks"] = rows
+            if rows:
+                report(f"JEI logged {len(rows)} completed plugin callbacks (>10ms); slowest:")
+                for row in rows[:10]:
+                    report(f'JEI {row["phase"]}: {row["plugin"]} {row["ms"]:.1f} ms')
+            else:
+                report("JEI plugin timings unavailable (no matching completed callbacks)")
         if a.perf_output:
             results["console_latency"] = performance.latency_summary(samples)
             if server:
                 results["server_lag"] = performance.stalls(server.path.read_text(errors="replace"))
             for name, folder in ("server", work), ("client", home):
+                recorder = folder / "logs/atccompat-freezes.log"
+                results[name + "_freeze_responsiveness"] = performance.freeze_summary(
+                    recorder.read_text(errors="replace")) if recorder.is_file() else None
                 gc = folder / "join-gc.log"
                 if name + "_gc" not in results:
                     results[name + "_gc"] = performance.gc_summary(gc.read_text(errors="replace")) if gc.is_file() else None
