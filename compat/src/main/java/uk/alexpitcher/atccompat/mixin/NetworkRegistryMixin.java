@@ -11,7 +11,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
-import org.objectweb.asm.Type;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -34,8 +33,7 @@ public class NetworkRegistryMixin {
             return value;
         }
         List<String> payloads = ModList.get().getModFileById(ATCCOMPAT$MOD).getFile().getScanResult().getClasses().stream()
-                .filter(c -> c.interfaces().contains(Type.getType(CustomPacketPayload.class)))
-                .map(c -> c.clazz().getClassName()).toList();
+                .map(Object::toString).filter(c -> c.contains("CustomPacketPayload;")).toList();
         LogUtils.getLogger().info("ATC compat: channel {} is now optional (version {}, flow {}, payloads {})",
                 type.id(), version, flow, payloads);
         return true;
