@@ -53,7 +53,7 @@ gh run download <run-id> -n inventory-combined
 
 [Combined compatibility](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) needs the CurseForge key, so GitHub always runs `main`'s copy of it, never the pull request's.
 
-- **Automatic:** a quick check runs alongside Compatibility on every pull request from this repository that changes the pack, and reports back as the `Full pack` status. Forks are not checked.
+- **Automatic:** a quick check on a flat world and a check of normal terrain run alongside Compatibility on every pull request from this repository that changes the pack, and report back as the `Full pack` status. Forks are not checked.
 - **By hand:** run it for any pull request, with terrain generation and a restart:
 
 ```sh
@@ -89,13 +89,17 @@ Rendering is by software (Mesa), so this says nothing about frame rate or how th
 
 Not covered: a colony that builds, and Power Grid's own network. Power Grid logs `no powergridNative7` at startup, which only means that its faster native solver is off.
 
+## Normal terrain
+
+`tools/terrain.py` is the `terrain` part of Combined compatibility. It makes a new normal world and generates patches of 8 by 8 chunks in the Overworld, the Nether and the End, far apart so that they meet different biomes and structures. It fails if the server stops, or if a chunk never finishes. The seed is always the same, so a failure can be repeated. It does not check that terrain looks right, and it does not restart the world.
+
 ## Overhead wires
 
 The `wires` job plans a railway from the server console, once each for seed 431902 (1500 blocks around spawn) and seed 7 (700 blocks). It builds everything in that radius and fails if a hop failed, a main line ends nowhere, two lines share one exit, or the saved chunks hold no track or no Pantographs & Wires equipment. It needs no player. Two traps: `/railway build` does nothing until `/railway rescan` has finished planning, and grid stations (`useVillageNodes = false`) planned none on this seed. Infinite Railways puts wires on main lines only by default.
 
 ## Time limit
 
-Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: eight minutes, because loading the client alone takes almost three. Regular runs of the combined pack therefore boot once on a flat world.
+Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: eight minutes, because loading the client alone takes almost three. Regular runs of the combined pack therefore boot once on a flat world, and terrain has a job of its own.
 
 A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
 
