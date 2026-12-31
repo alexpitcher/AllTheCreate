@@ -1,5 +1,5 @@
 """Build and exercise the cross-provider profile, without redistributing binaries."""
-import argparse, concurrent.futures, copy, json, pathlib, time
+import argparse, concurrent.futures, copy, json, pathlib
 import pack, curseforge
 
 ROOT = pack.ROOT
@@ -30,14 +30,7 @@ def records():
 
 
 def fetch(r):
-    for attempt in range(3):
-        try:
-            pack.download(r, output / r['filename'])
-            return
-        except OSError:
-            if attempt == 2:
-                raise
-            time.sleep(2 ** attempt)
+    pack.fetch(r, output / r['filename'])
 
 
 if __name__ == '__main__':

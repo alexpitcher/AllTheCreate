@@ -109,6 +109,20 @@ Nothing that runs on push, pull request or schedule may take more than four minu
 
 A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
 
+## Which jobs a change needs
+
+`tools/impact.py` works out which Compatibility jobs a pull request can affect. **It only reports.** Every job still runs, and the `impact` job, which gates nothing, writes the comparison in the run's summary and keeps it as an artifact. It warns when a job failed that the plan would have skipped.
+
+- A changed profile selects the jobs of the profiles whose mods differ in `manifest.json` or `lock.json`. The lock lists every mod a profile installs, so a changed dependency counts too.
+- A changed tool selects the jobs that use it, directly or through an import. A datapack or mixin selects the profiles that have the mod it is for, from `tests/namespaces.json`. If that file is older than a profile's lock, the profile is always selected. Run `python tools/impact.py namespaces` after changing a profile.
+- A path that no rule knows selects every job.
+- `smoke (core)`, `smoke (network)` and `join (exploration)` are always selected, so no plan is empty.
+- The full-pack check is not part of this. Runs on `main`, by schedule and by hand are always complete.
+
+Replayed on 2026-12-31 over 151 earlier pull request runs, one of them incomplete: the plans would have skipped something in 57 runs and saved 1,395 of 4,547 runner minutes (31%). Sixteen of the 17 failed runs have a complete comparison. In 13 of them every job was selected, so they prove nothing. In the other three, two failures would still have been caught, and one would have been hidden: `join (packages)` in [run 52914164349](https://github.com/alexpitcher/AllTheCreate/actions/runs/52914164349), a dropped download that the change did not cause. Downloads are now tried three times.
+
+Two caught failures are too few to skip jobs on. Before doing that, collect reports from new pull requests, including failures in runs where the plan leaves jobs out, and look into every warning. A required check that is skipped counts as passed on GitHub, so a skipping version also needs one last job that compares the plan with what ran.
+
 ## Compatibility mod
 
 [`compat/`](../compat) builds `atccompat`, our own small mod for problems between mods. Every CI game installs it.

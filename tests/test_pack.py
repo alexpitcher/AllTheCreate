@@ -5,6 +5,7 @@ import pathlib
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("pack", ROOT / "tools" / "pack.py")
@@ -45,6 +46,17 @@ class Tests(unittest.TestCase):
                 data = json.loads(z.read("modrinth.index.json"))
             self.assertEqual(data["dependencies"]["neoforge"], self.manifest["neoforge"])
             self.assertEqual(len(data["files"]), len(self.records))
+
+    def test_download_is_repeated(self):
+        with patch.object(pack, "download", side_effect=[OSError("dropped"), None]) as download, patch.object(pack.time, "sleep"):
+            pack.fetch({}, pathlib.Path("a.jar"))
+        self.assertEqual(download.call_count, 2)
+        with patch.object(pack, "download", side_effect=OSError("dropped")) as download, patch.object(pack.time, "sleep"):
+            self.assertRaises(OSError, pack.fetch, {}, pathlib.Path("a.jar"))
+        self.assertEqual(download.call_count, 3)
+        with patch.object(pack, "download", side_effect=ValueError("wrong checksum")) as download:
+            self.assertRaises(ValueError, pack.fetch, {}, pathlib.Path("a.jar"))
+        self.assertEqual(download.call_count, 1)
 
 
 if __name__ == "__main__":
