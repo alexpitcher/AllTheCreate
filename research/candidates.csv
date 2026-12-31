@@ -144,7 +144,7 @@ cf:1592344,snassets-library,snassets-library,unreviewed,9094847,,No Modrinth pro
 cf:1601871,create-coasters-simulated,create-coasters-simulated,alias,9654233,,same name as mr:W1ZUfWdr; confirm before relying on it
 cf:1609517,colonyautopilot,colonyautopilot,pinned,9254554,npc,
 cf:1622142,create-xaeros-map,create-xaeros-map,unreviewed,9321190,,in all-of-create-aeronautics
-cf:1626954,create-rolling-tones,create-rolling-tones,alias,8754093,,same name as mr:eMSbM34C; confirm before relying on it
+cf:1626954,create-rolling-tones,create-rolling-tones,unsuitable,8754093,,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare (issue 39)"
 cf:1637623,better-advanced-tooltips,better-advanced-tooltips,alias,8576077,,same name as mr:iHLDc0eo; confirm before relying on it
 cf:1643631,coasters-engineered,coasters-engineered,unreviewed,8863559,,in all-of-create-aeronautics
 cf:1689768,mezzconfig,mezzconfig,unsuitable,10459378,,Library; added only when a pinned mod needs it (issue 42)
@@ -722,7 +722,7 @@ mr:dlPwy4N0,create-cardboard-things,create-cardboard-things,held,qxU8vBRl,,Needs
 mr:dq6rdbXb,create-more-conveyor,create-more-conveyor,pinned,TcEnQBdz,,in allofcreate-neoforge
 mr:dxa0Bm8m,veinminer-client,veinminer-client,pinned,5yuy75Ma,,in create-all-included
 mr:dzb1a5WV,create-dragons-plus,create-dragons-plus,pinned,U3tvQkHl,,in create-all-included
-mr:eMSbM34C,create-rolling-tones,create-rolling-tones,pinned,6QNmBE48,,
+mr:eMSbM34C,create-rolling-tones,create-rolling-tones,unsuitable,6QNmBE48,,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare (issue 39)"
 mr:eOYKttUR,create-mortar-mango-edition,create-mortar-mango-edition,unsuitable,PiNynThr,,Compatibility recipes only (issue 39)
 mr:eWiBLJ9R,power-grid,power-grid,pinned,jCkPHjmP,power,in allofcreate-neoforge
 mr:eYbO4GyQ,create-buzzy-bees,create-buzzy-bees,pinned,CpMnMjEV,,in allofcreate-neoforge

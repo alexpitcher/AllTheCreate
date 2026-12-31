@@ -312,3 +312,4 @@ issue,slug,status,reason
 39,create-escalated,alias,"Same mod as escalated, already pinned"
 39,petrolpark-library,alias,Same library as petrolpark
 39,create-chemistry,omitted,"Loader range capped at 21.1.248, below the pack's 21.1.269"
+39,create-rolling-tones,omitted,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare"
