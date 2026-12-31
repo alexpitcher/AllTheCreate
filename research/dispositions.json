@@ -50,5 +50,206 @@
     "slug": "create-track-map-unofficial-fork",
     "status": "unsuitable",
     "note": "Same mod ID as the Track Map already pinned."
+  },
+  "cf:951232": {
+    "slug": "all-of-create-core",
+    "status": "unsuitable",
+    "note": "Another pack's own core or data files (issue 43)."
+  },
+  "cf:979544": {
+    "slug": "all-of-create-data",
+    "status": "unsuitable",
+    "note": "Another pack's own core or data files (issue 43)."
+  },
+  "cf:1288893": {
+    "slug": "aoc-core",
+    "status": "unsuitable",
+    "note": "Another pack's own core or data files (issue 43)."
+  },
+  "cf:1742165": {
+    "slug": "arabic-translation-project-ar-sa",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:1084468": {
+    "slug": "bisecthosting-server-integration-menu-neoforge",
+    "status": "unsuitable",
+    "note": "Hosting company menu (issue 43)."
+  },
+  "cf:1455793": {
+    "slug": "boatload-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:1465500": {
+    "slug": "brazilian-project",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:322506": {
+    "slug": "bsl-shaders",
+    "status": "unsuitable",
+    "note": "Shader pack; Iris is in the pack and each player can add one (issue 43)."
+  },
+  "cf:915672": {
+    "slug": "c-u-3d-wrench-model",
+    "status": "unsuitable",
+    "note": "Resource pack; optional look that each player can add (issue 43)."
+  },
+  "cf:627557": {
+    "slug": "complementary-reimagined",
+    "status": "unsuitable",
+    "note": "Shader pack; Iris is in the pack and each player can add one (issue 43)."
+  },
+  "cf:385587": {
+    "slug": "complementary-unbound",
+    "status": "unsuitable",
+    "note": "Shader pack; Iris is in the pack and each player can add one (issue 43)."
+  },
+  "cf:1457754": {
+    "slug": "create-blaze-burner-fuels-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:1457750": {
+    "slug": "create-chocolate-fountain-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:870545": {
+    "slug": "create-immersive-aircrafts-data-pack",
+    "status": "unsuitable",
+    "note": "Another pack's own core or data files (issue 43)."
+  },
+  "cf:821020": {
+    "slug": "create-immersive-aircrafts-resource-pack",
+    "status": "unsuitable",
+    "note": "Resource pack; optional look that each player can add (issue 43)."
+  },
+  "cf:1457759": {
+    "slug": "create-more-package-couriers-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:1093675": {
+    "slug": "create-pattern-schematics-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:945095": {
+    "slug": "create-quests",
+    "status": "unsuitable",
+    "note": "Quest book: CurseForge only and no quests written for this pack (issue 43)."
+  },
+  "cf:1457757": {
+    "slug": "create-slice-dice-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:1456302": {
+    "slug": "create-stuff-n-additions-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "mr:UKWmLKRn": {
+    "slug": "create-superflat-skyblock-crates",
+    "status": "unsuitable",
+    "note": "For superflat and skyblock worlds; this is a normal survival world (issue 43)."
+  },
+  "cf:1457748": {
+    "slug": "create-trading-floor-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:1457762": {
+    "slug": "create-train-parts-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:1457764": {
+    "slug": "create-transmission-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:1456295": {
+    "slug": "create-vibrant-vaults-zh-hk-translation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:971920": {
+    "slug": "createquestingunofficialzhhktranslation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:975573": {
+    "slug": "createtweakedcontrollerunofficialzhhk",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:511770": {
+    "slug": "drippy-loading-screen",
+    "status": "unsuitable",
+    "note": "Branding for a pack (loading screen, forced resource packs, Discord status); we have none set up (issue 43)."
+  },
+  "cf:453763": {
+    "slug": "fresh-animations",
+    "status": "unsuitable",
+    "note": "Resource pack; optional look that each player can add (issue 43)."
+  },
+  "cf:289412": {
+    "slug": "ftb-quests-forge",
+    "status": "unsuitable",
+    "note": "Quest book: CurseForge only and no quests written for this pack (issue 43)."
+  },
+  "cf:412189": {
+    "slug": "gui-retextures",
+    "status": "unsuitable",
+    "note": "Resource pack; optional look that each player can add (issue 43)."
+  },
+  "cf:975575": {
+    "slug": "handcraftedunofficialzhhktranslation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:979652": {
+    "slug": "idas-unofficialzhhktranslation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "cf:455508": {
+    "slug": "irisshaders",
+    "status": "unsuitable",
+    "note": "Iris is already pinned from Modrinth (issue 43)."
+  },
+  "cf:832644": {
+    "slug": "resource-pack-overrides",
+    "status": "unsuitable",
+    "note": "Branding for a pack (loading screen, forced resource packs, Discord status); we have none set up (issue 43)."
+  },
+  "cf:411816": {
+    "slug": "simple-discord-rpc",
+    "status": "unsuitable",
+    "note": "Branding for a pack (loading screen, forced resource packs, Discord status); we have none set up (issue 43)."
+  },
+  "cf:353554": {
+    "slug": "stay-true",
+    "status": "unsuitable",
+    "note": "Resource pack; optional look that each player can add (issue 43)."
+  },
+  "cf:979667": {
+    "slug": "tradingpostzhhktranslation",
+    "status": "unsuitable",
+    "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "mr:n168Utxd": {
+    "slug": "create-militarized",
+    "status": "test-failed",
+    "version": "ongzYj3a",
+    "note": "Alpha 5.0.1a: four recipes name items it does not register, including coal dust for its steel (issue 38)."
+  },
+  "mr:hSTW3jx7": {
+    "slug": "create-aeronautics-delivery-required",
+    "status": "unsuitable",
+    "note": "Needs PonderJS and LDLib2, which have no NeoForge 1.21.1 project on Modrinth under those names (issue 38)."
   }
 }
