@@ -313,8 +313,9 @@ def main():
             # Measure before moving the player or exercising other mods. Save immediately afterwards
             # so recipe and advancement fingerprints refer to the first join, not later gameplay.
             sent = time.monotonic()
-            player = ask("list", r"There are 1 of a max of \d+ players online: ([\w]+)", 30, server, client)[1]
+            ask("list", r"There are 1 of a max", 30, server, client)
             report(f"First join command latency: {time.monotonic() - sent:.2f}s")
+            player = first_join.login_name(server.path.read_text(encoding="utf-8", errors="replace"))
             ask("save-all flush", r"Saved the game", 60, server, client)
             for kind, (count, digest) in first_join.snapshot(work / "world", player).items():
                 report(f"First join {kind}: {count} sha256={digest}")

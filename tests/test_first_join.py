@@ -32,6 +32,13 @@ class FirstJoinTest(unittest.TestCase):
             self.assertEqual(result["recipes"], first_join.fingerprint(["a:b", "a:c"]))
             self.assertEqual(result["recipe criteria"], first_join.fingerprint([("a:recipes/b", "has_b")]))
 
+    def test_login_name_ignores_display_prefix(self):
+        log = ("[Server thread/INFO] [minecraft/PlayerList]: Offline[/127.0.0.1:60968] logged in with entity id 85\n"
+               "[Server thread/INFO] [minecraft/MinecraftServer]: There are 1 of a max of 2 players online: [Outsider] Offline")
+        self.assertEqual(first_join.login_name(log), "Offline")
+        with self.assertRaises(RuntimeError):
+            first_join.login_name("There are 1 of a max of 2 players online: [Outsider] Offline")
+
     def test_offline_player_uuid(self):
         self.assertEqual(str(first_join.player_id("Notch")), "b50ad385-829d-3141-a216-7e7d7539ba7f")
 
