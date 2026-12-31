@@ -151,7 +151,7 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             return LoadingModList.get().getModFileById("createfirefightingadd") != null
                     && LoadingModList.get().getModFileById("create_dragons_plus") != null;
         }
-        if (mixinClassName.endsWith(".IsotopePlantMixin")) {
+        if (mixinClassName.endsWith(".IsotopePlantMixin") || mixinClassName.endsWith(".IsotopeAnimalSpawnMixin")) {
             return LoadingModList.get().getModFileById("isotope") != null;
         }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
