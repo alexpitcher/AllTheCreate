@@ -1,4 +1,13 @@
 [
-  {"name": "place Frequency transmitter", "phase": "initial", "command": "setblock 10 250 8 create_frequency:frequency_transmitter", "expect": "Changed the block at"},
-  {"name": "transmitter survives restart", "phase": "restart", "command": "execute if block 10 250 8 create_frequency:frequency_transmitter run say ATC_FREQUENCY", "expect": "\\[Server\\] ATC_FREQUENCY"}
+  {"name": "place supports", "phase": "initial", "command": "fill 9 249 8 17 249 8 minecraft:stone", "expect": "Successfully filled"},
+  {"name": "place Frequency receiver", "phase": "initial", "command": "setblock 14 250 8 create_frequency:frequency_receiver[facing=up]{Frequency:42.0f}", "expect": "Changed the block at"},
+  {"name": "place receiver on another frequency", "phase": "initial", "command": "setblock 16 250 8 create_frequency:frequency_receiver[facing=up]{Frequency:43.0f}", "expect": "Changed the block at"},
+  {"name": "place Frequency transmitter", "phase": "initial", "command": "setblock 10 250 8 create_frequency:frequency_transmitter[facing=up]{Frequency:42.0f}", "expect": "Changed the block at"},
+  {"name": "no signal yet", "phase": "initial", "command": "execute if block 14 250 8 create_frequency:frequency_receiver[powered=false] run say ATC_QUIET", "expect": "\\[Server\\] ATC_QUIET"},
+  {"name": "power transmitter", "phase": "initial", "command": "setblock 10 249 8 minecraft:redstone_block", "expect": "Changed the block at"},
+  {"name": "signal arrives", "phase": "initial", "command": "execute if block 14 250 8 create_frequency:frequency_receiver[powered=true] run say ATC_SIGNAL", "expect": "\\[Server\\] ATC_SIGNAL", "repeat": true},
+  {"name": "other frequency stays quiet", "phase": "initial", "command": "execute if block 16 250 8 create_frequency:frequency_receiver[powered=false] run say ATC_OTHER", "expect": "\\[Server\\] ATC_OTHER"},
+  {"name": "signal survives restart", "phase": "restart", "command": "execute if block 14 250 8 create_frequency:frequency_receiver[powered=true] run say ATC_KEPT", "expect": "\\[Server\\] ATC_KEPT", "repeat": true},
+  {"name": "cut power", "phase": "restart", "command": "setblock 10 249 8 minecraft:stone", "expect": "Changed the block at"},
+  {"name": "signal stops", "phase": "restart", "command": "execute if block 14 250 8 create_frequency:frequency_receiver[powered=false] run say ATC_OFF", "expect": "\\[Server\\] ATC_OFF", "repeat": true}
 ]
