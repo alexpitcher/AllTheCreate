@@ -191,7 +191,7 @@ def check_screens(path, server, client):
     """Run commands that open a screen, and look for the mod in what the client then draws."""
     for check in json.loads(path.read_text(encoding="utf-8")):
         server.send(check["command"])
-        end = time.monotonic() + 15
+        end = time.monotonic() + 60  # JEI blocks the client while it builds its recipe list after joining.
         while not re.search(check["screen"], stack := busy_with()):
             check_running(server, client)
             if time.monotonic() > end:
@@ -277,8 +277,8 @@ def main():
             done(f"In a village with {count} {a.village}")
         arrived = time.monotonic()
         if a.overrides:  # Only the full pack has these mods.
-            check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
             check_airship(server, client)
+            check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
             done(f"Mod checks took {time.monotonic() - arrived:.0f}s of the stay, finished")
         stay(a.stay - (time.monotonic() - arrived), server, client)
         ask("list", r"There are 1 of a max", 30, server, client)
