@@ -9,6 +9,8 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Create Aeronautics: Discovery 2.4.0 | Each new airship froze the server for over 10 seconds while its chunks generated | `ForcedChunkManagerMixin` | Fixed. Longest pause in the client join: 0.6 seconds |
 | Create Frequency 0.7.2 (newest) | Did not load on a dedicated server | `FrequencyEntryMixin`, `FrequencyNetworkHandlerMixin` | Fixed |
 | Better Than Village 0.1.1 | Crashed the server when it met a Settlements villager | `BrainMixin` | Fixed |
+| Better Than Village 0.1.1 (newest) | The server stood still in a new world while a village looked for a building site in chunks that were still generating (issue 103) | `VillageHasChunkMixin`, `VillageIsLoadedMixin` | Fixed for the village's catch-up work. Its other jobs have the same check, not seen to freeze |
+| Create: Gears n' Kinetics 1.0m (newest) | The server stood still while a kinetic block looked for gears in a chunk that was still generating (issue 104) | `GearsPropagationMixin` | Fixed |
 | Create: Extra Casing 4.0.4 (newest) | Green copper casing could not be washed | `recipe_fixes` datapack | Fixed |
 | Create: Bionics 2.1.1 | Diorite did not mill, ten other recipes and the Anole's drops failed to load, and the Seeker and Matchbox could not be created at all | Updated to 2.5.3, which fixes all of these | Fixed |
 | Create: Bionics 2.5.3 (newest) | Creating its unfinished Organ robot stops a dedicated server. Its parts have no recipe, so this takes creative mode, a command or another mod | `OrganEntityMixin` | Fixed |
