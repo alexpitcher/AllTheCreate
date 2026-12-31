@@ -86,3 +86,10 @@ issue,slug,status,reason
 42,sound-physics-remastered,added,"Sound reverb and muffling; pinned in combined.json, client join only"
 42,creativecore,added,"Library for ambientsounds; pinned in combined.json, client join only"
 42,konkrete,added,"Library for just-zoom; pinned in combined.json, client join only"
+42,extended-wrenches,added,Wrench skins; its dye recipe names an unregistered serializer and is disabled; pinned in combined.json
+42,creator-sword,added,Create weapon; pinned in combined.json
+42,cgs,added,Create: Gunsmithing weapons (library ntgl); pinned in combined.json
+42,sab,added,Steel armor blocks for Big Cannons; its glass armor recipe gives a removed item and is disabled; pinned in combined.json
+42,some-assembly-required,added,Sandwiches; pinned in combined.json
+42,ntgl,added,Library for cgs; pinned in combined.json
+42,jade,alias,Already pinned in combined.json
