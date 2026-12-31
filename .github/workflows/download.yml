@@ -1,0 +1,32 @@
+name: Update the download
+# Keeps one draft release with the newest pack that passed on main and that a client has joined.
+# It publishes nothing: a draft is visible only to people who can edit the repository. See tools/download.py.
+on:
+  workflow_run:
+    workflows: [Combined compatibility]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: download
+jobs:
+  update:
+    # The run may have checked a pull request. Only main's code runs here, and only main's builds qualify.
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python tools/download.py update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}

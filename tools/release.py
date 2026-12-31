@@ -2,7 +2,7 @@
 
 Run from the commit that was tested, so the server bundle matches the pack:
   AllTheCreate-<version>.mrpack       the tested client pack, unchanged
-  AllTheCreate-server-<version>.zip   atccompat, our configs and our datapacks, for a server's folder
+  AllTheCreate-server-<version>.zip   atccompat, our configs, our datapacks, and a script that fetches the other mods
   atccompat-<version of the mod>.jar  the same JAR on its own
   SHA256SUMS                          checksums of the three
 """
@@ -14,9 +14,28 @@ import re
 import shutil
 import zipfile
 
+import pack as packs
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 COMPAT = re.compile(r"overrides/mods/(atccompat-[\w.+-]+\.jar)")
 FOLDERS = {"config": "config", "defaultconfigs": "defaultconfigs", "datapacks": "world/datapacks"}
+
+
+def server_mods(index, root=ROOT):
+    """What a server needs besides atccompat: the tested client's files, less client-only and plus server-only ones."""
+    rows = packs.read_json(root / "combined.json")
+    manifest = packs.read_json(root / "manifest.json")
+    client_only = {"mods/" + r["filename"] for r in rows if r["server"] == "unsupported"}
+    mods = [{"filename": f["path"].removeprefix("mods/"), "url": f["downloads"][0], "hashes": f["hashes"]}
+            for f in index["files"] if f["path"] not in client_only]
+    mods += [{"filename": r["filename"], "url": r["url"], "hashes": {"sha512": r["sha512"]}}
+             for r in rows if r["client"] == "unsupported"]
+    mods += [{"filename": r["filename"], "url": r["url"], "hashes": {"sha256": r["sha256"]}}
+             for r in packs.read_json(root / "curseforge.json")["server_only"]]
+    version = manifest["neoforge"]
+    return {"neoforge": {"url": f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar",
+                         "hashes": {"sha256": manifest["installer_sha256"]}},
+            "mods": sorted(mods, key=lambda m: m["filename"])}
 
 
 def build(pack, commit, version, output, overrides=ROOT / "overrides"):
@@ -24,7 +43,8 @@ def build(pack, commit, version, output, overrides=ROOT / "overrides"):
         raise ValueError(f"Not a version like 1.2.3 or 1.2.3-beta.1: {version}")
     output.mkdir(parents=True)
     with zipfile.ZipFile(pack) as z:
-        tested = json.loads(z.read("modrinth.index.json"))["versionId"]
+        index = json.loads(z.read("modrinth.index.json"))
+        tested = index["versionId"]
         # A run by hand can check a pull request, whose pack names a different commit.
         if tested != commit[:7]:
             raise ValueError(f"The pack was built from {tested}, not from {commit[:7]}")
@@ -38,6 +58,8 @@ def build(pack, commit, version, output, overrides=ROOT / "overrides"):
     server = output / f"AllTheCreate-server-{version}.zip"
     with zipfile.ZipFile(server, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("mods/" + name, jar)
+        z.write(ROOT / "tools/server_setup.py", "install.py")
+        z.writestr("server-mods.json", json.dumps(server_mods(index), indent=1))
         for source, target in FOLDERS.items():
             for path in sorted((overrides / source).rglob("*")):
                 if path.is_file() and path.name != ".gitkeep":
