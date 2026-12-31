@@ -9,7 +9,8 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Create Aeronautics: Discovery 2.4.0 | Each new airship froze the server for over 10 seconds while its chunks generated | `ForcedChunkManagerMixin` | Fixed. Longest pause in the client join: 0.6 seconds |
 | Create Frequency 0.7.2 (newest) | Did not load on a dedicated server | `FrequencyEntryMixin`, `FrequencyNetworkHandlerMixin` | Fixed |
 | Better Than Village 0.1.1 | Crashed the server when it met a Settlements villager | `BrainMixin` | Fixed |
-| Better Than Village 0.1.1 (newest) | The server stood still in a new world while a village looked for a building site in chunks that were still generating (issue 103) | `VillageHasChunkMixin`, `VillageIsLoadedMixin` | Fixed for the village's catch-up work. Its other jobs have the same check, not seen to freeze |
+| Better Than Village 0.1.1 (newest) | The server stood still in a new world while a village looked for a building site in chunks that were still generating (issue 103) | `VillageHasChunkMixin`, `VillageIsLoadedMixin` | Fixed for the village's catch-up work. Its land work froze too and is fixed with `VillageLandWorkMixin` |
+| Millénaire 9.0.0-dev-preview.8 | The world stood still for 26 s while the mod looked for a place for a village in terrain that did not exist yet | `VillageSpawnQueueMixin` | Added |
 | Create: Gears n' Kinetics 1.0m (newest) | The server stood still while a kinetic block looked for gears in a chunk that was still generating (issue 104) | `GearsPropagationMixin` | Fixed, from the stack dump and the code. The freeze could not be repeated, with or without the fix |
 | Create: Garnished 2.1.9.2 | Its JEI plugin failed, because it registers every category twice (issue 108) | `GarnishedJeiMixin` | Fixed |
 | Create Egg Production 1.1.0 (newest) | JEI showed neither of its recipes, because its pages use a class that Create has removed (issue 108) | `EggJeiMixin` | Fixed |

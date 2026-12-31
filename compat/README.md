@@ -25,6 +25,8 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `ServerRecipeBookMixin` with `CriterionTriggerAccessor` | Quark unlocks every recipe when a player first joins, and Minecraft searched every recipe advancement again for each of the 34,000 recipes. That froze the server for about 8 seconds. They are now searched once for all of them | Quark 4.1-492 |
 | `SkyVillagePieceMixin` with `StructureTemplateAccessor` and `StructurePaletteAccessor` | For every chunk of a village the game copied all of its blocks before picking those in the chunk: 1.4 million blocks for each of about 70 chunks. It now gets only the blocks of that chunk | Create Sky Village 0.0.38 |
 | `VillageHasChunkMixin` and `VillageIsLoadedMixin` with `LoadedChunks` | Villages looked for building sites and beacons in chunks that were still generating, with the same standstill. They now skip those, as the mod does with unloaded chunks | Better Than Village 0.1.1 |
+| `VillageLandWorkMixin` with `LoadedChunks` | Levelling the land of a village read ground that was still being generated, up to 22 seconds in one test. It now skips such ground and looks again later | Better Than Village 0.1.1 |
+| `VillageSpawnQueueMixin` with `LoadedChunks` | Looking for a place for a village waited for terrain up to 140 blocks away, 26 seconds in one test. The world generator now names the biomes, and a place waits its turn until its terrain is there | Millénaire 9.0.0-dev-preview.8 |
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 
 ## Adding a fix
