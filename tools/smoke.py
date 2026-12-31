@@ -104,6 +104,10 @@ def run_server(work, phase, checks, dump=False):
                 proc.kill()
                 proc.wait()
             thread.join(timeout=10)
+            # atccompat's record of a world that stood still, see research/CI.md
+            freezes = work / "logs/atccompat-freezes.log"
+            if freezes.is_file() and " START " in (found := freezes.read_text(encoding="utf-8", errors="replace")):
+                print(f"== {freezes.name}", found[:15000], sep="\n", flush=True)
     if not (work / "world" / "level.dat").is_file():
         raise RuntimeError("No saved world")
 

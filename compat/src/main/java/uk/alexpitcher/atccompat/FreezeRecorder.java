@@ -27,6 +27,9 @@ import java.util.function.Consumer;
  * has to go through the whole heap for those, so a game that is closed in the meantime leaves nothing. This starts
  * after 5 seconds, never asks for locks, and writes each line to the file at once.
  *
+ * "Not answering" means that a small task given to the thread was not run. A server that is far behind runs such
+ * tasks only after three more ticks, so ticks of two seconds each can show up here too. The stacks tell them apart.
+ *
  * It uses nothing of Minecraft, so that its test can run without the game. It never stops or changes the game.
  */
 public final class FreezeRecorder extends Thread {
@@ -112,7 +115,7 @@ public final class FreezeRecorder extends Thread {
                     continue;
                 }
                 if (now - before > times.look + times.frozen) {
-                    // This thread stood still too, so it was Java itself, and most likely a collection.
+                    // This thread stood still too, so it was Java itself (most likely a collection) or a sleeping computer.
                     line("Everything in the game stood still for " + seconds(now - before) + ", collecting memory took "
                             + seconds(collectionTime() - collected) + " since the last summary");
                     log.accept("the whole game stood still for " + seconds(now - before) + ", see " + file);
@@ -136,9 +139,13 @@ public final class FreezeRecorder extends Thread {
     }
 
     private void look(Watched w, long now) {
+        if (!w.thread.isAlive()) {
+            watched.remove(w); // After a crash nobody calls forget.
+            return;
+        }
         if (w.asked == 0 || w.answered >= w.asked) {
             if (w.freeze != null) {
-                String message = "the " + w.name + " stood still for " + seconds(w.answered - w.asked);
+                String message = "the " + w.name + " did not answer for " + seconds(w.answered - w.asked);
                 line("END " + message);
                 summary(now);
                 log.accept(message + ", see " + file);
@@ -162,8 +169,8 @@ public final class FreezeRecorder extends Thread {
         }
         if (w.freeze == null) {
             w.freeze = new Freeze();
-            line("START the " + w.name + " has stood still for " + seconds(still));
-            log.accept("the " + w.name + " has stood still for " + seconds(still) + ", recording it in " + file);
+            line("START the " + w.name + " has not answered for " + seconds(still));
+            log.accept("the " + w.name + " has not answered for " + seconds(still) + ", recording it in " + file);
         }
         List<StackTraceElement> stack = Arrays.asList(w.thread.getStackTrace());
         Integer known = w.freeze.stacks.get(stack);

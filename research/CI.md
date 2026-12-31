@@ -172,6 +172,6 @@ Run **Combined compatibility** by hand with `singleplayer=true` and `quick=false
 
 ## Freezes
 
-When a world or the game window stands still for 5 seconds, `atccompat` writes `logs/atccompat-freezes.log` in the game folder: what that thread is doing, twice a second but each stack only once, which other threads are busy, and who allocates memory. A line about memory and allocation follows every 30 seconds, also without a freeze. Every line is on disk at once, so the file is complete up to the moment a game is closed. The file of the game before is kept as `atccompat-freezes-previous.log`. Ask for both when a player reports a freeze. They hold no chat, names or coordinates.
+When a world or the game window does not react for 5 seconds, `atccompat` writes `logs/atccompat-freezes.log` in the game folder: what that thread is doing, twice a second but each stack only once, which other threads are busy, and who allocates memory. A line about memory and allocation follows every 30 seconds, also without a freeze. Every line is on disk at once, so the file is complete up to the moment a game is closed. The file of the game before is kept as `atccompat-freezes-previous.log`. Ask for both when a player reports a freeze. They hold no chat, names or coordinates.
 
 ModernFix 5.29.2 has a watchdog for single-player too. It does not end the game: it logs "A single server tick has taken" after 40 seconds, and then a dump of every thread with its locks. For the locks Java goes through the whole heap, during which everything stands still.

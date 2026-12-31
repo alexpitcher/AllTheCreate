@@ -43,7 +43,7 @@ public final class FreezeRecorderTest {
         check(during.split("FreezeRecorderTest.standStill", -1).length == 2, "An unchanged stack is written once:\n" + during);
 
         Thread.sleep(2_500);
-        check(Files.readString(file).contains("END the world stood still for "), "The end is missing:\n" + Files.readString(file));
+        check(Files.readString(file).contains("END the world did not answer for "), "The end is missing:\n" + Files.readString(file));
         check(log.size() == 2, "One message at the start and one at the end: " + log);
         check(Files.readString(file.resolveSibling("freezes-previous.log")).equals("from the last game"), "The last game's file was not kept");
 
@@ -52,8 +52,12 @@ public final class FreezeRecorderTest {
         TASKS.add(FreezeRecorderTest::standStill);
         Thread.sleep(1_000);
         check(Files.size(file) == size, "A forgotten thread is not watched");
-        recorder.interrupt();
         world.interrupt();
+        world.join();
+        recorder.watch("world", world, TASKS::add);
+        Thread.sleep(800);
+        check(!Files.readString(file).substring((int) size).contains("START"), "A thread that has ended is not frozen");
+        recorder.interrupt();
         System.out.println("Freeze recorder: passed");
     }
 

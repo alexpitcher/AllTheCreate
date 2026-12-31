@@ -42,7 +42,7 @@ final class Freezes {
                 .requires(source -> source.hasPermission(4) && source.getEntity() == null)
                 .executes(context -> {
                     try {
-                        Thread.sleep(7_000);
+                        Thread.sleep(8_000);
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
                     }
