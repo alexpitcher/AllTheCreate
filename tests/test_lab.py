@@ -35,6 +35,20 @@ class LabTests(unittest.TestCase):
             self.assertFalse(lab.write_report(target, "a" * 40, stages))
             self.assertFalse(json.loads((target / "report.json").read_text())["success"])
 
+    def test_links_from_a_container_are_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "evidence/logs").mkdir(parents=True)
+            (root / "outside").mkdir()
+            (root / "outside/latest.log").write_text("secret")
+            (root / "evidence/logs/latest.log").write_text("fine")
+            lab.contained(root / "evidence/logs/latest.log", root / "evidence")
+            (root / "evidence/logs/server").symlink_to(root / "outside")
+            (root / "evidence/logs/link.log").symlink_to(root / "outside/latest.log")
+            for name in ("server/latest.log", "link.log", "missing.log"):
+                with self.assertRaises(RuntimeError):
+                    lab.contained(root / "evidence/logs" / name, root / "evidence")
+
     def test_failed_phase_is_recorded(self):
         stages = []
         with self.assertRaises(ZeroDivisionError):

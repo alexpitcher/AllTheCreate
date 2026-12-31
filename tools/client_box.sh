@@ -97,4 +97,3 @@ CONFIG
     ;;
   *) echo "Unknown action: $action"; exit 2 ;;
 esac
-

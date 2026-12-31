@@ -19,7 +19,7 @@ python3 tools/lab.py --ref "$(git rev-parse HEAD)" \
   --lab-dir "$HOME/atc-lab" --accepted-reviewed-code --accept-eula --quick
 ```
 
-Omit `--quick` for normal terrain; use `--stay 1800` for a longer private test. The first run requires a working download connection and the exact pinned game versions. The currently installed HeadlessMC may select the wrong NeoForge loader; the lab fails if either actual loader differs from the manifest.
+Omit `--quick` for normal terrain; use `--stay 1800` for a longer private test. The first run requires a working download connection and the exact pinned game versions. The client is launched by its exact installed version, so it needs no network. The lab fails if either actual loader differs from the manifest.
 
 ## What the run does
 

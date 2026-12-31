@@ -127,4 +127,3 @@ Build it locally with Gradle 8.10.2 and Java 21: `gradle -p compat build`. A rea
 - `tools/download.py` takes the newest passed push run on main whose fingerprint has such an artifact, and compares the list with the `.mrpack` file by file.
 
 The client joins the merge of a pull request with main, not main itself. **So test a pull request on top of the newest main before merging it.** If another pack change is merged in between, main holds a mix that no client has joined, and the download stays at the previous build.
-

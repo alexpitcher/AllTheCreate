@@ -13,4 +13,3 @@ RUN sed -i -E "s#http://(archive|security).ubuntu.com/ubuntu/?#$MIRROR#" /etc/ap
  && rm -rf /var/lib/apt/lists/* \
  # Only root may create this folder, and the client does not run as root.
  && mkdir -p -m 1777 /tmp/.X11-unix
-

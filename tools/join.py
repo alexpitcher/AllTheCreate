@@ -310,7 +310,7 @@ def main():
                                  # This collector keeps a third of the memory for new objects unless told otherwise. The
                                  # client needs more than the rest, and then collects without end until the server drops it.
                                  f"-Xmx{a.client_memory} {' '.join(smoke.FAST_START)} -XX:NewRatio=5 -Xlog:gc:file={home}/join-gc.log{recording}",
-                                 "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", "neoforge", "1.21.1"],
+                                 "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", smoke.loader()],
                       home.parent, home / "join-client.log")
         def done(what):
             report(f"{what} after {time.monotonic() - began:.0f}s")
@@ -409,4 +409,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

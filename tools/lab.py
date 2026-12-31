@@ -52,6 +52,12 @@ def archive_checkout(source, sha, destination, env):
     archive.unlink()
 
 
+def contained(path, folder):
+    """A container could write here, so no part of the path may be a link that leads out of the folder."""
+    if path.is_symlink() or not path.is_file() or path.resolve() != folder.resolve() / path.relative_to(folder):
+        raise RuntimeError(f"{path.name} is missing or is a link")
+
+
 def cache_key(source):
     digest = hashlib.sha256()
     for name in ("tools/client.Dockerfile", "tools/client_box.sh", "tools/smoke.py", "manifest.json"):
@@ -165,6 +171,7 @@ def execute(args):
             command("curseforge", [sys.executable, tool, "curseforge", "--output", str(server_mods)],
                     {"CURSEFORGE_API_KEY": key})
             jar, = (source / "compat/build/libs").glob("atccompat-*.jar")
+            contained(jar, source)
             shutil.copy2(jar, server_mods)
             shutil.copytree(server_mods, client_mods, dirs_exist_ok=True)
             command("client-mods", [sys.executable, tool, "client", "--output", str(client_mods)])
@@ -179,8 +186,7 @@ def execute(args):
                 expected = json.loads((source / "manifest.json").read_text())["neoforge"]
                 for side in ("server", "client"):
                     logfile = evidence / "logs" / side / "latest.log"
-                    if logfile.is_symlink() or not logfile.is_file():
-                        raise RuntimeError(f"No {side} loader log")
+                    contained(logfile, evidence)
                     check_loader(logfile.read_text(errors="replace"), expected)
             phase(stages, "loader", verify_loader)
         except BaseException as exc:

@@ -118,6 +118,12 @@ def install_server(work, version, digest):
     subprocess.run(["java", "-jar", "installer.jar", "--installServer"], cwd=work, check=True, timeout=900)
 
 
+def loader():
+    """The installed client version to launch. By this name HeadlessMC finds it without asking the internet, and
+    cannot pick another NeoForge than the pinned one."""
+    return "neoforge-" + json.loads((ROOT / "manifest.json").read_text())["neoforge"]
+
+
 def ensure_server(work):
     m = json.loads((ROOT / "manifest.json").read_text())
     version = m["neoforge"]
