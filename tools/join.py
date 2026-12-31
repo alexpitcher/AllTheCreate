@@ -249,6 +249,9 @@ def check_airship(server, client):
         if answer[0] == "ALIVE":
             break
         if time.monotonic() > end:
+            # Without the answers to the list, which would hide what the mods wrote.
+            lines = server.path.read_text(encoding="utf-8", errors="replace").split("Enqueued flyover", 1)[1].splitlines()
+            print("== The server since the first request", *[line[:300] for line in lines if not re.search(r"Active Flyovers|\| (REMOVED|ALIVE)", line)][:150], sep="\n", flush=True)
             raise RuntimeError("No airship appeared")
         time.sleep(0.2)
     report(f"Airship flying, longest server pause {pause:.1f}s")
@@ -435,6 +438,8 @@ def main():
     finally:
         for game in filter(None, (client, server)):
             game.stop()
+        for name, folder in ("server", work), ("client", home):
+            smoke.show_freezes(folder, name)
         gate.listener.close()
         if a.perf_output:
             results["console_latency"] = performance.latency_summary(samples)

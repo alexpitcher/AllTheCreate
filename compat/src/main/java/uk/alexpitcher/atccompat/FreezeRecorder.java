@@ -58,6 +58,7 @@ public final class FreezeRecorder extends Thread {
 
     private static final class Freeze {
         final Map<List<StackTraceElement>, Integer> stacks = new HashMap<>();
+        List<StackTraceElement> written = List.of();
         int last;
         long everyThreadAt;
     }
@@ -105,7 +106,7 @@ public final class FreezeRecorder extends Thread {
         try {
             open();
             long before = now(), summary = before;
-            measureAllocation(before);
+            measureAllocation();
             collected = collectionTime();
             while (!isInterrupted()) {
                 sleep(times.look);
@@ -126,7 +127,7 @@ public final class FreezeRecorder extends Thread {
                 }
                 if (now - summary >= times.summary) {
                     summary = now;
-                    summary(now);
+                    summary();
                 }
             }
         } catch (InterruptedException e) {
@@ -147,7 +148,7 @@ public final class FreezeRecorder extends Thread {
             if (w.freeze != null) {
                 String message = "the " + w.name + " did not answer for " + seconds(w.answered - w.asked);
                 line("END " + message);
-                summary(now);
+                summary();
                 log.accept(message + ", see " + file);
                 w.freeze = null;
             }
@@ -177,14 +178,16 @@ public final class FreezeRecorder extends Thread {
         if (known == null) {
             known = w.freeze.stacks.size() + 1;
             w.freeze.stacks.put(stack, known);
-            line(seconds(still) + " " + w.thread.getName() + " (" + w.thread.getState() + "), stack " + known + ":\n" + frames(stack));
+            line(seconds(still) + " " + w.thread.getName() + " (" + w.thread.getState() + "), stack " + known + ":\n"
+                    + frames(stack, w.freeze.written, known - 1));
+            w.freeze.written = stack;
         } else if (known != w.freeze.last) {
             line(seconds(still) + " back at stack " + known);
         }
         w.freeze.last = known;
         if (w.freeze.everyThreadAt == 0 || still - w.freeze.everyThreadAt >= times.everyThread) {
             w.freeze.everyThreadAt = still;
-            summary(now);
+            summary();
             others(w.thread);
         }
     }
@@ -193,24 +196,32 @@ public final class FreezeRecorder extends Thread {
         // Without locks, so that this stays cheap
         for (ThreadInfo info : ManagementFactory.getThreadMXBean().dumpAllThreads(false, false)) {
             if (info.getThreadId() == frozen.threadId()) {
+                if (info.getLockName() == null) {
+                    continue;
+                }
                 line("It waits for " + info.getLockName() + (info.getLockOwnerName() == null ? "" : ", held by " + info.getLockOwnerName()));
-            } else if (info.getThreadId() != threadId() && info.getStackTrace().length > 0
+            } else if (info.getThreadId() != threadId() && !info.getThreadName().equals("Reference Handler") && info.getStackTrace().length > 0
                     && (info.getThreadState() == State.RUNNABLE && !info.isInNative() || info.getThreadState() == State.BLOCKED)) {
-                line("Also busy: " + info.getThreadName() + " (" + info.getThreadState() + ")\n" + frames(Arrays.asList(info.getStackTrace())));
+                line("Also busy: " + info.getThreadName() + " (" + info.getThreadState() + ")\n" + frames(Arrays.asList(info.getStackTrace()), List.of(), 0));
             }
         }
     }
 
     /** Memory in use, and who allocated how much since the last summary. */
-    private void summary(long now) {
+    private void summary() {
+        if (now() - allocatedAt < 1_000) {
+            return; // Too short to say anything
+        }
+        Map<Long, Long> old = allocated;
+        long since = allocatedAt;
+        measureAllocation();
+        // Measured here and not taken from the caller: a collection may have stopped this thread in between.
+        long gc = collectionTime(), took = allocatedAt - since;
         Runtime java = Runtime.getRuntime();
-        long gc = collectionTime(), took = Math.max(1, now - allocatedAt);
         StringBuilder text = new StringBuilder("Memory " + mb(java.totalMemory() - java.freeMemory()) + " of " + mb(java.maxMemory())
                 + " MB used, collecting took " + seconds(gc - collected) + " of the last " + seconds(took));
         collected = gc;
         if (threads != null) {
-            Map<Long, Long> old = allocated;
-            measureAllocation(now);
             Map<String, Long> groups = new HashMap<>();
             long total = 0;
             for (ThreadInfo info : threads.getThreadInfo(allocated.keySet().stream().mapToLong(Long::longValue).toArray())) {
@@ -228,8 +239,7 @@ public final class FreezeRecorder extends Thread {
         line(text.toString());
     }
 
-    private void measureAllocation(long now) {
-        allocatedAt = now;
+    private void measureAllocation() {
         if (threads != null) {
             long[] ids = threads.getAllThreadIds(), bytes = threads.getThreadAllocatedBytes(ids);
             Map<Long, Long> found = new HashMap<>();
@@ -240,17 +250,28 @@ public final class FreezeRecorder extends Thread {
             }
             allocated = found;
         }
+        allocatedAt = now();
     }
 
     private static long collectionTime() {
         return ManagementFactory.getGarbageCollectorMXBeans().stream().mapToLong(GarbageCollectorMXBean::getCollectionTime).sum();
     }
 
-    private static String frames(List<StackTraceElement> stack) {
+    /** Without what the stack has in common with the one written before it, which is most of it in a long freeze. */
+    private static String frames(List<StackTraceElement> stack, List<StackTraceElement> before, int number) {
+        int same = 0;
+        while (same < Math.min(stack.size(), before.size())
+                && stack.get(stack.size() - 1 - same).equals(before.get(before.size() - 1 - same))) {
+            same++;
+        }
         StringBuilder text = new StringBuilder();
-        stack.stream().limit(FRAMES).forEach(frame -> text.append("    at ").append(frame).append('\n'));
-        if (stack.size() > FRAMES) {
-            text.append("    ... ").append(stack.size() - FRAMES).append(" more\n");
+        int own = stack.size() - same;
+        stack.stream().limit(Math.min(own, FRAMES)).forEach(frame -> text.append("    at ").append(frame).append('\n'));
+        if (own > FRAMES) {
+            text.append("    ... ").append(own - FRAMES).append(" more\n");
+        }
+        if (same > 0) {
+            text.append("    ... then the last ").append(same).append(" of stack ").append(number).append('\n');
         }
         return text.toString().stripTrailing();
     }
