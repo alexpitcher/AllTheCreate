@@ -360,7 +360,7 @@ cf:919759,dynamic-village,dynamic-village,alias,8473707,exploration,same name as
 cf:923238,create-design-n-decor,create-design-n-decor,alias,8156977,,same name as mr:x49wilh8; confirm before relying on it
 cf:930131,configured-defaults,configured-defaults,unreviewed,6060028,,in all-of-create-aeronautics
 cf:935929,create-railways-navigator,create-railways-navigator,alias,8175347,infrastructure,same name as mr:Dq3STxps; confirm before relying on it
-cf:936015,lithostitched,lithostitched,alias,9170709,,same name as mr:XaDC71GB; confirm before relying on it
+cf:936015,lithostitched,lithostitched,unreviewed,9170709,,same name as mr:XaDC71GB; review them together
 cf:936020,create-power-loader,create-power-loader,alias,8126570,power,same name as mr:wPQ6GgFE; confirm before relying on it
 cf:938643,melody,melody,unreviewed,5453382,,in all-of-create-aeronautics
 cf:938959,create-ui,create-ui,unreviewed,6475177,,in all-of-create-aeronautics
@@ -668,7 +668,7 @@ mr:X9kjRZeX,create_oxidized,create_oxidized,pinned,z8PFRVBs,,in allofcreate-neof
 mr:XDDw6edF,create-new-beginnings,create-new-beginnings,unreviewed,UfZFVKXQ,,in allofcreate-neoforge
 mr:XM0ifg8q,create-ratatouille,create-ratatouille,pinned,c81IeQl2,,in allofcreate-neoforge
 mr:XZNI4Cpy,toms-storage,toms-storage,pinned,WQAMoIMC,,in allofcreate-neoforge
-mr:XaDC71GB,lithostitched,lithostitched,pinned,qPASucBM,,in allofcreate-neoforge
+mr:XaDC71GB,lithostitched,lithostitched,unreviewed,81DDKTGJ,,in allofcreate-neoforge
 mr:XeEZ3fK2,freecam,freecam,unreviewed,ROfcbxxe,,in create-all-included
 mr:Xo9yXF2c,create-drinks-vidtdm,create-drinks-vidtdm,pinned,gO5GI4F9,,in allofcreate-neoforge
 mr:XxWD5pD3,ae2,ae2,pinned,kfyIqgJ6,,in allofcreate-neoforge
@@ -725,7 +725,7 @@ mr:eWiBLJ9R,power-grid,power-grid,pinned,jCkPHjmP,power,in allofcreate-neoforge
 mr:eYbO4GyQ,create-buzzy-bees,create-buzzy-bees,pinned,CpMnMjEV,,in allofcreate-neoforge
 mr:en3HEaOT,create-hangars,create-hangars,pinned,3IYW39g2,,in allofcreate-neoforge
 mr:eqrvp4NK,create-enchantable-machinery,create-enchantable-machinery,pinned,Cw5k6c0a,,in allofcreate-neoforge
-mr:evMQRxqV,create-dynamic-lights,create-dynamic-lights,pinned,ltFc9AWJ,,in allofcreate-neoforge
+mr:evMQRxqV,create-dynamic-lights,create-dynamic-lights,unreviewed,ltFc9AWJ,,in allofcreate-neoforge
 mr:evsgEBNC,create-petrochem,create-petrochem,pinned,R57nr2K7,,
 mr:exLPXAoq,create-ca,create-ca,pinned,6SvDFvET,,in allofcreate-neoforge
 mr:f3wjDYg6,create-blaze-burner-fuels,create-blaze-burner-fuels,pinned,ANSLqvOI,,in allofcreate-neoforge
@@ -868,7 +868,7 @@ mr:sdaSaQEz,almostunified,almostunified,unreviewed,e8iYxxI3,,in allofcreate-neof
 mr:sk9knFPE,rhino,rhino,pinned,cQ4POTah,,in allofcreate-neoforge
 mr:t3qEwmQm,create-cola-factory,create-cola-factory,pinned,ga0Rg0Hy,automation,in allofcreate-neoforge
 mr:tCkE8p2N,placebo,placebo,pinned,B5zbSVlT,,
-mr:tGVwBATM,aeroscapes-islands,aeroscapes-islands,pinned,bzJ2edxy,,in allofcreate-neoforge
+mr:tGVwBATM,aeroscapes-islands,aeroscapes-islands,unreviewed,bzJ2edxy,,in allofcreate-neoforge
 mr:tagwiZkJ,polymorph,polymorph,pinned,VEburL70,,
 mr:tlmPPRct,create-firefighting-additions,create-firefighting-additions,unreviewed,s0eGgxnc,,in allofcreate-neoforge
 mr:tptzZZl3,create-aeronautics-physics-gantry,create-aeronautics-physics-gantry,pinned,8IcRtSU0,,in allofcreate-neoforge

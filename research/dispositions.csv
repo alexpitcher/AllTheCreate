@@ -265,3 +265,5 @@ issue,slug,status,reason
 42,yungs-api-neoforge,unresolved,No Modrinth project under this name; CurseForge build not checked
 39,create-ultimine,omitted,"Needs FTB Ultimine, which is not on Modrinth; the server stops without it"
 39,colorful-catalysts,omitted,"Its Dye Depot recipes have no load condition and replace every vanilla concrete powder recipe with a broken one"
+39,create-dynamic-lights,omitted,"Needs Sodium Dynamic Lights 1.0.0 or newer; the client stops without it"
+37,aeroscapes-islands,omitted,"The full-pack server hung while creating the world with it in the pack (run 52928691356); suspected, not proven"

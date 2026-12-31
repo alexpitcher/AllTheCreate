@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blazinghot"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:stripped_logs"
+      }
+    }
+  ],
+  "type": "createmetallurgy:casting_in_basin",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:molten_copper"
+      },
+      "subtracted": {
+        "fluid": "createmetallurgy:molten_copper"
+      },
+      "amount": 90
+    },
+    {
+      "tag": "c:stripped_logs"
+    }
+  ],
+  "mold_consumed": true,
+  "processing_time": 70,
+  "result": {
+    "item": {
+      "count": 1,
+      "id": "create:copper_casing"
+    }
+  }
+}
