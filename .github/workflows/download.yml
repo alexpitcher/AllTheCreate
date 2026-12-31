@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: download
+concurrency: ${{ github.event.workflow_run.event == 'issue_comment' && format('ignored-download-{0}', github.run_id) || 'download' }}
 jobs:
   update:
     # The run may have checked a pull request. Only main's code runs here, and only main's builds qualify.

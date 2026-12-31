@@ -85,6 +85,7 @@ class BenchmarkCommandTests(unittest.TestCase):
     def test_comment_never_qualifies_download_job(self):
         download = (ROOT / ".github/workflows/download.yml").read_text()
         self.assertIn("github.event.workflow_run.event != 'issue_comment'", download)
+        self.assertIn("format('ignored-download-{0}', github.run_id)", download)
 
     def test_manual_performance_refuses_flat_world(self):
         result, output = self.plan({}, event="workflow_dispatch", quick="true")
