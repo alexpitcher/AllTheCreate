@@ -142,7 +142,7 @@ def execute(args):
                    ATC_LAB_MEMORY_GB=str(args.container_memory_gb), ATC_LAB_CPUS=str(args.cpus))
         (run / "settings.json").write_text(json.dumps({
             "commit": args.ref, "server_heap_gib": args.server_memory_gb, "client_heap_gib": args.client_memory_gb,
-            "container_memory_gib": args.container_memory_gb, "cpus": args.cpus, "seed": args.seed,
+            "container_memory_gib": args.container_memory_gb, "cpus": args.cpus, "seed": args.seed, "collector": args.collector,
             "quick": args.quick, "view_distance": args.view_distance,
             "simulation_distance": args.simulation_distance, "stay_seconds": args.stay, "terrain_route": args.terrain_route
         }, indent=2) + "\n")
@@ -199,7 +199,7 @@ def execute(args):
             shutil.copy2(jar, server_mods)
             shutil.copytree(server_mods, client_mods, dirs_exist_ok=True)
             command("client-mods", [sys.executable, tool, "client", "--output", str(client_mods)])
-            options = ["--overrides", "--client-memory", f"{args.client_memory_gb}G",
+            options = ["--overrides", "--collector", args.collector, "--client-memory", f"{args.client_memory_gb}G",
                        "--server-memory", f"{args.server_memory_gb}G", "--stay", str(args.stay),
                        "--seed", str(args.seed), "--view-distance", str(args.view_distance),
                        "--simulation-distance", str(args.simulation_distance), "--perf-output", "/results/performance.json",
@@ -240,6 +240,7 @@ def main():
     p.add_argument("--accept-eula", action="store_true")
     p.add_argument("--quick", action="store_true", help="Use flat terrain")
     p.add_argument("--stay", type=int, default=75)
+    p.add_argument("--collector", choices=("g1", "parallel"), default="g1")
     p.add_argument("--terrain-route", action="store_true", help="Exercise three normal-terrain waypoints")
     p.add_argument("--server-memory-gb", type=int, default=3)
     p.add_argument("--client-memory-gb", type=int, default=6)
