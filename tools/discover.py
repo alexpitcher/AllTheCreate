@@ -6,10 +6,10 @@
 
 Reads metadata only: no JAR is downloaded and no pin changes. Record decisions in
 research/dispositions.json; research/candidates.csv is generated from it.
+With --curseforge it also prints a LOOKUP line, with the filename and SHA-1, for each file in research/lookup.json.
 """
 import argparse
 import csv
-import json
 import json
 import pathlib
 import re
@@ -212,6 +212,37 @@ def modrinth_latest(api, keys):
     return latest
 
 
+def lookup(get, wanted, pinned, game):
+    """Exact metadata for named CurseForge files and the libraries they require, ready to pin.
+
+    Yields one dict per file. `wanted` holds {"slug", "project", "file"}; a project in `pinned` is not followed.
+    """
+    queue, seen = list(wanted), {w["project"] for w in wanted}
+    while queue:
+        entry = queue.pop(0)
+        try:
+            project = get(f"mods/{entry['project']}")
+            if "file" in entry:
+                info = get(f"mods/{entry['project']}/files/{entry['file']}")
+            else:
+                files = get(f"mods/{entry['project']}/files?gameVersion={game}&modLoaderType=6&pageSize=50")
+                info = next(f for f in sorted(files, key=lambda f: (f["releaseType"], -f["id"]))
+                            if f["fileName"].endswith(".jar"))
+        except (OSError, StopIteration) as exc:
+            yield {**entry, "problem": type(exc).__name__}
+            continue
+        requires = [d["modId"] for d in info["dependencies"] if d["relationType"] == 3]
+        yield {"name": project["slug"], "project": entry["project"], "file": info["id"], "filename": info["fileName"],
+               "sha1": next((h["value"] for h in info["hashes"] if h["algo"] == 1), None),
+               "game": game in info["gameVersions"], "neoforge": "NeoForge" in info["gameVersions"],
+               "distributable": project.get("allowModDistribution") is not False and bool(info.get("downloadUrl")),
+               "requires": requires}
+        for dep in requires:
+            if dep not in seen and dep not in pinned:
+                seen.add(dep)
+                queue.append({"project": dep})
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--modrinth", action="store_true")
@@ -252,7 +283,13 @@ def main(argv=None):
         print(f"  {r['key']}\t{r['slug']}\t{r['priority']}")
     for k in retest(dispositions, latest):
         print(f"RETEST {k} {rows.get(k, {}).get('slug', '')}: tried {dispositions[k]['version']}, newest {latest[k]}")
-
+    if args.curseforge:
+        wanted = json.loads((ROOT / "research/lookup.json").read_text())
+        manifest = json.loads((ROOT / "manifest.json").read_text())
+        pinned = {r["project"] for name in ("curseforge.json", "extras.json")
+                  for r in json.loads((ROOT / name).read_text())["files"]}
+        for found_file in lookup(lambda path: curseforge.api(path, key), wanted, pinned | CF_ROOTS | {388172, 419699}, manifest["minecraft"]):
+            print("LOOKUP " + json.dumps(found_file))
 
 if __name__ == "__main__":
     sys.exit(main())
