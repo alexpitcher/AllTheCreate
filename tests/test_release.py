@@ -20,7 +20,7 @@ class ReleaseTests(unittest.TestCase):
         self.tmp = pathlib.Path(tmp.name)
         self.pack = self.tmp / "p.mrpack"
         with zipfile.ZipFile(self.pack, "w") as z:
-            z.writestr("modrinth.index.json", json.dumps({"versionId": COMMIT[:7]}))
+            z.writestr("modrinth.index.json", json.dumps({"versionId": COMMIT[:7], "files": []}))
             z.writestr("overrides/mods/atccompat-1.0.0.jar", b"jar")
 
     def test_files(self):
@@ -38,6 +38,17 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse([n for n in names if n.endswith(".gitkeep")])
         sums = dict(reversed(line.split("  ")) for line in (out / "SHA256SUMS").read_text().splitlines())
         self.assertEqual(sums, {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in (client, server, jar)})
+
+    def test_server_mods(self):
+        rows = {(r["client"], r["server"]): r["filename"] for r in release.packs.read_json(ROOT / "combined.json")}
+        client_only, server_only = rows["required", "unsupported"], rows["unsupported", "required"]
+        files = [{"path": "mods/" + n, "downloads": ["https://x/" + n], "hashes": {"sha1": "1"}}
+                 for n in ("both.jar", client_only)]
+        names = {m["filename"] for m in release.server_mods({"files": files})["mods"]}
+        self.assertIn("both.jar", names)
+        self.assertIn(server_only, names)
+        self.assertIn("colonycaretaker-1.1.1.jar", names)
+        self.assertNotIn(client_only, names)
 
     def test_refuses(self):
         with self.assertRaisesRegex(ValueError, "built from"):
