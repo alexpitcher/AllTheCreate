@@ -57,5 +57,7 @@
   {"name": "Bionics Organ does not stop a server", "phase": "initial", "command": "summon createbionics:organ 24 252 12 {NoAI:1b}", "expect": "Summoned new"},
   {"name": "place Tracks mount", "phase": "initial", "command": "setblock 6 250 12 tracks:track_mount", "expect": "Changed the block at"},
   {"name": "Tracks mount drops itself", "phase": "initial", "command": "loot spawn 6 252 12 mine 6 250 12 minecraft:iron_pickaxe", "expect": "Dropped 1 "},
-  {"name": "Tracks mount is mined with a pickaxe", "phase": "initial", "command": "execute if block 6 250 12 #minecraft:mineable/pickaxe run say ATC_TRACK_TOOL", "expect": "\\[Server\\] ATC_TRACK_TOOL"}
+  {"name": "Tracks mount is mined with a pickaxe", "phase": "initial", "command": "execute if block 6 250 12 #minecraft:mineable/pickaxe run say ATC_TRACK_TOOL", "expect": "\\[Server\\] ATC_TRACK_TOOL"},
+  {"name": "place bottle chest", "phase": "initial", "command": "setblock 6 250 14 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:glass_bottle\",count:1}]}", "expect": "Changed the block at"},
+  {"name": "bottles stand upright on belts", "phase": "initial", "command": "execute if items block 6 250 14 container.0 #create:upright_on_belt run say ATC_UPRIGHT", "expect": "\\[Server\\] ATC_UPRIGHT"}
 ]

@@ -6,6 +6,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 
 | Mixin | Problem | Added for |
 |---|---|---|
+| `AtcCompat` (an alias, not a mixin) | A wrong item id emptied Create's `upright_on_belt` tag for every mod | Create Bionics 2.5.3 |
 | `BrainMixin` | Reading its own memory from a Settlements villager, which never registered it, crashed the server | Better Than Village 0.1.1 with Settlements 1.0.0-beta.nightly-121326 |
 | `FrequencyEntryMixin` with `AtcMixinPlugin` | The mod registered its config screen on dedicated servers, which loads a client class and fails. The plugin removes that registration, because linking the lambda fails before any call a mixin could redirect | Create Frequency 0.7.2 |
 | `FrequencyNetworkHandlerMixin` | Client-only fields were stripped on dedicated servers, so the mod failed to load | Create Frequency 0.7.2 |
