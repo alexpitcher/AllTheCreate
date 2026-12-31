@@ -238,7 +238,7 @@ Modrinth counts include identified mod JARs. CurseForge counts include all manif
 | [create-missiles](https://modrinth.com/mod/8dmJJTC3/version/E879erNz) | 1.0.3+1.21.1+6.0.10-neoforge | required |
 | [create-mixed-casing](https://modrinth.com/mod/wMgXLrSd/version/xo79epr6) | 1.1.1 | required |
 | [create-mob-spawners](https://modrinth.com/mod/bklciXlt/version/WxOTJbZI) | 1.1.0 | required |
-| [create-mobile-packages](https://modrinth.com/mod/1vXRfEHZ/version/DFi1qAly) | 1.21.1-0.7.7 | required |
+| [create-mobile-packages](https://modrinth.com/mod/1vXRfEHZ/version/xSPt2JXH) | 1.21.1-0.7.8 | required |
 | [create-modern-tech](https://modrinth.com/mod/maiVPGYD/version/62gdiCy0) | 1.2.0 | required |
 | [create-molten-vents](https://modrinth.com/mod/uuVy6k1s/version/By33YVeb) | 2.1.1 | required |
 | [create-more-additions](https://modrinth.com/mod/ib8iIkX3/version/PIEUyOJw) | 2.0.0 | required |
