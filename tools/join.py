@@ -246,6 +246,7 @@ def main():
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ to both sides")
     p.add_argument("--village", metavar="VILLAGER", help="Take the player to a village and expect this entity type there")
     p.add_argument("--expect", metavar="REGEX", help="The server log must show this by the end")
+    p.add_argument("--show", metavar="REGEX", help="Report the last match of this in the server log")
     p.add_argument("--timeout", type=int, default=600, help="Seconds from the start until the client must have joined")
     p.add_argument("--accept-eula", action="store_true")
     a = p.parse_args()
@@ -296,6 +297,9 @@ def main():
             text = game.path.read_text(encoding="utf-8", errors="replace")
             for line in sorted(set(re.findall(r"ATC compat: .*", text))):
                 report(f"{game.name}: {line}")
+        if a.show:
+            shown = [m[0] for m in re.finditer(a.show, log)]
+            report(f"server: {shown[-1] if shown else f'nothing matched {a.show!r}'}")
         if a.expect and not re.search(a.expect, log):
             raise RuntimeError(f"The server log never showed {a.expect!r}")
         for name, folder in ("server", work), ("client", home):

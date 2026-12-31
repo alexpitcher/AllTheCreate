@@ -74,14 +74,24 @@ The key lives in the `curseforge` GitHub environment, which only `main` may use,
 `tools/join.py` starts a dedicated server and an automated client ([HeadlessMC](https://github.com/headlesshq/headlessmc)) at the same time, takes the player to a generated village, and fails if the player is disconnected, either side stops, or no villager is there. `tools/client_box.sh` runs both in a container without credentials.
 
 - **Every pull request:** the exploration and network profiles on a flat world, 30 seconds in the village.
-- **Pull requests that change `tools/`, `compat/`, `overrides/` or the mod lists:** the full pack with that pull request's mods on both sides, as the `client` part of Combined compatibility. It stays 75 seconds in a village of Settlements villagers, which is what crashed the server in issue 27.
+- **Pull requests that change `tools/`, `compat/`, `overrides/` or the mod lists:** the full pack with that pull request's mods on both sides, as the `client` part of Combined compatibility. It stays 75 seconds in a village of Settlements villagers, which is what crashed the server in issue 27. During that time an airship must appear without freezing the server for 10 seconds, and each command in `tests/ingame/client.json` must open its screen on the client.
 - **By hand:** a manual combined run joins with normal terrain. `client.yml` opens a single-player world and checks for new data errors.
 
 Rendering is by software (Mesa), so this says nothing about frame rate or how things look. `join-gc.log` in the diagnostics shows each side's memory use.
 
+## In-game checks of the full pack
+
+`tests/ingame/combined.json` runs from the server console, without a player. Besides fuels and recipes it checks:
+
+- **Generators.** A Crafts & Additions alternator powers a New Age energiser, a TFMG accumulator and a Data Center, and a New Age generator charges a Crafts & Additions accumulator. The alternator hands its power out unevenly, so the Data Center has an alternator of its own.
+- **Colony Caretaker.** `/autocolony spawnat`, a command of Autonomous Colonies, founds a colony with a town hall and one citizen without a player. Caretaker must read, list and feed it. `tools/caretaker.py` then checks that Caretaker's own settings are still the inactive defaults. MineColonies logs two harmless "fakeplayer" warnings.
+- **Tick time.** Every `tick sprint` step prints the milliseconds per tick, and the run's summary lists them. On 2026-12-31 an empty flat world took 2.1 to 4.5 ms per tick, and 6.1 ms with one new colony; the limit for a smooth 20 ticks per second is 50. These runners differ, no player is on and nothing is built, so use the numbers to compare runs, not to size a server.
+
+Not covered: a colony that builds, and Power Grid's own network. Power Grid logs `no powergridNative7` at startup, which only means that its faster native solver is off.
+
 ## Overhead wires
 
-The `wires` job plans a railway from the server console, builds everything within 1500 blocks of spawn, and fails if the saved chunks hold no track or no Pantographs & Wires equipment. It needs no player. Two traps: `/railway build` does nothing until `/railway rescan` has finished planning, and grid stations (`useVillageNodes = false`) planned none on this seed. Infinite Railways puts wires on main lines only by default.
+The `wires` job plans a railway from the server console, once each for seed 431902 (1500 blocks around spawn) and seed 7 (700 blocks). It builds everything in that radius and fails if a hop failed, a main line ends nowhere, two lines share one exit, or the saved chunks hold no track or no Pantographs & Wires equipment. It needs no player. Two traps: `/railway build` does nothing until `/railway rescan` has finished planning, and grid stations (`useVillageNodes = false`) planned none on this seed. Infinite Railways puts wires on main lines only by default.
 
 ## Time limit
 
