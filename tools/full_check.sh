@@ -20,7 +20,6 @@ step python tools/smoke.py --work "$game" --accept-eula --overrides --dump \
 if [ -f "$game/smoke-initial.log" ]; then
   step python tools/logcheck.py "$game/smoke-initial.log" --baseline tests/baseline/server.txt
 fi
-step python tools/colony_state.py "$game"
 step python tools/caretaker.py "$game"
 if [ -d "$game/dumps" ]; then
   step python tools/inventory.py "$game" --output "$results/inventory"
