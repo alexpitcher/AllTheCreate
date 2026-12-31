@@ -275,14 +275,16 @@ def main():
         if a.village:
             count = visit_village(a.village, 120, server, client)
             done(f"In a village with {count} {a.village}")
-        stay(a.stay, server, client)
+        arrived = time.monotonic()
+        if a.overrides:  # Only the full pack has these mods.
+            check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
+            check_airship(server, client)
+            done(f"Mod checks took {time.monotonic() - arrived:.0f}s of the stay, finished")
+        stay(a.stay - (time.monotonic() - arrived), server, client)
         ask("list", r"There are 1 of a max", 30, server, client)
         if a.village:
             ask(f"execute at @p if entity @e[type={a.village},distance=..256]", r"Test passed", 30, server, client)
         done(f"Still connected {a.stay}s later,")
-        if a.overrides:  # Only the full pack has these mods.
-            check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
-            check_airship(server, client)
         log = server.path.read_text(encoding="utf-8", errors="replace")
         for game in server, client:
             text = game.path.read_text(encoding="utf-8", errors="replace")
