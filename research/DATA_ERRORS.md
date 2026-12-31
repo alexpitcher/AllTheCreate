@@ -48,3 +48,4 @@ Contents, amounts and chances are the mods' own. The Springs recipes were taken 
 
 [recipe_fixes](../overrides/datapacks/recipe_fixes) also covers the first industry batch: Vintage's 85 Crafts & Additions rolling recipes use the old `input`/`result` keys, 7 Create Compressed recipes use the old item and fluid keys, and one empty recipe in More Automation and one loot table for a render-only block in Stuff 'N Additions are replaced.
 The second exploration batch adds one more: a placeholder recipe in Old Infrastructure that names an item nothing registers is turned off.
+The second industry batch: a treadmill recipe and Enchantment Industry Plus's ink grinding recipe name things nothing registers and are turned off, a treadmill loot table is emptied, and one More Features recipe gets the current fluid key.
