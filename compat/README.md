@@ -13,6 +13,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `FrequencyNetworkHandlerMixin` | Client-only fields were stripped on dedicated servers, so the mod failed to load | Create Frequency 0.7.2 |
 | `NetworkFailureMixin` | A player refused because of a mod on one side only saw "Incompatible client!", and no log named the mod. This logs the channels | NeoForge 21.1.269 |
 | `ColonyShopChannel` | The mod registered a required network channel on the client only, so dedicated servers refused every player and could not open its shop. We register it on the server | Autonomous Colonies 0.4.4 |
+| `NtglConfigMixin` | Every item with NTGL settings listed the settings folder of every mod again, which kept a server with 400 mods busy for about 35 seconds at each start and `/reload`. The folder is now listed once | NTGL 3.2.0 |
 | `OrganEntityMixin` with `AtcMixinPlugin` | Creating the Organ robot read a client-only class and stopped a dedicated server | Create Bionics 2.5.3 |
 | `RcsThrusterMixin` | The thruster read the redstone around it while its chunk unloaded, so one placed thruster kept a server from ever shutting down | Create Propulsion 2.1 |
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |

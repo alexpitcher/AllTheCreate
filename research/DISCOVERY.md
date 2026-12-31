@@ -32,3 +32,7 @@ python tools/check_mod.py https://cdn.modrinth.com/data/<project>/versions/<vers
 ```
 
 It reads the JAR's metadata and compares mod IDs, required dependencies and conflicts with the Modrinth pins. It does not read CurseForge or GitHub pins, and a clean result is not a boot test. `UNREAD` means the mod keeps data in folders that Minecraft 1.21 ignores; see [MOD_FIXES.md](MOD_FIXES.md#faults-that-no-log-shows) before adding it.
+
+## Pin a CurseForge file
+
+An `extras.json` entry needs the exact filename and SHA-1, which only the CurseForge API gives, and only `main` holds its key. List `{"slug", "project", "file"}` in [`lookup.json`](lookup.json). The next run of Discover mods prints a `LOOKUP` line for each, and one for each library it requires. It runs on its own only when `tools/discover.py` or its workflow changes on `main`; otherwise start it by hand. Check `game`, `neoforge` and `distributable` before pinning.

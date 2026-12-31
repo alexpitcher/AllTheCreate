@@ -115,7 +115,7 @@ def download(record, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".partial")
     try:
-        with urllib.request.urlopen(urllib.request.Request(record["url"], headers=HEADERS), timeout=120) as r, tmp.open("wb") as f:
+        with urllib.request.urlopen(urllib.request.Request(record["url"], headers=HEADERS), timeout=15) as r, tmp.open("wb") as f:
             while chunk := r.read(1024 * 1024):
                 f.write(chunk)
         with tmp.open("rb") as f:
