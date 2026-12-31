@@ -191,3 +191,75 @@ issue,slug,status,reason
 40,create-more-pipe-bombs-in-packages,omitted,Lets packages damage terrain; griefing risk on a shared server
 41,createmechanical-confection,alias,Already pinned from CurseForge as create-mechanical-confection
 41,create-chromatic-return,held,About twenty recipes need mods that are not in the pack
+42,amendments,added,Vanilla block improvements; pinned in combined.json
+42,sodium-extra,added,Extra video options; pinned in combined.json
+42,reeses-sodium-options,added,Video options menu; pinned in combined.json
+42,sodium-dynamic-lights,added,Held light sources; pinned in combined.json
+42,item-highlighter,added,Marks new items; pinned in combined.json
+42,entitytexturefeatures,added,Lets resource packs vary entity textures; pinned in combined.json
+42,entity-model-features,added,Lets resource packs change entity models; pinned in combined.json
+42,iceberg,added,Library; pinned in combined.json
+42,txnilib,added,Library; pinned in combined.json
+42,sodium-options-api,added,Library; pinned in combined.json
+42,colorwheel,omitted,"Declares itself incompatible with iris-flw-compat, which the pack already pins"
+42,colorwheel-patcher,omitted,Only patches shaders for Colorwheel
+42,jade-addons,alias,Same project as jade-addons-forge
+42,skin-layers-3d,alias,Same project as 3dskinlayers
+42,entity-texture-features-fabric,alias,Same project as entitytexturefeatures
+42,ferritecore,alias,Same project as ferrite-core
+42,terrablender-neoforge,alias,Same project as terrablender
+42,sinytra-connector,alias,Same project as connector
+42,better-compatibility-checker,omitted,Needs a hand-kept pack version in its config
+42,alltheleaks,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,anvilcore,omitted,Library; added only when a pinned mod needs it
+42,bad-wither-no-cookie-reloaded,added,Keeps boss sounds local (bad-wither-no-cookie); pinned in combined.json
+42,bagus-lib,omitted,Library; added only when a pinned mod needs it
+42,boat-item-view-forge,added,See held items in boats (boat-item-view); pinned in combined.json
+42,bookshelf,omitted,Library; added only when a pinned mod needs it
+42,caelus,omitted,Library; added only when a pinned mod needs it
+42,chunk-activity-tracker,omitted,Library; added only when a pinned mod needs it
+42,client-crafting,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,codechicken-lib-1-8,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,collective,omitted,Library; added only when a pinned mod needs it
+42,configured-defaults,omitted,Library; added only when a pinned mod needs it
+42,connectivity,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,coroutil,omitted,Library; added only when a pinned mod needs it
+42,craterlib,omitted,Library; added only when a pinned mod needs it
+42,cupboard,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,distant-horizons,omitted,Far-view rendering is memory hungry and the full-pack client is already near its limit; enable deliberately
+42,epherolib,omitted,Library; added only when a pinned mod needs it
+42,euphoria-patches,omitted,Shader add-on; the pack ships no shader pack
+42,extreme-sound-muffler,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,fix-gpu-memory-leak,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,formicapi,omitted,Library; added only when a pinned mod needs it
+42,framework,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,ftb-filter-system,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,ftb-ultimine-forge,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,ftb-xmod-compat,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,glitchcore,omitted,Library; added only when a pinned mod needs it
+42,iris-additions,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,iris-search,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,irons-lib,omitted,Library; added only when a pinned mod needs it
+42,ldlib,omitted,Library; added only when a pinned mod needs it
+42,leaky,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,lithostitched,omitted,Library; added only when a pinned mod needs it
+42,lmft,omitted,Hides broken tag entries that our data checks should report
+42,melody,omitted,Library; added only when a pinned mod needs it
+42,mezzconfig,omitted,Library; added only when a pinned mod needs it
+42,patchouli,omitted,Library; added only when a pinned mod needs it
+42,paxi-neoforge,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,r-ui-lib,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,recipe-essentials-forge-fabric,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,reliable-remover,omitted,Only useful with a list of items to remove
+42,resourceful-lib,omitted,Library; added only when a pinned mod needs it
+42,ritchies-projectile-library,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,ruminate,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,selene,omitted,Library; added only when a pinned mod needs it
+42,server-browser,omitted,Server discovery menu; not needed for a private server
+42,smooth-chunk-save,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,snassets-library,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,terrablender,omitted,Library; added only when a pinned mod needs it
+42,titam-library,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,waveycapes,added,Cape animation (wavey-capes); pinned in combined.json
+42,yacl,omitted,Library; added only when a pinned mod needs it
+42,yungs-api-neoforge,unresolved,No Modrinth project under this name; CurseForge build not checked
