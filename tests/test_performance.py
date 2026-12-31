@@ -54,3 +54,40 @@ class PerformanceTests(unittest.TestCase):
         self.assertEqual(report["targets"]["game window"]["completed"]["count"], 1)
         self.assertEqual(report["whole_game_pauses"]["max_ms"], 5700)
         self.assertEqual(performance.freeze_summary("")["targets"]["world"]["completed"]["count"], 0)
+
+    def test_tick_query(self):
+        import re
+        text = ("[12:34:56] Target tick rate: 20.0 per second.\n"
+                "Average time per tick: 35.2ms (Target: 50.0ms)\n"
+                "[12:34:57] Percentiles: P50: 24.1ms P95: 58.0ms P99: 190.5ms, sample: 100")
+        m = re.search(performance.TICK_QUERY, text)
+        self.assertEqual(performance.tick_query(m), {"mean_mspt": 35.2, "p50_mspt": 24.1,
+            "p95_mspt": 58.0, "p99_mspt": 190.5, "sample_ticks": 100})
+        self.assertIsNone(re.search(performance.TICK_QUERY, "Average time per tick: 2.0ms"))
+
+    def test_terrain_waypoints(self):
+        self.assertEqual(performance.terrain_waypoints(-10.1, 20.9),
+                         [(757, 20), (757, 788), (-11, 788)])
+
+    def test_jei_startup_regression(self):
+        text = ("Building ingredient list took 300.0 milliseconds\n"
+                "Building ingredient filter took 9.546 seconds\n"
+                "Starting JEI took 43.06 seconds\n"
+                "Sending Runtime: createthrusters:jei_plugin took 768.2 milliseconds\n"
+                "Caught an error from mod plugin: class Example ratatouille:jei_plugin\n")
+        self.assertEqual([s["ms"] for s in performance.jei_startup(text)["stages"]], [300, 9546, 43060])
+        self.assertEqual(performance.jei_startup(text)["plugin_errors"], ["class Example ratatouille:jei_plugin"])
+        self.assertEqual(performance.jei_timings(text)[0]["ms"], 768.2)
+
+    def test_readiness_does_not_pass_boot_or_missing_evidence(self):
+        self.assertFalse(performance.readiness([], [], None, None, None)["passed"])
+        ticks = [dict(phase=phase, sample_ticks=100, mean_mspt=30, p95_mspt=55)
+                 for phase in ("terrain_1", "terrain_2", "terrain_3", "settled") for _ in range(3)]
+        legs = [{"ready": True}]*3
+        quiet = performance.freeze_summary("")
+        jei = {"stages": [{"name": "Starting JEI", "ms": 3000}], "plugin_errors": []}
+        self.assertTrue(performance.readiness(ticks, legs, quiet, quiet, jei)["passed"])
+        paused = performance.freeze_summary("20:10:00 START the world has not answered for 5.0s")
+        self.assertFalse(performance.readiness(ticks, legs, paused, quiet, jei)["passed"])
+        self.assertFalse(performance.readiness(ticks, legs, quiet, quiet,
+                         dict(jei, plugin_errors=["broken recipe plugin"]))["passed"])

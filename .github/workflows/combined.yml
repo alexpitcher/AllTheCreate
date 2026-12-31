@@ -274,7 +274,7 @@ jobs:
           fi
           args=()
           if [ "$PERFORMANCE" = true ]; then
-            args=(--stay 1800 --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 --perf-output /results/performance.json)
+            args=(--stay 1800 --terrain-route --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 --perf-output /results/performance.json)
           elif [ "$QUICK" = true ]; then
             args=(--quick --stay 75 --timeout 330)
           else
