@@ -9,6 +9,7 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import release
+import server_setup
 
 COMMIT = "abcdef1234"
 
@@ -30,10 +31,30 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(jar.read_bytes(), b"jar")
         with zipfile.ZipFile(server) as z:
             names = z.namelist()
+            self.assertEqual(z.read("mods/atccompat-1.0.0.jar"), jar.read_bytes())
+            spec = json.loads(z.read("server-mods.json"))["compat"]
+            self.assertEqual(spec, {"filename": jar.name, "hashes": {"sha256": hashlib.sha256(jar.read_bytes()).hexdigest()}})
         self.assertIn("mods/atccompat-1.0.0.jar", names)
         self.assertFalse([n for n in names if n.endswith(".gitkeep")])
         sums = dict(reversed(line.split("  ")) for line in (out / "SHA256SUMS").read_text().splitlines())
         self.assertEqual(sums, {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in (client, server, jar)})
+
+    def test_installer_verifies_compat(self):
+        mods = self.tmp / "mods"
+        mods.mkdir()
+        jar = mods / "atccompat-1.0.0.jar"
+        spec = {"filename": jar.name, "hashes": {"sha256": hashlib.sha256(b"jar").hexdigest()}}
+        with self.assertRaisesRegex(ValueError, "Expected exactly"):
+            server_setup.verify_compat(mods, spec)
+        jar.write_bytes(b"jar")
+        server_setup.verify_compat(mods, spec)
+        jar.write_bytes(b"wrong")
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            server_setup.verify_compat(mods, spec)
+        jar.write_bytes(b"jar")
+        (mods / "atccompat-0.9.0.jar").write_bytes(b"old")
+        with self.assertRaisesRegex(ValueError, "Expected exactly"):
+            server_setup.verify_compat(mods, spec)
 
     def test_server_mods(self):
         rows = {(r["client"], r["server"]): r["filename"] for r in release.packs.read_json(ROOT / "combined.json")}
