@@ -278,8 +278,8 @@ def main():
     smoke.ensure_server(work)
     smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
     with (work / "user_jvm_args.txt").open("a") as f:
-        # The last -Xmx counts. The server needs about 3 GB here, and the client needs the rest of the machine.
-        f.write("-Xmx4G\n-Xlog:gc:file=join-gc.log\n")
+        # The last -Xmx counts. The server uses about 1.5 GB here, and the client needs the rest of the machine.
+        f.write("-Xmx3G\n-Xlog:gc:file=join-gc.log\n")
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
