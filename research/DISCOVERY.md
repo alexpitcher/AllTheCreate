@@ -1,11 +1,12 @@
 # Finding new mods
 
-[`candidates.csv`](candidates.csv) lists every Create add-on we know about and its status. It is generated: record decisions in [`dispositions.json`](dispositions.json), then run `python tools/discover.py`.
+[`candidates.csv`](candidates.csv) lists candidates and their status. It is generated: record decisions in [`dispositions.json`](dispositions.json), then run `python tools/discover.py`. The issue reviews in [`dispositions.csv`](dispositions.csv) are read too, matched by slug; an entry in the JSON file or a pin wins over them.
 
 | Status | Meaning |
 |---|---|
 | `pinned` | the pack installs it, at the version shown |
 | `alias` | has the same name as a project on the other service; confirm it is the same mod |
+| `held` | wanted or considered, but blocked; the note says by what |
 | `test-failed` | tried and failed; the note names the run or reason |
 | `blocked-download` | the author does not allow automated downloads |
 | `unsuitable` | left out on purpose |
