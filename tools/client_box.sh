@@ -83,6 +83,12 @@ CONFIG
     failed=0
     install_games || failed=1
     wait $image || { echo "Building the image failed"; tail -30 "$logs/image.log"; failed=1; }
+    if [ $failed = 0 ] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
+      # Installing leaves out the sounds and languages, which the first launch fetches. `run` has no network to do that.
+      box atc-client xvfb-run -a /opt/java25/bin/java -Dhmc.xvfb.check=true -jar headlessmc.jar launch --offline --dry-run \
+        "neoforge-$(jq -r .neoforge "$source/manifest.json")" > "$logs/assets.log" 2>&1 \
+        || { echo "Fetching the client's assets failed"; tail -30 "$logs/assets.log"; failed=1; }
+    fi
     exit $failed
     ;;
   run)
