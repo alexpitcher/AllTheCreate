@@ -59,8 +59,10 @@ jobs:
           QUICK: ${{ github.event_name != 'workflow_dispatch' || inputs.quick }}
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          sha=$GITHUB_SHA candidate=$GITHUB_SHA run=true status=false checks='["server","terrain"]'
-          [ "$EVENT" != workflow_dispatch ] || checks='["server","terrain","client"]'
+          sha=$GITHUB_SHA candidate=$GITHUB_SHA run=true status=false checks='["server"]'
+          [ "$EVENT" != workflow_dispatch ] || checks='["server","client"]'
+          # Terrain takes about four minutes, so it only runs by hand.
+          [ "$QUICK" = true ] || checks='["server","terrain","client"]'
           if [ -n "$PR" ]; then
             [[ $PR =~ ^[0-9]+$ ]] || { echo "::error::Not a pull request number"; exit 1; }
             # Check what a merge would give, so a branch does not have to contain main's latest commit.
@@ -81,7 +83,7 @@ jobs:
             files=$(gh api "repos/$REPO/compare/main...$sha" --jq '.files[].filename')
             # Tools and workflows here come from main; everything the pack is made of comes from the PR.
             grep -qE '^(tools|compat|overrides|tests/(ingame|baseline))/|^(combined|trials|extras|manifest|lock|curseforge)\.json$' <<<"$files" || run=false
-            ! grep -qE '^(tools|compat|overrides)/|^(combined|trials|extras|manifest|lock|curseforge)\.json$' <<<"$files" && checks='["server"]' || checks='["server","terrain","client"]'
+            ! grep -qE '^(tools|compat|overrides)/|^(combined|trials|extras|manifest|lock|curseforge)\.json$' <<<"$files" || checks='["server","client"]'
           fi
           printf '%s\n' "sha=$sha" "candidate=$candidate" "run=$run" "quick=$QUICK" "checks=$checks" >> "$GITHUB_OUTPUT"
           echo "Checking $sha as $candidate (run=$run, quick=$QUICK, checks=$checks)" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -320,7 +322,7 @@ jobs:
           STATE: ${{ needs.combined.result == 'success' && 'success' || 'failure' }}
           SHA: ${{ needs.plan.outputs.sha }}
           # A job over its time limit counts as cancelled.
-          TEXT: ${{ needs.combined.result == 'cancelled' && 'Ran out of time' || needs.plan.outputs.quick != 'true' && 'Server check with terrain and restart, and a client join' || contains(needs.plan.outputs.checks, 'client') && 'Quick server check, normal terrain and a client join' || 'Quick server check' }}
+          TEXT: ${{ needs.combined.result == 'cancelled' && 'Ran out of time' || needs.plan.outputs.quick != 'true' && 'Server check with restart, normal terrain and a client join' || contains(needs.plan.outputs.checks, 'client') && 'Quick server check and a client join' || 'Quick server check' }}
         run: >
           gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="Full pack"
           -f description="$TEXT" -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
