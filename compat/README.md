@@ -10,6 +10,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `FrequencyEntryMixin` with `AtcMixinPlugin` | The mod registered its config screen on dedicated servers, which loads a client class and fails. The plugin removes that registration, because linking the lambda fails before any call a mixin could redirect | Create Frequency 0.7.2 |
 | `FrequencyNetworkHandlerMixin` | Client-only fields were stripped on dedicated servers, so the mod failed to load | Create Frequency 0.7.2 |
 | `NetworkFailureMixin` | A player refused because of a mod on one side only saw "Incompatible client!", and no log named the mod. This logs the channels | NeoForge 21.1.269 |
+| `NetworkRegistryMixin` | The mod required a network channel that only its client registers, so dedicated servers refused every player. The channel is optional now, so the shop screen may not open on a dedicated server | Autonomous Colonies 0.4.4 |
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 
 ## Adding a fix

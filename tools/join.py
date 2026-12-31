@@ -246,8 +246,10 @@ def main():
             ask(f"execute at @p if entity @e[type={a.village},distance=..256]", r"Test passed", 30, server, client)
         done(f"Still connected {a.stay}s later,")
         log = server.path.read_text(encoding="utf-8", errors="replace")
-        for line in sorted(set(re.findall(r"ATC compat: .*", log))):
-            report(line)
+        for game in server, client:
+            text = game.path.read_text(encoding="utf-8", errors="replace")
+            for line in sorted(set(re.findall(r"ATC compat: .*", text))):
+                report(f"{game.name}: {line}")
         if a.expect and not re.search(a.expect, log):
             raise RuntimeError(f"The server log never showed {a.expect!r}")
         for name, folder in ("server", work), ("client", home):
