@@ -53,7 +53,7 @@ gh run download <run-id> -n inventory-combined
 
 [Combined compatibility](https://github.com/alexpitcher/AllTheCreate/actions/workflows/combined.yml) needs the CurseForge key, so GitHub always runs `main`'s copy of it, never the pull request's.
 
-- **Automatic:** a quick check on a flat world and a check of normal terrain run alongside Compatibility on every pull request from this repository that changes the pack, and report back as the `Full pack` status. Forks are not checked.
+- **Automatic:** a quick check on a flat world runs alongside Compatibility on every pull request from this repository that changes the pack, and reports back as the `Full pack` status. Forks are not checked.
 - **By hand:** run it for any pull request, with terrain generation and a restart:
 
 ```sh
@@ -91,7 +91,9 @@ Not covered: a colony that builds, and Power Grid's own network. Power Grid logs
 
 ## Normal terrain
 
-`tools/terrain.py` is the `terrain` part of Combined compatibility. It makes a new normal world and generates patches of 8 by 8 chunks in the Overworld, the Nether and the End, far apart so that they meet different biomes and structures. It fails if the server stops, or if a chunk never finishes. The seed is always the same, so a failure can be repeated. It does not check that terrain looks right, and it does not restart the world.
+`tools/terrain.py` is the `terrain` part of a manual run of Combined compatibility (see above). It makes a new normal world and generates patches of 8 by 8 chunks in the Overworld, the Nether and the End, far apart so that they meet different biomes and structures. It fails if the server stops, or if a chunk never finishes. The seed is always the same, so a failure can be repeated. It does not check that terrain looks right, and it does not restart the world.
+
+It does not run by itself, because it takes about four minutes. Its first run with every mod, [52934974807](https://github.com/alexpitcher/AllTheCreate/actions/runs/52934974807), generated all 384 chunks and was then stopped by the time limit. Rota Roads alone plans its roads around spawn for a minute, which it does on every new normal world.
 
 ## Overhead wires
 
@@ -99,7 +101,7 @@ The `wires` job plans a railway from the server console, once each for seed 4319
 
 ## Time limit
 
-Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: eight minutes, because loading the client alone takes almost three. Regular runs of the combined pack therefore boot once on a flat world, and terrain has a job of its own.
+Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: eight minutes, because loading the client alone takes almost three. Regular runs of the combined pack therefore boot once on a flat world.
 
 A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
 
