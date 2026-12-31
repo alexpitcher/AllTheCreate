@@ -6,15 +6,12 @@ import shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-def apply(game, datapacks=False):
-    """Datapacks go straight into the world folder, so only a dedicated server takes them."""
-    targets = {"config": "config", "defaultconfigs": "defaultconfigs"}
-    if datapacks:
-        targets["datapacks"] = "world/datapacks"
-    for source, target in targets.items():
-        folder = ROOT / "overrides" / source
+def apply(game):
+    """Our datapacks are not here: atccompat carries them, so that single-player worlds get them too."""
+    for name in ("config", "defaultconfigs"):
+        folder = ROOT / "overrides" / name
         if folder.is_dir():
-            shutil.copytree(folder, game / target, dirs_exist_ok=True,
+            shutil.copytree(folder, game / name, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns(".gitkeep"))
 
 

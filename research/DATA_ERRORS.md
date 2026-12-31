@@ -1,6 +1,6 @@
 # Data errors in the combined pack
 
-What the lines in [the server baseline](../tests/baseline/server.txt) mean in play. Causes come from the log of [combined run 52846138054](https://github.com/alexpitcher/AllTheCreate/actions/runs/52846138054). The client baseline has the same causes, plus `settlements:allows_founding`, which only fails on a client, and 276 `railways` loot tables for tracks made of wood from mods we do not have. On the server, a [datapack filter](../overrides/datapacks/railways-absent-woods) removes those.
+What the lines in [the server baseline](../tests/baseline/server.txt) mean in play. Causes come from the log of [combined run 52846138054](https://github.com/alexpitcher/AllTheCreate/actions/runs/52846138054). The client baseline has the same causes, plus `settlements:allows_founding`, which only fails on a client, and 276 `railways` loot tables for tracks made of wood from mods we do not have. On the server, a [datapack filter](../compat/src/main/resources/datapacks/railways-absent-woods) removes those.
 
 ## Harmless: content for a mod or block we do not have
 
@@ -29,8 +29,8 @@ The items do not exist in the mod, so there is nothing a player is missing.
 | Entries | Fix |
 |---|---|
 | `createbionics` recipes, loot table and advancements | Bionics 2.5.3 no longer has these errors |
-| `tracks` loot tables | Ids were written `Tracks:`. In [tracks_fixes](../overrides/datapacks/tracks_fixes) |
-| `create_extra_casing:washing/green_copper_casing` | The result used the old `item` key. The casing washes back to a copper casing again. In [recipe_fixes](../overrides/datapacks/recipe_fixes), like the rows below |
+| `tracks` loot tables | Ids were written `Tracks:`. In [tracks_fixes](../compat/src/main/resources/datapacks/tracks_fixes) |
+| `create_extra_casing:washing/green_copper_casing` | The result used the old `item` key. The casing washes back to a copper casing again. In [recipe_fixes](../compat/src/main/resources/datapacks/recipe_fixes), like the rows below |
 | `createsprings:sequenced_assembly/pse`, `punchcard` | Same cause, and `transitionalItem` is now `transitional_item`. They load only with Create Springs installed: without it, Create stops the server because the ingredients are missing |
 | `stoneholm:cleric` | `set_nbt` is now `set_potion`. No structure in Stoneholm 2.0 uses this table and its cleric room has no chest, so players see no change |
 
@@ -42,6 +42,6 @@ Contents, amounts and chances are the mods' own. The Springs recipes were taken 
 |---|---|
 | 3 `tracks` tag files | Ids are written `Tracks:`. Our `tracks_fixes` datapack adds the right ones, but the mod's own files still log an error |
 
-15 `garnished:dye_blowing/quark` recipes named items Quark does not have (`indigo_*` and `violet_*` for blue and magenta, `purple_*` corundum for violet). [recipe_fixes](../overrides/datapacks/recipe_fixes) points them at Quark's own names.
+15 `garnished:dye_blowing/quark` recipes named items Quark does not have (`indigo_*` and `violet_*` for blue and magenta, `purple_*` corundum for violet). [recipe_fixes](../compat/src/main/resources/datapacks/recipe_fixes) points them at Quark's own names.
 
-[recipe_fixes](../overrides/datapacks/recipe_fixes) also covers the first industry batch: Vintage's 85 Crafts & Additions rolling recipes use the old `input`/`result` keys, 7 Create Compressed recipes use the old item and fluid keys, and one empty recipe in More Automation and one loot table for a render-only block in Stuff 'N Additions are replaced.
+[recipe_fixes](../compat/src/main/resources/datapacks/recipe_fixes) also covers the first industry batch: Vintage's 85 Crafts & Additions rolling recipes use the old `input`/`result` keys, 7 Create Compressed recipes use the old item and fluid keys, and one empty recipe in More Automation and one loot table for a render-only block in Stuff 'N Additions are replaced.

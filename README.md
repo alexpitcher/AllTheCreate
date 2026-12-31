@@ -21,7 +21,7 @@ Prism 12.0.0 imported all of the pack's Modrinth files correctly. Its CurseForge
 ### Host a server
 
 1. Import the client pack into Prism as above.
-2. Download `AllTheCreate-server-<version>.zip` from the same place and extract it into an empty folder. It holds `atccompat`, our configs and datapacks, and a list of the other mods.
+2. Download `AllTheCreate-server-<version>.zip` from the same place and extract it into an empty folder. It holds `atccompat`, our configs, and a list of the other mods.
 3. With Python 3 and Java 21 installed, run this in that folder. It copies the mods from the client, downloads the server-only ones, checks every file and installs NeoForge:
 
    ```sh
@@ -30,7 +30,7 @@ Prism 12.0.0 imported all of the pack's Modrinth files correctly. Its CurseForge
 
 4. Read the [Minecraft EULA](https://www.minecraft.net/eula), accept it in `eula.txt`, and start `run.sh` or `run.bat`. The server gets 8 GB of memory; change `-Xmx` in `user_jvm_args.txt` if you need to. Our automated test runs it with 4 GB: with one player on a flat world it peaked at 2.2 GB and still used 1.4 GB after a full collection. Real terrain, builds and more players need more, and less than 4 GB is untested.
 
-Without a client, set `CURSEFORGE_API_KEY` to your own key and leave out `--mods-from`. Keep the world folder's name, `world`: our datapacks are in it.
+Without a client, set `CURSEFORGE_API_KEY` to your own key and leave out `--mods-from`.
 
 ### Publish a release
 

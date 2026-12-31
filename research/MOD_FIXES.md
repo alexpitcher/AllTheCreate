@@ -1,6 +1,6 @@
 # Bugs in other mods, and how we fix them
 
-We fix these ourselves and send no reports to the authors. Order of preference: a newer version of the mod, then a config or datapack in [overrides](../overrides/README.md), then code in [atccompat](../compat/README.md). We never change or ship another mod's JAR. "Newest" was checked on 2026-12-31 for Minecraft 1.21.1 with NeoForge.
+We fix these ourselves and send no reports to the authors. Order of preference: a newer version of the mod, then a config in [overrides](../overrides/README.md) or a [datapack](../compat/src/main/resources/datapacks), then code in [atccompat](../compat/README.md). We never change or ship another mod's JAR. "Newest" was checked on 2026-12-31 for Minecraft 1.21.1 with NeoForge.
 
 | Mod | Bug | Our fix | State |
 |---|---|---|---|
@@ -22,6 +22,7 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | 18 mods, mostly Big Cannons Advanced Technologies, Create: Framed, The Air Wars and Garnished | About 330 blocks have no loot table, or one in a folder that Minecraft 1.21 ignores | `block_fixes` datapack | Fixed. A fluid shell drops without its fluid, as Create Big Cannons' own does |
 | Steel Armor Blocks 1.4.3 | 505 recipes sat in an ignored folder, so only 66 of its 388 items could be crafted. Three armour blocks had empty loot tables | `block_fixes` datapack | 320 can be crafted now. The other recipes are for slabs, stairs and letters the mod no longer has, and the remaining 68 items never had a recipe |
 | Steam 'n' Rails with Quark | Tracks in Quark wood dropped nothing, because our own `railways-absent-woods` still hid their loot tables | Conditional tables in that datapack | Fixed. When you add a mod with its own wood, check that datapack |
+| Old Infrastructure 1.2.1 | Eight recipes sat in an ignored folder: the big levers, signs and electric support could not be crafted. Nothing made its silver sheet, which other recipes need | `block_fixes` datapack | Fixed. The silver sheet recipe, from any zinc sheet, is ours |
 | Horse Power, Interiors | The horse crank, kelp chairs, kelp seat, seatwood planks and wall-mounted table had their recipes in an ignored folder | `block_fixes` datapack | Fixed |
 | More Conveyor, Hypertube, Extra Casing, Transmission, The Air Wars, Things & Misc and others | Tags in an ignored folder: cables and chains did not count as conveyor connectors, titanium tools could not be enchanted, casings were missing from Create's casing tag | `block_fixes` datapack | Fixed |
 

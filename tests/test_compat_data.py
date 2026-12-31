@@ -27,8 +27,12 @@ class CompatDataTests(unittest.TestCase):
 
 
 class BlockFixesTests(CompatDataTests):
-    """The datapack is also applied in small profiles."""
-    data = DATA.parents[4] / "overrides/datapacks/block_fixes/data"
+    """atccompat carries this datapack, so it also loads in small profiles."""
+    data = DATA.parent / "datapacks/block_fixes/data"
+
+    def test_every_pack_has_its_metadata(self):
+        for folder in (DATA.parent / "datapacks").iterdir():
+            self.assertTrue((folder / "pack.mcmeta").is_file(), folder)
 
 
 if __name__ == "__main__":

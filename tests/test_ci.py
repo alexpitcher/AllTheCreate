@@ -47,7 +47,7 @@ class CiTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 smoke.load_checks([path])
 
-    def test_overlay_keeps_datapacks_off_the_client(self):
+    def test_overlay_leaves_the_world_alone(self):
         with tempfile.TemporaryDirectory() as tmp:
             overlay.apply(pathlib.Path(tmp))
             self.assertFalse((pathlib.Path(tmp) / "world").exists())

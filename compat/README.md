@@ -1,6 +1,6 @@
 # atccompat
 
-Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs code. Use [overrides](../overrides/README.md) when a config or datapack is enough.
+Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs code. Use [overrides](../overrides/README.md) when a config is enough, and a datapack in [src/main/resources/datapacks](src/main/resources/datapacks) when data is. `FixPacks` loads those above the mods' own data, also in single-player worlds.
 
 ## Fixes
 
