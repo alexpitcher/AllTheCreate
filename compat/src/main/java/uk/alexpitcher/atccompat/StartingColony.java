@@ -20,6 +20,9 @@ import net.minecraft.world.level.ChunkPos;
  * every one whose chunk is not loaded, which at normal view distances is all of them. This loads one rejected spot at
  * a time in the background, and lets the mod judge the same spot again once it can be read.
  *
+ * <p>MineColonies then claims the 9 by 9 chunks around the town hall in a single tick, and waits for each one that has
+ * not been generated. That froze the world for almost a minute. So a good spot is held back until all of them are there.
+ *
  * <p>Only until the first colony stands. The mod has no limit of its own: with its spots loaded it would found a new
  * colony for every player every five minutes.
  */
@@ -30,6 +33,8 @@ public final class StartingColony {
     /** As many as the mod tries in one round. */
     private static final int SPOTS_PER_ROUND = 12;
     private static final int ROUND_TICKS = 6000;
+    /** How far MineColonies claims around a new town hall, in chunks (initialColonySize). */
+    private static final int CLAIM = 4;
 
     private static final Map<ServerLevel, Search> SEARCHES = new WeakHashMap<>();
     private static BlockPos rejected;
@@ -40,7 +45,7 @@ public final class StartingColony {
         int spots;
     }
 
-    private record Spot(UUID player, BlockPos origin, double angle, int distance, ChunkPos chunk) {
+    private record Spot(UUID player, BlockPos origin, double angle, int distance, ChunkPos chunk, int radius) {
     }
 
     private StartingColony() {
@@ -56,32 +61,46 @@ public final class StartingColony {
     /** Runs the mod's search for a spot, first with the one that was loaded for it. */
     public static BlockPos find(ServerLevel level, ServerPlayer player, BlockPos origin, Random random,
             BiFunction<BlockPos, Random, BlockPos> original) {
-        if (player == null || hasColony(level)) {
-            return original.apply(origin, random);
-        }
         Search search = SEARCHES.computeIfAbsent(level, key -> new Search());
-        Spot spot = search.waiting;
-        if (spot != null) {
-            if (!isReady(level, spot.chunk)) {
-                return original.apply(origin, random);
-            }
+        if (player == null || hasColony(level)) {
             search.waiting = null;
-            return original.apply(spot.origin, new Draw(spot.angle, spot.distance));
+            BlockPos found = original.apply(origin, random);
+            return found != null && isReady(level, new ChunkPos(found), CLAIM) ? found : null;
+        }
+        Spot spot = search.waiting;
+        boolean loaded = spot != null && isReady(level, spot.chunk, spot.radius);
+        BlockPos from = loaded ? spot.origin : origin.immutable();
+        Draw draw = loaded ? new Draw(spot.angle, spot.distance) : new Draw(random);
+        rejected = null;
+        BlockPos found = original.apply(from, draw);
+        if (loaded) {
+            search.waiting = null;
+        }
+        if (found != null) {
+            ChunkPos chunk = new ChunkPos(found);
+            if (isReady(level, chunk, CLAIM)) {
+                return found;
+            }
+            if (search.waiting == null) {
+                await(level, search, new Spot(player.getUUID(), from, draw.angle, draw.distance, chunk, CLAIM));
+            }
+            return null;
         }
         long now = level.getGameTime();
         if (now - search.roundStart >= ROUND_TICKS) {
             search.roundStart = now;
             search.spots = 0;
         }
-        Draw draw = new Draw(random);
-        rejected = null;
-        BlockPos found = original.apply(origin, draw);
-        if (found == null && rejected != null && search.spots < SPOTS_PER_ROUND) {
+        if (search.waiting == null && rejected != null && search.spots < SPOTS_PER_ROUND) {
             search.spots++;
-            search.waiting = new Spot(player.getUUID(), origin.immutable(), draw.angle, draw.distance, new ChunkPos(rejected));
-            level.getChunkSource().addRegionTicket(TICKET, search.waiting.chunk, 2, search.waiting.chunk);
+            await(level, search, new Spot(player.getUUID(), from, draw.angle, draw.distance, new ChunkPos(rejected), 0));
         }
-        return found;
+        return null;
+    }
+
+    private static void await(ServerLevel level, Search search, Spot spot) {
+        search.waiting = spot;
+        level.getChunkSource().addRegionTicket(TICKET, spot.chunk, spot.radius, spot.chunk);
     }
 
     /** Lets the mod search again as soon as the spot it waits for can be read. */
@@ -98,18 +117,17 @@ public final class StartingColony {
             ServerPlayer player = server.getPlayerList().getPlayer(spot.player);
             if (player == null || player.serverLevel() != level) {
                 state.waiting = null;
-            } else if (isReady(level, spot.chunk)) {
+            } else if (isReady(level, spot.chunk, spot.radius)) {
                 search.accept(player);
             } else {
-                level.getChunkSource().addRegionTicket(TICKET, spot.chunk, 2, spot.chunk);
+                await(level, state, spot);
             }
         }
     }
 
-    /** The colony's town hall may stand at the edge of its chunk, so the neighbours have to be there too. */
-    private static boolean isReady(ServerLevel level, ChunkPos chunk) {
-        for (int x = -1; x <= 1; x++) {
-            for (int z = -1; z <= 1; z++) {
+    private static boolean isReady(ServerLevel level, ChunkPos chunk, int radius) {
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
                 if (!LoadedChunks.isReady(level, chunk.x + x, chunk.z + z)) {
                     return false;
                 }
