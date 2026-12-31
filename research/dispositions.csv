@@ -235,7 +235,7 @@ issue,slug,status,reason
 42,framework,unresolved,No Modrinth project under this name; CurseForge build not checked
 42,ftb-filter-system,added,CurseForge file pinned in extras.json
 42,ftb-ultimine-forge,added,CurseForge file pinned in extras.json
-42,ftb-xmod-compat,added,CurseForge file pinned in extras.json
+42,ftb-xmod-compat,omitted,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta)
 42,glitchcore,omitted,Library; added only when a pinned mod needs it
 42,iris-additions,omitted,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it
 42,iris-search,omitted,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it
