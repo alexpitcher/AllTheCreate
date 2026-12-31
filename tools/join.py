@@ -290,6 +290,18 @@ def main():
         arrived = time.monotonic()
         if a.overrides:  # Only the full pack has these mods.
             check_airship(server, client)
+            try:  # TEMP: does a player online make a colony autonomous?
+                print("TEMP", ask("execute at @p positioned ~60 -60 ~60 run autocolony spawnat PlayerColony", r"(created successfully|within|not|could|fail).*", 60, server, client)[0], flush=True)
+                for _ in range(3):
+                    time.sleep(4)
+                    print("TEMP", ask("autocolony list", r"Colony \d+ .*|No .*", 30, server, client)[0], flush=True)
+                print("TEMP", *re.findall(r".*ELIGIBILITY.*PlayerColony.*", server.path.read_text(errors="replace"))[-3:], sep="\n", flush=True)
+                for folder in pathlib.Path("/proc").glob("[0-9]*"):
+                    if b"forgeserver" in (folder / "cmdline").read_bytes():
+                        out = subprocess.run(["jcmd", folder.name, "GC.class_histogram", "-all"], capture_output=True, text=True).stdout
+                        print("TEMP server objects", *[l for l in out.splitlines() if "autonomouscolonies" in l and "Lambda" not in l], sep="\n", flush=True)
+            except (TimeoutError, OSError) as e:
+                print("TEMP", e, flush=True)
             check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
             done(f"Mod checks took {time.monotonic() - arrived:.0f}s of the stay, finished")
         stay(a.stay - (time.monotonic() - arrived), server, client)
