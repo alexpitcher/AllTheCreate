@@ -66,18 +66,23 @@ def progress(server, client):
         print(f"   {game.name}: {next((l for l in reversed(lines) if l.startswith('[')), '')[:200]}", flush=True)
 
 
-def busy_with():
-    """What the client's main thread is doing, for a client that does not get anywhere."""
+def inspect_client(*command):
+    """Run a JDK tool on the client's Java process."""
     for folder in pathlib.Path("/proc").glob("[0-9]*"):
         try:
             if b"forgeclient" not in (folder / "cmdline").read_bytes():
                 continue
         except OSError:
             continue
-        dump = subprocess.run(["jstack", folder.name], capture_output=True, text=True, timeout=30).stdout
-        for block in dump.split("\n\n"):
-            if block.startswith('"Render thread"'):
-                return "\n".join(block.splitlines()[:40])
+        return subprocess.run([command[0], folder.name, *command[1:]], capture_output=True, text=True, timeout=30).stdout
+    return ""
+
+
+def busy_with():
+    """What the client's main thread is doing, for a client that does not get anywhere."""
+    for block in inspect_client("jstack").split("\n\n"):
+        if block.startswith('"Render thread"'):
+            return "\n".join(block.splitlines()[:40])
     return "No client process found"
 
 
@@ -188,16 +193,17 @@ def memory(log):
 
 
 def check_screens(path, server, client):
-    """Run commands that open a screen, and look for the mod in what the client then draws."""
+    """Run commands that open a screen, and look for that screen in the client's memory."""
     for check in json.loads(path.read_text(encoding="utf-8")):
         server.send(check["command"])
         end = time.monotonic() + 60  # JEI blocks the client while it builds its recipe list after joining.
-        while not re.search(check["screen"], stack := busy_with()):
+        while not (screen := re.search(check["screen"], classes := inspect_client("jcmd", "GC.class_histogram", "-all"))):
             check_running(server, client)
             if time.monotonic() > end:
-                raise RuntimeError(f"{check['name']}: the screen never appeared\n{stack}")
-            time.sleep(0.3)
-        report(f"{check['name']}: yes")
+                mod = [line for line in classes.splitlines() if check["mod"] in line]
+                raise RuntimeError("\n".join([f"{check['name']}: the screen never appeared. The mod's objects in the client:", *mod]))
+            time.sleep(1)
+        report(f"{check['name']}: {screen[0]}")
 
 
 def check_airship(server, client):
