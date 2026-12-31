@@ -134,7 +134,7 @@ def configure(work, seed=431902, quick=False, overrides=False, extra=""):
     # Starting the full pack takes 40 to 50 seconds less with this collector than with Java's default.
     (work / "user_jvm_args.txt").write_text("-Xms1G\n-Xmx5G\n-XX:+UseParallelGC\n")
     if overrides:
-        overlay.apply(work, datapacks=True)
+        overlay.apply(work)
 
 
 def main():

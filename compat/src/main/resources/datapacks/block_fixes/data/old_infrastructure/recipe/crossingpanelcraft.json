@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "old_infrastructure"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    " d "
+  ],
+  "key": {
+    "a": {
+      "item": "old_infrastructure:redwood"
+    },
+    "b": {
+      "item": "create:brass_ingot"
+    },
+    "c": {
+      "item": "old_infrastructure:whitewood"
+    },
+    "d": {
+      "tag": "minecraft:fences"
+    }
+  },
+  "result": {
+    "id": "old_infrastructure:railwaycrossingsign",
+    "count": 4
+  }
+}
