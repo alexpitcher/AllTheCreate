@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "createbigcannons"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tfmg"
+        }
+      ]
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:plates/steel"
+      }
+    }
+  ],
+  "type": "createmetallurgy:casting_in_table",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:molten_steel"
+      },
+      "subtracted": {
+        "fluid": "createmetallurgy:molten_steel"
+      },
+      "amount": 90
+    },
+    {
+      "item": "createmetallurgy:graphite_plate_mold"
+    }
+  ],
+  "processing_time": 60,
+  "result": {
+    "tag": "c:plates/steel"
+  }
+}

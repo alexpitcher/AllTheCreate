@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blazinghot"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gears/brass"
+      }
+    }
+  ],
+  "type": "createmetallurgy:casting_in_table",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:molten_brass"
+      },
+      "subtracted": {
+        "fluid": "createmetallurgy:molten_brass"
+      },
+      "amount": 360
+    },
+    {
+      "item": "createmetallurgy:graphite_gear_mold"
+    }
+  ],
+  "processing_time": 240,
+  "result": {
+    "tag": "c:gears/brass"
+  }
+}
