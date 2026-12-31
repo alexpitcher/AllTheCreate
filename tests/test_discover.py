@@ -20,6 +20,22 @@ class DiscoverTests(unittest.TestCase):
 
         self.assertEqual(sorted(r["key"] for r in discover.search_modrinth(api)), ["mr:a", "mr:b"])
 
+    def test_lookup_reads_a_named_file_and_follows_its_libraries(self):
+        def info(i, requires=()):
+            return {"id": i, "fileName": f"{i}.jar", "hashes": [{"algo": 1, "value": "aa"}], "releaseType": 1,
+                    "gameVersions": ["1.21.1", "NeoForge"], "downloadUrl": "u",
+                    "dependencies": [{"modId": m, "relationType": 3} for m in requires]}
+
+        def get(path):
+            if path == "mods/1/files/10":
+                return info(10, [2, 3])
+            if path.startswith("mods/2/files?"):
+                return [info(20), info(21)]
+            return {"slug": path.split("/")[1], "allowModDistribution": True}
+
+        rows = list(discover.lookup(get, [{"slug": "a", "project": 1, "file": 10}], {3}, "1.21.1"))
+        self.assertEqual([(r["project"], r["file"], r["distributable"]) for r in rows], [(1, 10, True), (2, 21, True)])
+
     def test_curseforge_latest_file_and_dependency(self):
         mod = {"id": 7, "slug": "steam-things", "name": "Steam Things",
                "latestFiles": [{"dependencies": [{"modId": 328085, "relationType": 3}]}],
