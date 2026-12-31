@@ -376,7 +376,7 @@ cf:953126,create-framed,create-framed,alias,8394637,,same name as mr:15fFZ3f4; c
 cf:953729,create-oxidized,create-oxidized,alias,6286593,,same name as mr:X9kjRZeX; confirm before relying on it
 cf:959439,create-food,create-food,alias,8589905,,same name as mr:4HnO3el1; confirm before relying on it
 cf:964705,createaddonsfix,createaddonsfix,unreviewed,5707673,,in all-of-create-aeronautics
-cf:966104,create-metalwork,create-metalwork,alias,7287996,,same name as mr:q5i9RTSJ; confirm before relying on it
+cf:966104,create-metalwork,create-metalwork,unreviewed,7287996,,same name as mr:q5i9RTSJ; review them together
 cf:968398,copycats,copycats,alias,7251823,,same name as mr:UT2M39wf; confirm before relying on it
 cf:968868,zeta,zeta,alias,9804404,,same name as mr:MVARlG2f; confirm before relying on it
 cf:969423,cut-through,cut-through,unreviewed,5731913,,in all-of-create-aeronautics
@@ -793,7 +793,7 @@ mr:pTfszyXD,create-big-cannons-advanced-technologies,create-big-cannons-advanced
 mr:pd8eLyMu,create-configurable-crushing-wheel,create-configurable-crushing-wheel,unreviewed,ycFZHTiY,,in allofcreate-neoforge
 mr:pdB0yy0r,create-data-centers,create-data-centers,pinned,lEyKuvMx,automation,
 mr:pwPEdvXO,create-guardian-beam-defense,create-guardian-beam-defense,unreviewed,lobV4ut5,,in allofcreate-neoforge
-mr:q5i9RTSJ,create-metalwork,create-metalwork,pinned,d5XvnvRF,,in allofcreate-neoforge
+mr:q5i9RTSJ,create-metalwork,create-metalwork,unreviewed,cQiPf5no,,in allofcreate-neoforge
 mr:qBkvR8oH,create-compact_transmission,create-compact_transmission,pinned,pg0UXg5T,,in allofcreate-neoforge
 mr:qRL8MwMB,delivery-director,delivery-director,pinned,h8uBCjnS,,in allofcreate-neoforge
 mr:qVZh767G,create-vintage-unofficial-port,create-vintage-unofficial-port,pinned,8Xn8084G,,in allofcreate-neoforge
