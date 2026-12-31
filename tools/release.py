@@ -59,7 +59,9 @@ def build(pack, commit, version, output, overrides=ROOT / "overrides"):
     with zipfile.ZipFile(server, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("mods/" + name, jar)
         z.write(ROOT / "tools/server_setup.py", "install.py")
-        z.writestr("server-mods.json", json.dumps(server_mods(index), indent=1))
+        manifest = server_mods(index)
+        manifest["compat"] = {"filename": name, "hashes": {"sha256": hashlib.sha256(jar).hexdigest()}}
+        z.writestr("server-mods.json", json.dumps(manifest, indent=1))
         for source, target in FOLDERS.items():
             for path in sorted((overrides / source).rglob("*")):
                 if path.is_file() and path.name != ".gitkeep":

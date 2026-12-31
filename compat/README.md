@@ -16,6 +16,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `NtglConfigMixin` | Every item with NTGL settings listed the settings folder of every mod again, which kept a server with 400 mods busy for about 35 seconds at each start and `/reload`. The folder is now listed once | NTGL 3.2.0 |
 | `OrganEntityMixin` with `AtcMixinPlugin` | Creating the Organ robot read a client-only class and stopped a dedicated server | Create Bionics 2.5.3 |
 | `RcsThrusterMixin` | The thruster read the redstone around it while its chunk unloaded, so one placed thruster kept a server from ever shutting down | Create Propulsion 2.1 |
+| `ServerRecipeBookMixin` with `CriterionTriggerAccessor` | Quark unlocks every recipe when a player first joins, and Minecraft searched every recipe advancement again for each of the 34,000 recipes. That froze the server for about 8 seconds. They are now searched once for all of them | Quark 4.1-492 |
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 
 ## Adding a fix

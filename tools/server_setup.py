@@ -76,6 +76,18 @@ def install(mod, mods, source):
         partial.unlink(missing_ok=True)
 
 
+def verify_compat(mods, spec):
+    """The bundled compatibility mod must be the one that release.build copied from the client."""
+    expected = spec["filename"]
+    if pathlib.Path(expected).name != expected or not expected.startswith("atccompat-") or not expected.endswith(".jar"):
+        raise ValueError("Invalid atccompat filename in server manifest")
+    found = {p.name for p in mods.glob("atccompat-*.jar")}
+    if found != {expected}:
+        raise ValueError(f"Expected exactly {expected}; found {', '.join(sorted(found)) or 'none'}. Extract a clean server bundle.")
+    if not spec["hashes"].get("sha256") or not matches(mods / expected, spec["hashes"]):
+        raise ValueError(f"{expected} does not match this build. Extract a clean server bundle.")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--mods-from", type=pathlib.Path, help="mods folder of a client that already has this build")
@@ -86,6 +98,10 @@ def main():
     pack = json.loads((a.folder / "server-mods.json").read_text())
     mods = a.folder / "mods"
     mods.mkdir(exist_ok=True)
+    try:
+        verify_compat(mods, pack["compat"])
+    except (KeyError, ValueError, OSError) as error:
+        raise SystemExit(f"Invalid bundled atccompat: {error}") from error
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         problems = list(pool.map(lambda m: install(m, mods, a.mods_from), pack["mods"]))
     for mod, problem in zip(pack["mods"], problems):
