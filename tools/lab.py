@@ -144,7 +144,7 @@ def execute(args):
             "commit": args.ref, "server_heap_gib": args.server_memory_gb, "client_heap_gib": args.client_memory_gb,
             "container_memory_gib": args.container_memory_gb, "cpus": args.cpus, "seed": args.seed,
             "quick": args.quick, "view_distance": args.view_distance,
-            "simulation_distance": args.simulation_distance, "stay_seconds": args.stay
+            "simulation_distance": args.simulation_distance, "stay_seconds": args.stay, "terrain_route": args.terrain_route
         }, indent=2) + "\n")
 
         def command(name, cmd, extra=None, timeout=900):
@@ -207,6 +207,8 @@ def execute(args):
                        "--village", "settlements:base_villager", "--expect", "Registered generated vanilla village"]
             if args.quick:
                 options.append("--quick")
+            if args.terrain_route:
+                options.append("--terrain-route")
             command("join", ["bash", box, "run", str(game), str(source), *options], timeout=args.stay + 1500)
             def verify_loader():
                 from logcheck import check_loader
@@ -238,6 +240,7 @@ def main():
     p.add_argument("--accept-eula", action="store_true")
     p.add_argument("--quick", action="store_true", help="Use flat terrain")
     p.add_argument("--stay", type=int, default=75)
+    p.add_argument("--terrain-route", action="store_true", help="Exercise three normal-terrain waypoints")
     p.add_argument("--server-memory-gb", type=int, default=3)
     p.add_argument("--client-memory-gb", type=int, default=6)
     p.add_argument("--container-memory-gb", type=int, default=24)
@@ -248,6 +251,8 @@ def main():
     args = p.parse_args()
     if not args.accept_eula or not args.accepted_reviewed_code or not 30 <= args.stay <= 1800:
         p.error("Confirm reviewed code and EULA; stay must be 30–1800 seconds")
+    if args.terrain_route and (args.quick or args.stay < 300):
+        p.error("--terrain-route requires normal terrain and --stay >= 300")
     if args.ref != subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
                                           env=clean_env(), text=True).strip():
         p.error("Check out the exact reviewed commit before running its controller")

@@ -35,7 +35,7 @@ permissions:
   contents: read
 concurrency:
   # The repository is part of the name, so a fork cannot cancel our runs by reusing a branch name.
-  group: combined-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch || inputs.pr || github.ref }}-${{ github.event.workflow_run.event || 'direct' }}
+  group: combined-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch || inputs.pr || github.ref }}-${{ github.event_name == 'workflow_dispatch' && (inputs.performance && 'performance' || inputs.singleplayer && 'singleplayer' || 'manual') || github.event.workflow_run.event || github.event_name }}
   cancel-in-progress: true
 jobs:
   plan:
@@ -274,7 +274,7 @@ jobs:
           fi
           args=()
           if [ "$PERFORMANCE" = true ]; then
-            args=(--stay 1800 --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 --perf-output /results/performance.json)
+            args=(--stay 1800 --terrain-route --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 --perf-output /results/performance.json)
           elif [ "$QUICK" = true ]; then
             args=(--quick --stay 75 --timeout 330)
           else

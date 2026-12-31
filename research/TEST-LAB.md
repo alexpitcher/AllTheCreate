@@ -47,3 +47,33 @@ The hosted workflows remain authoritative until a real full-pack run passes and 
 - Test actual distributable artifacts (Prism imports and server ZIP); compare their fingerprints with the runtime. Add scenario fixture snapshots, parallel cases and restart/upgrade tests.
 - Private job queue with bounded leases, deduplication / cleanup across controller death, result history and A/B profiling on fixed hardware. No arbitrary untrusted refs.
 - Impact-based CI selection with shadow validation, per #119.
+
+## Playability evidence: exploration route
+
+For a separately commissioned, approved lab with at least 30 GiB host memory available
+and 16 GiB server / 6 GiB client heap, use a fresh checkout and disposable run:
+
+```sh
+python3 tools/lab.py --ref "$(git rev-parse HEAD)" \
+  --lab-dir "$HOME/atc-lab" --accepted-reviewed-code --accept-eula \
+  --server-memory-gb 16 --client-memory-gb 6 --container-memory-gb 28 \
+  --cpus 8 --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 \
+  --stay 1800 --terrain-route
+```
+
+The route uses one actual connected client and three deterministic 768-block hops from
+the village. Each must become loaded and remain connected for 45 seconds, then the
+client returns for the existing village/airship/UI checks. This is chunk-loading stress
+by teleport, **not** evidence of human flying or GPU FPS. The lab's separate actual
+keyboard movement assertion remains. The manually dispatched Combined performance
+run also uses this route; the quick CI jobs retain their existing time budgets.
+
+Each benchmark captures vanilla rolling mean/P50/P95/P99 MSPT via `tick query`, the
+sample size and phase; don't merge percentiles into a fake whole-run percentile.
+`playability_evidence` is a conservative **proposed diagnostic**: three completed
+waypoints, three nonempty samples per phase, settled mean <= 50 ms / P95 <= 100 ms,
+terrain mean <= 100 ms / P95 <= 250 ms, no recorder events >= 5s on either side,
+JEI completed without a plugin exception, and the game run itself succeeded. Startup
+is deliberately included in the freeze check and may fail even when settled play
+is good. This is not a release promotion, and does not prove full survival,
+Multiplayer load, GPU rendering, machines, trains, or colony persistence.
