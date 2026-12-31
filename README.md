@@ -14,7 +14,7 @@ Until the first release is published it is a draft, so sign in to GitHub with an
 2. Update Prism Launcher to 11.0.3 or later. CurseForge downloads have needed an API key since July 2026, and [older versions do not send one](https://github.com/PrismLauncher/PrismLauncher/releases).
 3. In Prism: **Add Instance → Import**, choose the file. Prism fetches the mods, NeoForge and Minecraft.
 4. Prism 11.1 and later list the mods that do not come from Modrinth and ask whether you trust them. Tick the box to continue. Expect the CurseForge files, a few from GitHub, and our own `atccompat`.
-5. In the instance settings, give it 8 GB of memory and Java 21. Our automated test plays with a limit of 6 GB and peaked at 5.2 GB, with 3.0 GB still in use after a full collection. That was about 75 seconds in a village on a flat world, at a render distance of 4 and with the cheapest graphics. Long sessions, higher render distances and shaders need more, and less than 6 GB is untested.
+5. In the instance settings, give it 8 GB of memory and Java 21. Our automated test plays with a limit of 6 GB and peaked at 5.2 GB, with up to 3.4 GB still in use after a full collection. That was about 75 seconds in a village on a flat world, at a render distance of 4 and with the cheapest graphics. Long sessions, higher render distances and shaders need more, and less than 6 GB is untested.
 
 Prism 12.0.0 imported all of the pack's Modrinth files correctly. Its CurseForge downloads have not been tried yet, and no person has played this build.
 
@@ -28,7 +28,7 @@ Prism 12.0.0 imported all of the pack's Modrinth files correctly. Its CurseForge
    python3 install.py --mods-from "<Prism instance>/minecraft/mods"
    ```
 
-4. Read the [Minecraft EULA](https://www.minecraft.net/eula), accept it in `eula.txt`, and start `run.sh` or `run.bat`. The server gets 8 GB of memory; change `-Xmx` in `user_jvm_args.txt` if you need to. Our automated test runs it with 4 GB: with one player on a flat world it peaked at 2.2 GB and still used 1.3 GB after a full collection. Real terrain, builds and more players need more, and less than 4 GB is untested.
+4. Read the [Minecraft EULA](https://www.minecraft.net/eula), accept it in `eula.txt`, and start `run.sh` or `run.bat`. The server gets 8 GB of memory; change `-Xmx` in `user_jvm_args.txt` if you need to. Our automated test runs it with 4 GB: with one player on a flat world it peaked at 2.2 GB and still used 1.4 GB after a full collection. Real terrain, builds and more players need more, and less than 4 GB is untested.
 
 Without a client, set `CURSEFORGE_API_KEY` to your own key and leave out `--mods-from`. Keep the world folder's name, `world`: our datapacks are in it.
 
