@@ -3,6 +3,7 @@ package uk.alexpitcher.atccompat;
 import java.util.List;
 import java.util.Set;
 
+import net.neoforged.fml.loading.LoadingModList;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.commons.ClassRemapper;
@@ -142,6 +143,13 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        // The replacements for Gears n' Kinetics' mixins target Minecraft classes, so skip them without the mod.
+        if (mixinClassName.contains(".GearsRemap")) {
+            return LoadingModList.get().getModFileById("gnkinetics") != null;
+        }
+        if (mixinClassName.endsWith(".IrisPathMixin")) {
+            return LoadingModList.get().getModFileById("iris") != null;
+        }
         return true;
     }
 
