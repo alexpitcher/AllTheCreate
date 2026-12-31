@@ -3,6 +3,7 @@
    "EnderLinkClientTickMixin": "createenderlink",
    "FrequencyEntryMixin": "create_frequency",
    "FrequencyNetworkHandlerMixin": "create_frequency",
+   "NtglClientTickMixin": "ntgl",
    "NtglConfigMixin": "ntgl",
    "OrganEntityMixin": "createbionics",
    "RcsThrusterMixin": "createpropulsion"
