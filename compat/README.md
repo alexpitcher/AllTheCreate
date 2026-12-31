@@ -8,6 +8,8 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 |---|---|---|
 | `AtcCompat` (an alias, not a mixin) | A wrong item id emptied Create's `upright_on_belt` tag for every mod | Create Bionics 2.5.3 |
 | `BrainMixin` | Reading its own memory from a Settlements villager, which never registered it, crashed the server | Better Than Village 0.1.1 with Settlements 1.0.0-beta.nightly-121326 |
+| `ColonySpawnerMixin` with `StartingColony` | It looks for a place 384 to 768 blocks from the player, but only in loaded chunks, and none are that far out. We load one rejected place at a time in the background and let the mod judge it again, until the first colony stands | Autonomous Colonies 0.4.4 |
+| `ColonyTagMixin` | MineColonies dropped the marks of Autonomous Colonies when it saved a colony, so the mod did not run its own colonies | Autonomous Colonies 0.4.4 with MineColonies 1.1.1448 |
 | `EggJeiMixin` with `AtcMixinPlugin` and `EggWater` | Its JEI pages used a class that Create has removed, so JEI showed neither of its recipes. They now use ours | Create Egg Production 1.1.0 |
 | `ForcedChunkManagerMixin` | Every chunk under a new airship was generated in one tick, which froze the server for over 10 seconds. They now load in the background, which the mod already waits for | Create Aeronautics: Discovery 2.4.0 |
 | `FrequencyEntryMixin` with `AtcMixinPlugin` | The mod registered its config screen on dedicated servers, which loads a client class and fails. The plugin removes that registration, because linking the lambda fails before any call a mixin could redirect | Create Frequency 0.7.2 |

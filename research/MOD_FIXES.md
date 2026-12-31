@@ -6,6 +6,8 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 |---|---|---|---|
 | Rota Roads 2.6.0 (newest) | Biome lookups outside the area being generated stalled the server | `WorldGenRegionMixin` | Fixed |
 | Autonomous Colonies 0.4.4 (newest) | Dedicated servers refused every player and could not open the shop, because only the client registers a network channel the mod requires | `ColonyShopChannel` | Fixed |
+| Autonomous Colonies 0.4.4 (newest) | No starting colony ever appeared, because it only looks for a place in chunks that are never loaded (issue 109) | `ColonySpawnerMixin` | Fixed. Not yet seen in a normal world |
+| Autonomous Colonies 0.4.4 (newest) | It did not recognise its own colonies, because MineColonies drops its marks (issue 109) | `ColonyTagMixin` | Fixed |
 | Create Aeronautics: Discovery 2.4.0 | Each new airship froze the server for over 10 seconds while its chunks generated | `ForcedChunkManagerMixin` | Fixed. Longest pause in the client join: 0.6 seconds |
 | Create Frequency 0.7.2 (newest) | Did not load on a dedicated server | `FrequencyEntryMixin`, `FrequencyNetworkHandlerMixin` | Fixed |
 | Better Than Village 0.1.1 | Crashed the server when it met a Settlements villager | `BrainMixin` | Fixed |
