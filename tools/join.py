@@ -54,13 +54,45 @@ def check_running(server, client):
             raise RuntimeError(f"The {game.name} exited with code {game.proc.returncode}")
 
 
+def progress(server, client):
+    """Print where each side is, so that a job that gets stopped still shows what was slow."""
+    free = re.search(r"MemAvailable: *(\d+)", pathlib.Path("/proc/meminfo").read_text())
+    print(f"-- {int(free[1]) // 1024} MB of memory free", flush=True)
+    for game in filter(None, (server, client)):
+        with game.path.open("rb") as f:
+            f.seek(max(0, game.path.stat().st_size - 4000))
+            lines = f.read().decode("utf-8", errors="replace").split("\n")
+        print(f"   {game.name}: {next((l for l in reversed(lines) if l.startswith('[')), '')[:200]}", flush=True)
+
+
+def busy_with():
+    """What the client's main thread is doing, for a client that does not get anywhere."""
+    for folder in pathlib.Path("/proc").glob("[0-9]*"):
+        try:
+            if b"forgeclient" not in (folder / "cmdline").read_bytes():
+                continue
+        except OSError:
+            continue
+        dump = subprocess.run(["jstack", folder.name], capture_output=True, text=True, timeout=30).stdout
+        for block in dump.split("\n\n"):
+            if block.startswith('"Render thread"'):
+                return "\n".join(block.splitlines()[:40])
+    return "No client process found"
+
+
 def wait_for(pattern, seconds, server, client=None):
     """Wait for a server log line; stop early if either side goes away."""
     began, end, seen = time.monotonic(), time.monotonic() + seconds, ""
+    shown = began
     while time.monotonic() < end:
+        if time.monotonic() - shown > 20:
+            progress(server, client)
+            shown = time.monotonic()
         seen += server.new_text()
         if re.search(pattern, seen):
             return time.monotonic() - began
+        if lost := LEFT.search(seen):
+            raise RuntimeError(f"The server refused or lost the player: {lost[0]}")
         check_running(server, client)
         time.sleep(0.5)
     raise TimeoutError(f"The server log never showed {pattern!r}")
@@ -139,12 +171,19 @@ def visit_village(villager, seconds, server, client):
     ask(f"tp @a {where[1]} 120 {where[2]}", "Teleported ", seconds, server, client)
     end = time.monotonic() + seconds
     while time.monotonic() < end:
-        found = ask(f"execute at @p if entity @e[type={villager},distance=..256]",
-                    r"Test passed, count: (\d+)|Test (?:passed|failed)", seconds, server, client)
-        if found[1]:
+        try:
+            found = ask(f"execute at @p if entity @e[type={villager},distance=..256]",
+                        r"Test passed, count: (\d+)", 2, server, client)
             return int(found[1])
-        time.sleep(2)
+        except TimeoutError:
+            pass  # After "at", the game says nothing when the test fails, so ask again.
     raise TimeoutError(f"No {villager} appeared in the village")
+
+
+def memory(log):
+    """The largest heap before and after a collection, in MB. What is left after one is what the game needs."""
+    sizes = [tuple(map(int, m)) for m in re.findall(r"Pause .*?(\d+)M->(\d+)M\(", log.read_text(errors="replace"))] if log.is_file() else []
+    return tuple(max(s) for s in zip(*sizes)) if sizes else None
 
 
 def report(line):
@@ -166,7 +205,7 @@ def main():
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ to both sides")
     p.add_argument("--village", metavar="VILLAGER", help="Take the player to a village and expect this entity type there")
     p.add_argument("--expect", metavar="REGEX", help="The server log must show this by the end")
-    p.add_argument("--timeout", type=int, default=600, help="Seconds that each side may take to load")
+    p.add_argument("--timeout", type=int, default=600, help="Seconds from the start until the client must have joined")
     p.add_argument("--accept-eula", action="store_true")
     a = p.parse_args()
     if not a.accept_eula:
@@ -196,7 +235,7 @@ def main():
         wait_for(r"Done [(][0-9.]+s[)]! For help", a.timeout, server, client)
         gate.ready.set()
         done("Server ready")
-        wait_for(r"joined the game", a.timeout, server, client)
+        wait_for(r"joined the game", a.timeout - (time.monotonic() - began), server, client)
         done("Client joined")
         if a.village:
             count = visit_village(a.village, 120, server, client)
@@ -207,17 +246,27 @@ def main():
             ask(f"execute at @p if entity @e[type={a.village},distance=..256]", r"Test passed", 30, server, client)
         done(f"Still connected {a.stay}s later,")
         log = server.path.read_text(encoding="utf-8", errors="replace")
-        for line in sorted(set(re.findall(r"ATC compat: .*", log))):
-            report(line)
+        for game in server, client:
+            text = game.path.read_text(encoding="utf-8", errors="replace")
+            for line in sorted(set(re.findall(r"ATC compat: .*", text))):
+                report(f"{game.name}: {line}")
         if a.expect and not re.search(a.expect, log):
             raise RuntimeError(f"The server log never showed {a.expect!r}")
+        for name, folder in ("server", work), ("client", home):
+            if heap := memory(folder / "join-gc.log"):
+                report(f"Largest {name} heap: {heap[0]} MB before a collection, {heap[1]} MB after one")
         server.send("stop")
         if server.proc.wait(timeout=180) != 0:
             raise RuntimeError(f"Server exit code {server.proc.returncode}")
-    except BaseException:
+    except BaseException as error:
+        if isinstance(error, TimeoutError):
+            print("== The client's main thread", busy_with(), sep="\n", flush=True)
         for game in filter(None, (server, client)):
-            text = game.path.read_text(encoding="utf-8", errors="replace").splitlines()
-            print(f"== Last lines of the {game.name} log", *text[-60:], sep="\n", flush=True)
+            text = game.path.read_text(encoding="utf-8", errors="replace")
+            print(f"== {game.name}: what our mod reported", *re.findall(r".*ATC compat: .*", text), sep="\n", flush=True)
+            # Stack traces of harmless warnings would otherwise fill the whole tail.
+            lines = [line[:600] for line in text.splitlines() if not re.match(r"\s+(at |\.\.\. )", line)]
+            print(f"== Last lines of the {game.name} log", *lines[-100:], sep="\n", flush=True)
         for folder in (home, work):
             for path in (folder / "crash-reports").glob("*.txt"):
                 text = path.read_text(encoding="utf-8", errors="replace").splitlines()
