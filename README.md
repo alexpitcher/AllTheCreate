@@ -52,6 +52,7 @@ This is a test harness, not a production-ready full modpack. The catalogue holds
 | logistics | Core + Create logistics add-ons: remote terminal, stock ticker, filters, package couriers, Applied Kinetics (with AE2) and Tweaked Controllers |
 | utilities | Core + minimap, inventory and HUD helpers, and performance mods |
 | decor | Core + Create food, casing, glass and trim add-ons |
+| moderntech | Core + Create Aeronautics + Modern Tech, whose 1.1.0 release crashed dedicated servers |
 | colonies | Rail + MineColonies, five pinned CurseForge dependencies including TownTalk and our server-only Colony Caretaker (inactive by default); CI on relevant main changes or manual dispatch with CurseForge API access |
 
 Minecraft 1.21.1, NeoForge 21.1.269 and Java 21 are the first *test targets*, not a final platform decision. The root versions in `manifest.json` and resolved file hashes in `lock.json` are checked into Git. `curseforge.json` pins project/file IDs; the API provides hashes and dependencies at install time. No JARs are committed or redistributed.
