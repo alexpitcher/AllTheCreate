@@ -54,10 +54,40 @@ def check_running(server, client):
             raise RuntimeError(f"The {game.name} exited with code {game.proc.returncode}")
 
 
+def progress(server, client):
+    """Print where each side is, so that a job that gets stopped still shows what was slow."""
+    free = re.search(r"MemAvailable: *(\d+)", pathlib.Path("/proc/meminfo").read_text())
+    print(f"-- {int(free[1]) // 1024} MB of memory free", flush=True)
+    for game in filter(None, (server, client)):
+        with game.path.open("rb") as f:
+            f.seek(max(0, game.path.stat().st_size - 4000))
+            lines = f.read().decode("utf-8", errors="replace").split("\n")
+        print(f"   {game.name}: {next((l for l in reversed(lines) if l.startswith('[')), '')[:200]}", flush=True)
+
+
+def busy_with():
+    """What the client's main thread is doing, for a client that does not get anywhere."""
+    for folder in pathlib.Path("/proc").glob("[0-9]*"):
+        try:
+            if b"forgeclient" not in (folder / "cmdline").read_bytes():
+                continue
+        except OSError:
+            continue
+        dump = subprocess.run(["jstack", folder.name], capture_output=True, text=True, timeout=30).stdout
+        for block in dump.split("\n\n"):
+            if block.startswith('"Render thread"'):
+                return "\n".join(block.splitlines()[:40])
+    return "No client process found"
+
+
 def wait_for(pattern, seconds, server, client=None):
     """Wait for a server log line; stop early if either side goes away."""
     began, end, seen = time.monotonic(), time.monotonic() + seconds, ""
+    shown = began
     while time.monotonic() < end:
+        if time.monotonic() - shown > 20:
+            progress(server, client)
+            shown = time.monotonic()
         seen += server.new_text()
         if re.search(pattern, seen):
             return time.monotonic() - began
@@ -172,7 +202,7 @@ def main():
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ to both sides")
     p.add_argument("--village", metavar="VILLAGER", help="Take the player to a village and expect this entity type there")
     p.add_argument("--expect", metavar="REGEX", help="The server log must show this by the end")
-    p.add_argument("--timeout", type=int, default=600, help="Seconds that each side may take to load")
+    p.add_argument("--timeout", type=int, default=600, help="Seconds from the start until the client must have joined")
     p.add_argument("--accept-eula", action="store_true")
     a = p.parse_args()
     if not a.accept_eula:
@@ -202,7 +232,7 @@ def main():
         wait_for(r"Done [(][0-9.]+s[)]! For help", a.timeout, server, client)
         gate.ready.set()
         done("Server ready")
-        wait_for(r"joined the game", a.timeout, server, client)
+        wait_for(r"joined the game", a.timeout - (time.monotonic() - began), server, client)
         done("Client joined")
         if a.village:
             count = visit_village(a.village, 120, server, client)
@@ -223,10 +253,12 @@ def main():
         server.send("stop")
         if server.proc.wait(timeout=180) != 0:
             raise RuntimeError(f"Server exit code {server.proc.returncode}")
-    except BaseException:
+    except BaseException as error:
+        if isinstance(error, TimeoutError):
+            print("== The client's main thread", busy_with(), sep="\n", flush=True)
         for game in filter(None, (server, client)):
             text = game.path.read_text(encoding="utf-8", errors="replace").splitlines()
-            print(f"== Last lines of the {game.name} log", *text[-60:], sep="\n", flush=True)
+            print(f"== Last lines of the {game.name} log", *text[-100:], sep="\n", flush=True)
         for folder in (home, work):
             for path in (folder / "crash-reports").glob("*.txt"):
                 text = path.read_text(encoding="utf-8", errors="replace").splitlines()
