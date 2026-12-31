@@ -1,0 +1,19 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "create_compressed:wheat_flour_pile"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_compressed:dough_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_compressed"
+    }
+  ]
+}

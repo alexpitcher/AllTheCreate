@@ -3,9 +3,11 @@ package uk.alexpitcher.atccompat;
 import java.util.List;
 import java.util.Set;
 
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -20,6 +22,8 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
     public void postApply(String targetClassName, ClassNode target, String mixinClassName, IMixinInfo info) {
         if (mixinClassName.endsWith(".FrequencyEntryMixin")) {
             removeConfigScreen(target);
+        } else if (mixinClassName.endsWith(".OrganEntityMixin")) {
+            removeHeadPose(target);
         }
     }
 
@@ -54,6 +58,23 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             }
         }
         throw new IllegalStateException("ATC compat: Create Frequency no longer registers a config screen; delete this fix");
+    }
+
+    /** Removes {@code this.headRot = PartPose.ZERO}. Only the client's model reads the field, and only a client has the class. */
+    private static void removeHeadPose(ClassNode target) {
+        for (MethodNode method : target.methods) {
+            for (AbstractInsnNode node : method.instructions.toArray()) {
+                if (method.name.equals("<init>") && node instanceof FieldInsnNode field && field.getOpcode() == Opcodes.GETSTATIC
+                        && field.owner.equals("net/minecraft/client/model/geom/PartPose")
+                        && node.getPrevious() instanceof VarInsnNode && node.getNext().getOpcode() == Opcodes.PUTFIELD) {
+                    method.instructions.remove(node.getPrevious());
+                    method.instructions.remove(node.getNext());
+                    method.instructions.remove(node);
+                    return;
+                }
+            }
+        }
+        throw new IllegalStateException("ATC compat: Create Bionics no longer sets a client pose; delete this fix");
     }
 
     @Override

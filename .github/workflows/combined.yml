@@ -151,6 +151,13 @@ jobs:
           path: gradle-home
           key: gradle-home-${{ steps.prepare.outputs.neoforge }}-${{ hashFiles('trusted/compat/*.gradle', 'trusted/compat/gradle.properties') }}
           restore-keys: gradle-home-
+      - if: matrix.check == 'client'
+        # Saved by the client joins in Compatibility.
+        uses: actions/cache/restore@v6
+        with:
+          path: client-image
+          key: client-image-${{ hashFiles('trusted/tools/client.Dockerfile') }}
+          restore-keys: client-image- # An older image is fine, and nothing is saved here.
       - name: Start building atccompat and installing the server
         # In the background while the mods download. Neither container sees the download folder.
         env:
@@ -179,7 +186,7 @@ jobs:
             background build "$WORK/sandbox" -v "$WORK/build:/work" -v "$PWD/gradle-home:/tmp/gradle" -w /work gradle:8.10.2-jdk21 gradle -p compat build
           fi
           if [ "$CHECK" = client ]; then
-            RESULTS="$WORK/results" background install trusted/tools/client_box.sh prepare "$WORK/join" candidate
+            IMAGE_CACHE="$PWD/client-image" RESULTS="$WORK/results" background install trusted/tools/client_box.sh prepare "$WORK/join" candidate
             exit
           fi
           background install "$WORK/sandbox" -v "$PWD/candidate:/work:ro" -v "$WORK/game:/game" -w /work \
@@ -226,6 +233,7 @@ jobs:
           code=0
           RESULTS="$WORK/results" trusted/tools/client_box.sh run "$WORK/join" candidate --overrides \
             --client-memory 6G --village settlements:base_villager --expect 'Registered generated vanilla village' \
+            --show 'Mapa vetorial de estradas .*rotas' \
             ${{ needs.plan.outputs.quick == 'true' && '--quick --stay 75 --timeout 300' || '--stay 180' }} || code=$?
           echo "::$stop::"
           echo "joined=joined-$(python trusted/tools/download.py fingerprint candidate)" >> "$GITHUB_OUTPUT"
