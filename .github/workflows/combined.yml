@@ -151,13 +151,12 @@ jobs:
           path: gradle-home
           key: gradle-home-${{ steps.prepare.outputs.neoforge }}-${{ hashFiles('trusted/compat/*.gradle', 'trusted/compat/gradle.properties') }}
           restore-keys: gradle-home-
-      - if: matrix.check == 'client'
-        # Saved by the client joins in Compatibility.
+      - # Minecraft, NeoForge and the client's container image. Saved by the client joins in Compatibility.
         uses: actions/cache/restore@v6
         with:
           path: client-image
-          key: client-image-${{ hashFiles('trusted/tools/client.Dockerfile') }}
-          restore-keys: client-image- # An older image is fine, and nothing is saved here.
+          key: client-image-${{ steps.prepare.outputs.neoforge }}-${{ hashFiles('trusted/tools/client.Dockerfile') }}
+          restore-keys: client-image- # An older image is fine. client_box.sh skips games of another version.
       - name: Start building atccompat and installing the server
         # In the background while the mods download. Neither container sees the download folder.
         env:
@@ -187,6 +186,11 @@ jobs:
           fi
           if [ "$CHECK" = client ]; then
             IMAGE_CACHE="$PWD/client-image" RESULTS="$WORK/results" background install trusted/tools/client_box.sh prepare "$WORK/join" candidate
+            exit
+          fi
+          games="client-image/games-$(jq -r .neoforge "$WORK/pack/manifest.json" | tr -cd 0-9.).tar.zst"
+          if [ -f "$games" ] && zstd -dc "$games" | tar -x -C "$WORK/game" --strip-components=2 ./server; then
+            echo 0 > "$WORK/install.code"; echo "Server restored from cache" > "$WORK/install.log"
             exit
           fi
           background install "$WORK/sandbox" -v "$PWD/candidate:/work:ro" -v "$WORK/game:/game" -w /work \
@@ -232,9 +236,9 @@ jobs:
           stop=$(uuidgen); echo "::stop-commands::$stop"
           code=0
           RESULTS="$WORK/results" trusted/tools/client_box.sh run "$WORK/join" candidate --overrides \
-            --client-memory 6G --village settlements:base_villager --expect 'Registered generated vanilla village' \
+            --client-memory 5G --village settlements:base_villager --expect 'Registered generated vanilla village' \
             --show 'Mapa vetorial de estradas .*rotas' \
-            ${{ needs.plan.outputs.quick == 'true' && '--quick --stay 75 --timeout 300' || '--stay 180' }} || code=$?
+            ${{ needs.plan.outputs.quick == 'true' && '--quick --stay 75 --timeout 330' || '--stay 180' }} || code=$?
           echo "::$stop::"
           echo "joined=joined-$(python trusted/tools/download.py fingerprint candidate)" >> "$GITHUB_OUTPUT"
           exit "$code"

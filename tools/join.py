@@ -278,8 +278,8 @@ def main():
     smoke.ensure_server(work)
     smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
     with (work / "user_jvm_args.txt").open("a") as f:
-        # The last -Xmx counts. The server needs about 3 GB here, and the client needs the rest of the machine.
-        f.write("-Xmx4G\n-Xlog:gc:file=join-gc.log\n")
+        # The last -Xmx counts. The server uses about 1.5 GB here, and the client needs the rest of the machine.
+        f.write("-Xmx3G\n-Xlog:gc:file=join-gc.log\n")
     if a.overrides:
         smoke.overlay.apply(home)
     (home / "options.txt").write_text(OPTIONS)
@@ -293,7 +293,7 @@ def main():
         server = Game("server", ["nice", "-n", "5", "bash", "run.sh", "nogui"], work, work / "join-server.log")
         client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset",
                                  a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
-                                 "--offline", "--jvm", f"-Xmx{a.client_memory} -Xlog:gc:file={home}/join-gc.log",
+                                 "--offline", "--jvm", f"-Xmx{a.client_memory} -XX:+UseParallelGC -Xlog:gc:file={home}/join-gc.log",
                                  "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", "neoforge", "1.21.1"],
                       home.parent, home / "join-client.log")
         def done(what):

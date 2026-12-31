@@ -20,11 +20,14 @@ runs:
     - uses: ./.github/actions/compat
       with:
         mods: .join/server/mods
-    # Holds Ubuntu packages only. combined.yml restores what main saved here.
+    # Ubuntu packages, Minecraft and NeoForge, without any mods. combined.yml restores what main saved here.
+    - id: version
+      shell: bash
+      run: echo "neoforge=$(jq -r .neoforge manifest.json)" >> "$GITHUB_OUTPUT"
     - uses: actions/cache@v6
       with:
         path: client-image
-        key: client-image-${{ hashFiles('tools/client.Dockerfile') }}
+        key: client-image-${{ steps.version.outputs.neoforge }}-${{ hashFiles('tools/client.Dockerfile') }}
     - shell: bash
       env:
         IMAGE_CACHE: client-image
