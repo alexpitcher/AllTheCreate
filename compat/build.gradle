@@ -21,6 +21,15 @@ neoForge {
     addModdingDependenciesTo(sourceSets.test)
 }
 
+// MixinSquared lets atccompat switch off another mod's mixin. Several mods in the pack already ship it, and it is
+// published on neither Maven Central nor NeoForge's maven, so compile against a copy of the one interface we use.
+sourceSets {
+    stubs
+}
+dependencies {
+    compileOnly sourceSets.stubs.output
+}
+
 // Run the standalone ASM regression with the same dependencies as the compat mod.
 tasks.register('registrateRegression', JavaExec) {
     dependsOn tasks.named('testClasses')
