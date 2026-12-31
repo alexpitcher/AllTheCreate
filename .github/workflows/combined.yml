@@ -236,7 +236,7 @@ jobs:
           stop=$(uuidgen); echo "::stop-commands::$stop"
           code=0
           RESULTS="$WORK/results" trusted/tools/client_box.sh run "$WORK/join" candidate --overrides \
-            --client-memory 5G --village settlements:base_villager --expect 'Registered generated vanilla village' \
+            --client-memory 6G --village settlements:base_villager --expect 'Registered generated vanilla village' \
             --show 'Mapa vetorial de estradas .*rotas' \
             ${{ needs.plan.outputs.quick == 'true' && '--quick --stay 75 --timeout 330' || '--stay 180' }} || code=$?
           echo "::$stop::"
