@@ -28,6 +28,9 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Old Infrastructure 1.2.1 | Eight recipes sat in an ignored folder: the big levers, signs and electric support could not be crafted. Nothing made its silver sheet, which other recipes need | `block_fixes` datapack | Fixed. The silver sheet recipe, from any zinc sheet, is ours |
 | Horse Power, Interiors | The horse crank, kelp chairs, kelp seat, seatwood planks and wall-mounted table had their recipes in an ignored folder | `block_fixes` datapack | Fixed |
 | More Conveyor, Hypertube, Extra Casing, Transmission, The Air Wars, Things & Misc and others | Tags in an ignored folder: cables and chains did not count as conveyor connectors, titanium tools could not be enchanted, casings were missing from Create's casing tag | `block_fixes` datapack | Fixed |
+| Just Enough Breeding 3.3.1 (newest) | JEI's breeding, taming and trust pages were empty: it calls a method that our JEI 19.44.0 does not have | Version 3.2.1, which fits our JEI | Fixed. Go back to the newest when JEI is updated |
+| Towns and Towers 1.13.11 | Nile villages never got their mason, leatherworker or large house, because the list of houses misspells three file names | `worldgen_fixes` datapack | Fixed |
+| Stoneholm 2.0, Integrated Villages 1.4.0, Structory 1.3.17, Let The Adventure Begin 4.1.1 | Some rooms never got their villager, golem or drowned, and a market stall and a well lacked their lower part, because of misspelled names | `worldgen_fixes` datapack | Fixed. Stoneholm's damaged fountain file (`poi/v4/founten.nbt`) is not: that room is never built, and the log shows one error |
 
 "Newest" for the CurseForge mods comes from a web search, since our cloud sessions cannot open CurseForge. Better Than Village's newest version is not known.
 
@@ -40,5 +43,11 @@ Minecraft 1.21 renamed the data folders (`loot_tables` to `loot_table`, `recipes
 On 2026-12-31 we mined all 16,521 modded blocks of the 258 Modrinth mods on a local server with a simulated player ([tools/mine_all.js](../tools/mine_all.js): netherite pickaxe with and without silk touch, shovel, axe, shears). 1,702 gave nothing before `block_fixes`, 1,270 after. The rest is meant to: fluids, technical halves, cakes, vents and ore nodes, blocks whose drops depend on their state, and owner-protected or creative blocks. The 51 server mods that came in with PRs 51 and 60 then had the same test: 18,146 blocks, of which 1,316 give nothing. The CurseForge mods were not in either test.
 
 A world with one of each of those blocks also ran, stopped and started again without errors.
+
+On the same day we tested normal terrain with 358 server mods from Modrinth, without the 37 mods that our cloud session cannot download:
+
+- 2,304 new chunks in 16 places across the Overworld, the Nether and the End: no crash, no stuck chunk, and a clean restart.
+- A real client (with software drawing) created a new single-player world, visited all three dimensions, left the world and opened it again. Our datapacks were active there.
+- Structures name parts by file or pool, and Minecraft skips a wrong name with at most a warning. Comparing all names found the misspellings that `worldgen_fixes` corrects. Others remain where the part does not exist at all, for example cave rooms in Let The Adventure Begin.
 
 Not fixed, because the effect is small: about 50 advancements in ignored folders (Create Metallurgy, Create Structures Arise and others), and fluids that such mods list as water.
