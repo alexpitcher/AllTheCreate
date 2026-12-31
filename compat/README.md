@@ -10,6 +10,8 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `BrainMixin` | Reading its own memory from a Settlements villager, which never registered it, crashed the server | Better Than Village 0.1.1 with Settlements 1.0.0-beta.nightly-121326 |
 | `FrequencyEntryMixin` with `AtcMixinPlugin` | The mod registered its config screen on dedicated servers, which loads a client class and fails. The plugin removes that registration, because linking the lambda fails before any call a mixin could redirect | Create Frequency 0.7.2 |
 | `FrequencyNetworkHandlerMixin` | Client-only fields were stripped on dedicated servers, so the mod failed to load | Create Frequency 0.7.2 |
+| `NetworkFailureMixin` | A player refused because of a mod on one side only saw "Incompatible client!", and no log named the mod. This logs the channels | NeoForge 21.1.269 |
+| `NetworkRegistryMixin` | The mod required a network channel that only its client registers, so dedicated servers refused every player. The channel is optional now, so the shop screen may not open on a dedicated server | Autonomous Colonies 0.4.4 |
 | `OrganEntityMixin` with `AtcMixinPlugin` | Creating the Organ robot read a client-only class and stopped a dedicated server | Create Bionics 2.5.3 |
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 

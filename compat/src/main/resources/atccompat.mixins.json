@@ -3,7 +3,7 @@
   "package": "uk.alexpitcher.atccompat.mixin",
   "plugin": "uk.alexpitcher.atccompat.AtcMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["BrainMixin", "WorldGenRegionMixin"],
+  "mixins": ["BrainMixin", "NetworkFailureMixin", "NetworkRegistryMixin", "WorldGenRegionMixin"],
   "server": ["FrequencyEntryMixin", "FrequencyNetworkHandlerMixin", "OrganEntityMixin"],
   "injectors": { "defaultRequire": 1 }
 }

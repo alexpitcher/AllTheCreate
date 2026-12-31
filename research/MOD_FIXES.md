@@ -5,6 +5,7 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Mod | Bug | Our fix | State |
 |---|---|---|---|
 | Rota Roads 2.6.0 (newest) | Biome lookups outside the area being generated stalled the server | `WorldGenRegionMixin` | Fixed |
+| Autonomous Colonies 0.4.4 | Dedicated servers refused every player, because the mod required a network channel that only its client registers | `NetworkRegistryMixin` | Players can join. The shop screen may not open on a dedicated server |
 | Create Frequency 0.7.2 (newest) | Did not load on a dedicated server | `FrequencyEntryMixin`, `FrequencyNetworkHandlerMixin` | Fixed |
 | Better Than Village 0.1.1 | Crashed the server when it met a Settlements villager | `BrainMixin` | Fixed |
 | Create: Extra Casing 4.0.4 (newest) | Green copper casing could not be washed | `recipe_fixes` datapack | Fixed |
