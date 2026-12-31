@@ -226,6 +226,7 @@ jobs:
           code=0
           RESULTS="$WORK/results" trusted/tools/client_box.sh run "$WORK/join" candidate --overrides \
             --client-memory 6G --village settlements:base_villager --expect 'Registered generated vanilla village' \
+            --show 'Mapa vetorial de estradas .*rotas' \
             ${{ needs.plan.outputs.quick == 'true' && '--quick --stay 75 --timeout 300' || '--stay 180' }} || code=$?
           echo "::$stop::"
           echo "joined=joined-$(python trusted/tools/download.py fingerprint candidate)" >> "$GITHUB_OUTPUT"
