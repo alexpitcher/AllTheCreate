@@ -55,3 +55,20 @@ issue,slug,status,reason
 40,create-renewable-resources,omitted,Progression bypass; issue 40 says to exclude unless agreed
 40,create-overpowered,omitted,Progression bypass; issue 40 says to exclude unless agreed
 42,simple-voice-chat,omitted,Needs an open UDP port and has not been asked for
+42,clumps,added,Merges XP orbs; pinned in combined.json
+42,inventory-essentials,added,Inventory sorting and transfer shortcuts; pinned in combined.json
+42,netherportalfix,added,Correct portal return destinations; pinned in combined.json
+42,shulkerboxtooltip,added,Shulker contents in tooltips; pinned in combined.json
+42,enchantment-descriptions,added,Explains enchantments; pinned in combined.json
+42,jade-addons-forge,added,Extra Jade tooltips; pinned in combined.json
+42,visual-workbench,added,Items stay in crafting tables; pinned in combined.json
+42,pick-up-notifier,added,Shows picked-up items; pinned in combined.json
+42,easy-anvils,added,Anvil quality of life; pinned in combined.json
+42,easy-magic,added,"Enchanting table keeps items, rerolls; pinned in combined.json"
+42,mech-trowel,added,Block placing tool; pinned in combined.json
+42,packet-fixer,added,"Raises packet limits, useful in large packs; pinned in combined.json"
+42,ksyxis,added,Faster world loading; pinned in combined.json
+42,balm,added,Library for inventory-essentials and netherportalfix; pinned in combined.json
+42,puzzles-lib,added,Library; pinned in combined.json
+42,bookshelf-lib,added,Library; pinned in combined.json
+42,prickle,added,Library; pinned in combined.json
