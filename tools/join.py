@@ -311,7 +311,7 @@ def main():
             count = visit_village(a.village, 120, server, client)
             done(f"In a village with {count} {a.village}")
         arrived = time.monotonic()
-        if a.overrides:  # Only the full pack has these mods.
+        if a.overrides and not a.existing:  # Only the full pack has these mods. They expect a new world.
             check_airship(server, client)
             check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
             done(f"Mod checks took {time.monotonic() - arrived:.0f}s of the stay, finished")
