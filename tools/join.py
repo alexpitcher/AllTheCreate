@@ -269,18 +269,20 @@ def main():
     p.add_argument("--expect", metavar="REGEX", help="The server log must show this by the end")
     p.add_argument("--show", metavar="REGEX", help="Report the last match of this in the server log")
     p.add_argument("--timeout", type=int, default=600, help="Seconds from the start until the client must have joined")
+    p.add_argument("--existing", action="store_true", help="Join a world that tools/upgrade.py generated and upgraded")
     p.add_argument("--accept-eula", action="store_true")
     a = p.parse_args()
     if not a.accept_eula:
         p.error("Read the Minecraft EULA and explicitly pass --accept-eula for the disposable test server")
     work, home = a.server.resolve(), a.client.resolve()
-    if (work / "world").exists():
+    if (work / "world").exists() and not a.existing:
         p.error("Refusing to use an existing world")
     smoke.ensure_server(work)
     smoke.configure(work, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
     with (work / "user_jvm_args.txt").open("a") as f:
-        # The last -Xmx counts. The server uses about 1.5 GB here, and the client needs the rest of the machine.
-        f.write("-Xmx3G\n-Xlog:gc:file=join-gc.log\n")
+        # Upgraded normal terrain needs more headroom; leave the regular flat-world join unchanged.
+        server_memory = "6G" if a.existing else "3G"
+        f.write(f"-Xmx{server_memory}\n-Xlog:gc:file=join-gc.log\n")
         if a.quick and a.overrides and not getattr(a, "existing", False):
             f.write("-Datccompat.firstJoinProbe=true\n")
     if a.overrides:
@@ -331,7 +333,7 @@ def main():
             count = visit_village(a.village, 120, server, client)
             done(f"In a village with {count} {a.village}")
         arrived = time.monotonic()
-        if a.overrides:  # Only the full pack has these mods.
+        if a.overrides and not a.existing:  # Only the full pack has these mods. They expect a new world.
             check_airship(server, client)
             check_screens(smoke.ROOT / "tests/ingame/client.json", server, client)
             done(f"Mod checks took {time.monotonic() - arrived:.0f}s of the stay, finished")

@@ -99,6 +99,10 @@ It does not run by itself, because it takes about four minutes. Its first run wi
 
 The `wires` job plans a railway from the server console, once each for seed 431902 (1500 blocks around spawn) and seed 7 (700 blocks). It builds everything in that radius and fails if a hop failed, a main line ends nowhere, two lines share one exit, or the saved chunks hold no track or no Pantographs & Wires equipment. It needs no player. Two traps: `/railway build` does nothing until `/railway rescan` has finished planning, and grid stations (`useVillageNodes = false`) planned none on this seed. Infinite Railways puts wires on main lines only by default.
 
+## Upgrading an existing world
+
+[Upgrade and rollback](UPGRADES.md) is a check to run by hand before a release or a risky change.
+
 ## Time limit
 
 Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: eight minutes, because loading the client alone takes almost three. Regular runs of the combined pack therefore boot once on a flat world.
