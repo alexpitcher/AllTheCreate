@@ -11,12 +11,14 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `ForcedChunkManagerMixin` | Every chunk under a new airship was generated in one tick, which froze the server for over 10 seconds. They now load in the background, which the mod already waits for | Create Aeronautics: Discovery 2.4.0 |
 | `FrequencyEntryMixin` with `AtcMixinPlugin` | The mod registered its config screen on dedicated servers, which loads a client class and fails. The plugin removes that registration, because linking the lambda fails before any call a mixin could redirect | Create Frequency 0.7.2 |
 | `FrequencyNetworkHandlerMixin` | Client-only fields were stripped on dedicated servers, so the mod failed to load | Create Frequency 0.7.2 |
+| `GearsPropagationMixin` with `LoadedChunks` | Every kinetic block looked for the mod's shafts next to it, also in chunks that were still generating, and the server stood still until they were done | Create: Gears n' Kinetics 1.0m |
 | `NetworkFailureMixin` | A player refused because of a mod on one side only saw "Incompatible client!", and no log named the mod. This logs the channels | NeoForge 21.1.269 |
 | `ColonyShopChannel` | The mod registered a required network channel on the client only, so dedicated servers refused every player and could not open its shop. We register it on the server | Autonomous Colonies 0.4.4 |
 | `NtglConfigMixin` | Every item with NTGL settings listed the settings folder of every mod again, which kept a server with 400 mods busy for about 35 seconds at each start and `/reload`. The folder is now listed once | NTGL 3.2.0 |
 | `OrganEntityMixin` with `AtcMixinPlugin` | Creating the Organ robot read a client-only class and stopped a dedicated server | Create Bionics 2.5.3 |
 | `RcsThrusterMixin` | The thruster read the redstone around it while its chunk unloaded, so one placed thruster kept a server from ever shutting down | Create Propulsion 2.1 |
 | `ServerRecipeBookMixin` with `CriterionTriggerAccessor` | Quark unlocks every recipe when a player first joins, and Minecraft searched every recipe advancement again for each of the 34,000 recipes. That froze the server for about 8 seconds. They are now searched once for all of them | Quark 4.1-492 |
+| `VillageHasChunkMixin` and `VillageIsLoadedMixin` with `LoadedChunks` | Villages looked for building sites and beacons in chunks that were still generating, with the same standstill. They now skip those, as the mod does with unloaded chunks | Better Than Village 0.1.1 |
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 
 ## Adding a fix
