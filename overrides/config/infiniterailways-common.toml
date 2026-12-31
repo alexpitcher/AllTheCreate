@@ -1,4 +1,5 @@
-# Cap independent terrain-planner work on the full pack. Keep search radius and route quality unchanged.
-# Trial against automatic worker selection (six workers on the reported 8 GB client, issue #105).
+# Two workers for planning railways. By itself the mod uses one per processor less two, so 14 on a laptop with 16
+# threads. In a full-pack test with 8 GB, 14 workers filled the memory and froze the world within five minutes; two did
+# not. The search radius and the quality of routes stay as they are (issues 105 and 134).
 [Performance]
 backgroundThreads = 2
