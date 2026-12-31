@@ -55,3 +55,45 @@ issue,slug,status,reason
 40,create-renewable-resources,omitted,Progression bypass; issue 40 says to exclude unless agreed
 40,create-overpowered,omitted,Progression bypass; issue 40 says to exclude unless agreed
 42,simple-voice-chat,omitted,Needs an open UDP port and has not been asked for
+40,kubejs,added,Pinned in the automation profile
+40,kubejs-create,added,Pinned in the automation profile
+40,create-qol,added,Pinned in the automation profile
+40,create-blueprint-tweaks,added,Pinned in the automation profile
+40,create-schematic-upload,added,Pinned in the automation profile
+40,createschematicchecker,added,Pinned in the automation profile
+40,create-configured,added,Pinned in the automation profile
+40,create-toolbox-tooltip,added,Pinned in the automation profile
+40,polymorph,added,Pinned in the automation profile
+40,create-meta-logistics,added,Pinned in the packages profile
+40,delivery-director,added,Pinned in the packages profile
+40,create-access-denied,added,Pinned in the packages profile
+40,create-unlimited-logistics,added,Pinned in the packages profile
+40,direct-chute,added,Pinned in the packages profile
+40,packagerspsic,added,Pinned in the packages profile
+40,create-compatible-storage,added,Pinned in the packages profile
+40,create-sophisticated-backpacks-compat,added,Pinned in the packages profile
+41,create-food,added,Pinned in the food profile
+41,create-misc-and-things,added,Pinned in the food profile
+41,create-cheese,added,Pinned in the food profile
+41,create-chocolate-fountain,added,Pinned in the food profile
+41,create-drinks-vidtdm,added,Pinned in the food profile
+41,create-mechanical-chicken,added,Pinned in the food profile
+41,create-mechanical-cow,added,Pinned in the food profile
+41,create-cola-factory,added,Pinned in the food profile
+41,createegg-production,added,Pinned in the food profile
+41,create-stones,added,Pinned in the materials profile
+41,create-stone-generators,added,Pinned in the materials profile
+41,create-copper-zinc,added,Pinned in the materials profile
+41,create_oxidized,added,Pinned in the materials profile
+41,create-waxed-up,added,Pinned in the materials profile
+41,create-cardboard-things,added,Pinned in the materials profile
+41,create-wrapped,added,Pinned in the materials profile
+41,create-backtank-trims,added,Pinned in the materials profile
+41,created-music-discs,added,Pinned in the materials profile
+41,create-sandpaper-overhaul,added,Pinned in the materials profile
+41,create-blaze-burner-fuels,added,Pinned in the materials profile
+41,create-crushing-quartz,added,Pinned in the materials profile
+41,create-totem-factory,added,Pinned in the materials profile
+41,create-spawnerboxer,added,Pinned in the materials profile
+41,create-ratatouille-fried-delights,held,Requires a newer exact Create version than the pack pins
+41,create-netherite-additions,held,Requires Create Stuff and Additions which is not in the pack
