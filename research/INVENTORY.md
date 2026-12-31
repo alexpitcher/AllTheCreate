@@ -125,7 +125,7 @@ Modrinth counts include identified mod JARs. CurseForge counts include all manif
 | [create-big-cannons-equally-opposite](https://modrinth.com/mod/9PsdRq7Q/version/NHXvaWNX) | 0.1.3 | required |
 | [create-big-cannons-going-ballistic](https://modrinth.com/mod/xxaCKdq3/version/RYR7d5dV) | 0.3.5 | required |
 | [create-big-pharma](https://modrinth.com/mod/iKfRewvO/version/X0pTOp4r) | 0.3.1-b | required |
-| [create-bionics](https://modrinth.com/mod/lCwu0vBo/version/IB3jhYul) | 2.1.1 | required |
+| [create-bionics](https://modrinth.com/mod/lCwu0vBo/version/wYmKaaKa) | 2.5.3 | required |
 | [create-bits-n-bobs](https://modrinth.com/mod/T8bvmqVZ/version/wkaZQqvJ) | 2.2.9 | required |
 | [create-bitterballen](https://modrinth.com/mod/16DuAG4k/version/15wUZ9Rw) | 1.0.2C | required |
 | [create-blazing-hot](https://modrinth.com/mod/LmT6oZrX/version/V9HyDSFg) | 0.7.4+neoforge-mc1.21.1 | required |

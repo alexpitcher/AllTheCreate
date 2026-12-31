@@ -53,7 +53,7 @@ def run_server(work, phase, checks, dump=False):
                 if line is None:
                     raise RuntimeError(f"Server exited before {pattern!r}: {proc.poll()}")
                 if re.search(pattern, line):
-                    return
+                    return line
                 if "<--[HERE]" in line:
                     raise RuntimeError(f"The server rejected a command: {line.strip()}")
             raise TimeoutError(f"Timed out waiting for {pattern!r}")
@@ -68,12 +68,15 @@ def run_server(work, phase, checks, dump=False):
                 while True:
                     send(command)
                     try:
-                        wait_for(expect, 2 if repeat else seconds)
+                        answer = wait_for(expect, 2 if repeat else seconds)
                         break
                     except TimeoutError:
                         if not repeat or time.monotonic() - began > seconds:
                             raise TimeoutError(f"{name}: no reply matching {expect!r}") from None
                 report = f"STEP {name}: {time.monotonic() - began:.1f}s"
+                # What `tick sprint` measured. A world without players on a shared runner: compare runs, not servers.
+                if speed := re.search(r"[\d.]+ ms per tick", answer):
+                    report += f", {speed[0]}"
                 print(report, flush=True)
                 if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
                     with open(summary, "a", encoding="utf-8") as out:

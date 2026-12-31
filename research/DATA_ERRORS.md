@@ -14,33 +14,30 @@ What the lines in [the server baseline](../tests/baseline/server.txt) mean in pl
 | `createcafe` altar and mana infusion recipes | Need Blood Magic and Botania |
 | `createcafe:mixing/blood_tea_mixing` | Uses `c:foods/blood_orange` as an item id. Blood oranges come from another mod |
 
-## Broken in the mod: needs a fix from its author
+## Unfinished in the mod: nothing to repair
 
-A datapack cannot add the missing items.
+The items do not exist in the mod, so there is nothing a player is missing.
 
 | Entries | Cause |
 |---|---|
 | `aerocables:rs_cable` | Item not registered |
 | `create_better_motors` loot table and `reggarfonite` tag | Items not registered |
-| `createbionics` anole loot table, `simple_engine` | Items not registered |
-| 6 `createbionics` advancements | Only unlock recipes in the recipe book. Their requirements name criteria that they do not define |
-| 9 `createbionics` organ recipes | Results use the invalid namespace `noyoudon't`. At least `organ_chimney_item` is also not registered |
 | `mechanical_botany` coffee | `createcafe:coffee_seeds` not registered |
 
 ## Fixed
 
 | Entries | Fix |
 |---|---|
+| `createbionics` recipes, loot table and advancements | Bionics 2.5.3 no longer has these errors |
+| `tracks` loot tables | Ids were written `Tracks:`. In [tracks_fixes](../overrides/datapacks/tracks_fixes) |
 | `create_extra_casing:washing/green_copper_casing` | The result used the old `item` key. The casing washes back to a copper casing again. In [recipe_fixes](../overrides/datapacks/recipe_fixes), like the rows below |
-| `createbionics:milling/diorite` | Same cause, and `processingTime` is now `processing_time`. Diorite mills to 2 quartz |
 | `createsprings:sequenced_assembly/pse`, `punchcard` | Same cause, and `transitionalItem` is now `transitional_item`. They load only with Create Springs installed: without it, Create stops the server because the ingredients are missing |
 | `stoneholm:cleric` | `set_nbt` is now `set_potion`. No structure in Stoneholm 2.0 uses this table and its cleric room has no chest, so players see no change |
 
 Contents, amounts and chances are the mods' own. The Springs recipes were taken from the log of the run above, which prints them in full; the others from the pinned JARs. These fixes are not in the client baseline, because datapacks reach only a dedicated server.
 
-## Not understood yet
+## Fixed, but still in the log
 
-| Entries | What is known |
+| Entries | Why |
 |---|---|
-| 3 `tracks` loot tables | Ids are written `Tracks:`, so the tables fail to load. The items exist, but there is no block `tracks:suspension_track` ([run 52853968857](https://github.com/alexpitcher/AllTheCreate/actions/runs/52853968857)), so these tables may be leftovers. Next: list the mod's blocks and check what they drop |
-| 3 `tracks` tag files | Same cause. The blocks meant here may not need the right tool to mine |
+| 3 `tracks` tag files | Ids are written `Tracks:`. Our `tracks_fixes` datapack adds the right ones, but the mod's own files still log an error |
