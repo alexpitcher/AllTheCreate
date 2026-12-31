@@ -5,6 +5,8 @@ import java.util.Set;
 
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
+import org.objectweb.asm.commons.ClassRemapper;
+import org.objectweb.asm.commons.SimpleRemapper;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
@@ -24,7 +26,17 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             removeConfigScreen(target);
         } else if (mixinClassName.endsWith(".OrganEntityMixin")) {
             removeHeadPose(target);
+        } else if (mixinClassName.endsWith(".EggJeiMixin")) {
+            replaceClass(target, "com/simibubi/create/foundation/fluid/FluidIngredient", "uk/alexpitcher/atccompat/EggWater");
         }
+    }
+
+    /** Makes every field and method of the target use another class of the same shape. */
+    private static void replaceClass(ClassNode target, String from, String to) {
+        ClassNode changed = new ClassNode();
+        target.accept(new ClassRemapper(changed, new SimpleRemapper(from, to)));
+        target.fields = changed.fields;
+        target.methods = changed.methods;
     }
 
     /**

@@ -16,6 +16,15 @@ Until the first release is published it is a draft, so sign in to GitHub with an
 4. Prism 11.1 and later list the mods that do not come from Modrinth and ask whether you trust them. Tick the box to continue. Expect the CurseForge files, a few from GitHub, and our own `atccompat`.
 5. In the instance settings, give it 8 GB of memory and Java 21. Our automated test plays with a limit of 6 GB and peaked at 5.2 GB, with up to 3.4 GB still in use after a full collection. That was about 75 seconds in a village on a flat world, at a render distance of 4 and with the cheapest graphics. Long sessions, higher render distances and shaders need more, and less than 6 GB is untested.
 
+On a Mac with Apple silicon, Create Harmonics cannot download FFmpeg, which it needs to play your own audio in its jukeboxes. Other sounds do not need it. To add it, run `brew install ffmpeg`, then link both programs into the instance and restart:
+
+```sh
+mkdir -p "<Prism instance>/minecraft/audio_providers/ffmpeg"
+ln -s "$(brew --prefix)/bin/ffmpeg" "$(brew --prefix)/bin/ffprobe" "<Prism instance>/minecraft/audio_providers/ffmpeg/"
+```
+
+We have not tried this on a Mac yet.
+
 Prism 12.0.0 imported all of the pack's Modrinth files correctly. Its CurseForge downloads have not been tried yet, and no person has played this build.
 
 ### Host a server
