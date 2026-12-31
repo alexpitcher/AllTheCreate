@@ -7,6 +7,7 @@ on:
     paths: ['tools/discover.py', '.github/workflows/discover.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   discover:
     if: github.ref == 'refs/heads/main'
@@ -20,6 +21,17 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      # So "new" means new since the last run, without committing the catalogue each time.
+      - name: Start from the last run's catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh run list --workflow discover.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$run" ] && gh run download "$run" -n candidates -D "$RUNNER_TEMP/previous"; then
+            cp "$RUNNER_TEMP/previous/candidates.csv" research/candidates.csv
+          else
+            echo "No earlier catalogue; comparing with the committed one."
+          fi
       - run: python tools/discover.py --modrinth --curseforge --output candidates.csv | tee report.txt
         shell: bash
         env:
