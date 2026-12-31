@@ -11,6 +11,7 @@ import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
@@ -28,7 +29,25 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             removeHeadPose(target);
         } else if (mixinClassName.endsWith(".EggJeiMixin")) {
             replaceClass(target, "com/simibubi/create/foundation/fluid/FluidIngredient", "uk/alexpitcher/atccompat/EggWater");
+        } else if (mixinClassName.endsWith(".GarnishedJeiMixin")) {
+            registerOnce(target);
         }
+    }
+
+    /** Drops the second {@code registration.addRecipeCategories(categories)}, together with its two arguments. */
+    private static void registerOnce(ClassNode target) {
+        for (MethodNode method : target.methods) {
+            if (!method.name.equals("registerCategories")) {
+                continue;
+            }
+            for (AbstractInsnNode node : method.instructions.toArray()) {
+                if (node instanceof MethodInsnNode call && call.name.equals("addRecipeCategories")) {
+                    method.instructions.set(node, new InsnNode(Opcodes.POP2));
+                    return;
+                }
+            }
+        }
+        throw new IllegalStateException("ATC compat: Garnished no longer registers its JEI categories twice; delete this fix");
     }
 
     /** Makes every field and method of the target use another class of the same shape. */
