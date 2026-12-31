@@ -58,6 +58,16 @@ class DiscoverTests(unittest.TestCase):
                           "mr:old": "unreviewed"})
         self.assertEqual(discover.retest({"cf:2": {"status": "test-failed", "version": "3"}}, {"cf:2": "4"}), ["cf:2"])
 
+    def test_reviews_apply_by_slug_but_never_override_pins(self):
+        row = discover.candidate
+        pinned = {"mr:p": row("mr:p", "create-thing", "create-thing", "v1")}
+        found = [row("cf:1", "create-held", "Create Held")]
+        reviewed = {"createheld": {"status": "held", "note": "why (issue 41)"},
+                    "creatething": {"status": "unsuitable", "note": "old (issue 42)"}}
+        rows = discover.reconcile(found, pinned, {}, {}, reviewed)
+        self.assertEqual({k: r["status"] for k, r in rows.items()}, {"mr:p": "pinned", "cf:1": "held"})
+        self.assertEqual(discover.reconcile([], {}, {}, rows)["cf:1"]["note"], "")
+
 
 if __name__ == "__main__":
     unittest.main()
