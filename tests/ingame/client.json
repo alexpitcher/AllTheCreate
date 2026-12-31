@@ -1,0 +1,3 @@
+[
+  {"name": "Autonomous Colonies shop opens", "command": "execute as @p run colonybuy ui", "mod": "autonomouscolonies", "screen": "com\\.shadow\\.autonomouscolonies\\.client\\.ColonyBucksWindow\\b"}
+]
