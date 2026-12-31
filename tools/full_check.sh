@@ -7,6 +7,9 @@ cd "$(dirname "$0")/.."
 game=$1 results=$2 version=$3
 shift 3
 failed=0
+# The inventory takes 10 to 20 seconds and tests nothing, so CI makes it on main only.
+dump=(--dump)
+[ "${INVENTORY:-true}" = true ] || dump=()
 step() {
   echo "== $*"
   "$@" || { echo "FAILED: $*"; failed=1; }
@@ -15,7 +18,7 @@ mkdir -p "$results/packs" "$results/logs"
 
 step python tools/export.py --mods "$game/mods" --sources "$game/curseforge-sources.json" \
   --compat "$(ls "$game"/mods/atccompat-*.jar)" --version "$version" --output "$results/packs/AllTheCreate-$version.mrpack"
-step python tools/smoke.py --work "$game" --accept-eula --overrides --dump \
+step python tools/smoke.py --work "$game" --accept-eula --overrides "${dump[@]}" \
   --checks tests/ingame/base.json tests/ingame/combined.json "$@"
 if [ -f "$game/smoke-initial.log" ]; then
   step python tools/logcheck.py "$game/smoke-initial.log" --baseline tests/baseline/server.txt

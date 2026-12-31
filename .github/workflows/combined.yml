@@ -149,7 +149,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: gradle-home
-          key: gradle-home-${{ steps.prepare.outputs.neoforge }}-${{ hashFiles('trusted/compat/*.gradle', 'trusted/compat/gradle.properties') }}
+          key: gradle-home-2-${{ steps.prepare.outputs.neoforge }}-${{ hashFiles('trusted/compat/*.gradle', 'trusted/compat/gradle.properties') }}
           restore-keys: gradle-home-
       - # Minecraft, NeoForge and the client's container image. Saved by the client joins in Compatibility.
         uses: actions/cache/restore@v6
@@ -182,7 +182,10 @@ jobs:
             cp -r compat/build/libs "$WORK/build/compat/build/libs"
             echo 0 > "$WORK/build.code"; echo "atccompat restored from cache" > "$WORK/build.log"
           else
-            background build "$WORK/sandbox" -v "$WORK/build:/work" -v "$PWD/gradle-home:/tmp/gradle" -w /work gradle:8.10.2-jdk21 gradle -p compat build
+            # The Gradle folder also holds Gradle itself, which saves downloading its image.
+            gradle=(gradle:8.10.2-jdk21 gradle)
+            [ ! -x gradle-home/gradle/bin/gradle ] || gradle=(python:3.12-slim /tmp/gradle/gradle/bin/gradle)
+            background build "$WORK/sandbox" -v "$WORK/build:/work" -v "$PWD/gradle-home:/tmp/gradle" -w /work "${gradle[@]}" -p compat build
           fi
           if [ "$CHECK" = client ]; then
             IMAGE_CACHE="$PWD/client-image" RESULTS="$WORK/results" background install trusted/tools/client_box.sh prepare "$WORK/join" candidate
@@ -217,6 +220,13 @@ jobs:
           done
           [ "$failed" = 0 ]
           cp --no-dereference "$WORK"/build/compat/build/libs/atccompat-*.jar "$WORK/install/mods/"
+      - name: Keep Gradle with its folder
+        if: github.event_name == 'push' && matrix.check == 'server' && steps.gradle.outputs.cache-hit != 'true'
+        run: |
+          [ ! -e gradle-home/gradle ] || exit 0
+          image=$(docker create gradle:8.10.2-jdk21)
+          docker cp --follow-link "$image:/opt/gradle" gradle-home/gradle
+          docker rm "$image" > /dev/null
       - uses: actions/cache/save@v6
         if: github.event_name == 'push' && matrix.check == 'server' && steps.gradle.outputs.cache-hit != 'true'
         with:
@@ -255,6 +265,7 @@ jobs:
           code=0
           "$WORK/sandbox" -v "$PWD/candidate:/work" -v "$WORK/game:/game" -v "$WORK/install/mods:/game/mods" \
             -v "$WORK/install/curseforge-sources.json:/game/curseforge-sources.json" -v "$WORK/results:/results" -w /work \
+            -e INVENTORY=${{ github.event_name != 'workflow_run' }} \
             python:3.12-slim sh -c 'PATH=/opt/java/bin:$PATH exec bash tools/full_check.sh "$@"' check \
             /game /results "${VERSION::7}" ${{ needs.plan.outputs.quick == 'true' && '--quick' || '' }} || code=$?
           echo "::$stop::"
