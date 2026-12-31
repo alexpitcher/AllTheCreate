@@ -222,7 +222,7 @@ def check_screens(path, server, client):
             if time.monotonic() > end:
                 mod = [line for line in classes.splitlines() if check["mod"] in line]
                 raise RuntimeError("\n".join([f"{check['name']}: the screen never appeared. The mod's objects in the client:", *mod]))
-            time.sleep(1)
+            time.sleep(3)  # Each look stops the client for a moment.
         report(f"{check['name']}: {screen[0]}")
 
 
@@ -293,7 +293,10 @@ def main():
         server = Game("server", ["nice", "-n", "5", "bash", "run.sh", "nogui"], work, work / "join-server.log")
         client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset",
                                  a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
-                                 "--offline", "--jvm", f"-Xmx{a.client_memory} -XX:+UseParallelGC -Xlog:gc:file={home}/join-gc.log",
+                                 "--offline", "--jvm",
+                                 # This collector keeps a third of the memory for new objects unless told otherwise. The
+                                 # client needs more than the rest, and then collects without end until the server drops it.
+                                 f"-Xmx{a.client_memory} -XX:+UseParallelGC -XX:NewRatio=5 -Xlog:gc:file={home}/join-gc.log",
                                  "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", "neoforge", "1.21.1"],
                       home.parent, home / "join-client.log")
         def done(what):
@@ -329,6 +332,8 @@ def main():
         for name, folder in ("server", work), ("client", home):
             if heap := memory(folder / "join-gc.log"):
                 report(f"Largest {name} heap: {heap[0]} MB before a collection, {heap[1]} MB after one")
+                full = [float(ms) for ms in re.findall(r"Pause Full .* ([0-9.]+)ms", (folder / "join-gc.log").read_text(errors="replace"))]
+                report(f"The {name} paused {len(full)} times for a full collection, {sum(full) / 1000:.1f}s in total")
                 # After the line above, so that this collection does not count as one of the game's own.
                 report(f"The {name} still uses {in_use(name, folder / 'join-gc.log') or 'an unknown number of'} MB after a full collection")
         server.send("stop")
@@ -339,6 +344,8 @@ def main():
             print("== The client's main thread", busy_with(), sep="\n", flush=True)
         for game in filter(None, (server, client)):
             text = game.path.read_text(encoding="utf-8", errors="replace")
+            gc = game.path.with_name("join-gc.log")
+            print(f"== {game.name}: last garbage collections", *(gc.read_text(errors="replace").splitlines()[-15:] if gc.is_file() else ()), sep="\n", flush=True)
             print(f"== {game.name}: what our mod reported", *re.findall(r".*ATC compat: .*", text), sep="\n", flush=True)
             # Stack traces of harmless warnings would otherwise fill the whole tail.
             lines = [line[:600] for line in text.splitlines() if not re.match(r"\s+(at |\.\.\. )", line)]
