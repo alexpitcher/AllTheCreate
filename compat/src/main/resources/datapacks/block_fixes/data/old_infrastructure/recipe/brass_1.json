@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "old_infrastructure"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "create:brass_ingot"
+  },
+  "result": {
+    "id": "old_infrastructure:brasssupporteletric",
+    "count": 4
+  }
+}

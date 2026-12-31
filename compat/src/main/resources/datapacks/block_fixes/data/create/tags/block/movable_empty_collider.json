@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "createtransmission:andesite_encased_transmission_chain",
+      "required": false
+    },
+    {
+      "id": "createtransmission:brass_encased_transmission_chain",
+      "required": false
+    },
+    {
+      "id": "createtransmission:transmission_chain",
+      "required": false
+    }
+  ]
+}

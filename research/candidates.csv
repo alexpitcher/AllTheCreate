@@ -11,13 +11,13 @@ cf:1057194,create-curios-jetpack,create-curios-jetpack,alias,6328368,,same name 
 cf:1059879,create-contraption-terminals,create-contraption-terminals,alias,7660082,,same name as mr:gOPAFzp0; confirm before relying on it
 cf:1061749,create-enchantable-machinery,create-enchantable-machinery,alias,7766920,,same name as mr:eqrvp4NK; confirm before relying on it
 cf:1072349,create-pattern-schematics,create-pattern-schematics,alias,7155413,,same name as mr:cpqKG67r; confirm before relying on it
-cf:1084468,bisecthosting-server-integration-menu-neoforge,bisecthosting-server-integration-menu-neoforge,unreviewed,7205496,,in all-of-create-aeronautics
+cf:1084468,bisecthosting-server-integration-menu-neoforge,bisecthosting-server-integration-menu-neoforge,unsuitable,7205496,,Hosting company menu (issue 43).
 cf:1091339,alltheleaks,alltheleaks,unreviewed,9498307,,in all-of-create-aeronautics
 cf:1091960,create-more-features,create-more-features,alias,8325313,,same name as mr:bx3EyygU; confirm before relying on it
 cf:1092048,configurable,configurable,alias,9191007,,same name as mr:lGffrQ3O; confirm before relying on it
 cf:1093595,petrolpark-library,petrolpark-library,unreviewed,8560403,,in create-mega-aeronautics-edition
 cf:1093607,petrols-parts,petrols-parts,unreviewed,8560452,,same name as mr:AN0CZD9P; review them together
-cf:1093675,create-pattern-schematics-zh-hk-translation,create-pattern-schematics-zh-hk-translation,unreviewed,5677450,,in all-of-create-aeronautics
+cf:1093675,create-pattern-schematics-zh-hk-translation,create-pattern-schematics-zh-hk-translation,unsuitable,5677450,,"Translation resource pack of another pack, not a mod (issue 43)."
 cf:1102591,create-trading-floor,create-trading-floor,alias,7625579,,same name as mr:WROfLLvn; confirm before relying on it
 cf:1104882,txnilib,txnilib,unreviewed,10148720,,in all-of-create-aeronautics
 cf:1121632,create-horse-power,create-horse-power,alias,7252353,power,same name as mr:9Qm19XSM; confirm before relying on it
@@ -66,7 +66,7 @@ cf:1279407,ritchies-projectile-library,ritchies-projectile-library,unreviewed,75
 cf:1281336,hypertubes,hypertubes,unreviewed,8541877,,in create-mega-aeronautics-edition
 cf:1285475,colorwheel-patcher,colorwheel-patcher,unreviewed,7924942,,in all-of-create-aeronautics
 cf:1288799,mech-trowel,mech-trowel,alias,8126896,,same name as mr:nqFNRALS; confirm before relying on it
-cf:1288893,aoc-core,aoc-core,unreviewed,8210441,,in all-of-create-aeronautics
+cf:1288893,aoc-core,aoc-core,unsuitable,8210441,,Another pack's own core or data files (issue 43).
 cf:1294279,create-train-parts,create-train-parts,alias,8482079,,same name as mr:h0bu4oDk; confirm before relying on it
 cf:1312371,sable,sable,alias,8263584,,same name as mr:T9PomCSv; confirm before relying on it
 cf:1312780,create-ornithopter-glider,create-ornithopter-glider,alias,9258973,,same name as mr:A30Sq5Gt; confirm before relying on it
@@ -95,17 +95,17 @@ cf:1426984,vs-hose-connectors,vs-hose-connectors,unreviewed,10325619,,in all-of-
 cf:1443327,create-electro-energetics,create-electro-energetics,unreviewed,9173792,,same name as mr:qYJdIoAx; review them together
 cf:1446673,create-easy-stone-generators-no-obsidian-gen,create-easy-stone-generators-no-obsidian-gen,unreviewed,7537707,infrastructure power,in all-of-create-aeronautics
 cf:1455778,create-create-dreams-n-desires-no-diamond-recipe,create-create-dreams-n-desires-no-diamond-recipe,unreviewed,7586038,,in all-of-create-aeronautics
-cf:1455793,boatload-zh-hk-translation,boatload-zh-hk-translation,unreviewed,7586163,,in all-of-create-aeronautics
-cf:1456295,create-vibrant-vaults-zh-hk-translation,create-vibrant-vaults-zh-hk-translation,unreviewed,7588950,,in all-of-create-aeronautics
-cf:1456302,create-stuff-n-additions-zh-hk-translation,create-stuff-n-additions-zh-hk-translation,unreviewed,7589028,,in all-of-create-aeronautics
-cf:1457748,create-trading-floor-zh-hk-translation,create-trading-floor-zh-hk-translation,unreviewed,7596607,,in all-of-create-aeronautics
-cf:1457750,create-chocolate-fountain-zh-hk-translation,create-chocolate-fountain-zh-hk-translation,unreviewed,7596612,,in all-of-create-aeronautics
-cf:1457754,create-blaze-burner-fuels-zh-hk-translation,create-blaze-burner-fuels-zh-hk-translation,unreviewed,7596623,,in all-of-create-aeronautics
-cf:1457757,create-slice-dice-zh-hk-translation,create-slice-dice-zh-hk-translation,unreviewed,7596632,,in all-of-create-aeronautics
-cf:1457759,create-more-package-couriers-zh-hk-translation,create-more-package-couriers-zh-hk-translation,unreviewed,7596639,,in all-of-create-aeronautics
-cf:1457762,create-train-parts-zh-hk-translation,create-train-parts-zh-hk-translation,unreviewed,7596646,,in all-of-create-aeronautics
-cf:1457764,create-transmission-zh-hk-translation,create-transmission-zh-hk-translation,unreviewed,7596654,,in all-of-create-aeronautics
-cf:1465500,brazilian-project,brazilian-project,unreviewed,9655760,,in all-of-create-aeronautics
+cf:1455793,boatload-zh-hk-translation,boatload-zh-hk-translation,unsuitable,7586163,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1456295,create-vibrant-vaults-zh-hk-translation,create-vibrant-vaults-zh-hk-translation,unsuitable,7588950,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1456302,create-stuff-n-additions-zh-hk-translation,create-stuff-n-additions-zh-hk-translation,unsuitable,7589028,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1457748,create-trading-floor-zh-hk-translation,create-trading-floor-zh-hk-translation,unsuitable,7596607,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1457750,create-chocolate-fountain-zh-hk-translation,create-chocolate-fountain-zh-hk-translation,unsuitable,7596612,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1457754,create-blaze-burner-fuels-zh-hk-translation,create-blaze-burner-fuels-zh-hk-translation,unsuitable,7596623,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1457757,create-slice-dice-zh-hk-translation,create-slice-dice-zh-hk-translation,unsuitable,7596632,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1457759,create-more-package-couriers-zh-hk-translation,create-more-package-couriers-zh-hk-translation,unsuitable,7596639,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1457762,create-train-parts-zh-hk-translation,create-train-parts-zh-hk-translation,unsuitable,7596646,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1457764,create-transmission-zh-hk-translation,create-transmission-zh-hk-translation,unsuitable,7596654,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:1465500,brazilian-project,brazilian-project,unsuitable,9655760,,"Translation resource pack of another pack, not a mod (issue 43)."
 cf:1466331,azimuth-api,azimuth-api,alias,9058513,,same name as mr:RpH8tmT1; confirm before relying on it
 cf:1470821,anvilcore,anvilcore,unreviewed,7771419,,in create-mega-aeronautics-edition
 cf:1475079,create-fluidlogistic,create-fluidlogistic,pinned,9712748,automation,in all-of-create-aeronautics
@@ -150,7 +150,7 @@ cf:1643631,coasters-engineered,coasters-engineered,unreviewed,8863559,,in all-of
 cf:1689768,mezzconfig,mezzconfig,unreviewed,10459378,,in all-of-create-aeronautics
 cf:1731287,r-ui-lib,r-ui-lib,unreviewed,10266454,,in all-of-create-aeronautics
 cf:1732437,goingnuclear,going-nuclear,pinned,10283112,,
-cf:1742165,arabic-translation-project-ar-sa,arabic-translation-project-ar-sa,unreviewed,10231525,,in all-of-create-aeronautics
+cf:1742165,arabic-translation-project-ar-sa,arabic-translation-project-ar-sa,unsuitable,10231525,,"Translation resource pack of another pack, not a mod (issue 43)."
 cf:1749612,bits-n-tracks-ce,bits-n-tracks-ce,unreviewed,10119523,,in all-of-create-aeronautics
 cf:1756321,create-frostworks,create-frostworks,pinned,9493784,,in all-of-create-aeronautics
 cf:1760279,rotacore,rota-core,pinned,9583208,,
@@ -195,7 +195,7 @@ cf:269973,pollutionoftherealms,pollution-of-the-realms,pinned,10464723,,
 cf:271740,toast-control,toast-control,alias,6751464,,same name as mr:CnOG2wlS; confirm before relying on it
 cf:272515,better-advancements,better-advancements,alias,5850587,,same name as mr:Q2OqKxDG; confirm before relying on it
 cf:283644,placebo,placebo,alias,9153039,,same name as mr:tCkE8p2N; confirm before relying on it
-cf:289412,ftb-quests-forge,ftb-quests-forge,unreviewed,10412788,,in all-of-create-aeronautics
+cf:289412,ftb-quests-forge,ftb-quests-forge,unsuitable,10412788,,Quest book: CurseForge only and no quests written for this pack (issue 43).
 cf:298744,structurize,structurize,pinned,10458531,,
 cf:303278,multipiston,multi-piston,pinned,7097877,,
 cf:306770,patchouli,patchouli,unreviewed,7730942,,same name as mr:nU0bVIaL; review them together
@@ -204,7 +204,7 @@ cf:309927,curios,curios,alias,6529130,,same name as mr:vvuO3ImH; confirm before 
 cf:316582,corpse,corpse,unreviewed,9289316,,in all-of-create-aeronautics
 cf:317780,xaeros-world-map,xaeros-world-map,alias,9067277,,same name as mr:NcUtCpym; confirm before relying on it
 cf:320163,ambient-environment,ambient-environment,alias,5799489,,same name as mr:DyTvM1dv; confirm before relying on it
-cf:322506,bsl-shaders,bsl-shaders,unreviewed,7588844,,in create-mega-aeronautics-edition
+cf:322506,bsl-shaders,bsl-shaders,unsuitable,7588844,,Shader pack; Iris is in the pack and each player can add one (issue 43).
 cf:32274,journeymap,journeymap,unreviewed,8584487,,in create-mega-aeronautics-edition
 cf:324717,jade,jade,alias,8591319,,same name as mr:nvQzSEkH; confirm before relying on it
 cf:326652,cupboard,cupboard,unreviewed,10414983,,in all-of-create-aeronautics
@@ -216,7 +216,7 @@ cf:348521,cloth-config,cloth-config,alias,10271212,,same name as mr:9s6osm5g; co
 cf:351264,kotlin-for-forge,kotlin-for-forge,alias,8335665,,same name as mr:ordsPcFz; confirm before relying on it
 cf:351441,pick-up-notifier,pick-up-notifier,alias,6409785,,same name as mr:ZX66K16c; confirm before relying on it
 cf:352835,backpacked,backpacked,unreviewed,7866688,,in all-of-create-aeronautics
-cf:353554,stay-true,stay-true,unreviewed,5493450,,in all-of-create-aeronautics
+cf:353554,stay-true,stay-true,unsuitable,5493450,,Resource pack; optional look that each player can add (issue 43).
 cf:360438,lithium,lithium,alias,8330365,,same name as mr:gvQqBUqZ; confirm before relying on it
 cf:361579,spark,spark,alias,6225208,,same name as mr:l6YH9Als; confirm before relying on it
 cf:363363,extreme-sound-muffler,extreme-sound-muffler,unreviewed,7895926,,in create-mega-aeronautics-edition
@@ -225,7 +225,7 @@ cf:368825,inventory-essentials,inventory-essentials,alias,8362286,,same name as 
 cf:377835,create-goggles,create-goggles,alias,6776826,,same name as mr:L1RT5SJc; confirm before relying on it
 cf:378609,toms-storage,toms-storage,alias,8501301,,same name as mr:XZNI4Cpy; confirm before relying on it
 cf:382216,blueprint,blueprint,alias,10326879,,same name as mr:VsM5EDoI; confirm before relying on it
-cf:385587,complementary-unbound,complementary-unbound,unreviewed,10018768,,in all-of-create-aeronautics
+cf:385587,complementary-unbound,complementary-unbound,unsuitable,10018768,,Shader pack; Iris is in the pack and each player can add one (issue 43).
 cf:386134,ftb-ultimine-forge,ftb-ultimine-forge,unreviewed,8231400,,in create-mega-aeronautics-edition
 cf:388172,geckolib,geckolib,alias,9939003,,same name as mr:8BmcQJ2H; confirm before relying on it
 cf:388800,polymorph,polymorph,alias,6794589,,same name as mr:tagwiZkJ; confirm before relying on it
@@ -235,9 +235,9 @@ cf:404465,ftb-library-forge,ftb-library-forge,pinned,10116940,,in create-mega-ae
 cf:404468,ftb-teams-forge,ftb-teams-forge,pinned,9434081,,in all-of-create-aeronautics
 cf:407206,chat-heads,chat-heads,alias,8574914,,same name as mr:Wb5oqrBJ; confirm before relying on it
 cf:410295,konkrete,konkrete,alias,5453385,,same name as mr:J81TRJWm; confirm before relying on it
-cf:411816,simple-discord-rpc,simple-discord-rpc,unreviewed,8489200,,in all-of-create-aeronautics
+cf:411816,simple-discord-rpc,simple-discord-rpc,unsuitable,8489200,,"Branding for a pack (loading screen, forced resource packs, Discord status); we have none set up (issue 43)."
 cf:412082,supplementaries,supplementaries,alias,10390193,,same name as mr:fFEIiSDQ; confirm before relying on it
-cf:412189,gui-retextures,gui-retextures,unreviewed,5287023,,in all-of-create-aeronautics
+cf:412189,gui-retextures,gui-retextures,unsuitable,5287023,,Resource pack; optional look that each player can add (issue 43).
 cf:415974,personality,personality,unreviewed,8048724,,in all-of-create-aeronautics
 cf:416294,rhino,rhino,alias,8218748,,same name as mr:sk9knFPE; confirm before relying on it
 cf:417645,just-enough-professions-jep,just-enough-professions-jep,alias,7966681,,same name as mr:kB56GtWA; confirm before relying on it
@@ -249,8 +249,8 @@ cf:433760,not-enough-animations,not-enough-animations,alias,8274908,,same name a
 cf:439890,createaddition,createaddition,alias,8188476,,same name as mr:kU1G12Nn; confirm before relying on it
 cf:447673,sodium-extra,sodium-extra,unreviewed,9324102,,same name as mr:PtjYWJkn; review them together
 cf:448233,entityculling,entityculling,alias,8287097,,same name as mr:NNAgCjsB; confirm before relying on it
-cf:453763,fresh-animations,fresh-animations,unreviewed,7670377,,in create-mega-aeronautics-edition
-cf:455508,irisshaders,irisshaders,unreviewed,8242804,,in create-mega-aeronautics-edition
+cf:453763,fresh-animations,fresh-animations,unsuitable,7670377,,Resource pack; optional look that each player can add (issue 43).
+cf:455508,irisshaders,irisshaders,unsuitable,8242804,,Iris is already pinned from Modrinth (issue 43).
 cf:456239,easy-magic,easy-magic,alias,7151100,,same name as mr:9hx3AbJM; confirm before relying on it
 cf:466792,create-stuff-additions,create-stuff-additions,alias,8294772,,same name as mr:aq9qUUQG; confirm before relying on it
 cf:470193,connectivity,connectivity,unreviewed,9008904,,in all-of-create-aeronautics
@@ -262,7 +262,7 @@ cf:499980,selene,selene,unreviewed,8578515,,in create-mega-aeronautics-edition
 cf:500273,visual-workbench,visual-workbench,alias,8793655,,same name as mr:kfqD1JRw; confirm before relying on it
 cf:508933,distant-horizons,distant-horizons,unreviewed,8389148,,in create-mega-aeronautics-edition
 cf:509285,create-deco,create-deco,alias,7943181,,same name as mr:sMvUb4Rb; confirm before relying on it
-cf:511770,drippy-loading-screen,drippy-loading-screen,unreviewed,10238421,,in all-of-create-aeronautics
+cf:511770,drippy-loading-screen,drippy-loading-screen,unsuitable,10238421,,"Branding for a pack (loading screen, forced resource packs, Discord status); we have none set up (issue 43)."
 cf:520110,iceberg,iceberg,unreviewed,10170717,,in all-of-create-aeronautics
 cf:521480,skin-layers-3d,skin-layers-3d,unreviewed,8274824,,in create-mega-aeronautics-edition
 cf:521590,item-highlighter,item-highlighter,unreviewed,5591015,,in all-of-create-aeronautics
@@ -291,7 +291,7 @@ cf:605375,idas,idas,alias,9804397,,same name as mr:Z8OZShAU; confirm before rely
 cf:618298,sophisticated-core,sophisticated-core,alias,8593868,,same name as mr:nmoqTijg; confirm before relying on it
 cf:619320,sophisticated-storage,sophisticated-storage,alias,8593862,,same name as mr:hMlaZH8f; confirm before relying on it
 cf:623265,create-factory,create-factory,alias,8093525,automation,same name as mr:j6Zt3N7W; confirm before relying on it
-cf:627557,complementary-reimagined,complementary-reimagined,unreviewed,8123287,,in create-mega-aeronautics-edition
+cf:627557,complementary-reimagined,complementary-reimagined,unsuitable,8123287,,Shader pack; Iris is in the pack and each player can add one (issue 43).
 cf:634062,no-chat-reports,no-chat-reports,unreviewed,5885735,,in create-mega-aeronautics-edition
 cf:636540,structory,structory,alias,8396883,,same name as mr:aKCwCJlY; confirm before relying on it
 cf:636608,open-parties-and-claims,open-parties-and-claims,unreviewed,9927815,,in all-of-create-aeronautics
@@ -319,12 +319,12 @@ cf:790626,modernfix,modernfix,alias,8459650,,same name as mr:nmDcB62a; confirm b
 cf:815548,integrated-stronghold,integrated-stronghold,alias,9804405,,same name as mr:KUJdfPQz; confirm before relying on it
 cf:817709,integrated-api,integrated-api,alias,10047679,,same name as mr:V6fKbpBN; confirm before relying on it
 cf:820977,create-central-kitchen,create-central-kitchen,alias,8221844,,same name as mr:btq68HMO; confirm before relying on it
-cf:821020,create-immersive-aircrafts-resource-pack,create-immersive-aircrafts-resource-pack,unreviewed,7568054,,in all-of-create-aeronautics
+cf:821020,create-immersive-aircrafts-resource-pack,create-immersive-aircrafts-resource-pack,unsuitable,7568054,,Resource pack; optional look that each player can add (issue 43).
 cf:824654,create-molten-vents,create-molten-vents,alias,6803367,,same name as mr:uuVy6k1s; confirm before relying on it
 cf:825617,server-browser,server-browser,unreviewed,6928401,,in all-of-create-aeronautics
 cf:829272,create-teleporters,create-teleporters,unreviewed,8010045,,same name as mr:9mtJ8MHP; review them together
 cf:829380,create-encased,create-encased,alias,8549840,,same name as mr:hSSqdyU1; confirm before relying on it
-cf:832644,resource-pack-overrides,resource-pack-overrides,unreviewed,5733968,,in all-of-create-aeronautics
+cf:832644,resource-pack-overrides,resource-pack-overrides,unsuitable,5733968,,"Branding for a pack (loading screen, forced resource packs, Discord status); we have none set up (issue 43)."
 cf:832882,structure-essentials-forge-fabric,structure-essentials-forge-fabric,unreviewed,10089600,exploration,in all-of-create-aeronautics
 cf:840329,create-style-hopper,create-style-hopper,unreviewed,5380486,,in all-of-create-aeronautics
 cf:840734,create-liquid-fuel,create-liquid-fuel,alias,6521990,,same name as mr:sH9tXU9f; confirm before relying on it
@@ -338,7 +338,7 @@ cf:864781,create-dreams-desires,create-dreams-desires,unreviewed,8037481,,in cre
 cf:867099,craterlib,craterlib,unreviewed,8884785,,in all-of-create-aeronautics
 cf:867328,create-applied-kinetics,create-applied-kinetics,alias,7220195,,same name as mr:mYGTCuZY; confirm before relying on it
 cf:869316,create-diesel-generators,create-diesel-generators,alias,8542167,infrastructure power,same name as mr:ZM3tt6p1; confirm before relying on it
-cf:870545,create-immersive-aircrafts-data-pack,create-immersive-aircrafts-data-pack,unreviewed,7568078,automation,in all-of-create-aeronautics
+cf:870545,create-immersive-aircrafts-data-pack,create-immersive-aircrafts-data-pack,unsuitable,7568078,automation,Another pack's own core or data files (issue 43).
 cf:882495,fix-gpu-memory-leak,fix-gpu-memory-leak,unreviewed,5513549,,in all-of-create-aeronautics
 cf:885449,epherolib,epherolib,unreviewed,5872111,,in all-of-create-aeronautics
 cf:888790,client-crafting,client-crafting,unreviewed,7920161,,in all-of-create-aeronautics
@@ -354,7 +354,7 @@ cf:905040,bellsandwhistles,bellsandwhistles,alias,6299879,,same name as mr:gJ5af
 cf:905861,create-new-age,create-new-age,alias,7388244,,same name as mr:FTeXqI9v; confirm before relying on it
 cf:906239,interiors,interiors,alias,7544005,,same name as mr:r4Knci2k; confirm before relying on it
 cf:907856,recipe-essentials-forge-fabric,recipe-essentials-forge-fabric,unreviewed,8463998,,in all-of-create-aeronautics
-cf:915672,c-u-3d-wrench-model,c-u-3d-wrench-model,unreviewed,4765635,,in all-of-create-aeronautics
+cf:915672,c-u-3d-wrench-model,c-u-3d-wrench-model,unsuitable,4765635,,Resource pack; optional look that each player can add (issue 43).
 cf:915902,euphoria-patches,euphoria-patches,unreviewed,8177588,,same name as mr:4H6sumDB; review them together
 cf:919759,dynamic-village,dynamic-village,alias,8473707,exploration,same name as mr:YCPmkFAm; confirm before relying on it
 cf:923238,create-design-n-decor,create-design-n-decor,alias,8156977,,same name as mr:x49wilh8; confirm before relying on it
@@ -366,12 +366,12 @@ cf:938643,melody,melody,unreviewed,5453382,,in all-of-create-aeronautics
 cf:938959,create-ui,create-ui,unreviewed,6475177,,in all-of-create-aeronautics
 cf:940057,terrablender-neoforge,terrablender-neoforge,unreviewed,6054947,,same name as mr:kkmrDlKT; review them together
 cf:943925,ftb-filter-system,ftb-filter-system,unreviewed,9698388,,in all-of-create-aeronautics
-cf:945095,create-quests,create-quests,unreviewed,5180585,,in all-of-create-aeronautics
+cf:945095,create-quests,create-quests,unsuitable,5180585,,Quest book: CurseForge only and no quests written for this pack (issue 43).
 cf:945479,what-are-they-up-to,what-are-they-up-to,unreviewed,6418577,,in all-of-create-aeronautics
 cf:946163,dragonlib,dragonlib,alias,8176502,,same name as mr:sbIsGaOV; confirm before relying on it
 cf:947914,create-connected,create-connected,alias,8299240,,same name as mr:Vg5TIO6d; confirm before relying on it
 cf:949158,create-easy-structures,create-easy-structures,alias,6344382,exploration,same name as mr:z69Pxatv; confirm before relying on it
-cf:951232,all-of-create-core,all-of-create-core,unreviewed,5136274,,in all-of-create-aeronautics
+cf:951232,all-of-create-core,all-of-create-core,unsuitable,5136274,,Another pack's own core or data files (issue 43).
 cf:953126,create-framed,create-framed,alias,8394637,,same name as mr:15fFZ3f4; confirm before relying on it
 cf:953729,create-oxidized,create-oxidized,alias,6286593,,same name as mr:X9kjRZeX; confirm before relying on it
 cf:959439,create-food,create-food,alias,8589905,,same name as mr:4HnO3el1; confirm before relying on it
@@ -380,14 +380,14 @@ cf:966104,create-metalwork,create-metalwork,unreviewed,7287996,,same name as mr:
 cf:968398,copycats,copycats,alias,7251823,,same name as mr:UT2M39wf; confirm before relying on it
 cf:968868,zeta,zeta,alias,9804404,,same name as mr:MVARlG2f; confirm before relying on it
 cf:969423,cut-through,cut-through,alias,5731913,,same name as mr:Dk6su9JN; confirm before relying on it
-cf:971920,createquestingunofficialzhhktranslation,createquestingunofficialzhhktranslation,unreviewed,5136820,,in all-of-create-aeronautics
-cf:975573,createtweakedcontrollerunofficialzhhk,createtweakedcontrollerunofficialzhhk,unreviewed,5113181,,in all-of-create-aeronautics
-cf:975575,handcraftedunofficialzhhktranslation,handcraftedunofficialzhhktranslation,unreviewed,5113190,,in all-of-create-aeronautics
+cf:971920,createquestingunofficialzhhktranslation,createquestingunofficialzhhktranslation,unsuitable,5136820,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:975573,createtweakedcontrollerunofficialzhhk,createtweakedcontrollerunofficialzhhk,unsuitable,5113181,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:975575,handcraftedunofficialzhhktranslation,handcraftedunofficialzhhktranslation,unsuitable,5113190,,"Translation resource pack of another pack, not a mod (issue 43)."
 cf:978589,create-charcoal-bulk-haunting,create-charcoal-bulk-haunting,unreviewed,7585727,,in all-of-create-aeronautics
 cf:978675,create-totem-factory,create-totem-factory,alias,8249929,automation,same name as mr:ae2lDuIP; confirm before relying on it
-cf:979544,all-of-create-data,all-of-create-data,unreviewed,8663871,automation,in all-of-create-aeronautics
-cf:979652,idas-unofficialzhhktranslation,idas-unofficialzhhktranslation,unreviewed,5136804,,in all-of-create-aeronautics
-cf:979667,tradingpostzhhktranslation,tradingpostzhhktranslation,unreviewed,5136836,,in all-of-create-aeronautics
+cf:979544,all-of-create-data,all-of-create-data,unsuitable,8663871,automation,Another pack's own core or data files (issue 43).
+cf:979652,idas-unofficialzhhktranslation,idas-unofficialzhhktranslation,unsuitable,5136804,,"Translation resource pack of another pack, not a mod (issue 43)."
+cf:979667,tradingpostzhhktranslation,tradingpostzhhktranslation,unsuitable,5136836,,"Translation resource pack of another pack, not a mod (issue 43)."
 cf:989797,createnuclear,createnuclear,unreviewed,7329038,,same name as mr:z611fdf7; review them together
 cf:989975,create-advancement-plagues,create-advancement-plagues,unreviewed,5198465,,in all-of-create-aeronautics
 gh:colonycaretaker,colonycaretaker,Colony Caretaker,pinned,,npc,
@@ -584,7 +584,7 @@ mr:NNAgCjsB,entityculling,entityculling,pinned,pp9lpd91,,in create-all-included
 mr:NUmfxgJQ,create-originium-industry,create-originium-industry,unreviewed,j3JQrz4c,,in allofcreate-neoforge
 mr:NcUtCpym,xaeros-world-map,xaeros-world-map,pinned,SnQ4SoDe,,in allofcreate-neoforge
 mr:NgqP2RZb,create-deep-seas-lava-fix,create-deep-seas-lava-fix,pinned,9LUKMhCi,,in allofcreate-neoforge
-mr:NimDX7iQ,packforge,packforge,unreviewed,CyFX4XVR,,in allofcreate-neoforge
+mr:NimDX7iQ,packforge,packforge,pinned,LzKbTNNq,,in allofcreate-neoforge
 mr:Nz9jiNeA,create-sound-of-steam-tuning-wrench,create-sound-of-steam-tuning-wrench,unreviewed,eSBB1Bvs,,in allofcreate-neoforge
 mr:O3hKBfwC,create-cafe,create-cafe,pinned,5CZzXBed,,in allofcreate-neoforge
 mr:OZBR5JT5,easy-anvils,easy-anvils,pinned,fSQSKhdF,,
@@ -632,7 +632,7 @@ mr:TlQAWQCY,create-cyber-goggles,create-cyber-goggles,pinned,7RGkKVSt,,in allofc
 mr:TyCTlI4b,sophisticated-backpacks,sophisticated-backpacks,pinned,6apvKKGZ,,in create-all-included
 mr:U0fBWqO3,currents-of-trade,currents-of-trade,pinned,y7Ll7X1Y,,
 mr:U6zRs93u,create-droid-netherrack,create-droid-netherrack,unreviewed,eqTHdkts,,in allofcreate-neoforge
-mr:UKWmLKRn,create-superflat-skyblock-crates,create-superflat-skyblock-crates,unreviewed,5u3GYDQr,,in allofcreate-neoforge
+mr:UKWmLKRn,create-superflat-skyblock-crates,create-superflat-skyblock-crates,unsuitable,5u3GYDQr,,For superflat and skyblock worlds; this is a normal survival world (issue 43).
 mr:ULzrAD1U,createschematicchecker,createschematicchecker,pinned,65U6agwm,,in allofcreate-neoforge
 mr:UT2M39wf,copycats,copycats,pinned,zLlVJXf0,,in create-all-included
 mr:UU0LIJAN,create-chromatic-return,create-chromatic-return,unreviewed,k7YhXkuw,,in allofcreate-neoforge
@@ -748,7 +748,7 @@ mr:hC1xYvnS,tfmg-community-edition,tfmg-community-edition,pinned,o8aSx7yp,,
 mr:hGAlcCDJ,create-mechanical-extruder,create-mechanical-extruder,pinned,fFDOEXAA,,in allofcreate-neoforge
 mr:hMlaZH8f,sophisticated-storage,sophisticated-storage,pinned,H7wGZ8Sl,,in allofcreate-neoforge
 mr:hSSqdyU1,create-encased,create-encased,pinned,t6MATlU9,,in create-all-included
-mr:hSTW3jx7,create-aeronautics-delivery-required,create-aeronautics-delivery-required,unreviewed,NOeDEseI,,in allofcreate-neoforge
+mr:hSTW3jx7,create-aeronautics-delivery-required,create-aeronautics-delivery-required,unsuitable,NOeDEseI,,"Needs PonderJS and LDLib2, which have no NeoForge 1.21.1 project on Modrinth under those names (issue 38)."
 mr:hd0gHVlC,create-low-heated,create-low-heated,pinned,JiqRu1dV,,in allofcreate-neoforge
 mr:hddN8ksR,create-vibrant-vaults,create-vibrant-vaults,pinned,t17qYXjn,,in allofcreate-neoforge
 mr:hezpkOYP,create-qol,create-qol,pinned,S6xZzbRg,,in allofcreate-neoforge
@@ -802,7 +802,7 @@ mr:mhvWcWRc,more-create-burners,more-create-burners,unreviewed,9Fg1YNaN,,in allo
 mr:micg1iTH,micg1iTH,micg1iTH,pinned,ra9FEsE4,,
 mr:mtA0MjEn,create-radiologistics,create-radiologistics,pinned,tLmsVVGa,automation,
 mr:mva5q4qZ,create-deep-seas,create-deep-seas,pinned,8CV1LRTl,,in allofcreate-neoforge
-mr:n168Utxd,create-militarized,create-militarized,unreviewed,ongzYj3a,,in allofcreate-neoforge
+mr:n168Utxd,create-militarized,create-militarized,test-failed,ongzYj3a,,"Alpha 5.0.1a: four recipes name items it does not register, including coal dust for its steel (issue 38)."
 mr:nBpDlDTq,create-rockets,create-rockets,pinned,v0x03Jys,,in allofcreate-neoforge
 mr:nGq1sdd2,create-renewable-netherite,create-renewable-netherite,unreviewed,qhKlkgfZ,,in allofcreate-neoforge
 mr:nJ9B5oz1,create-mechanical-companion,create-mechanical-companion,pinned,6ZRWru4y,,in allofcreate-neoforge

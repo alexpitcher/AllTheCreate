@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "#createmoreconveyor:brass_cable",
+      "required": false
+    },
+    {
+      "id": "#createmoreconveyor:copper_cable",
+      "required": false
+    },
+    {
+      "id": "#createmoreconveyor:diamond_chain",
+      "required": false
+    },
+    {
+      "id": "#createmoreconveyor:emerald_chain",
+      "required": false
+    },
+    {
+      "id": "#createmoreconveyor:gold_cable",
+      "required": false
+    },
+    {
+      "id": "#createmoreconveyor:iron_cable",
+      "required": false
+    },
+    {
+      "id": "#createmoreconveyor:rope",
+      "required": false
+    },
+    {
+      "id": "#createmoreconveyor:zinc_cable",
+      "required": false
+    }
+  ]
+}

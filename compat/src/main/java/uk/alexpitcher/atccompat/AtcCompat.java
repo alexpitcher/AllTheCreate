@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class AtcCompat {
     public AtcCompat(IEventBus bus) {
         bus.addListener(ColonyShopChannel::register);
+        bus.addListener(FixPacks::add);
         if (ModList.get().isLoaded("createbionics")) {
             // Create Bionics 2.5.3 lists replete_item in Create's upright_on_belt tag, but its item is called
             // replete_body_item. One unknown id empties the whole tag, so Create would lay bottles flat on belts.

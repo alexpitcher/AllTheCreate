@@ -31,10 +31,6 @@ class ReleaseTests(unittest.TestCase):
         with zipfile.ZipFile(server) as z:
             names = z.namelist()
         self.assertIn("mods/atccompat-1.0.0.jar", names)
-        # Every datapack must arrive with its pack.mcmeta, or the game ignores it.
-        for folder in (ROOT / "overrides/datapacks").iterdir():
-            if folder.is_dir():
-                self.assertIn(f"world/datapacks/{folder.name}/pack.mcmeta", names)
         self.assertFalse([n for n in names if n.endswith(".gitkeep")])
         sums = dict(reversed(line.split("  ")) for line in (out / "SHA256SUMS").read_text().splitlines())
         self.assertEqual(sums, {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in (client, server, jar)})

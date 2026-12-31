@@ -1,0 +1,208 @@
+{
+  "values": [
+    {
+      "id": "create_extra_casing:black_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:black_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:black_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:blue_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:blue_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:blue_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:brown_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:brown_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:brown_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:cyan_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:cyan_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:cyan_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:gray_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:gray_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:gray_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:green_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:green_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:green_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:light_blue_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:light_blue_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:light_blue_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:light_gray_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:light_gray_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:light_gray_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:lime_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:lime_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:lime_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:magenta_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:magenta_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:magenta_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:orange_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:orange_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:orange_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:pink_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:pink_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:pink_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:purple_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:purple_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:purple_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:red_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:red_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:red_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:rgb_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:rgb_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:rgb_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:white_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:white_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:white_copper_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:yellow_brass_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:yellow_casing",
+      "required": false
+    },
+    {
+      "id": "create_extra_casing:yellow_copper_casing",
+      "required": false
+    }
+  ]
+}

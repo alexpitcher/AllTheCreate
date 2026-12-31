@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:nuggets/brass",
+      "required": false
+    },
+    {
+      "id": "create:brass_nugget",
+      "required": false
+    }
+  ]
+}
