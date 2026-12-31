@@ -1,0 +1,40 @@
+# Dedicated Minecraft test lab (first slice)
+
+Status: experimental source; real game run and host commissioning not yet validated. See #119 and the performance benchmark in #111. Do not use a production server or world.
+
+The first slice adapts the pattern of [GT New Horizons' dual client/server test workflow](https://github.com/GTNewHorizons/DreamAssemblerXXL/blob/master/.github/workflows/modpack-test.yml): run a real client, exercise actual input, check the server's observation, record screenshots, JUnit and profiling evidence. It uses our existing NeoForge 1.21.1 join harness, not GTNH's 1.7.10 binaries. It does not change the standard GitHub CI jobs' assertions or release eligibility.
+
+## Run on an isolated disposable test host
+
+Use a Linux x86-64 test VM with an independently verified estate-denial boundary; allocate at least 24 GB RAM to the runtime container, with additional host headroom. Docker (local daemon), Python 3.12, Git, jq, curl, zstd, Java 21 and Java 25 are required. The VM must have permitted outbound upstream downloads during preparation and no production shares/credentials. Do not run on a public-repository Actions runner or an everyday workstation.
+
+Check out and independently review the **exact** commit of this repository. Do not execute this controller for an arbitrary pull request or expose it as a shell service. Use an operator-owned mode 0700 directory outside the repository. Provide the authorized CurseForge key in the environment only; never put it in a command line, git or a log. Accept the Minecraft EULA before executing.
+
+```sh
+export JAVA_HOME_21_X64=/path/to/jdk21
+export JAVA_HOME_25_X64=/path/to/jdk25
+# Provide CURSEFORGE_API_KEY through the approved private mechanism.
+install -d -m 700 "$HOME/atc-lab"
+python3 tools/lab.py --ref "$(git rev-parse HEAD)" \
+  --lab-dir "$HOME/atc-lab" --accepted-reviewed-code --accept-eula --quick
+```
+
+Omit `--quick` for normal terrain; use `--stay 1800` for a longer private test. The first run requires a working download connection and the exact pinned game versions. The currently installed HeadlessMC may select the wrong NeoForge loader; the lab fails if either actual loader differs from the manifest.
+
+## What the run does
+
+- One exclusive filesystem lease per lab directory; unique run ID and bounded phase timeouts. Archive the exact reviewed Git commit, not a dirty working tree or Git credentials. Refuse links in the source archive.
+- Prepare client and server installs before downloading mods. Cache launcher/base game/install images outside the per-run work directory, keyed by source install inputs. Build the exact compatibility mod in a separate container. Download third-party files via existing authorized, hash-verifying tools; key only for the CF downloader. Do not cache or redistribute downloaded mods.
+- Run both games inside a single bounded, non-root, capability-dropped Docker container with `--network none`; clients use loopback. Real Xvfb client joins the village and sends actual keyboard input; authoritative server position must move horizontally by at least half a block. Existing recipe, airship, village and UI checks remain. No claim of human-level gameplay or GPU performance.
+- Keep screenshots, stage durations, JUnit, logs, and best-effort startup-to-join JFR recordings under the private run directory. Profiling is diagnostic and affects timing. No release eligibility artifacts are emitted.
+- On normal failure/cancellation, remove only containers labeled with the exact generated run ID and delete disposable game and source directories. If the host loses power or the process receives SIGKILL, manually inspect the exact labels and stale run; the lease automatically releases, but cleanup is not guaranteed for that case.
+
+The hosted workflows remain authoritative until a real full-pack run passes and the lab is independently reviewed. `report.json` and `junit.xml` indicate pass/fail; even a missing stage is a failure. Never publish raw lab evidence or mods; only explicitly sanitized results may leave the private VM.
+
+## Follow-ups
+
+- Real host commissioning, fresh negative-network tests, exact approved access and custody, and first authorized full-pack soak. No actual deployment performed by this PR.
+- Semantic client controller for deterministic multiple players, screenshots at specific steps and real interactive tests. Current X11 input probe can fail if Minecraft presents a GUI, or walking is blocked; it must fail, not pretend a teleport demonstrates user input.
+- Test actual distributable artifacts (Prism imports and server ZIP); compare their fingerprints with the runtime. Add scenario fixture snapshots, parallel cases and restart/upgrade tests.
+- Private job queue with bounded leases, deduplication / cleanup across controller death, result history and A/B profiling on fixed hardware. No arbitrary untrusted refs.
+- Impact-based CI selection with shadow validation, per #119.

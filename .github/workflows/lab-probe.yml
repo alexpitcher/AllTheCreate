@@ -1,0 +1,38 @@
+name: Lab client probe
+on:
+  pull_request:
+    paths:
+      - 'tools/lab*.py'
+      - 'tools/join.py'
+      - 'tools/client_box.sh'
+      - 'tools/client.Dockerfile'
+      - 'tests/test_lab.py'
+      - '.github/workflows/lab-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    # A disposable hosted runner, never ColdAisle. No CF key or release artifacts.
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          python tools/pack.py install --profile core --output .join/server/mods
+          mkdir -p .join/client
+          cp -r .join/server/mods .join/client/mods
+      - uses: ./.github/actions/join
+        env:
+          ATC_LAB_ISOLATED: '1'
+        with:
+          name: lab-public-core
+          options: --quick --stay 30 --lab-evidence /results/screenshots

@@ -15,7 +15,16 @@ mkdir -p "$folder"/{server,client,HeadlessMC,minecraft} "$results/logs"
 
 box() {
   # No key, token or host process is reachable in here. Do not add any.
-  docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --shm-size 1g \
+  local opts=()
+  [ -z "${ATC_LAB_RUN_ID:-}" ] || opts+=(--label "atc.lab.run=$ATC_LAB_RUN_ID")
+  if [ "$action" = run ] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
+    # Both JVMs share loopback; no connection to the VM or estate is needed.
+    local cpus
+    cpus=$(nproc)
+    (( cpus <= 12 )) || cpus=12
+    opts+=(--network none --memory 24g --cpus "$cpus" --pids-limit 4096)
+  fi
+  docker run "${opts[@]}" --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --shm-size 1g \
     -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 -e HMC_FILES_LOCATION=/join/HeadlessMC \
     -e JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/cacerts -e GITHUB_STEP_SUMMARY=/results/summary.md \
     -v "$(readlink -f "$JAVA_HOME_21_X64/lib/security/cacerts"):/cacerts:ro" \
@@ -88,3 +97,4 @@ CONFIG
     ;;
   *) echo "Unknown action: $action"; exit 2 ;;
 esac
+

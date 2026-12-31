@@ -1,0 +1,223 @@
+"""Human-operated, single-lease Minecraft test lab. Run only reviewed, trusted commits.
+
+The controller never accepts remote commands and the game container has no network.
+Only preparation touches upstream downloads. Results stay private on this machine.
+"""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import pathlib
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tarfile
+import time
+import uuid
+import xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def clean_env():
+    # Do not inherit GitHub tokens, proxy credentials, SSH agent, Docker endpoint,
+    # Java injection variables, CurseForge key or arbitrary host environment.
+    return {key: os.environ[key] for key in
+            ("PATH", "HOME", "JAVA_HOME_21_X64", "JAVA_HOME_25_X64", "LANG")
+            if key in os.environ}
+
+
+def exact_sha(value):
+    if not re.fullmatch(r"[0-9a-f]{40}", value):
+        raise argparse.ArgumentTypeError("Use an exact 40-character reviewed commit SHA")
+    return value
+
+
+def archive_checkout(source, sha, destination, env):
+    actual = subprocess.check_output(["git", "-C", str(source), "rev-parse", sha + "^{commit}"],
+                                     env=env, text=True).strip()
+    if actual != sha:
+        raise ValueError("Commit differs from the requested SHA")
+    archive = destination.parent / "source.tar"
+    subprocess.run(["git", "-C", str(source), "archive", "--format=tar", "-o", str(archive), sha],
+                   env=env, check=True, timeout=60)
+    destination.mkdir()
+    with tarfile.open(archive) as tar:
+        if any(not (m.isfile() or m.isdir()) for m in tar.getmembers()):
+            raise ValueError("Lab source must not contain links or special files")
+        tar.extractall(destination, filter="data")
+    archive.unlink()
+
+
+def cache_key(source):
+    digest = hashlib.sha256()
+    for name in ("tools/client.Dockerfile", "tools/client_box.sh", "tools/smoke.py", "manifest.json"):
+        digest.update(name.encode())
+        digest.update((source / name).read_bytes())
+    return digest.hexdigest()[:24]
+
+
+def write_report(path, sha, stages):
+    required = {"source", "prepare", "compat", "public", "curseforge", "client-mods", "join", "loader", "cleanup"}
+    failure = any(s["status"] != "passed" for s in stages) or not required <= {s["name"] for s in stages}
+    if failure and all(s["status"] == "passed" for s in stages):
+        stages = [*stages, {"name": "completeness", "seconds": 0, "status": "failed"}]
+    report = {"commit": sha, "success": bool(stages) and not failure and stages[-1]["name"] == "cleanup",
+              "stages": stages}
+    (path / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+    suite = ET.Element("testsuite", name="ATC lab", tests=str(len(stages)),
+                       failures=str(sum(s["status"] != "passed" for s in stages)))
+    for stage in stages:
+        case = ET.SubElement(suite, "testcase", name=stage["name"], time=str(stage["seconds"]))
+        if stage["status"] != "passed":
+            ET.SubElement(case, "failure", message=stage["status"])
+    ET.ElementTree(suite).write(path / "junit.xml", encoding="utf-8", xml_declaration=True)
+    return report["success"]
+
+
+def phase(stages, name, action):
+    start = time.monotonic()
+    status = "failed"
+    try:
+        action()
+        status = "passed"
+    finally:
+        stages.append({"name": name, "seconds": round(time.monotonic() - start, 3), "status": status})
+
+
+def execute(args):
+    root = args.lab_dir.resolve()
+    if root == ROOT or root in ROOT.parents or ROOT in root.parents:
+        raise ValueError("Choose a private lab directory outside the repository")
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if root.stat().st_uid != os.getuid() or root.stat().st_mode & 0o077:
+        raise ValueError("Lab directory must be owned by the operator and mode 0700")
+    env = clean_env()
+    for key in ("JAVA_HOME_21_X64", "JAVA_HOME_25_X64"):
+        if not pathlib.Path(env.get(key, "/nonexistent"), "bin/java").is_file():
+            raise ValueError(f"Set {key} to an installed JDK")
+    key = os.environ.get("CURSEFORGE_API_KEY")
+    if not key:
+        raise ValueError("An authorized CurseForge key is required")
+    run_id = uuid.uuid4().hex
+    with (root / "lab.lock").open("a") as lease:
+        try:
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("Another lab run owns the lease") from None
+        run = root / "runs" / run_id
+        run.mkdir(mode=0o700, parents=True)
+        source = run / "source"
+        game = run / "game"
+        evidence = run / "evidence"
+        evidence.mkdir()
+        stages = []
+        env.update(ATC_LAB_RUN_ID=run_id, ATC_LAB_ISOLATED="1", RESULTS=str(evidence))
+
+        def command(name, cmd, extra=None, timeout=900):
+            # Only operator-visible logs; do not upload downloaded binaries or worlds.
+            print(f"[{run_id}] {name}", flush=True)
+            def action():
+                with (run / (name + ".log")).open("wb") as log:
+                    proc = subprocess.Popen(cmd, env=dict(env, **(extra or {})), cwd=run,
+                                            stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+                    try:
+                        if proc.wait(timeout=timeout):
+                            raise RuntimeError(f"{name} failed; see {log.name}")
+                    except BaseException:
+                        if proc.poll() is None:
+                            os.killpg(proc.pid, signal.SIGKILL)
+                            proc.wait()
+                        raise
+            phase(stages, name, action)
+
+        def cleanup():
+            # Only exact run-owned containers, never anything else on the host.
+            ids = subprocess.check_output(["docker", "ps", "-aq", "--filter", "label=atc.lab.run=" + run_id],
+                                          env=env, text=True, timeout=30).split()
+            if ids:
+                subprocess.run(["docker", "rm", "-f", *ids], env=env, check=True, timeout=30)
+            (run / "source.tar").unlink(missing_ok=True)
+            for folder in (game, source):
+                if folder.exists():
+                    shutil.rmtree(folder)
+
+        try:
+            phase(stages, "source", lambda: archive_checkout(ROOT, args.ref, source, env))
+            # Only reviewed local commits. Preparation executes trusted source with upstream access;
+            # never expose this CLI as a public PR runner.
+            cache = root / "cache" / cache_key(source)
+            cache.mkdir(parents=True, exist_ok=True)
+            env["IMAGE_CACHE"] = str(cache)
+            box = str(source / "tools/client_box.sh")
+            command("prepare", ["bash", box, "prepare", str(game), str(source)])
+            command("compat", ["docker", "run", "--rm", "--init", "--label", "atc.lab.run=" + run_id,
+                     "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL", "--security-opt",
+                     "no-new-privileges", "-e", "GRADLE_USER_HOME=/tmp/gradle", "-v",
+                     f"{source}:/work", "-w", "/work", "gradle:8.10.2-jdk21", "gradle", "-p", "compat", "build"])
+            server_mods, client_mods = (game / side / "mods" for side in ("server", "client"))
+            server_mods.mkdir(exist_ok=True)
+            tool = str(source / "tools/combined.py")
+            command("public", [sys.executable, tool, "public", "--output", str(server_mods)])
+            command("curseforge", [sys.executable, tool, "curseforge", "--output", str(server_mods)],
+                    {"CURSEFORGE_API_KEY": key})
+            jar, = (source / "compat/build/libs").glob("atccompat-*.jar")
+            shutil.copy2(jar, server_mods)
+            shutil.copytree(server_mods, client_mods, dirs_exist_ok=True)
+            command("client-mods", [sys.executable, tool, "client", "--output", str(client_mods)])
+            options = ["--overrides", "--client-memory", "6G", "--stay", str(args.stay),
+                       "--timeout", "900", "--lab-evidence", "/results/screenshots",
+                       "--village", "settlements:base_villager", "--expect", "Registered generated vanilla village"]
+            if args.quick:
+                options.append("--quick")
+            command("join", ["bash", box, "run", str(game), str(source), *options], timeout=args.stay + 1500)
+            def verify_loader():
+                from logcheck import check_loader
+                expected = json.loads((source / "manifest.json").read_text())["neoforge"]
+                for side in ("server", "client"):
+                    logfile = evidence / "logs" / side / "latest.log"
+                    if logfile.is_symlink() or not logfile.is_file():
+                        raise RuntimeError(f"No {side} loader log")
+                    check_loader(logfile.read_text(errors="replace"), expected)
+            phase(stages, "loader", verify_loader)
+        except BaseException as exc:
+            # Even failure before a timed command (e.g. no compat JAR) must fail the report.
+            stages.append({"name": "run", "seconds": 0, "status": "failed"})
+            print(f"Lab run failed: {exc}", file=sys.stderr)
+        finally:
+            try:
+                phase(stages, "cleanup", cleanup)
+            except Exception as exc:
+                print(f"Cleanup failed: {exc}; inspect exact run label {run_id}", file=sys.stderr)
+            success = write_report(run, args.ref, stages)
+            print(f"Results: {run}", flush=True)
+        return 0 if success else 1
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--ref", required=True, type=exact_sha)
+    p.add_argument("--lab-dir", required=True, type=pathlib.Path)
+    p.add_argument("--accepted-reviewed-code", action="store_true", help="Confirm commit is reviewed/trusted, not an arbitrary PR")
+    p.add_argument("--accept-eula", action="store_true")
+    p.add_argument("--quick", action="store_true", help="Use flat terrain")
+    p.add_argument("--stay", type=int, default=75)
+    args = p.parse_args()
+    if not args.accept_eula or not args.accepted_reviewed_code or not 30 <= args.stay <= 1800:
+        p.error("Confirm reviewed code and EULA; stay must be 30–1800 seconds")
+    if args.ref != subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+                                          env=clean_env(), text=True).strip():
+        p.error("Check out the exact reviewed commit before running its controller")
+    dirty = subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain", "--untracked-files=no"],
+                                   env=clean_env(), text=True)
+    if dirty.strip():
+        p.error("Tracked checkout has modifications; use a clean reviewed commit")
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
+    return execute(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
