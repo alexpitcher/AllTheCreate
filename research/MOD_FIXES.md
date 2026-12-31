@@ -4,6 +4,7 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 
 | Mod | Bug | Our fix | State |
 |---|---|---|---|
+| Isotope 0.2.0 | PlantEvents.sample calls getHeight on a chunk that has been requested but not generated; freezes captured in CI runs 53021018424 and 53022913955 | `IsotopePlantMixin` with `LoadedChunks` | Candidate; validate on normal terrain with Going Nuclear plants and reactor behaviour intact |
 | Rota Roads 2.6.0 (newest) | Biome lookups outside the area being generated stalled the server | `WorldGenRegionMixin` | Fixed |
 | Autonomous Colonies 0.4.4 (newest) | Dedicated servers refused every player and could not open the shop, because only the client registers a network channel the mod requires | `ColonyShopChannel` | Fixed |
 | Create Aeronautics: Discovery 2.4.0 | Each new airship froze the server for over 10 seconds while its chunks generated | `ForcedChunkManagerMixin` | Fixed. Longest pause in the client join: 0.6 seconds |
