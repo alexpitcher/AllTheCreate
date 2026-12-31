@@ -54,6 +54,11 @@ class CheckModTests(unittest.TestCase):
         self.assertIn("Mod IDs: addon 1.2, lib 2.1", lines)
         self.assertEqual([line.split()[0] for line in lines[1:]], ["RANGE", "CONFLICT"])
 
+    def test_data_in_renamed_folders_is_reported(self):
+        data = jar({"data/a/recipes/lost.json": "{}", "data/a/recipes/kept.json": "{}", "data/a/recipe/kept.json": "{}",
+                    "data/a/tags/entity_types/x.json": "{}", "data/a/loot_table/blocks/fine.json": "{}"})
+        self.assertEqual(check_mod.unread_data(data), {"recipes": 1, "tags/entity_types": 1})
+
     def test_other_loader(self):
         verdict, lines = check_mod.judge(*check_mod.inspect(jar({"fabric.mod.json": "{}"})), {})
         self.assertEqual(verdict, "not-neoforge")

@@ -171,6 +171,26 @@ issue,slug,status,reason
 42,mixintrace-reloaded,added,Names mixins in crash reports; pinned in combined.json
 42,shoulder-surfing-reloaded,added,Third-person camera; pinned in combined.json
 42,configurable,added,Library; pinned in combined.json
+40,create-deep-seas-lava-fix,added,Pinned in the extras profile
+40,createccmodemfix,added,Pinned in the extras profile
+40,create-configurable-crushing-wheel,added,Pinned in the extras profile
+40,create-randomize-filters,added,Pinned in the extras profile
+40,create-schematic-compute,added,Pinned in the extras profile
+40,reliable-recipes,added,Pinned in the extras profile
+40,ponder-kjs,added,Pinned in the extras profile
+41,create-chicken-nuggets,added,Pinned in the treats profile
+41,garnished-additions,added,Pinned in the treats profile
+41,create-more-sandpapers,added,Pinned in the treats profile
+41,create-cyber-goggles,added,Pinned in the treats profile
+41,create-blockzapper-memorial,added,Pinned in the treats profile
+41,create-classic-blaze-enchanter,added,Pinned in the treats profile
+41,create-mob-spawners,added,Pinned in the treats profile
+41,create-crowns,added,Pinned in the treats profile
+40,createaddoncompatibility,held,Pulls in Almost Unified which rewrites recipes pack-wide
+40,almostunified,held,Rewrites recipes pack-wide; needs agreement and its own trial
+40,create-more-pipe-bombs-in-packages,omitted,Lets packages damage terrain; griefing risk on a shared server
+41,createmechanical-confection,alias,Already pinned from CurseForge as create-mechanical-confection
+41,create-chromatic-return,held,About twenty recipes need mods that are not in the pack
 42,amendments,added,Vanilla block improvements; pinned in combined.json
 42,sodium-extra,added,Extra video options; pinned in combined.json
 42,reeses-sodium-options,added,Video options menu; pinned in combined.json

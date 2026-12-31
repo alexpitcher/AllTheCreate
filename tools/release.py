@@ -2,7 +2,7 @@
 
 Run from the commit that was tested, so the server bundle matches the pack:
   AllTheCreate-<version>.mrpack       the tested client pack, unchanged
-  AllTheCreate-server-<version>.zip   atccompat, our configs, our datapacks, and a script that fetches the other mods
+  AllTheCreate-server-<version>.zip   atccompat with our datapacks, our configs, and a script that fetches the other mods
   atccompat-<version of the mod>.jar  the same JAR on its own
   SHA256SUMS                          checksums of the three
 """
@@ -18,7 +18,7 @@ import pack as packs
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 COMPAT = re.compile(r"overrides/mods/(atccompat-[\w.+-]+\.jar)")
-FOLDERS = {"config": "config", "defaultconfigs": "defaultconfigs", "datapacks": "world/datapacks"}
+FOLDERS = {"config": "config", "defaultconfigs": "defaultconfigs"}
 
 
 def server_mods(index, root=ROOT):

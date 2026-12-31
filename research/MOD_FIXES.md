@@ -1,11 +1,12 @@
 # Bugs in other mods, and how we fix them
 
-We fix these ourselves and send no reports to the authors. Order of preference: a newer version of the mod, then a config or datapack in [overrides](../overrides/README.md), then code in [atccompat](../compat/README.md). We never change or ship another mod's JAR. "Newest" was checked on 2026-12-31 for Minecraft 1.21.1 with NeoForge.
+We fix these ourselves and send no reports to the authors. Order of preference: a newer version of the mod, then a config in [overrides](../overrides/README.md) or a [datapack](../compat/src/main/resources/datapacks), then code in [atccompat](../compat/README.md). We never change or ship another mod's JAR. "Newest" was checked on 2026-12-31 for Minecraft 1.21.1 with NeoForge.
 
 | Mod | Bug | Our fix | State |
 |---|---|---|---|
 | Rota Roads 2.6.0 (newest) | Biome lookups outside the area being generated stalled the server | `WorldGenRegionMixin` | Fixed |
-| Autonomous Colonies 0.4.4 | Dedicated servers refused every player, because the mod required a network channel that only its client registers | `NetworkRegistryMixin` | Players can join. The shop screen may not open on a dedicated server |
+| Autonomous Colonies 0.4.4 (newest) | Dedicated servers refused every player and could not open the shop, because only the client registers a network channel the mod requires | `ColonyShopChannel` | Fixed |
+| Create Aeronautics: Discovery 2.4.0 | Each new airship froze the server for over 10 seconds while its chunks generated | `ForcedChunkManagerMixin` | Fixed. Longest pause in the client join: 0.6 seconds |
 | Create Frequency 0.7.2 (newest) | Did not load on a dedicated server | `FrequencyEntryMixin`, `FrequencyNetworkHandlerMixin` | Fixed |
 | Better Than Village 0.1.1 | Crashed the server when it met a Settlements villager | `BrainMixin` | Fixed |
 | Create: Extra Casing 4.0.4 (newest) | Green copper casing could not be washed | `recipe_fixes` datapack | Fixed |
@@ -15,7 +16,26 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Create Springs 1.2.1 (newest) | Portative steam engine and punchcard could not be assembled | `recipe_fixes` datapack | Fixed. Loading is tested, assembling one is not |
 | Stoneholm 2.0 | Cleric loot table fails to load. No structure uses it, so players notice nothing | `recipe_fixes` datapack | Fixed. 3.1.3 still has the bug |
 | Tracks 1.0.1 (newest) | The track mount dropped nothing and no tool was right for it | `tracks_fixes` datapack | Fixed. Three errors about the mod's own tag files stay in the log, because a datapack can add to a tag but not remove a bad file |
+| Lithium 0.15.4 (newest) with Create Confectionery 1.1.3b | One bucket of black or ruby chocolate on open ground crashed the server, again at every start. Lithium counts the blocks a fluid searches in one byte, which overflows for fluids that look 7 or more blocks ahead | `mixin.block.fluid.flow=false` in `overrides/config/lithium.properties` | Fixed. Fluids flow by Minecraft's own, slower code |
+| Create Propulsion 2.1 (newest) | One placed RCS thruster kept a server from ever shutting down | `RcsThrusterMixin` | Fixed |
+| 23 mods, mostly Big Cannons Advanced Technologies, Solarpunk, The Air Wars, Loconautics and Crafts & Additions | About 300 blocks belong to no tool, so mining them gives nothing | `block_fixes` datapack | Fixed |
+| 18 mods, mostly Big Cannons Advanced Technologies, Create: Framed, The Air Wars and Garnished | About 330 blocks have no loot table, or one in a folder that Minecraft 1.21 ignores | `block_fixes` datapack | Fixed. A fluid shell drops without its fluid, as Create Big Cannons' own does |
+| Steel Armor Blocks 1.4.3 | 505 recipes sat in an ignored folder, so only 66 of its 388 items could be crafted. Three armour blocks had empty loot tables | `block_fixes` datapack | 320 can be crafted now. The other recipes are for slabs, stairs and letters the mod no longer has, and the remaining 68 items never had a recipe |
+| Steam 'n' Rails with Quark | Tracks in Quark wood dropped nothing, because our own `railways-absent-woods` still hid their loot tables | Conditional tables in that datapack | Fixed. When you add a mod with its own wood, check that datapack |
+| Old Infrastructure 1.2.1 | Eight recipes sat in an ignored folder: the big levers, signs and electric support could not be crafted. Nothing made its silver sheet, which other recipes need | `block_fixes` datapack | Fixed. The silver sheet recipe, from any zinc sheet, is ours |
+| Horse Power, Interiors | The horse crank, kelp chairs, kelp seat, seatwood planks and wall-mounted table had their recipes in an ignored folder | `block_fixes` datapack | Fixed |
+| More Conveyor, Hypertube, Extra Casing, Transmission, The Air Wars, Things & Misc and others | Tags in an ignored folder: cables and chains did not count as conveyor connectors, titanium tools could not be enchanted, casings were missing from Create's casing tag | `block_fixes` datapack | Fixed |
 
 "Newest" for the CurseForge mods comes from a web search, since our cloud sessions cannot open CurseForge. Better Than Village's newest version is not known.
 
 When you update one of these mods, try the pack without the fix. If the bug is gone, delete the fix and its row. What the remaining lines in the logs mean is in [DATA_ERRORS.md](DATA_ERRORS.md).
+
+## Faults that no log shows
+
+Minecraft 1.21 renamed the data folders (`loot_tables` to `loot_table`, `recipes` to `recipe`, `tags/blocks` to `tags/block` and so on) and skips the old ones without a word. A mod that kept them starts cleanly but its blocks drop nothing. `tools/check_mod.py` prints `UNREAD` for such files.
+
+On 2026-12-31 we mined all 16,521 modded blocks of the 258 Modrinth mods on a local server with a simulated player (netherite pickaxe with and without silk touch, shovel, axe, shears). 1,702 gave nothing before `block_fixes`, 1,270 after. The rest is meant to: fluids, technical halves, cakes, vents and ore nodes, blocks whose drops depend on their state, and owner-protected or creative blocks. The 51 server mods that came in with PRs 51 and 60 then had the same test: 18,146 blocks, of which 1,316 give nothing. The CurseForge mods were not in either test.
+
+A world with one of each of those blocks also ran, stopped and started again without errors.
+
+Not fixed, because the effect is small: about 50 advancements in ignored folders (Create Metallurgy, Create Structures Arise and others), and fluids that such mods list as water.

@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "s_a_b"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "s_a_b:steelblock"
+    },
+    {
+      "item": "tfmg:heavy_plate"
+    },
+    {
+      "item": "s_a_b:steelblock"
+    },
+    {
+      "item": "tfmg:heavy_plate"
+    },
+    {
+      "item": "s_a_b:steelblock"
+    }
+  ],
+  "results": [
+    {
+      "id": "s_a_b:hardsteelblock",
+      "count": 1
+    }
+  ],
+  "heat_requirement": "superheated"
+}

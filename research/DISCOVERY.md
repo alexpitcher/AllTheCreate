@@ -31,4 +31,4 @@ Neither service offers a "what depends on Create" query, so this is text and cat
 python tools/check_mod.py https://cdn.modrinth.com/data/<project>/versions/<version>/<file>.jar
 ```
 
-It reads the JAR's metadata and compares mod IDs, required dependencies and conflicts with the Modrinth pins. It does not read CurseForge or GitHub pins, and a clean result is not a boot test.
+It reads the JAR's metadata and compares mod IDs, required dependencies and conflicts with the Modrinth pins. It does not read CurseForge or GitHub pins, and a clean result is not a boot test. `UNREAD` means the mod keeps data in folders that Minecraft 1.21 ignores; see [MOD_FIXES.md](MOD_FIXES.md#faults-that-no-log-shows) before adding it.

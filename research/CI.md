@@ -74,7 +74,7 @@ The key lives in the `curseforge` GitHub environment, which only `main` may use,
 `tools/join.py` starts a dedicated server and an automated client ([HeadlessMC](https://github.com/headlesshq/headlessmc)) at the same time, takes the player to a generated village, and fails if the player is disconnected, either side stops, or no villager is there. `tools/client_box.sh` runs both in a container without credentials.
 
 - **Every pull request:** the exploration and network profiles on a flat world, 30 seconds in the village.
-- **Pull requests that change `tools/`, `compat/`, `overrides/` or the mod lists:** the full pack with that pull request's mods on both sides, as the `client` part of Combined compatibility. It stays 75 seconds in a village of Settlements villagers, which is what crashed the server in issue 27.
+- **Pull requests that change `tools/`, `compat/`, `overrides/` or the mod lists:** the full pack with that pull request's mods on both sides, as the `client` part of Combined compatibility. It stays 75 seconds in a village of Settlements villagers, which is what crashed the server in issue 27. During that time an airship must appear without freezing the server for 10 seconds, and each command in `tests/ingame/client.json` must open its screen on the client.
 - **By hand:** a manual combined run joins with normal terrain. `client.yml` opens a single-player world and checks for new data errors.
 
 Rendering is by software (Mesa), so this says nothing about frame rate or how things look. `join-gc.log` in the diagnostics shows each side's memory use.
