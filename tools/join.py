@@ -265,7 +265,7 @@ def main():
             text = game.path.read_text(encoding="utf-8", errors="replace")
             print(f"== {game.name}: what our mod reported", *re.findall(r".*ATC compat: .*", text), sep="\n", flush=True)
             # Stack traces of harmless warnings would otherwise fill the whole tail.
-            lines = [line for line in text.splitlines() if not line.startswith("\tat ")]
+            lines = [line[:600] for line in text.splitlines() if not re.match(r"\s+(at |\.\.\. )", line)]
             print(f"== Last lines of the {game.name} log", *lines[-100:], sep="\n", flush=True)
         for folder in (home, work):
             for path in (folder / "crash-reports").glob("*.txt"):
