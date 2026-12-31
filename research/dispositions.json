@@ -240,5 +240,16 @@
     "slug": "tradingpostzhhktranslation",
     "status": "unsuitable",
     "note": "Translation resource pack of another pack, not a mod (issue 43)."
+  },
+  "mr:n168Utxd": {
+    "slug": "create-militarized",
+    "status": "test-failed",
+    "version": "ongzYj3a",
+    "note": "Alpha 5.0.1a: four recipes name items it does not register, including coal dust for its steel (issue 38)."
+  },
+  "mr:hSTW3jx7": {
+    "slug": "create-aeronautics-delivery-required",
+    "status": "unsuitable",
+    "note": "Needs PonderJS and LDLib2, which have no NeoForge 1.21.1 project on Modrinth under those names (issue 38)."
   }
 }
