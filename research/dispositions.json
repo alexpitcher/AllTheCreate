@@ -14,5 +14,46 @@
     "status": "blocked-download",
     "version": "10737094",
     "note": "Better Villagers and Villages: no download URL from CurseForge. See research/manual.json."
+  },
+  "mr:5ypXYrfG": {
+    "slug": "create-ballast",
+    "status": "test-failed",
+    "note": "Declares NeoForge below 21.1.227; the pack runs 21.1.269 (issue 38).",
+    "version": "XzlV3NlT"
+  },
+  "mr:wEWnF0xx": {
+    "slug": "create-aeronautics-lift-patch",
+    "status": "unsuitable",
+    "note": "Changes Sable lift physics, so it would alter how existing airships fly."
+  },
+  "mr:Zotbxaw6": {
+    "slug": "create-picky-wheels",
+    "status": "unsuitable",
+    "note": "Adds placement requirements to waterwheels and windmills, which would stop existing builds."
+  },
+  "mr:RYJzdkDr": {
+    "slug": "create-threaded-trains",
+    "status": "unsuitable",
+    "note": "Moves railway calculations to another thread; too risky with Steam n Rails and generated railways without play-testing."
+  },
+  "mr:5fUBLqeW": {
+    "slug": "create-aeronautics-toolgun",
+    "status": "unsuitable",
+    "note": "Gravity gun and toolgun that can move other players' builds; not for a survival server."
+  },
+  "mr:PsdnrXan": {
+    "slug": "overbalanced",
+    "status": "unsuitable",
+    "note": "Recipe datapack that changes balance; adds no content."
+  },
+  "mr:5m2kV8xK": {
+    "slug": "ntgl",
+    "status": "unsuitable",
+    "note": "Animated weapon library with no content of its own."
+  },
+  "mr:NHRXB9Bi": {
+    "slug": "create-track-map-unofficial-fork",
+    "status": "unsuitable",
+    "note": "Same mod ID as the Track Map already pinned."
   }
 }
