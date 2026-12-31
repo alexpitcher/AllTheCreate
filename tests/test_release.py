@@ -4,6 +4,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -55,6 +56,23 @@ class ReleaseTests(unittest.TestCase):
         (mods / "atccompat-0.9.0.jar").write_bytes(b"old")
         with self.assertRaisesRegex(ValueError, "Expected exactly"):
             server_setup.verify_compat(mods, spec)
+
+    def test_server_settings(self):
+        with zipfile.ZipFile(release.build(self.pack, COMMIT, "0.1.0", self.tmp / "out")[1]) as z:
+            z.extractall(self.tmp / "server")
+        folder = self.tmp / "server"
+        spec = json.loads((folder / "server-mods.json").read_text())
+        (folder / "server-mods.json").write_text(json.dumps({**spec, "mods": []}))
+        (folder / "run.sh").touch()  # Stands for an installed NeoForge
+        for _ in range(2):  # Running it again must not add anything.
+            with mock.patch("sys.argv", ["install.py", "--folder", str(folder)]):
+                server_setup.main()
+            self.assertEqual((folder / "server.properties").read_text(), server_setup.SETTINGS)
+            self.assertEqual((folder / "user_jvm_args.txt").read_text().count("-Xmx8G"), 1)
+        (folder / "server.properties").write_text("motd=Mine\n")
+        with mock.patch("sys.argv", ["install.py", "--folder", str(folder)]):
+            server_setup.main()
+        self.assertEqual((folder / "server.properties").read_text(), "motd=Mine\n")
 
     def test_server_mods(self):
         rows = {(r["client"], r["server"]): r["filename"] for r in release.packs.read_json(ROOT / "combined.json")}
