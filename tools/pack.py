@@ -13,7 +13,8 @@ HEADERS = {"User-Agent": "alexpitcher/AllTheCreate (GitHub CI)"}
 # Modrinth lists these as server only, but they change items, recipes or worlds, which a client also needs
 # in single player. Without Create Cafe's items it cannot join a server either.
 BOTH_SIDES = {"create-additional-crafts", "create-cafe", "create-cc-total-logistics", "create-liquid-fuel",
-              "create-structures-overhaul"}
+              "create-structures-overhaul",
+              "lithostitched"}
 
 
 def read_json(path):

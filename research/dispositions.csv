@@ -93,9 +93,9 @@ issue,slug,status,reason
 41,create-crushing-quartz,added,Pinned in the materials profile
 41,create-totem-factory,added,Pinned in the materials profile
 41,create-spawnerboxer,added,Pinned in the materials profile
-41,create-ratatouille-fried-delights,held,Requires a newer exact Create version than the pack pins
-41,create-netherite-additions,held,Requires Create Stuff and Additions which is not in the pack
-41,create-cardboard-things,held,Needs Curios 9.6.1 and the pack pins 9.5.1
+41,create-ratatouille-fried-delights,added,Works with the pinned Create
+41,create-netherite-additions,added,Create Stuff and Additions is in the pack
+41,create-cardboard-things,added,fml.toml drops its Curios version check
 41,created-music-discs,held,Ships hundreds of recipes for absent mods that each fail to load
 40,create-balanced-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
 40,create-essential-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
@@ -235,14 +235,14 @@ issue,slug,status,reason
 42,framework,unresolved,No Modrinth project under this name; CurseForge build not checked
 42,ftb-filter-system,added,CurseForge file pinned in extras.json
 42,ftb-ultimine-forge,added,CurseForge file pinned in extras.json
-42,ftb-xmod-compat,omitted,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta)
+42,ftb-xmod-compat,added,fml.toml drops its JEI version check
 42,glitchcore,omitted,Library; added only when a pinned mod needs it
-42,iris-additions,omitted,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it
-42,iris-search,omitted,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it
+42,iris-additions,added,tools/combined.py now counts Modrinth Iris
+42,iris-search,added,tools/combined.py now counts Modrinth Iris
 42,irons-lib,omitted,Library; added only when a pinned mod needs it
 42,ldlib,omitted,Library; added only when a pinned mod needs it
 42,leaky,added,CurseForge file pinned in extras.json
-42,lithostitched,omitted,Library; added only when a pinned mod needs it
+42,lithostitched,added,Needed by AeroScapes
 42,lmft,omitted,Hides broken tag entries that our data checks should report
 42,melody,omitted,Library; added only when a pinned mod needs it
 42,mezzconfig,omitted,Library; added only when a pinned mod needs it
@@ -263,10 +263,10 @@ issue,slug,status,reason
 42,waveycapes,added,Cape animation (wavey-capes); pinned in combined.json
 42,yacl,omitted,Library; added only when a pinned mod needs it
 42,yungs-api-neoforge,unresolved,No Modrinth project under this name; CurseForge build not checked
-39,create-ultimine,omitted,"Needs FTB Ultimine, which is not on Modrinth; the server stops without it"
-39,colorful-catalysts,omitted,"Its Dye Depot recipes have no load condition and replace every vanilla concrete powder recipe with a broken one"
-39,create-dynamic-lights,omitted,"Needs Sodium Dynamic Lights 1.0.0 or newer; the client stops without it"
-37,aeroscapes-islands,omitted,"The full-pack server hung while creating the world with it in the pack (run 52928691356); suspected, not proven"
+39,create-ultimine,added,FTB Ultimine is now pinned
+39,colorful-catalysts,added,Recipes fixed in atccompat
+39,create-dynamic-lights,added,fml.toml drops its mod-ID check
+37,aeroscapes-islands,added,With Lithostitched which it needs; the server creates its world
 37,biomes-o-plenty,held,Changes terrain generation and adds 22 MB to a client that is near its join time limit
 37,irons-spells-n-spellbooks,held,A whole magic system (14 MB); held for the client join time limit and Alex's call on theme
 37,waystones,held,Teleporting undercuts rail travel; Alex's call
@@ -311,5 +311,5 @@ issue,slug,status,reason
 39,create-dreams-desires,alias,"Same mod as create-dreams-and-desires, already pinned"
 39,create-escalated,alias,"Same mod as escalated, already pinned"
 39,petrolpark-library,alias,Same library as petrolpark
-39,create-chemistry,omitted,"Loader range capped at 21.1.248, below the pack's 21.1.269"
+39,create-chemistry,added,fml.toml drops its NeoForge version cap
 39,create-rolling-tones,omitted,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare"

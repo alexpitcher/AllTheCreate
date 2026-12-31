@@ -1,0 +1,11 @@
+# Three mods refuse to load over a version or mod-ID check although they work here.
+# This drops only that check. Recheck each one when it is updated.
+[dependencyOverrides]
+# Declares NeoForge 21.1.248 at most; the pack is on 21.1.269.
+createchemistry = ["-neoforge"]
+# Asks for Curios 9.6.1 or newer for its optional Curios support; the pack has 9.5.1.
+createcardboardthings = ["-curios"]
+# Asks for the mod ID sodiumdynamiclights; the current Sodium Dynamic Lights calls itself sodium_dynamic_lights.
+createdynlight = ["-sodiumdynamiclights"]
+# Its JEI plugin asks for JEI 19.53; the pack has 19.44.
+ftbxmodcompat = ["-jei"]

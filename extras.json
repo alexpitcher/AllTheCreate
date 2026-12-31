@@ -291,6 +291,27 @@
       "file": 10414983,
       "filename": "cupboard-1.21.1-4.4.jar",
       "sha1": "2a2edafd91e922b76ef976a7edefa66f3aaa6f5f"
+    },
+    {
+      "name": "ftb-xmod-compat",
+      "project": 889915,
+      "file": 10118842,
+      "filename": "ftb-xmod-compat-neoforge-21.1.15.jar",
+      "sha1": "8c5fe7c6f070ef82603a9a95ee84bd6bfac4e38f"
+    },
+    {
+      "name": "iris-additions",
+      "project": 1837766,
+      "file": 10019456,
+      "filename": "IrisAdditions-1.1.1-mc1.21.1-neoforge.jar",
+      "sha1": "5356a9c521ea33ea18b13831158e5ce5ae63bb34"
+    },
+    {
+      "name": "iris-search",
+      "project": 1583035,
+      "file": 9390096,
+      "filename": "IrisSearch-1.8.4-neoforge.jar",
+      "sha1": "9db118b12f4bf1a20221d054b8ed57bd1603993b"
     }
   ],
   "github": [

@@ -57,7 +57,7 @@ if __name__ == '__main__':
         for r in extras['github']:
             curseforge.install_file(output / curseforge.check_filename(r['filename']), r['url'], r['sha256'], 'sha256')
     if args.step == 'curseforge':
-        aliases = {328085:'create',419699:'architectury-api',388172:'geckolib',676721:'create-aeronautics'}
+        aliases = {328085:'create',419699:'architectury-api',388172:'geckolib',676721:'create-aeronautics',455508:'iris'}
         provided = {i for i,s in aliases.items() if any(r['slug']==s and (output/r['filename']).is_file() for r in rows)}
         curseforge.install(output, None, extras['files'], provided, extras['overrides'])
     if args.step == 'client':
