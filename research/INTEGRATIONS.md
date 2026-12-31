@@ -5,6 +5,7 @@ Data that makes the pack's mods accept each other's materials. It lives in [`com
 | Link | Effect |
 |---|---|
 | Create: Metallurgy molten iron, gold, copper, zinc, brass, bronze, steel and netherite → `c:molten_*` | Usable in Blazing Hot casting and alloying, TFMG casting and Big Cannons cannon casts. All use 90 mB per ingot |
+| Blazing Hot, TFMG and Big Cannons molten metals → Metallurgy | Cast and alloyed in Metallurgy's tables, basins and foundry |
 | Petrochem, Solarpunk and Deep Seas oxygen, Petrochem and Solarpunk hydrogen, Petrochem chlorine → `c:*` | Northstar can breathe, condense and react them |
 | Petrochem kerosene → Northstar fuel type | Rocket fuel, at the value Northstar gives TFMG kerosene |
 | Smog refined oil → `c:refined_fuel` | Runs Loconautics engines. No mod filled this tag |
@@ -17,9 +18,9 @@ Data that makes the pack's mods accept each other's materials. It lives in [`com
 | `c:dyes/<colour>` → `c:<colour>_dyes` | Interiors chairs can be redyed |
 | `c:glass_blocks` → `c:glass` | Bells & Whistles metro windows can be crafted |
 
-The full pack's in-game checks run a diesel engine on hemp seed oil, a Northstar engine on Petrochem and on Solarpunk hydrogen, a firebox on Petrochem kerosene, a liquid burner on bio-gas and a sprinkler on Solarpunk fertiliser. The Loconautics engine, rocket, breathing and Data Centers cooling links are only checked as data.
+The full pack's in-game checks run a diesel engine on hemp seed oil, a Northstar engine on Petrochem and on Solarpunk hydrogen, a firebox on Petrochem kerosene, a liquid burner on bio-gas and a sprinkler on Solarpunk fertiliser. They also alloy Blazing Hot copper and zinc in Metallurgy's foundry and cast Blazing Hot iron on its table. The Loconautics engine, rocket, breathing and Data Centers cooling links are only checked as data.
 
-Links run one way: Metallurgy's own recipes name its own fluids, so it does not take other mods' molten metal.
+Metallurgy's own recipes name its own fluids, so `atccompat` adds a copy of each one that takes the tag instead (`data/atccompat/recipe/shared_metal`, 61 recipes: casting, alloying and the wither skeleton). Where a recipe uses one shared metal the copy leaves out Metallurgy's fluid, so nothing is listed twice; brass alloying takes any mix. The amounts are Metallurgy's own, and every mod here uses 90 mB per ingot or plate, 45 per rod and 10 per nugget. Cast iron and nethersteel are Big Cannons' alone and are not shared. Deep Dark's echo and the metals only Metallurgy has need no link. Redo the copies when Metallurgy updates.
 
 TFMG deliberately turns off pressing molten metal into ingots in a basin, including for Big Cannons. Use a casting machine.
 
