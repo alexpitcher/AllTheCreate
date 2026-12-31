@@ -17,6 +17,14 @@ on:
         description: Normal terrain, reported seed, 30-minute client join benchmark (no release artifact)
         type: boolean
         default: false
+      performance_server_heap:
+        description: Server heap on shared hosted runner (performance only; 6 GB client)
+        type: choice
+        default: 5G
+        options:
+          - 3G
+          - 5G
+          - 6G
       singleplayer:
         description: New single-player world at 8 GB, 30 minutes of flying (no release artifact)
         type: boolean
@@ -255,6 +263,7 @@ jobs:
         env:
           PERFORMANCE: ${{ inputs.performance }}
           SINGLE: ${{ inputs.singleplayer }}
+          PERFORMANCE_SERVER_HEAP: ${{ inputs.performance_server_heap || '5G' }}
           QUICK: ${{ needs.plan.outputs.quick }}
         # The village is what crashed the server in issue 27, about a minute after it was generated.
         run: |
@@ -274,7 +283,11 @@ jobs:
           fi
           args=()
           if [ "$PERFORMANCE" = true ]; then
-            args=(--stay 1800 --terrain-route --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 --perf-output /results/performance.json)
+            case "$PERFORMANCE_SERVER_HEAP" in
+              3G|5G|6G) ;;
+              *) echo '::error::Unsupported hosted benchmark heap'; exit 1 ;;
+            esac
+            args=(--server-memory "$PERFORMANCE_SERVER_HEAP" --stay 1800 --terrain-route --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 --perf-output /results/performance.json)
           elif [ "$QUICK" = true ]; then
             args=(--quick --stay 75 --timeout 330)
           else
