@@ -310,5 +310,11 @@
     "url": "https://modrinth.com/mod/ferrite-core",
     "notes": "Lower memory use.",
     "status": "candidate"
+  },
+  {
+    "name": "Modern Tech",
+    "url": "https://modrinth.com/mod/create-modern-tech",
+    "notes": "Volumetric displays, navigation beacons, warp gates and speaking ship computers for Aeronautics.",
+    "status": "candidate"
   }
 ]
