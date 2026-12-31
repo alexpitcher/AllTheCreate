@@ -28,6 +28,15 @@ def load_checks(paths):
     return checks
 
 
+def show_freezes(folder, name, limit=60_000):
+    """Print atccompat's record of what stood still, see research/CI.md. A log is all a cloud session can read."""
+    path = folder / "logs/atccompat-freezes.log"
+    if path.is_file() and " START " in (found := path.read_text(encoding="utf-8", errors="replace")):
+        # A module's name and version in each frame take half of the space.
+        found = re.sub(r"(?m)^(    at )\S+/(?=[\w.$]+\.[\w$<>]+\()", r"\1", found)
+        print(f"== {name}: what stood still", found[:limit], *["The rest is left out"] * (len(found) > limit), sep="\n", flush=True)
+
+
 def run_server(work, phase, checks, dump=False):
     log = work / f"smoke-{phase}.log"
     with log.open("w", encoding="utf-8") as f:
@@ -104,10 +113,7 @@ def run_server(work, phase, checks, dump=False):
                 proc.kill()
                 proc.wait()
             thread.join(timeout=10)
-            # atccompat's record of a world that stood still, see research/CI.md
-            freezes = work / "logs/atccompat-freezes.log"
-            if freezes.is_file() and " START " in (found := freezes.read_text(encoding="utf-8", errors="replace")):
-                print(f"== {freezes.name}", found[:15000], sep="\n", flush=True)
+            show_freezes(work, phase)
     if not (work / "world" / "level.dat").is_file():
         raise RuntimeError("No saved world")
 
