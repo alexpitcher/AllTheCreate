@@ -1,5 +1,8 @@
-# Two workers for planning railways. By itself the mod uses one per processor less two, so 14 on a laptop with 16
-# threads. In a full-pack test with 8 GB, 14 workers filled the memory and froze the world within five minutes; two did
-# not. The search radius and the quality of routes stay as they are (issues 105 and 134).
+# Limit background planning and the search area for the full pack (issues 105, 134 and 146).
+# Keep the route generation algorithm and quality settings unchanged. The test-only wires profile
+# uses its own smaller radius; validate normal terrain and existing worlds before declaring this stable.
+[Scanning]
+precomputeRadius = 20000
+
 [Performance]
 backgroundThreads = 2
