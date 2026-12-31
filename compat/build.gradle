@@ -27,6 +27,11 @@ tasks.register('registrateRegression', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'uk.alexpitcher.atccompat.RegistrateListenerRegression'
 }
+tasks.register('freezeRecorderTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.FreezeRecorderTest'
+}
 tasks.named('check') {
-    dependsOn tasks.named('registrateRegression')
+    dependsOn tasks.named('registrateRegression'), tasks.named('freezeRecorderTest')
 }

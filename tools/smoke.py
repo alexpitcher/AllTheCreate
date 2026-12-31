@@ -104,6 +104,10 @@ def run_server(work, phase, checks, dump=False):
                 proc.kill()
                 proc.wait()
             thread.join(timeout=10)
+            # atccompat's record of a world that stood still, see research/CI.md
+            freezes = work / "logs/atccompat-freezes.log"
+            if freezes.is_file() and " START " in (found := freezes.read_text(encoding="utf-8", errors="replace")):
+                print(f"== {freezes.name}", found[:15000], sep="\n", flush=True)
     if not (work / "world" / "level.dat").is_file():
         raise RuntimeError("No saved world")
 
@@ -142,7 +146,7 @@ def configure(work, seed=431902, quick=False, overrides=False, extra="", view_di
     (work / "eula.txt").write_text("eula=true\n")
     (work / "server.properties").write_text(f"server-ip=127.0.0.1\nserver-port=25565\nlevel-seed={seed}\nview-distance={view_distance}\nsimulation-distance={simulation_distance}\nmax-players=2\nspawn-protection=0\nmax-tick-time=300000\n" +
         ("level-type=minecraft\\:flat\ngenerate-structures=false\n" if quick else "") + extra)
-    (work / "user_jvm_args.txt").write_text("\n".join(["-Xms1G", "-Xmx5G", *FAST_START, ""]))
+    (work / "user_jvm_args.txt").write_text("\n".join(["-Xms1G", "-Xmx5G", *FAST_START, "-Datccompat.testFreeze=true", ""]))
     if overrides:
         overlay.apply(work)
 

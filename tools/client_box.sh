@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Join a server with a game client, in a container without credentials, because it runs the code under test.
-# Usage: tools/client_box.sh prepare|run <folder with server/mods and client/mods> <repository under test> [join.py options]
+# Usage: tools/client_box.sh prepare|run|single <folder with server/mods and client/mods> <repository under test> [join.py or single.py options]
 # `prepare` fetches the client and installs the server. It may run while the mods are still downloading.
 # Needs JAVA_HOME_21_X64 for the game and JAVA_HOME_25_X64 for HeadlessMC. Logs go to $RESULTS/logs.
 # $IMAGE_CACHE is an optional folder that keeps the container image and both installs between runs.
@@ -97,9 +97,18 @@ CONFIG
       code=$?
       for side in server client; do
         mkdir -p "/results/logs/$side"
-        cp "$side"/join-*.log "$side"/logs/latest.log "$side"/crash-reports/*.txt "/results/logs/$side/" 2>/dev/null
+        cp "$side"/join-*.log "$side"/logs/latest.log "$side"/logs/atccompat-freezes.log "$side"/crash-reports/*.txt "/results/logs/$side/" 2>/dev/null
       done
       exit $code' join "$@"
+    ;;
+  single)
+    # One game, with the world in it. See tools/single.py.
+    box atc-client sh -c 'PATH=/opt/java/bin:$PATH
+      python3 /work/tools/single.py --client client --headlessmc headlessmc.jar --java /opt/java25/bin/java "$@"
+      code=$?
+      mkdir -p /results/logs/client
+      cp client/join-*.log client/logs/latest.log client/logs/atccompat-freezes.log client/logs/kubejs/client.log client/crash-reports/*.txt /results/logs/client/ 2>/dev/null
+      exit $code' single "$@"
     ;;
   *) echo "Unknown action: $action"; exit 2 ;;
 esac
