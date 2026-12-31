@@ -1,9 +1,3 @@
-advancement createbionics:recipes/misc/anole_body_item
-advancement createbionics:recipes/misc/anole_head_item
-advancement createbionics:recipes/misc/anole_item
-advancement createbionics:recipes/misc/anole_leg_item
-advancement createbionics:recipes/misc/anole_tail_item
-advancement createbionics:recipes/misc/simple_engine
 datafile create_ironworks:misc/compat/create_dd/recipe/crafting/tin_ingot_from_decompacting
 datafile create_ironworks:misc/compat/create_dd/recipe/crafting/tin_nugget_from_decompacting
 datamap create_bb:l_0100 minecraft:block
@@ -54,7 +48,6 @@ element minecraft:loot_table create_connected:blocks/dye_depot_slate_fan_dyeing_
 element minecraft:loot_table create_connected:blocks/dye_depot_tan_fan_dyeing_catalyst
 element minecraft:loot_table create_connected:blocks/dye_depot_teal_fan_dyeing_catalyst
 element minecraft:loot_table create_connected:blocks/dye_depot_verdant_fan_dyeing_catalyst
-element minecraft:loot_table createbionics:entities/anole
 element minecraft:loot_table dndecor:blocks/amber_cogwheel
 element minecraft:loot_table dndecor:blocks/amber_container
 element minecraft:loot_table dndecor:blocks/amber_dark_metal_block
@@ -311,9 +304,6 @@ element minecraft:loot_table dndecor:blocks/verdant_sheet_metal
 element minecraft:loot_table dndecor:blocks/verdant_small_deepslate_tiles
 element minecraft:loot_table dndecor:blocks/verdant_stone_metal
 element minecraft:loot_table dndecor:blocks/verdant_velvet_block
-element minecraft:loot_table tracks:blocks/suspension_track
-element minecraft:loot_table tracks:blocks/track_drive_wheel
-element minecraft:loot_table tracks:blocks/track_mount
 recipe aerocables:rs_cable
 recipe create_ironworks:misc/compat/better_smithing_upgrades/diamond_hammer_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/diamond_paxel_smithing
@@ -323,16 +313,6 @@ recipe create_ironworks:misc/compat/better_smithing_upgrades/iron_hammer_smithin
 recipe create_ironworks:misc/compat/better_smithing_upgrades/iron_paxel_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/netherite_hammer_smithing
 recipe create_ironworks:misc/compat/better_smithing_upgrades/netherite_paxel_smithing
-recipe createbionics:mechanical_crafting/organ_bellows_item
-recipe createbionics:mechanical_crafting/organ_chest_item
-recipe createbionics:mechanical_crafting/organ_chimney_item
-recipe createbionics:mechanical_crafting/organ_foot_item
-recipe createbionics:mechanical_crafting/organ_head_item
-recipe createbionics:mechanical_crafting/organ_neck_item
-recipe createbionics:mechanical_crafting/organ_tail_base_item
-recipe createbionics:mechanical_crafting/organ_tail_end_item
-recipe createbionics:organ_piston_item
-recipe createbionics:simple_engine
 recipe createcafe:compat/altar/blood_orange
 recipe createcafe:compat/altar/blood_orange2
 recipe createcafe:compat/mana_infusion/mana_berries

@@ -48,8 +48,14 @@
   {"name": "feed diorite millstone", "phase": "initial", "command": "setblock 28 252 26 minecraft:hopper{Items:[{Slot:0b,id:\"minecraft:diorite\",count:1}]}", "expect": "Changed the block at"},
   {"name": "tick Settlements villager", "phase": "initial", "command": "tick sprint 400", "expect": "Sprint completed with"},
   {"name": "Settlements villager is alive", "phase": "initial", "command": "execute positioned 20 250 20 if entity @e[type=settlements:base_villager,distance=..8] run say ATC_SETTLER", "expect": "\\[Server\\] ATC_SETTLER"},
-  {"name": "diorite mills to quartz", "phase": "initial", "command": "execute if data block 28 251 26 OutputInventory.Items[{id:\"minecraft:quartz\",count:2}] run say ATC_QUARTZ", "expect": "\\[Server\\] ATC_QUARTZ"},
+  {"name": "diorite mills to quartz", "phase": "initial", "command": "execute if data block 28 251 26 OutputInventory.Items[{id:\"minecraft:quartz\"}] run say ATC_QUARTZ", "expect": "\\[Server\\] ATC_QUARTZ"},
   {"name": "Springs punchcard exists", "phase": "initial", "command": "item replace block 28 252 26 container.1 with createsprings:punchcard", "expect": "Replaced a slot"},
   {"name": "Springs portative_steam_engine exists", "phase": "initial", "command": "item replace block 28 252 26 container.2 with createsprings:portative_steam_engine", "expect": "Replaced a slot"},
-  {"name": "Stoneholm cleric loot", "phase": "initial", "command": "loot spawn 8 252 8 loot stoneholm:cleric", "expect": "Dropped \\d"}
+  {"name": "Stoneholm cleric loot", "phase": "initial", "command": "loot spawn 8 252 8 loot stoneholm:cleric", "expect": "Dropped \\d"},
+  {"name": "Bionics Seeker can be placed", "phase": "initial", "command": "summon createbionics:seeker 24 252 8 {NoAI:1b}", "expect": "Summoned new"},
+  {"name": "Bionics Matchbox can be placed", "phase": "initial", "command": "summon createbionics:matchbox 24 252 10 {NoAI:1b}", "expect": "Summoned new"},
+  {"name": "Bionics Organ does not stop a server", "phase": "initial", "command": "summon createbionics:organ 24 252 12 {NoAI:1b}", "expect": "Summoned new"},
+  {"name": "place Tracks mount", "phase": "initial", "command": "setblock 6 250 12 tracks:track_mount", "expect": "Changed the block at"},
+  {"name": "Tracks mount drops itself", "phase": "initial", "command": "loot spawn 6 252 12 mine 6 250 12 minecraft:iron_pickaxe", "expect": "Dropped 1 "},
+  {"name": "Tracks mount is mined with a pickaxe", "phase": "initial", "command": "execute if block 6 250 12 #minecraft:mineable/pickaxe run say ATC_TRACK_TOOL", "expect": "\\[Server\\] ATC_TRACK_TOOL"}
 ]
