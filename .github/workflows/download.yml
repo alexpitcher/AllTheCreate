@@ -12,7 +12,7 @@ concurrency: download
 jobs:
   update:
     # The run may have checked a pull request. Only main's code runs here, and only main's builds qualify.
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'issue_comment'))
     runs-on: ubuntu-latest
     timeout-minutes: 4
     permissions:
