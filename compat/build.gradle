@@ -17,6 +17,8 @@ neoForge {
         // Our mixins only need Minecraft's classes, and skipping recompilation saves minutes in CI.
         disableRecompilation = true
     }
+    // ModDev normally only attaches NeoForge/ASM/Mixin to main.
+    addModdingDependenciesTo(sourceSets.test)
 }
 
 // Run the standalone ASM regression with the same dependencies as the compat mod.
