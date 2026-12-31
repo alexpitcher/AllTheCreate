@@ -12,7 +12,7 @@
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
         "projection": "rigid",
-        "location": "kaisyn:village/exclusives/mediterranean/villagers/bishop",
+        "location": "minecraft:village/plains/villagers/unemployed",
         "processors": "minecraft:empty"
       }
     }
