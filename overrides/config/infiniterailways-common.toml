@@ -1,0 +1,4 @@
+# Cap independent terrain-planner work on the full pack. Keep search radius and route quality unchanged.
+# Trial against automatic worker selection (six workers on the reported 8 GB client, issue #105).
+[Performance]
+backgroundThreads = 2
