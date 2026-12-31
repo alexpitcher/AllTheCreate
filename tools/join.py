@@ -326,6 +326,7 @@ def main():
     p.add_argument("--view-distance", type=int, choices=range(4, 13), default=4)
     p.add_argument("--simulation-distance", type=int, choices=range(4, 13), default=4)
     p.add_argument("--server-memory", help="Override server heap (e.g. 5G), for disposable tests")
+    p.add_argument("--collector", choices=("parallel", "g1"), help="Defaults to G1 for benchmarks; Parallel for short CI")
     p.add_argument("--perf-output", type=pathlib.Path, help="Write opt-in benchmark JSON, including failed runs")
     p.add_argument("--stay", type=int, default=60, help="Seconds to stay connected")
     p.add_argument("--terrain-route", action="store_true", help="Three bounded normal-terrain hops with the connected client")
@@ -343,6 +344,7 @@ def main():
         p.error("Read the Minecraft EULA and explicitly pass --accept-eula for the disposable test server")
     if a.terrain_route and (a.quick or a.existing or not a.perf_output or a.stay < 300):
         p.error("--terrain-route requires a fresh normal world, --perf-output and --stay >= 300")
+    a.collector = a.collector or ("g1" if a.perf_output else "parallel")
     work, home = a.server.resolve(), a.client.resolve()
     if (work / "world").exists() and not a.existing:
         p.error("Refusing to use an existing world")
@@ -350,10 +352,17 @@ def main():
     if a.server_memory and not re.fullmatch(r"[1-9][0-9]*[GM]", a.server_memory):
         p.error("--server-memory must be an integer followed by G or M")
     smoke.configure(work, seed=a.seed, view_distance=a.view_distance, simulation_distance=a.simulation_distance, quick=a.quick, overrides=a.overrides, extra="online-mode=false\n" + ("generate-structures=true\n" if a.village else ""))
-    with (work / "user_jvm_args.txt").open("a") as f:
+    jvm_file = work / "user_jvm_args.txt"
+    if a.collector == "g1":
+        # smoke.configure uses CI-only ParallelGC and generous metaspace/code-cache
+        # startup settings. Do not carry them into a production-like comparison.
+        flags = [line for line in jvm_file.read_text().splitlines() if line not in smoke.FAST_START]
+        jvm_file.write_text("\n".join(flags + ["-XX:+UseG1GC"]) + "\n")
+    gc_log = "gc*" if a.perf_output else "gc"
+    with jvm_file.open("a") as f:
         # Upgraded normal terrain needs more headroom; leave the regular flat-world join unchanged.
         server_memory = a.server_memory or ("6G" if a.existing else "3G")
-        f.write(f"-Xmx{server_memory}\n-Xlog:gc:file=join-gc.log\n")
+        f.write(f"-Xmx{server_memory}\n-Xlog:{gc_log}:file=join-gc.log\n")
         if a.lab_evidence:
             f.write("-XX:StartFlightRecording=name=atclab,settings=default,maxsize=128m\n")
         if a.quick and a.overrides and not getattr(a, "existing", False):
@@ -369,7 +378,7 @@ def main():
     began = time.monotonic()
     results = {"seed": a.seed, "quick": a.quick, "view_distance": a.view_distance,
                "simulation_distance": a.simulation_distance, "server_heap": server_memory,
-               "client_heap": a.client_memory, "requested_stay_seconds": a.stay,
+               "client_heap": a.client_memory, "collector": a.collector, "requested_stay_seconds": a.stay,
                "connected": False, "success": False, "elapsed_seconds": {}}
     samples, ticks, legs = [], [], []
     results["terrain_route"] = a.terrain_route
@@ -379,12 +388,11 @@ def main():
         display_wrapper = ["sh", "-c", 'printf "%s\\n%s\\n" "$DISPLAY" "$XAUTHORITY" > "$1"; shift; exec "$@"',
                            "display", str(home / "lab-display")] if evidence else []
         recording = " -XX:StartFlightRecording=name=atclab,settings=default,maxsize=128m" if evidence else ""
+        client_flags = performance.client_gc_flags(a.collector, smoke.FAST_START)
         client = Game("client", ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset",
                                  *display_wrapper, a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch",
                                  "--offline", "--jvm",
-                                 # This collector keeps a third of the memory for new objects unless told otherwise. The
-                                 # client needs more than the rest, and then collects without end until the server drops it.
-                                 f"-Xmx{a.client_memory} {' '.join(smoke.FAST_START)} -XX:NewRatio=5 -Xlog:gc:file={home}/join-gc.log{recording}",
+                                 f"-Xmx{a.client_memory} {' '.join(client_flags)} -Xlog:{gc_log}:file={home}/join-gc.log{recording}",
                                  "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", smoke.loader()],
                       home.parent, home / "join-client.log")
         def done(what):
@@ -462,7 +470,10 @@ def main():
                 full = [float(ms) for ms in re.findall(r"Pause Full .* ([0-9.]+)ms", (folder / "join-gc.log").read_text(errors="replace"))]
                 report(f"The {name} paused {len(full)} times for a full collection, {sum(full) / 1000:.1f}s in total")
                 # After the line above, so that this collection does not count as one of the game's own.
-                report(f"The {name} still uses {in_use(name, folder / 'join-gc.log') or 'an unknown number of'} MB after a full collection")
+                if not a.perf_output:
+                    report(f"The {name} still uses {in_use(name, folder / 'join-gc.log') or 'an unknown number of'} MB after a full collection")
+                else:
+                    report(f"No diagnostic full collection for {name}; keep the benchmark representative")
         if evidence:
             evidence.recordings(java_process)
         server.send("stop")
@@ -523,8 +534,9 @@ def main():
                 results["server_lag"] = performance.stalls(server.path.read_text(errors="replace"))
             for name, folder in ("server", work), ("client", home):
                 recorder = folder / "logs/atccompat-freezes.log"
-                results[name + "_freeze_responsiveness"] = performance.freeze_summary(
-                    recorder.read_text(errors="replace")) if recorder.is_file() else None
+                recorder_text = recorder.read_text(errors="replace") if recorder.is_file() else None
+                results[name + "_freeze_responsiveness"] = performance.freeze_summary(recorder_text) if recorder_text is not None else None
+                results[name + "_allocation"] = performance.allocation_summary(recorder_text) if recorder_text is not None else None
                 gc = folder / "join-gc.log"
                 if name + "_gc" not in results:
                     results[name + "_gc"] = performance.gc_summary(gc.read_text(errors="replace")) if gc.is_file() else None

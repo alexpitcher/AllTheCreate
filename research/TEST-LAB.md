@@ -77,3 +77,13 @@ JEI completed without a plugin exception, and the game run itself succeeded. Sta
 is deliberately included in the freeze check and may fail even when settled play
 is good. This is not a release promotion, and does not prove full survival,
 Multiplayer load, GPU rendering, machines, trains, or colony persistence.
+
+### Collector and allocation comparisons
+
+Performance joins use Java 21 G1 by default rather than the short CI ParallelGC
+configuration. The lab supports `--collector g1` (default) and
+`--collector parallel` for a controlled comparison. Do not compare different
+host, heap or seed and attribute the change to GC. The client does not use a
+fixed NewRatio in G1 mode, and performance runs no longer request an artificial
+full collection after play. Recorder interval allocation-rate and heap samples
+are included in performance.json; they are not continuous allocation profiling.

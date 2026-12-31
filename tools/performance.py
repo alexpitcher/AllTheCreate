@@ -124,3 +124,21 @@ def readiness(ticks, legs, server_freezes, client_freezes, jei):
     elif jei["plugin_errors"]:
         reasons.append("JEI plugin registration errors")
     return {"passed": not reasons, "reasons": reasons}
+
+def client_gc_flags(collector, fast_start):
+    if collector == "g1":
+        return ["-XX:+UseG1GC"]
+    if collector == "parallel":
+        # Preserve the short CI configuration; do not force young generation
+        # sizing when using G1's adaptive sizing for an actual benchmark.
+        return [*fast_start, "-XX:NewRatio=5"]
+    raise ValueError(f"Unknown collector: {collector}")
+
+def allocation_summary(text):
+    """Recorder's interval samples, not a continuous measurement or RSS."""
+    samples = [tuple(map(int, m)) for m in re.findall(
+        r"Memory (\d+) of (\d+) MB used, collecting took [^,]+, allocating (\d+) MB/s", text)]
+    return {"samples": len(samples),
+            "peak_sampled_heap_mb": max((used for used, _, _ in samples), default=None),
+            "allocation_mb_per_s": {key.removesuffix("_ms"): value for key, value in
+                                    latency_summary([rate for _, _, rate in samples]).items()}}

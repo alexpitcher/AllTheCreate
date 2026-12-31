@@ -91,3 +91,14 @@ class PerformanceTests(unittest.TestCase):
         self.assertFalse(performance.readiness(ticks, legs, paused, quiet, jei)["passed"])
         self.assertFalse(performance.readiness(ticks, legs, quiet, quiet,
                          dict(jei, plugin_errors=["broken recipe plugin"]))["passed"])
+
+    def test_collector_flags_and_allocation_samples(self):
+        ci = ["-XX:+UseParallelGC", "-XX:MetaspaceSize=1g"]
+        self.assertEqual(performance.client_gc_flags("g1", ci), ["-XX:+UseG1GC"])
+        self.assertEqual(performance.client_gc_flags("parallel", ci), ci + ["-XX:NewRatio=5"])
+        a = performance.allocation_summary(
+            "20:00:01 Memory 4136 of 5803 MB used, collecting took 0.0s of the last 5.0s, allocating 273 MB/s: Render thread 241;\n"
+            "20:00:06 Memory 3980 of 5803 MB used, collecting took 0.3s of the last 5.0s, allocating 2294 MB/s: Server thread 1800;")
+        self.assertEqual(a["samples"], 2)
+        self.assertEqual(a["peak_sampled_heap_mb"], 4136)
+        self.assertEqual(a["allocation_mb_per_s"]["max"], 2294)
