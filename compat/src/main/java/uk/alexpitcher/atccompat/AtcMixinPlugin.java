@@ -195,6 +195,9 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".QolReachConfigMixin")) {
             return LoadingModList.get().getModFileById("createqol") != null;
         }
+        if (mixinClassName.endsWith(".JsonVillagerLoaderMixin")) {
+            return LoadingModList.get().getModFileById("better_lib") != null;
+        }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;
         }
