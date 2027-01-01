@@ -11,8 +11,13 @@ import uk.alexpitcher.atccompat.LoadedChunks;
  * Better Than Village levels the land of a village and looked at ground that was still being generated, up to 16 blocks
  * past the column it had checked. In a new world the server stood still for up to 22 seconds. A column now counts as
  * loaded when the chunks around it can be read as well. The mod skips the others and looks again later.
+ * <p>
+ * Its lamp posts asked the same question, and waited the same way when they read the height of the ground. A planned
+ * lamp whose chunk is not ready stays planned.
  */
-@Mixin(targets = "net.betterthanvillage.construction.LandWork", remap = false)
+@Mixin(targets = {
+        "net.betterthanvillage.construction.LampPosts",
+        "net.betterthanvillage.construction.LandWork"}, remap = false)
 public class VillageLandWorkMixin {
     private static final int MARGIN = 16;
 
