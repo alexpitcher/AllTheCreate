@@ -80,6 +80,11 @@ class LabTests(unittest.TestCase):
             args.container_memory_gb = 24
             with self.assertRaisesRegex(ValueError, "non-heap"):
                 lab.validate_resources(args)
+            args.singleplayer = True
+            args.client_memory_gb = 16
+            lab.validate_resources(args)
+            args.singleplayer = False
+            args.client_memory_gb = 6
             args.container_memory_gb = 48
             with self.assertRaisesRegex(ValueError, "available host memory"):
                 lab.validate_resources(args)

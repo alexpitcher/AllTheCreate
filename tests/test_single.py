@@ -21,6 +21,28 @@ class Tests(unittest.TestCase):
         text = single.script(-7564885385557013715, 25, 40)
         self.assertIn("'-7564885385557013715'", text)
         self.assertIsNone(re.search(r"ATC_[A-Z]", text))
+        profiled = single.script(42, 25, 40, 1800)
+        self.assertIn("1800 * 1000", profiled)
+        self.assertIn("spark profiler stop --save-to-file", profiled)
+        self.assertIsNone(re.search(r"ATC_[A-Z]", profiled))
+
+    def test_gpu_requires_real_nvidia_renderer(self):
+        self.assertEqual(single.hardware_renderer("OpenGL Renderer: NVIDIA GeForce RTX 2070 SUPER/PCIe/SSE2"),
+                         "NVIDIA GeForce RTX 2070 SUPER/PCIe/SSE2")
+        for text in ("", "OpenGL Renderer: llvmpipe", "OpenGL Renderer: NVIDIA software"):
+            with self.assertRaisesRegex(RuntimeError, "Expected NVIDIA"):
+                single.hardware_renderer(text)
+
+    def test_graphics_and_flight_metrics(self):
+        self.assertIn("maxFps:10\n", single.options(12, False))
+        gpu = single.options(12, True)
+        for setting in ("maxFps:120", "mipmapLevels:4", "overrideWidth:1920", "renderDistance:12", "simulationDistance:12"):
+            self.assertIn(setting, gpu)
+        result = single.flight_metrics([{"fps": 20}, {"fps": 40}], "Can't keep up! Running 24000ms or 480 ticks behind")
+        self.assertEqual(result["fps_median"], 30)
+        self.assertEqual(result["fps_min"], 20)
+        self.assertEqual(result["server_max_backlog_ms"], 24000)
+        self.assertEqual(result["server_backlog_warnings"], 1)
 
     def test_states(self):
         text = "[Render thread/INFO]: ATC STATE t=7 x=-12 y=200 z=340 fps=9 ticks=812 stall=1500\nother\n"
