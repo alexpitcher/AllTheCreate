@@ -157,6 +157,9 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".SableDefinitionMixin")) {
             return LoadingModList.get().getModFileById("sable") != null;
         }
+        if (mixinClassName.endsWith(".TracksTagCaseMixin")) {
+            return LoadingModList.get().getModFileById("tracks") != null;
+        }
         if (mixinClassName.endsWith(".RotaRoadQueueMixin")) {
             return LoadingModList.get().getModFileById("rota_roads") != null;
         }
