@@ -46,7 +46,13 @@ tasks.register('coloringIndexSnapshotTest', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'uk.alexpitcher.atccompat.ColoringIndexSnapshotTest'
 }
+tasks.register('roadWorkQueueTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.RoadWorkQueueTest'
+}
 tasks.named('check') {
+    dependsOn tasks.named('roadWorkQueueTest')
     dependsOn tasks.named('coloringIndexSnapshotTest')
     dependsOn tasks.named('registrateRegression'), tasks.named('freezeRecorderTest')
 }
