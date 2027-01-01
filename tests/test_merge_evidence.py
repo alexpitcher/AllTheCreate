@@ -16,9 +16,9 @@ class MergeEvidenceTests(unittest.TestCase):
     def setUp(self):
         repo = {"full_name": self.repo}
         pr = {"number": 7, "merge_commit_sha": self.after, "merged_at": self.merged,
-              "base": {"ref": "main", "repo": repo}, "head": {"sha": self.head, "repo": repo}}
+              "base": {"ref": "main", "repo": repo}, "head": {"sha": self.head, "ref": "topic", "repo": repo}}
         run = {"id": 123, "run_attempt": 1, "head_sha": self.head, "head_repository": repo,
-               "pull_requests": [{"number": 7}], "path": m.WORKFLOW, "event": "pull_request",
+               "head_branch": "topic", "pull_requests": [], "path": m.WORKFLOW, "event": "pull_request",
                "status": "completed", "conclusion": "success",
                "created_at": self.completed, "updated_at": self.completed}
         jobs = [{"name": name, "status": "completed", "conclusion": "success",
@@ -38,6 +38,15 @@ class MergeEvidenceTests(unittest.TestCase):
         decision, reason, source = m.assess(self.data.__getitem__, self.repo, self.before, self.after, unchanged)
         self.assertEqual(decision, expected, reason)
         self.assertEqual(source, 123 if expected else None)
+
+    def test_gate_job_skipped_on_the_pr_is_ignored(self):
+        self.jobs["jobs"].append({"name": m.GATE, "status": "completed", "conclusion": "skipped", "completed_at": self.completed})
+        self.jobs["total_count"] += 1
+        self.check(True)
+
+    def test_run_of_another_branch(self):
+        self.runs["workflow_runs"][0]["head_branch"] = "other"
+        self.check(False)
 
     def test_squash_same_tree(self):
         self.check(True)

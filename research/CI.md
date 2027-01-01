@@ -180,9 +180,9 @@ ModernFix 5.29.2 has a watchdog for single-player too. It does not end the game:
 
 ## PR-to-main duplicate testing (issue #171)
 
-For now this is a **shadow report**, not a gate. The Compatibility PR workflow has a small `candidate (<SHA>)` job whose name GitHub sets to the synthetic merge commit. The main-only **PR merge reuse shadow** workflow asks GitHub for the merged PR, newest matching PR workflow run, exact successful job set, and the candidate's Git parents and tree. It reports whether the main push would have been able to reuse the 29 runtime jobs. It trusts GitHub's job/commit metadata, not a PR's uploaded receipt. A changed workflow, test harness, missing candidate/job evidence, different base/tree, direct push, incomplete API response, late, failed or cancelled run all yield no reuse. After partial reruns the exact attempt's job set may be incomplete, which also yields no reuse.
+A push to `main` does not repeat what its pull request already tested. The `reuse` job asks GitHub for the merged pull request, its newest Compatibility run, the exact successful job set, and the parents and files of the merge candidate that the `candidate (<SHA>)` job names. If the candidate was built on the same `main` and holds exactly the same files, the 29 runtime jobs are skipped. It trusts GitHub's job and commit data, not anything a pull request uploaded.
 
-The compatibility job matrix and the full-pack server/client, download and release workflows still run exactly as before. Review shadow reports on real merges (including sequential PRs, squash merges and direct pushes) before enabling reuse. Keep scheduled/manual regression checks. Do not use the shadow result to publish anything. The first merge introducing the workflow cannot qualify because the harness changed and its base had no candidate marker.
+Everything runs again if workflows, tools or tests changed, `main` moved on, the push was direct, a job failed, was cancelled, skipped or finished after the merge, or GitHub's answer is incomplete. `metadata` always runs. The full-pack server on `main`, the scheduled run and manual runs are unchanged. The skipped jobs produce no per-profile inventory on that push.
 
 To reproduce the report on the main checkout with read-only GitHub CLI authentication:
 
