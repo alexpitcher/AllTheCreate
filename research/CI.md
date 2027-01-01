@@ -177,3 +177,16 @@ Run **Combined compatibility** by hand with `singleplayer=true` and `quick=false
 When a world or the game window does not react for 5 seconds, `atccompat` writes `logs/atccompat-freezes.log` in the game folder: what that thread is doing, twice a second but each stack only once, which other threads are busy, and who allocates memory. A line about memory and allocation follows every 30 seconds, also without a freeze. Every line is on disk at once, so the file is complete up to the moment a game is closed. The file of the game before is kept as `atccompat-freezes-previous.log`. Ask for both when a player reports a freeze. They hold no chat, names or coordinates.
 
 ModernFix 5.29.2 has a watchdog for single-player too. It does not end the game: it logs "A single server tick has taken" after 40 seconds, and then a dump of every thread with its locks. For the locks Java goes through the whole heap, during which everything stands still.
+
+## PR-to-main duplicate testing (issue #171)
+
+For now this is a **shadow report**, not a gate. The Compatibility PR workflow has a small `candidate (<SHA>)` job whose name GitHub sets to the synthetic merge commit. The main-only **PR merge reuse shadow** workflow asks GitHub for the merged PR, newest matching PR workflow run, exact successful job set, and the candidate's Git parents and tree. It reports whether the main push would have been able to reuse the 29 runtime jobs. It trusts GitHub's job/commit metadata, not a PR's uploaded receipt. A changed workflow, test harness, missing candidate/job evidence, different base/tree, direct push, incomplete API response, late, failed or cancelled run all yield no reuse. After partial reruns the exact attempt's job set may be incomplete, which also yields no reuse.
+
+The compatibility job matrix and the full-pack server/client, download and release workflows still run exactly as before. Review shadow reports on real merges (including sequential PRs, squash merges and direct pushes) before enabling reuse. Keep scheduled/manual regression checks. Do not use the shadow result to publish anything. The first merge introducing the workflow cannot qualify because the harness changed and its base had no candidate marker.
+
+To reproduce the report on the main checkout with read-only GitHub CLI authentication:
+
+```sh
+python tools/merge_evidence.py --repo alexpitcher/AllTheCreate --before <previous-main-sha> --after <merged-main-sha>
+python -m unittest discover -s tests -p test_merge_evidence.py -v
+```
