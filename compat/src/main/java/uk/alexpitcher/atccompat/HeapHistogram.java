@@ -6,21 +6,25 @@ import javax.management.ObjectName;
 
 /**
  * Says what fills the heap when it gets nearly full, because "out of memory" alone does not say what to fix.
- * Each level is reported once. The list holds class names, counts and sizes, and nothing from the world or chat.
+ * Memory in use says little by itself, because it counts garbage that is not yet collected. A level therefore also
+ * needs collecting to take much of the time. Each level is reported once. The list holds class names, counts and sizes, and nothing from the world or chat.
  */
 final class HeapHistogram {
-    private final int[] levels;
+    /** Percent of the maximum heap in use, and percent of the time spent collecting. */
+    record Level(int used, int collecting) {}
+
+    private final Level[] levels;
     private int next;
 
-    HeapHistogram(int... levels) {
+    HeapHistogram(Level... levels) {
         this.levels = levels;
     }
 
-    /** The level in percent that was passed and not yet reported, or 0. Levels passed together count once. */
-    int due(long used, long max) {
+    /** The heap level in percent that was passed and not yet reported, or 0. Levels passed together count once. */
+    int due(long used, long max, long collecting, long time) {
         int passed = 0;
-        while (next < levels.length && used >= max / 100 * levels[next]) {
-            passed = levels[next++];
+        while (next < levels.length && used >= max / 100 * levels[next].used() && collecting * 100 >= time * levels[next].collecting()) {
+            passed = levels[next++].used();
         }
         return passed;
     }
@@ -37,7 +41,7 @@ final class HeapHistogram {
                 text.append(lines[i]).append('\n');
             }
             return text.append(lines[lines.length - 1]).toString(); // The total
-        } catch (JMException | RuntimeException e) {
+        } catch (JMException | RuntimeException | OutOfMemoryError e) {
             return "No list of classes: " + e;
         }
     }
