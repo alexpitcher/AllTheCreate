@@ -14,6 +14,16 @@ concurrency:
   group: compatibility-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  candidate:
+    # GitHub evaluates the job name from the immutable event SHA. No PR code
+    # or uploaded artifact can supply the identity used by the shadow verifier.
+    name: candidate (${{ github.sha }})
+    if: github.event_name == 'pull_request'
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo "Recording the PR merge candidate in job metadata"
   metadata:
     runs-on: ubuntu-latest
     timeout-minutes: 2
