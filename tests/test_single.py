@@ -47,7 +47,11 @@ class Tests(unittest.TestCase):
         self.assertIsNone(single.allocation("nothing"))
 
     def test_a_short_run_has_no_later_stall(self):
-        self.assertEqual(single.verdict({**self.good, "longest_stall_ms": {"all": 20000, "later": None}}, LIMITS), [])
+        self.assertEqual(single.verdict({**self.good, "explored_seconds": 60, "longest_stall_ms": {"all": 20000, "later": None}}, LIMITS), [])
+
+    def test_long_run_missing_later_samples_fails(self):
+        self.assertIn("Missing world responsiveness samples after settling",
+                      single.verdict({**self.good, "longest_stall_ms": {"all": 20000, "later": None}}, LIMITS))
 
 
 if __name__ == "__main__":
