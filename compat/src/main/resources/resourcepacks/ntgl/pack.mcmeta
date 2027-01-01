@@ -8,6 +8,10 @@
       {
         "namespace": "ntgl",
         "path": "blockstates/workbench\\.json"
+      },
+      {
+        "namespace": "ntgl",
+        "path": "sounds\\.json"
       }
     ]
   }
