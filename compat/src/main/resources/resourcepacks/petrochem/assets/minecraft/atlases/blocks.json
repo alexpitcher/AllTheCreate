@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "petrochem:block/electrolyzer/gauge_side",
+      "sprite": "petrochem:block/electrolyzer/base_side"
+    }
+  ]
+}

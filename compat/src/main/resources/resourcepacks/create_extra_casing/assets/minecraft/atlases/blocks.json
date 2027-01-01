@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create_extra_casing:block/black_brass_casing",
+      "sprite": "create_extra_casing:block/black__brasscasing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_extra_casing:block/black_copper_casing",
+      "sprite": "create_extra_casing:block/black__coppercasing"
+    }
+  ]
+}

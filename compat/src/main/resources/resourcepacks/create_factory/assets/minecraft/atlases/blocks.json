@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create_factory:fluid/glow_berries_jam_still",
+      "sprite": "create_factory:blocks/glow_berries_jam_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_factory:fluid/nectar_still",
+      "sprite": "create_factory:blocks/nectar_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_factory:fluid/spread_still",
+      "sprite": "create_factory:blocks/spread_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_factory:fluid/sweet_berries_jam_still",
+      "sprite": "create_factory:blocks/sweet_berries_jam_still"
+    }
+  ]
+}

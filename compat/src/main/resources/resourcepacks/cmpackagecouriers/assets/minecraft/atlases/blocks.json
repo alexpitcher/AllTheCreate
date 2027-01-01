@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create:item/cardboard_helmet",
+      "sprite": "create:entity/cardboard_entity"
+    }
+  ]
+}
