@@ -91,6 +91,14 @@ tasks.register('spawnBacklogTest', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'uk.alexpitcher.atccompat.SpawnBacklogTest'
 }
+tasks.register('downloadLinkTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.DownloadLinkTest'
+}
+tasks.named('check') {
+    dependsOn tasks.named('downloadLinkTest')
+}
 tasks.named('check') {
     dependsOn tasks.named('keptItemsTest')
     dependsOn tasks.named('entityWaitTest')
