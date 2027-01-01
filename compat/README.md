@@ -8,6 +8,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 |---|---|---|
 | `AtcCompat` (an alias, not a mixin) | A wrong item id emptied Create's `upright_on_belt` tag for every mod | Create Bionics 2.5.3 |
 | `BrainMixin` | Reading its own memory from a Settlements villager, which never registered it, crashed the server | Better Than Village 0.1.1 with Settlements 1.0.0-beta.nightly-121326 |
+| `ClockwareRandomItemMixin` with `KeptItems` | Every random implant, for loot and for each trade JEI tries out, searched the whole item registry. The implants are now found once | Clockware 1.0.0, issue 151 |
 | `EggJeiMixin` with `AtcMixinPlugin` and `EggWater` | Its JEI pages used a class that Create has removed, so JEI showed neither of its recipes. They now use ours | Create Egg Production 1.1.0 |
 | `EntityWaitMixin` with `EntityWait` and `LoadedChunks` | An entity could tick while its own chunk was still being finished, and its first block or fluid read stopped the server. It now waits. Players and their vehicles are not held back | Minecraft 1.21.1 with this many worldgen mods, issue 174 |
 | `ForcedChunkManagerMixin` | Every chunk under a new airship was generated in one tick, which froze the server for over 10 seconds. They now load in the background, which the mod already waits for | Create Aeronautics: Discovery 2.4.0 |

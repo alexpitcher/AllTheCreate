@@ -71,6 +71,11 @@ tasks.register('mapSamplingBudgetTest', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'uk.alexpitcher.atccompat.MapSamplingBudgetTest'
 }
+tasks.register('keptItemsTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.KeptItemsTest'
+}
 tasks.register('entityWaitTest', JavaExec) {
     dependsOn tasks.named('testClasses')
     classpath = sourceSets.test.runtimeClasspath
@@ -87,6 +92,7 @@ tasks.register('spawnBacklogTest', JavaExec) {
     mainClass = 'uk.alexpitcher.atccompat.SpawnBacklogTest'
 }
 tasks.named('check') {
+    dependsOn tasks.named('keptItemsTest')
     dependsOn tasks.named('entityWaitTest')
     dependsOn tasks.named('jobSiteTest')
     dependsOn tasks.named('spawnBacklogTest')
