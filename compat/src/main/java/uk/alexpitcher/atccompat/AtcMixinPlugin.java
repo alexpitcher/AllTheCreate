@@ -154,6 +154,12 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".IsotopePlantMixin") || mixinClassName.endsWith(".IsotopeAnimalSpawnMixin")) {
             return LoadingModList.get().getModFileById("isotope") != null;
         }
+        if (mixinClassName.endsWith(".RailwayStructureDfuMixin")) {
+            var file = LoadingModList.get().getModFileById("railways");
+            // Reviewed all four rules for this exact pin; never silently apply to a different version.
+            return file != null && file.getMods().stream().anyMatch(mod -> mod.getModId().equals("railways")
+                    && mod.getVersion().toString().equals("0.3.0-beta.2+neoforge-mc1.21.1"));
+        }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;
         }
