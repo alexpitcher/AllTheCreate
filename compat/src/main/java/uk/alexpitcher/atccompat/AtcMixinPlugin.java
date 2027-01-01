@@ -157,6 +157,12 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".SableDefinitionMixin")) {
             return LoadingModList.get().getModFileById("sable") != null;
         }
+        if (mixinClassName.endsWith(".JeiEmptyStackMixin")) {
+            return LoadingModList.get().getModFileById("jei") != null;
+        }
+        if (mixinClassName.endsWith(".NuclearPotionSubtypeMixin")) {
+            return LoadingModList.get().getModFileById("createnuclear") != null;
+        }
         if (mixinClassName.endsWith(".TracksTagCaseMixin")) {
             return LoadingModList.get().getModFileById("tracks") != null;
         }

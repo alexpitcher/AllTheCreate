@@ -4,7 +4,7 @@
   "plugin": "uk.alexpitcher.atccompat.AtcMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["BrainMixin", "ClockwareRandomItemMixin", "ContentFirstReadMixin", "ComponentHashMixin", "CriterionTriggerAccessor", "EntityWaitMixin", "ForcedChunkManagerMixin", "GearsPropagationMixin", "GearsRemapBlockMixin", "GearsRemapItemMixin", "GearsRemapLevelMixin", "GearsRemapSectionMixin", "GearsRemapStackMixin", "GearsRemapStateMixin", "HarmonicsFfmpegLinkMixin", "IsotopeAnimalSpawnMixin", "IsotopePlantMixin", "JobSiteReadyMixin", "JsonVillagerLoaderMixin", "LocoMapSamplerMixin", "NetworkFailureMixin", "NozzleColoringIndexMixin", "NtglConfigMixin", "PipeSourceReadyMixin", "PlayerMoveMixin", "QolReachConfigMixin", "RegistrateListenersMixin", "RcsThrusterMixin", "RailwayStructureDfuMixin", "RotaRoadQueueMixin", "SableDefinitionMixin", "ServerRecipeBookMixin", "ShipPhysicsMixin", "ShipPushMixin", "ShipTicketsMixin", "SkyVillagePieceMixin", "StructurePaletteAccessor", "StructureTemplateAccessor", "TracksTagCaseMixin", "VillageHasChunkMixin", "VillageLandWorkMixin", "VillageIsLoadedMixin", "VillageSpawnQueueMixin", "WorldGenRegionMixin"],
-  "client": ["Ae2FacadeTabMixin", "EggJeiMixin", "EnderLinkClientTickMixin", "GarnishedJeiMixin", "GearsRemapModelMixin", "IrisPathMixin", "NtglClientTickMixin"],
+  "client": ["Ae2FacadeTabMixin", "EggJeiMixin", "EnderLinkClientTickMixin", "GarnishedJeiMixin", "GearsRemapModelMixin", "IrisPathMixin", "JeiEmptyStackMixin", "NtglClientTickMixin", "NuclearPotionSubtypeMixin"],
   "server": ["FrequencyEntryMixin", "FrequencyNetworkHandlerMixin", "OrganEntityMixin"],
   "injectors": { "defaultRequire": 1 }
 }
