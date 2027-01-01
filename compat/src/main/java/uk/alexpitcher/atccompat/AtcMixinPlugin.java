@@ -174,6 +174,9 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".VillageLandWorkMixin")) {
             return LoadingModList.get().getModFileById("better_than_village") != null;
         }
+        if (mixinClassName.endsWith(".JobSiteReadyMixin")) {
+            return LoadingModList.get().getModFileById("settlements") != null;
+        }
         if (mixinClassName.endsWith(".VillageSpawnQueueMixin")) {
             return LoadingModList.get().getModFileById("millenaire") != null;
         }
