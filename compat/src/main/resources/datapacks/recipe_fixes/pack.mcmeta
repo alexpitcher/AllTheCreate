@@ -1,6 +1,26 @@
 {
   "pack": {
     "pack_format": 48,
-    "description": "Recipes and a loot table that their mods still write in an old format, so they fail to load"
+    "description": "Recipes, loot tables, tags and ship weights that their mods write wrongly"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "copycats",
+        "path": "^physics_block_properties/copycat_catwalk\\.json$"
+      },
+      {
+        "namespace": "gyro",
+        "path": "^physics_block_properties/joystick\\.json$"
+      },
+      {
+        "namespace": "sable-weighted_createdeco",
+        "path": "^physics_block_properties/copper_door\\.json$"
+      },
+      {
+        "namespace": "sable-weighted_createdeco",
+        "path": "^physics_block_properties/copper_trapdoor\\.json$"
+      }
+    ]
   }
 }
