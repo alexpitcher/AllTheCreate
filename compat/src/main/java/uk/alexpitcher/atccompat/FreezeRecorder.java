@@ -74,7 +74,8 @@ public final class FreezeRecorder extends Thread {
     private long collected;
     private long written;
     private Writer out;
-    private final HeapHistogram histogram = new HeapHistogram(75, 90);
+    private final HeapHistogram histogram = new HeapHistogram(new HeapHistogram.Level(85, 20), new HeapHistogram.Level(95, 50));
+    private int histogramDue;
 
     public FreezeRecorder(Path file, long limit, Times times, Consumer<String> log) {
         super("ATC freeze recorder");
@@ -138,10 +139,10 @@ public final class FreezeRecorder extends Thread {
                     summary = now;
                     summary();
                 }
-                Runtime java = Runtime.getRuntime();
-                int level = histogram.due(java.totalMemory() - java.freeMemory(), java.maxMemory());
-                if (level > 0) {
-                    line("Memory passed " + level + "% of the maximum. Largest classes after a full collection, which pauses the game:\n"
+                if (histogramDue > 0) {
+                    int level = histogramDue;
+                    histogramDue = 0;
+                    line("Memory passed " + level + "% of the maximum and collecting it takes long. Largest classes after a full collection, which pauses the game:\n"
                             + HeapHistogram.take(40));
                     before = now(); // The pause was ours, not a freeze of the game.
                 }
@@ -236,6 +237,8 @@ public final class FreezeRecorder extends Thread {
         Runtime java = Runtime.getRuntime();
         StringBuilder text = new StringBuilder("Memory " + mb(java.totalMemory() - java.freeMemory()) + " of " + mb(java.maxMemory())
                 + " MB used, collecting took " + seconds(gc - collected) + " of the last " + seconds(took));
+        int level = histogram.due(java.totalMemory() - java.freeMemory(), java.maxMemory(), gc - collected, took);
+        histogramDue = Math.max(histogramDue, level);
         collected = gc;
         if (threads != null) {
             Map<String, Long> groups = new HashMap<>();
