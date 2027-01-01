@@ -394,7 +394,8 @@ def main():
                                  "--offline", "--jvm",
                                  f"-Xmx{a.client_memory} {' '.join(client_flags)} -Xlog:{gc_log}:file={home}/join-gc.log{recording}",
                                  "--game", f"--quickPlayMultiplayer 127.0.0.1:{GATE}", smoke.loader()],
-                      home.parent, home / "join-client.log")
+                      home.parent, home / "join-client.log",
+                      env=dict(os.environ, MALLOC_ARENA_MAX="2"))  # Match single.py: Mesa software rendering uses substantial native memory.
         def done(what):
             elapsed = time.monotonic() - began
             results["elapsed_seconds"][what] = round(elapsed, 2)
