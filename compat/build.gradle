@@ -61,7 +61,18 @@ tasks.register('roadWorkQueueTest', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'uk.alexpitcher.atccompat.RoadWorkQueueTest'
 }
+tasks.register('facadeCandidateRegression', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.FacadeCandidateRegression'
+}
+tasks.register('mapSamplingBudgetTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.MapSamplingBudgetTest'
+}
 tasks.named('check') {
+    dependsOn tasks.named('facadeCandidateRegression'), tasks.named('mapSamplingBudgetTest')
     dependsOn tasks.named('railwayStructureFixesTest'), tasks.named('roadWorkQueueTest')
     dependsOn tasks.named('physicsDefinitionPassTest')
     dependsOn tasks.named('coloringIndexSnapshotTest')
