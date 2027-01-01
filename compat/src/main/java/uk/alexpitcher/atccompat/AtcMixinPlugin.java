@@ -192,6 +192,9 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".HarmonicsFfmpegLinkMixin")) {
             return LoadingModList.get().getModFileById("createharmonics") != null;
         }
+        if (mixinClassName.endsWith(".QolReachConfigMixin")) {
+            return LoadingModList.get().getModFileById("createqol") != null;
+        }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;
         }

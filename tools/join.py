@@ -114,10 +114,17 @@ def busy_with():
 
 def in_use(name, log):
     """MB of heap that a full collection cannot free, or None. A figure to record, so it never fails the join."""
+    # Tells atccompat's freeze record that the pause is the test's own doing.
+    forced = log.parent / "logs/atccompat-forced-collection"
     try:
+        if forced.parent.is_dir():
+            forced.touch()
         subprocess.run(["jcmd", java_process(name), "GC.run"], capture_output=True, timeout=60, check=True)
+        time.sleep(2)  # The recorder looks again only after the pause has ended
     except (OSError, TypeError, subprocess.SubprocessError):
         return None
+    finally:
+        forced.unlink(missing_ok=True)
     full = re.findall(r"Pause Full \(Diagnostic Command\) \d+M->(\d+)M\(", log.read_text(errors="replace")) if log.is_file() else []
     return int(full[-1]) if full else None
 
