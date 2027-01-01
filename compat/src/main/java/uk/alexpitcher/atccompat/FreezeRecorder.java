@@ -74,6 +74,7 @@ public final class FreezeRecorder extends Thread {
     private long collected;
     private long written;
     private Writer out;
+    private final HeapHistogram histogram = new HeapHistogram(75, 90);
 
     public FreezeRecorder(Path file, long limit, Times times, Consumer<String> log) {
         super("ATC freeze recorder");
@@ -128,6 +129,13 @@ public final class FreezeRecorder extends Thread {
                 if (now - summary >= times.summary) {
                     summary = now;
                     summary();
+                }
+                Runtime java = Runtime.getRuntime();
+                int level = histogram.due(java.totalMemory() - java.freeMemory(), java.maxMemory());
+                if (level > 0) {
+                    line("Memory passed " + level + "% of the maximum. Largest classes after a full collection, which pauses the game:\n"
+                            + HeapHistogram.take(40));
+                    before = now(); // The pause was ours, not a freeze of the game.
                 }
             }
         } catch (InterruptedException e) {
