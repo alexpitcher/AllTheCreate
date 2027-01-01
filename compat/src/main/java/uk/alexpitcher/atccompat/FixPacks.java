@@ -28,14 +28,7 @@ final class FixPacks {
             addAssetFixes(event);
             return;
         }
-        Path root = ModList.get().getModFileById("atccompat").getFile().findResource("datapacks");
-        List<String> names;
-        try (Stream<Path> folders = Files.list(root)) {
-            names = folders.map(p -> p.getFileName().toString().replace("/", "")).sorted().toList();
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        for (String name : names) {
+        for (String name : folders("datapacks")) {
             event.addPackFinders(ResourceLocation.fromNamespaceAndPath("atccompat", "datapacks/" + name), PackType.SERVER_DATA,
                     Component.literal("AllTheCreate " + name), PackSource.BUILT_IN, true, Pack.Position.TOP);
         }
@@ -43,11 +36,20 @@ final class FixPacks {
 
     /** Each folder in resourcepacks/ repairs the assets of the mod it is named after, and loads only with it. */
     private static void addAssetFixes(AddPackFindersEvent event) {
-        for (String mod : List.of("cbc_at")) {
+        for (String mod : folders("resourcepacks")) {
             if (ModList.get().isLoaded(mod)) {
                 event.addPackFinders(ResourceLocation.fromNamespaceAndPath("atccompat", "resourcepacks/" + mod), PackType.CLIENT_RESOURCES,
                         Component.literal("AllTheCreate " + mod), PackSource.BUILT_IN, true, Pack.Position.TOP);
             }
+        }
+    }
+
+    private static List<String> folders(String parent) {
+        Path root = ModList.get().getModFileById("atccompat").getFile().findResource(parent);
+        try (Stream<Path> folders = Files.list(root)) {
+            return folders.map(p -> p.getFileName().toString().replace("/", "")).sorted().toList();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
     }
 }

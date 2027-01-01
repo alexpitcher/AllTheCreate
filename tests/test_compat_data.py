@@ -48,14 +48,12 @@ class WorldgenFixesTests(unittest.TestCase):
 
 
 class AssetFixesTests(unittest.TestCase):
-    def test_every_resource_pack_has_metadata_and_is_registered(self):
+    def test_every_resource_pack_has_metadata(self):
         root = DATA.parents[1]
-        java = (root / "java/uk/alexpitcher/atccompat/FixPacks.java").read_text(encoding="utf-8")
         packs = list((root / "resources/resourcepacks").iterdir())
         self.assertTrue(packs)
         for folder in packs:
             self.assertTrue((folder / "pack.mcmeta").is_file(), folder)
-            self.assertIn(f'"{folder.name}"', java, folder)
             for path in folder.rglob("*.json"):
                 json.loads(path.read_text(encoding="utf-8"))
 
