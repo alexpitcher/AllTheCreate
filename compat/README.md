@@ -29,12 +29,9 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `ServerRecipeBookMixin` with `CriterionTriggerAccessor` | Quark unlocks every recipe when a player first joins, and Minecraft searched every recipe advancement again for each of the 34,000 recipes. That froze the server for about 8 seconds. They are now searched once for all of them | Quark 4.1-492 |
 | `ShipPhysicsMixin`, `ShipPushMixin` and `ShipTicketsMixin` with `ShipTerrain` | The physics of airships and Loconautics trains made the whole server wait for terrain around a ship. It now asks for the terrain and pauses the ships of that dimension until it is there. A thing that pushes a ship every tick counts once during the pause, or the ship would shoot off afterwards | Sable 2.0.7, issue 134 |
 | `SkyVillagePieceMixin` with `StructureTemplateAccessor` and `StructurePaletteAccessor` | For every chunk of a village the game copied all of its blocks before picking those in the chunk: 1.4 million blocks for each of about 70 chunks. It now gets only the blocks of that chunk | Create Sky Village 0.0.38 |
-<<<<<<< HEAD
 | `VillageHasChunkMixin`, `VillageIsLoadedMixin` and `VillageLandWorkMixin` with `LoadedChunks` | Villages looked for building sites and beacons in chunks that were still generating, with the same standstill. They now skip those, as the mod does with unloaded chunks | Better Than Village 0.1.1 |
-=======
 | `VillageHasChunkMixin` and `VillageIsLoadedMixin` with `LoadedChunks` | Villages looked for building sites and beacons in chunks that were still generating, with the same standstill. They now skip those, as the mod does with unloaded chunks | Better Than Village 0.1.1 |
 | `VillageSpawnQueueMixin` with `SpawnBacklog` and `LoadedChunks` | Looking for a village site read biomes in chunks still generating and waited for them. Those biomes now come from the world generator, once per spot. A site whose chunks are not ready waits 10 seconds, and one site is tried per tick per queue. A village now needs all chunks within its radius ready, so the largest (radius 140) need a server view distance of about 10 | Millénaire 9.0.0-dev-preview.8, issue 149 |
->>>>>>> origin/main
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 
 ## Adding a fix
