@@ -154,6 +154,9 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".IsotopePlantMixin") || mixinClassName.endsWith(".IsotopeAnimalSpawnMixin")) {
             return LoadingModList.get().getModFileById("isotope") != null;
         }
+        if (mixinClassName.endsWith(".RotaRoadQueueMixin")) {
+            return LoadingModList.get().getModFileById("rota_roads") != null;
+        }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;
         }
