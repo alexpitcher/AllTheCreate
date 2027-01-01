@@ -97,6 +97,9 @@ public final class FreezeRecorder extends Thread {
         watched.removeIf(w -> w.name.equals(name));
     }
 
+    /** Beside the log while a test forces a collection; tools/join.py makes it. */
+    static final String FORCED_COLLECTION = "atccompat-forced-collection";
+
     private static long now() {
         return System.nanoTime() / 1_000_000;
     }
@@ -117,9 +120,14 @@ public final class FreezeRecorder extends Thread {
                 }
                 if (now - before > times.look + times.frozen) {
                     // This thread stood still too, so it was Java itself (most likely a collection) or a sleeping computer.
-                    line("Everything in the game stood still for " + seconds(now - before) + ", collecting memory took "
-                            + seconds(collectionTime() - collected) + " since the last summary");
-                    log.accept("the whole game stood still for " + seconds(now - before) + ", see " + file);
+                    // The tests force a collection to measure memory, and say so with a file while they do it.
+                    if (Files.exists(file.resolveSibling(FORCED_COLLECTION))) {
+                        line("A test forced a memory collection, which paused the game for " + seconds(now - before));
+                    } else {
+                        line("Everything in the game stood still for " + seconds(now - before) + ", collecting memory took "
+                                + seconds(collectionTime() - collected) + " since the last summary");
+                        log.accept("the whole game stood still for " + seconds(now - before) + ", see " + file);
+                    }
                 }
                 before = now;
                 for (Watched w : watched) {
