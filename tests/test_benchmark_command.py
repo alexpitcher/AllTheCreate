@@ -50,6 +50,13 @@ class BenchmarkCommandTests(unittest.TestCase):
         self.assertIn('checks=["client"]', output)
         self.assertIn("candidate=" + "a" * 40, output)
 
+    def test_owner_singleplayer_command_selects_client_only(self):
+        self.event["comment"]["body"] = "/atc singleplayer"
+        result, output = self.plan(self.event)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('checks=["client"]', output)
+        self.assertIn("quick=false", output)
+
     def test_invalid_comments_do_not_select_a_lane(self):
         for path, value in [
             (("issue", "number"), 112),
@@ -58,6 +65,7 @@ class BenchmarkCommandTests(unittest.TestCase):
             (("sender", "id"), 456),
             (("comment", "author_association"), "MEMBER"),
             (("comment", "body"), "/atc benchmark; echo bad"),
+            (("comment", "body"), "/atc singleplayer 16G"),
             (("comment", "body"), "/ATC BENCHMARK"),
             (("action",), "edited"),
         ]:

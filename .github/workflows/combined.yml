@@ -46,7 +46,7 @@ permissions:
   contents: read
 concurrency:
   # The repository is part of the name, so a fork cannot cancel our runs by reusing a branch name.
-  group: combined-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch || inputs.pr || github.ref }}-${{ github.event_name == 'issue_comment' && ((github.event.issue.number == 111 && !github.event.issue.pull_request && github.event.comment.user.id == github.event.repository.owner.id && github.event.sender.id == github.event.repository.owner.id && github.event.comment.author_association == 'OWNER' && github.event.comment.body == '/atc benchmark') && 'performance' || format('ignored-{0}', github.run_id)) || github.event_name == 'workflow_dispatch' && (inputs.performance && 'performance' || inputs.singleplayer && 'singleplayer' || 'manual') || github.event.workflow_run.event || github.event_name }}
+  group: combined-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch || inputs.pr || github.ref }}-${{ github.event_name == 'issue_comment' && ((github.event.issue.number == 111 && !github.event.issue.pull_request && github.event.comment.user.id == github.event.repository.owner.id && github.event.sender.id == github.event.repository.owner.id && github.event.comment.author_association == 'OWNER' && (github.event.comment.body == '/atc benchmark' || github.event.comment.body == '/atc singleplayer')) && (github.event.comment.body == '/atc singleplayer' && 'singleplayer' || 'performance') || format('ignored-{0}', github.run_id)) || github.event_name == 'workflow_dispatch' && (inputs.performance && 'performance' || inputs.singleplayer && 'singleplayer' || 'manual') || github.event.workflow_run.event || github.event_name }}
   cancel-in-progress: true
 jobs:
   plan:
@@ -55,7 +55,7 @@ jobs:
       github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' ||
       (github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.head_repository.full_name == github.repository)) &&
-      (github.event_name != 'issue_comment' || (github.event.issue.number == 111 && !github.event.issue.pull_request && github.event.comment.user.id == github.event.repository.owner.id && github.event.sender.id == github.event.repository.owner.id && github.event.comment.author_association == 'OWNER' && github.event.comment.body == '/atc benchmark'))
+      (github.event_name != 'issue_comment' || (github.event.issue.number == 111 && !github.event.issue.pull_request && github.event.comment.user.id == github.event.repository.owner.id && github.event.sender.id == github.event.repository.owner.id && github.event.comment.author_association == 'OWNER' && (github.event.comment.body == '/atc benchmark' || github.event.comment.body == '/atc singleplayer')))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -82,7 +82,7 @@ jobs:
         run: |
           # A second check before any privileged lane; never turn comment text into a shell command.
           if [ "$EVENT" = issue_comment ]; then
-            jq -e '.action == "created" and .issue.number == 111 and (.issue.pull_request == null) and .comment.user.id == .repository.owner.id and .sender.id == .repository.owner.id and .comment.author_association == "OWNER" and .comment.body == "/atc benchmark"' "$GITHUB_EVENT_PATH" >/dev/null || exit 1
+            jq -e '.action == "created" and .issue.number == 111 and (.issue.pull_request == null) and .comment.user.id == .repository.owner.id and .sender.id == .repository.owner.id and .comment.author_association == "OWNER" and (.comment.body == "/atc benchmark" or .comment.body == "/atc singleplayer")' "$GITHUB_EVENT_PATH" >/dev/null || exit 1
           fi
           sha=$GITHUB_SHA candidate=$GITHUB_SHA run=true status=false checks='["server"]'
           [ "$EVENT" != workflow_dispatch ] || checks='["server","client"]'
@@ -132,7 +132,7 @@ jobs:
       matrix:
         check: ${{ fromJSON(needs.plan.outputs.checks) }}
     # Regular runs must finish within four minutes, or eight with a client.
-    timeout-minutes: ${{ inputs.singleplayer && 60 || (inputs.performance || github.event_name == 'issue_comment') && 45 || needs.plan.outputs.quick != 'true' && 20 || matrix.check == 'client' && 8 || 4 }}
+    timeout-minutes: ${{ (inputs.singleplayer || (github.event_name == 'issue_comment' && github.event.comment.body == '/atc singleplayer')) && 60 || (inputs.performance || github.event_name == 'issue_comment') && 45 || needs.plan.outputs.quick != 'true' && 20 || matrix.check == 'client' && 8 || 4 }}
     env:
       WORK: ${{ github.workspace }}/run
       VERSION: ${{ needs.plan.outputs.sha }}
@@ -269,8 +269,8 @@ jobs:
         id: join
         if: matrix.check == 'client'
         env:
-          PERFORMANCE: ${{ inputs.performance || github.event_name == 'issue_comment' }}
-          SINGLE: ${{ inputs.singleplayer }}
+          PERFORMANCE: ${{ inputs.performance || (github.event_name == 'issue_comment' && github.event.comment.body == '/atc benchmark') }}
+          SINGLE: ${{ inputs.singleplayer || (github.event_name == 'issue_comment' && github.event.comment.body == '/atc singleplayer') }}
           PERFORMANCE_SERVER_HEAP: ${{ inputs.performance_server_heap || '5G' }}
           QUICK: ${{ needs.plan.outputs.quick }}
         # The village is what crashed the server in issue 27, about a minute after it was generated.
@@ -347,13 +347,13 @@ jobs:
           find "$WORK/results" \( ! -type f ! -type d -o -name '*.jar' \) -delete
           [ ! -f "$WORK/results/summary.md" ] || cat "$WORK/results/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && (inputs.performance || github.event_name == 'issue_comment') }}
+        if: ${{ !cancelled() && (inputs.performance || (github.event_name == 'issue_comment' && github.event.comment.body == '/atc benchmark')) }}
         with:
           name: dedicated-join-performance
           path: run/results/performance.json
           if-no-files-found: warn
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && inputs.singleplayer }}
+        if: ${{ !cancelled() && (inputs.singleplayer || (github.event_name == 'issue_comment' && github.event.comment.body == '/atc singleplayer')) }}
         with:
           name: single-player
           path: run/results/single.json
