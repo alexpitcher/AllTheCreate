@@ -47,5 +47,19 @@ class WorldgenFixesTests(unittest.TestCase):
             self.assertTrue(any(c["type"] == "neoforge:mod_loaded" for c in conditions), path)
 
 
+class DataErrorFixesTests(unittest.TestCase):
+    """An override of a mod's drop table must not take the drop away once the block exists."""
+
+    def test_block_drops_wait_only_for_their_own_item(self):
+        tables = list((DATA.parent / "datapacks/data_errors/data").glob("*/loot_table/blocks/**/*.json"))
+        self.assertTrue(tables)
+        for path in tables:
+            table = json.loads(path.read_text(encoding="utf-8"))
+            [condition] = table["neoforge:conditions"]
+            self.assertEqual(condition["type"], "neoforge:item_exists", path)
+            names = [e.get("name") for pool in table["pools"] for e in pool["entries"]]
+            self.assertIn(condition["item"], names, path)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "createcafe:coffee_seeds"
+    }
+  ],
+  "type": "mechanical_botany:insolating",
+  "consume_input": false,
+  "ingredients": [
+    {
+      "type": "fluid_stack",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    },
+    {
+      "item": "createcafe:coffee_seeds"
+    }
+  ],
+  "processing_time": 1600,
+  "results": [
+    {
+      "id": "createcafe:coffee_fruit"
+    },
+    {
+      "chance": 0.15,
+      "count": 1,
+      "id": "createcafe:coffee_seeds"
+    }
+  ]
+}
