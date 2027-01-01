@@ -320,13 +320,7 @@ element minecraft:loot_table railways:blocks/track_twilightforest_twilight_oak
 element minecraft:loot_table railways:blocks/track_twilightforest_twilight_oak_narrow
 element minecraft:loot_table railways:blocks/track_twilightforest_twilight_oak_wide
 element minecraft:loot_table stoneholm:cleric
-element minecraft:loot_table tracks:blocks/suspension_track
-element minecraft:loot_table tracks:blocks/track_drive_wheel
-element minecraft:loot_table tracks:blocks/track_mount
 recipe create_extra_casing:washing/green_copper_casing
 recipe createsprings:sequenced_assembly/pse
 recipe createsprings:sequenced_assembly/punchcard
 tag settlements:allows_founding
-taglist create:safe_nbt mod/tracks
-taglist minecraft:mineable/axe mod/tracks
-taglist minecraft:mineable/pickaxe mod/tracks

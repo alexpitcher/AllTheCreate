@@ -1,3 +1,0 @@
-taglist create:safe_nbt mod/tracks
-taglist minecraft:mineable/axe mod/tracks
-taglist minecraft:mineable/pickaxe mod/tracks
