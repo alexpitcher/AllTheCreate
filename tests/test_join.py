@@ -3,6 +3,8 @@ import socket
 import sys
 import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 import join
@@ -72,6 +74,21 @@ for line in sys.stdin:
                     self.assertEqual(peer.recv(5), b"hello")
                     peer.sendall(b"there")
                     self.assertEqual(client.recv(5), b"there")
+
+
+class ForcedCollectionTests(unittest.TestCase):
+    def test_the_marker_is_there_only_while_the_collection_runs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / "join-gc.log"
+            log.write_text("GC(1) Pause Full (Diagnostic Command) 900M->400M(2000M) 500ms\n")
+            (Path(folder) / "logs").mkdir()
+            marker = Path(folder) / "logs/atccompat-forced-collection"
+            seen = []
+            with mock.patch.object(join, "java_process", return_value="1"), mock.patch.object(join.time, "sleep"), \
+                    mock.patch.object(join.subprocess, "run", side_effect=lambda *a, **k: seen.append(marker.exists())):
+                self.assertEqual(400, join.in_use("client", log))
+            self.assertEqual([True], seen)
+            self.assertFalse(marker.exists())
 
 
 if __name__ == "__main__":
