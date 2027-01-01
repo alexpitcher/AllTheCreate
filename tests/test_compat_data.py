@@ -50,6 +50,16 @@ class WorldgenFixesTests(unittest.TestCase):
 class DataErrorFixesTests(unittest.TestCase):
     """An override of a mod's drop table must not take the drop away once the block exists."""
 
+    def test_recipes_and_advancements_wait_for_their_own_mod(self):
+        """atccompat is also installed where the mod is not, and an override must not add its file there."""
+        root = DATA.parent / "datapacks/data_errors/data"
+        files = [*root.glob("*/recipe/**/*.json"), *root.glob("*/advancement/**/*.json")]
+        self.assertTrue(files)
+        for path in files:
+            conditions = json.loads(path.read_text(encoding="utf-8"))["neoforge:conditions"]
+            owner = {"type": "neoforge:mod_loaded", "modid": path.relative_to(root).parts[0]}
+            self.assertIn(owner, conditions, path)
+
     def test_block_drops_wait_only_for_their_own_item(self):
         tables = list((DATA.parent / "datapacks/data_errors/data").glob("*/loot_table/blocks/**/*.json"))
         self.assertTrue(tables)

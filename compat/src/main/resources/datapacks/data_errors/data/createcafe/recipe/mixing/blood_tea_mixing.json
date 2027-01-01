@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "neoforge:mod_loaded",
+      "modid": "createcafe"
+    },
+    {
       "value": {
         "tag": "c:foods/blood_orange",
         "type": "neoforge:tag_empty"

@@ -2,6 +2,10 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
+      "modid": "create_ironworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "better_smithing_upgrades"
     }
   ],
