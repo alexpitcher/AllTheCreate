@@ -18,6 +18,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `GarnishedJeiMixin` with `AtcMixinPlugin` | It registered its JEI categories twice, which JEI refuses with an error. Now it does so once | Create: Garnished 2.1.9.2 |
 | `GearsPropagationMixin` with `LoadedChunks` | Every kinetic block looked for the mod's shafts next to it, also in chunks that were still generating, and the server stood still until they were done | Create: Gears n' Kinetics 1.0m |
 | `IsotopePlantMixin` with `LoadedChunks` | Random plant radiation samples read the height of unfinished chunks and blocked the entire server; skip only samples that cannot be read immediately | Isotope 0.2.0, issue 146 (candidate pending normal-terrain validation) |
+| `JobSiteReadyMixin` with `JobSite` and `LoadedChunks` | Checking a villager's work block read chunks that were still generating and waited for them. The job now waits instead; the job site is kept | Settlements 1.0.0-beta.nightly-121326, issue 177 |
 | `NetworkFailureMixin` | A player refused because of a mod on one side only saw "Incompatible client!", and no log named the mod. This logs the channels | NeoForge 21.1.269 |
 | `ColonyShopChannel` | The mod registered a required network channel on the client only, so dedicated servers refused every player and could not open its shop. We register it on the server | Autonomous Colonies 0.4.4 |
 | `NtglConfigMixin` | Every item with NTGL settings listed the settings folder of every mod again, which kept a server with 400 mods busy for about 35 seconds at each start and `/reload`. The folder is now listed once | NTGL 3.2.0 |
@@ -28,7 +29,12 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `ServerRecipeBookMixin` with `CriterionTriggerAccessor` | Quark unlocks every recipe when a player first joins, and Minecraft searched every recipe advancement again for each of the 34,000 recipes. That froze the server for about 8 seconds. They are now searched once for all of them | Quark 4.1-492 |
 | `ShipPhysicsMixin`, `ShipPushMixin` and `ShipTicketsMixin` with `ShipTerrain` | The physics of airships and Loconautics trains made the whole server wait for terrain around a ship. It now asks for the terrain and pauses the ships of that dimension until it is there. A thing that pushes a ship every tick counts once during the pause, or the ship would shoot off afterwards | Sable 2.0.7, issue 134 |
 | `SkyVillagePieceMixin` with `StructureTemplateAccessor` and `StructurePaletteAccessor` | For every chunk of a village the game copied all of its blocks before picking those in the chunk: 1.4 million blocks for each of about 70 chunks. It now gets only the blocks of that chunk | Create Sky Village 0.0.38 |
+<<<<<<< HEAD
 | `VillageHasChunkMixin`, `VillageIsLoadedMixin` and `VillageLandWorkMixin` with `LoadedChunks` | Villages looked for building sites and beacons in chunks that were still generating, with the same standstill. They now skip those, as the mod does with unloaded chunks | Better Than Village 0.1.1 |
+=======
+| `VillageHasChunkMixin` and `VillageIsLoadedMixin` with `LoadedChunks` | Villages looked for building sites and beacons in chunks that were still generating, with the same standstill. They now skip those, as the mod does with unloaded chunks | Better Than Village 0.1.1 |
+| `VillageSpawnQueueMixin` with `SpawnBacklog` and `LoadedChunks` | Looking for a village site read biomes in chunks still generating and waited for them. Those biomes now come from the world generator, once per spot. A site whose chunks are not ready waits 10 seconds, and one site is tried per tick per queue. A village now needs all chunks within its radius ready, so the largest (radius 140) need a server view distance of about 10 | Millénaire 9.0.0-dev-preview.8, issue 149 |
+>>>>>>> origin/main
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 
 ## Adding a fix

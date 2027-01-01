@@ -177,6 +177,12 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".PipeSourceReadyMixin")) {
             return LoadingModList.get().getModFileById("create") != null;
         }
+        if (mixinClassName.endsWith(".JobSiteReadyMixin")) {
+            return LoadingModList.get().getModFileById("settlements") != null;
+        }
+        if (mixinClassName.endsWith(".VillageSpawnQueueMixin")) {
+            return LoadingModList.get().getModFileById("millenaire") != null;
+        }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;
         }
