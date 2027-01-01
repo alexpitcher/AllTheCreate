@@ -263,6 +263,16 @@ issue,slug,status,reason
 42,waveycapes,added,Cape animation (wavey-capes); pinned in combined.json
 42,yacl,omitted,Library; added only when a pinned mod needs it
 42,yungs-api-neoforge,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
+42,better-advanced-tooltips,added,Pinned in the pack
+42,despawn-tweaks,added,Pinned in the pack
+42,integrated-api,added,Pinned in the pack
+42,modernfix,added,Pinned in the pack
+42,moonlight,added,Pinned in the pack
+42,redirected,added,Pinned in the pack
+42,rhino,added,Pinned in the pack
+42,searchables,added,Pinned in the pack
+42,xaeros-world-map,added,Pinned in the pack
+42,zeta,added,Pinned in the pack
 39,create-ultimine,omitted,"Needs FTB Ultimine, which is not on Modrinth; the server stops without it"
 39,colorful-catalysts,omitted,"Its Dye Depot recipes have no load condition and replace every vanilla concrete powder recipe with a broken one"
 39,create-dynamic-lights,omitted,"Needs Sodium Dynamic Lights 1.0.0 or newer; the client stops without it"
