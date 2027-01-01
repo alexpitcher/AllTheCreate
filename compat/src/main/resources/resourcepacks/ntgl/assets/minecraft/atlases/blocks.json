@@ -44,6 +44,18 @@
       "type": "minecraft:single",
       "resource": "ntgl:item/power_armor/t45/t45_right_leg",
       "sprite": "nukacraft:item/power_armor/t45/t45_right_leg"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:weapons/rpg/rpg"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:weapons/hammer/hammer_diamond"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:weapons/hammer/hammer_stone"
     }
   ]
 }
