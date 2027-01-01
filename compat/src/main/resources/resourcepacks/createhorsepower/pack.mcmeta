@@ -2,5 +2,13 @@
   "pack": {
     "pack_format": 34,
     "description": "Missing createhorsepower block states"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "createhorsepower",
+        "path": "blockstates/horse_crank\\.json"
+      }
+    ]
   }
 }
