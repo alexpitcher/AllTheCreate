@@ -177,6 +177,9 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".ClockwareRandomItemMixin")) {
             return LoadingModList.get().getModFileById("clockware") != null;
         }
+        if (mixinClassName.endsWith(".ComponentHashMixin")) {
+            return LoadingModList.get().getModFileById("recipeessentials") != null;
+        }
         if (mixinClassName.endsWith(".PipeSourceReadyMixin")) {
             return LoadingModList.get().getModFileById("create") != null;
         }
