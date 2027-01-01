@@ -47,6 +47,17 @@ class WorldgenFixesTests(unittest.TestCase):
             self.assertTrue(any(c["type"] == "neoforge:mod_loaded" for c in conditions), path)
 
 
+class AssetFixesTests(unittest.TestCase):
+    def test_every_resource_pack_has_metadata(self):
+        root = DATA.parents[1]
+        packs = list((root / "resources/resourcepacks").iterdir())
+        self.assertTrue(packs)
+        for folder in packs:
+            self.assertTrue((folder / "pack.mcmeta").is_file(), folder)
+            for path in folder.rglob("*.json"):
+                json.loads(path.read_text(encoding="utf-8"))
+
+
 class DataErrorFixesTests(unittest.TestCase):
     """An override of a mod's drop table must not take the drop away once the block exists."""
 
