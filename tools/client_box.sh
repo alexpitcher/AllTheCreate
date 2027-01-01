@@ -17,7 +17,7 @@ box() {
   # No key, token or host process is reachable in here. Do not add any.
   local opts=()
   [ -z "${ATC_LAB_RUN_ID:-}" ] || opts+=(--label "atc.lab.run=$ATC_LAB_RUN_ID")
-  if [ "$action" = run ] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
+  if [[ "$action" = run || "$action" = single ]] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
     # Both JVMs share loopback; no connection to the VM or estate is needed.
     local cpus memory
     cpus=${ATC_LAB_CPUS:-$(nproc)}
@@ -26,6 +26,15 @@ box() {
     (( cpus <= $(nproc) && memory >= 24 && memory <= 48 )) || return 1
     (( cpus <= 12 )) || cpus=12
     opts+=(--network none --memory "${memory}g" --cpus "$cpus" --pids-limit 4096)
+  fi
+  if [ "$action" = single ] && [ "${ATC_LAB_GPU:-}" = 1 ]; then
+    # This display belongs ONLY to the disposable worker, never a desktop or Plex.
+    [ "${ATC_LAB_ISOLATED:-}" = 1 ] || return 1
+    [ -S /tmp/.X11-unix/X99 ] && [ -f "${ATC_GPU_XAUTHORITY:-}" ] || return 1
+    opts+=(--gpus device=0 -e NVIDIA_DRIVER_CAPABILITIES=graphics,display,utility -e DISPLAY=:99
+           -e XAUTHORITY=/atc-xauthority
+           -v /tmp/.X11-unix/X99:/tmp/.X11-unix/X99:ro
+           -v "$ATC_GPU_XAUTHORITY:/atc-xauthority:ro")
   fi
   docker run "${opts[@]}" --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --shm-size 1g \
     -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 -e HMC_FILES_LOCATION=/join/HeadlessMC \
@@ -110,7 +119,7 @@ CONFIG
       python3 /work/tools/single.py --client client --headlessmc headlessmc.jar --java /opt/java25/bin/java "$@"
       code=$?
       mkdir -p /results/logs/client
-      cp client/join-*.log client/logs/latest.log client/logs/atccompat-freezes.log client/logs/kubejs/client.log client/crash-reports/*.txt /results/logs/client/ 2>/dev/null
+      cp client/join-*.log client/logs/latest.log client/logs/atccompat-freezes.log client/logs/kubejs/client.log client/join-gc.log client/crash-reports/*.txt /results/logs/client/ 2>/dev/null
       exit $code' single "$@"
     ;;
   *) echo "Unknown action: $action"; exit 2 ;;

@@ -1,14 +1,16 @@
 """Create a single-player world with an automated game client, explore new terrain and measure it.
 
 In single-player the client and the world share one heap, which tools/join.py never tests. Only for a disposable
-game folder that has KubeJS, because tests/single/explore.js drives the client. Frames are drawn by the
-processor, so this says nothing about frame rates. See research/CI.md, "Single-player".
+game folder that has KubeJS, because tests/single/explore.js drives the client. The default is software rendering; --gpu requires an independently commissioned hardware display. See research/CI.md, "Single-player".
 """
 import argparse
 import json
 import os
 import pathlib
 import re
+import shutil
+import statistics
+import subprocess
 import time
 
 import join
@@ -22,9 +24,9 @@ ALLOCATING = re.compile(r"collecting took ([\d.]+)s of the last ([\d.]+)s, alloc
 SETTLE = 300  # A new world may be slow for its first minutes. Longer pauses after them count.
 
 
-def script(seed, menu, rest):
+def script(seed, menu, rest, profile_seconds=0):
     text = SCRIPT.read_text(encoding="utf-8")
-    for name, value in ("ATC_SEED", seed), ("ATC_MENU_SECONDS", menu), ("ATC_REST_SECONDS", rest):
+    for name, value in ("ATC_SEED", seed), ("ATC_MENU_SECONDS", menu), ("ATC_REST_SECONDS", rest), ("ATC_PROFILE_SECONDS", profile_seconds):
         text = text.replace(name, str(value))
     return text
 
@@ -32,6 +34,56 @@ def script(seed, menu, rest):
 def states(text):
     return [dict(zip(("t", "x", "y", "z", "fps", "ticks", "stall"), map(int, m))) for m in STATE.findall(text)]
 
+
+RENDERER = re.compile(r"OpenGL Renderer:\s*([^\r\n]+)", re.I)
+BEHIND = re.compile(r"Can't keep up!.*?Running (\d+)ms or (\d+) ticks behind")
+
+
+def hardware_renderer(text):
+    found = RENDERER.search(text)
+    renderer = found[1].strip() if found else ""
+    if "nvidia" not in renderer.lower() or re.search(r"llvmpipe|softpipe|swrast|software", renderer, re.I):
+        raise RuntimeError(f"Expected NVIDIA hardware OpenGL, got {renderer or 'no renderer log'}")
+    return renderer
+
+
+def options(distance, gpu):
+    value = re.sub(r"renderDistance:\d+", f"renderDistance:{distance}\nsimulationDistance:{distance}", join.OPTIONS)
+    if gpu:
+        for old, new in (("maxFps:10", "maxFps:120"), ("mipmapLevels:0", "mipmapLevels:4"),
+                         ("graphicsMode:0", "graphicsMode:1"), ("ao:false", "ao:true")):
+            value = value.replace(old, new)
+        value += "overrideWidth:1920\noverrideHeight:1080\n"
+    return value
+
+
+def flight_metrics(samples, log):
+    fps = sorted(m["fps"] for m in samples)
+    waits = [int(ms) for ms, _ in BEHIND.findall(log)]
+    return {"fps_samples": len(fps), "fps_median": statistics.median(fps) if fps else None,
+            "fps_min": fps[0] if fps else None, "server_backlog_warnings": len(waits),
+            "server_max_backlog_ms": max(waits, default=0), "states": samples}
+
+
+def jfr(*args):
+    return subprocess.run(["jcmd", join.java_process("client"), *args], capture_output=True,
+                          text=True, check=True, timeout=60).stdout
+
+
+def save_spark(home, output, seconds=90):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        files = [p for p in home.rglob("*.sparkprofile") if p.is_file() and not p.is_symlink() and p.stat().st_size]
+        if files:
+            source = max(files, key=lambda p: p.stat().st_mtime_ns)
+            # Spark writes its file asynchronously; avoid collecting an in-progress file.
+            size = source.stat().st_size
+            time.sleep(2)
+            if source.stat().st_size == size:
+                shutil.copyfile(source, output)
+                return
+        time.sleep(2)
+    raise RuntimeError("Spark did not save a local .sparkprofile")
 
 def resident(process):
     """MB of memory that the whole process takes, which is more than its heap."""
@@ -86,6 +138,8 @@ def main():
     p.add_argument("--explore", type=int, default=600, help="Seconds of flying over new terrain")
     p.add_argument("--timeout", type=int, default=900, help="Seconds until the player must be in the world")
     p.add_argument("--limits", type=pathlib.Path, help=f"Fail on these limits, such as tests/single/limits.json. The one for standing still counts after the first {SETTLE}s")
+    p.add_argument("--gpu", action="store_true", help="Use the isolated NVIDIA X display; refuse software rendering")
+    p.add_argument("--profile-dir", type=pathlib.Path, help="Collect local Spark and JFR profiles (never upload automatically)")
     p.add_argument("--jvm", default="", help="More options for the game's Java")
     p.add_argument("--overrides", action="store_true", help="Apply overrides/ to the game folder")
     p.add_argument("--output", type=pathlib.Path, help="Write the measurements as JSON, also after a failure")
@@ -93,28 +147,37 @@ def main():
     home = a.client.resolve()
     if not re.fullmatch(r"[1-9][0-9]*[gGmM]", a.memory):
         p.error("--memory must be a number followed by G or M")
+    if a.explore < 30 or a.explore > 1800:
+        p.error("--explore must be 30–1800 seconds")
+    if a.gpu and (not os.environ.get("DISPLAY") or not os.environ.get("XAUTHORITY")):
+        p.error("--gpu needs a commissioned test-only DISPLAY and XAUTHORITY")
+    if a.profile_dir:
+        a.profile_dir = a.profile_dir.resolve()
+        a.profile_dir.mkdir(parents=True, exist_ok=True)
+        if any(a.profile_dir.iterdir()):
+            p.error("--profile-dir must be empty")
     if (home / "saves").exists():
         p.error("Refusing to use a game folder that has worlds")
     if not list((home / "mods").glob("kubejs-neoforge-*.jar")):
         p.error("The client's mods need KubeJS")
     if a.overrides:
         smoke.overlay.apply(home)
-    options = re.sub(r"renderDistance:\d+", f"renderDistance:{a.distance}\nsimulationDistance:{a.distance}", join.OPTIONS)
-    (home / "options.txt").write_text(options)
+    (home / "options.txt").write_text(options(a.distance, a.gpu))
     (home / "config").mkdir(exist_ok=True)
     (home / "config/fml.toml").write_text("earlyWindowControl = false\n")
     scripts = home / "kubejs/client_scripts"
     scripts.mkdir(parents=True, exist_ok=True)
-    (scripts / "atc_explore.js").write_text(script(a.seed, 25, 40), encoding="utf-8")
+    (scripts / "atc_explore.js").write_text(script(a.seed, 25, 40, a.explore if a.profile_dir else 0), encoding="utf-8")
     gc = home / "join-gc.log"
     # Java's own choice of collector, because that is what a launcher uses too.
     jvm = f"-Xms512m -Xmx{a.memory} -Xlog:gc:file={gc} {a.jvm}".split()
     launch = ([a.java, *jvm, f"@{a.java_args.resolve()}"] if a.java_args else
-              [a.java, "-Dhmc.xvfb.check=true", "-jar", str(a.headlessmc.resolve()), "launch", "--offline", "--jvm", " ".join(jvm), smoke.loader()])
-    results = {"memory": a.memory, "seed": a.seed, "distance": a.distance, "seconds": {}, "heap_in_use_mb": {}, "process_mb": {}, "success": False}
+              [a.java, f"-Dhmc.xvfb.check={str(not a.gpu).lower()}", "-jar", str(a.headlessmc.resolve()), "launch", "--offline", "--jvm", " ".join(jvm), smoke.loader()])
+    results = {"memory": a.memory, "seed": a.seed, "distance": a.distance, "seconds": {}, "heap_in_use_mb": {}, "process_mb": {}, "success": False, "gpu_required": a.gpu, "profile_requested": bool(a.profile_dir)}
     log, freezes = home / "join-client.log", home / "logs/atccompat-freezes.log"
     limits = json.loads(a.limits.read_text(encoding="utf-8")) if a.limits else {}
     began, client = time.monotonic(), None
+    recording = False
 
     def text():
         return log.read_text(encoding="utf-8", errors="replace")
@@ -143,21 +206,37 @@ def main():
         join.report(f"Memory {when}: {used} MB of heap in use after a full collection, {size} MB for the whole process")
 
     try:
-        client = join.Game("client", ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset", *launch], home, log,
+        display = [] if a.gpu else ["xvfb-run", "-a", "-s", "-screen 0 854x480x24 +extension GLX +render -noreset"]
+        client = join.Game("client", [*display, *launch], home, log,
                            env=dict(os.environ, MALLOC_ARENA_MAX="2"))  # Drawing in software otherwise takes gigabytes more
         wait_for("ATC MENU", a.timeout)
+        if a.gpu:
+            results["renderer"] = hardware_renderer(text())
+        elif found := RENDERER.search(text()):
+            results["renderer"] = found[1].strip()
+        if a.profile_dir:
+            jfr("JFR.start", "name=ATC", "settings=profile", "disk=true", "maxsize=256m")
+            recording = True
         measure("at the main menu")
         wait_for("ATC JOINED", a.timeout - (time.monotonic() - began))
         time.sleep(20)
         measure("just after joining")
         wait_for("ATC EXPLORE", 240)
-        start = states(text())[-1]
+        # Ignore stationary samples before the flight marker.
+        flight_start = text().index("ATC EXPLORE")
+        deadline = time.monotonic() + 30
+        while not states(text()[flight_start:]):
+            check()
+            if time.monotonic() > deadline:
+                raise RuntimeError("No flight samples")
+            time.sleep(1)
+        start = states(text()[flight_start:])[0]
         exploring, shown = time.monotonic(), time.monotonic()
         last, changed = start, time.monotonic()
         while time.monotonic() - exploring < a.explore:
             check()
-            if states(text())[-1] != last:
-                last, changed = states(text())[-1], time.monotonic()
+            if states(text()[flight_start:])[-1] != last:
+                last, changed = states(text()[flight_start:])[-1], time.monotonic()
             elif time.monotonic() - changed > HUNG:
                 raise RuntimeError(f"The game itself stopped responding for {HUNG}s")
             if time.monotonic() - shown > 30:
@@ -165,8 +244,10 @@ def main():
                 print("  ", *(m[0] for m in list(STATE.finditer(text()))[-1:]), flush=True)
                 shown = time.monotonic()
             time.sleep(5)
-        seen = states(text())
-        settled = [m for m in seen if m["t"] > SETTLE]
+        flight_log = text()[flight_start:]
+        seen = states(flight_log)
+        settled = [m for m in seen if m["t"] - start["t"] > SETTLE]
+        results.update(flight_metrics(seen, flight_log))
         end = seen[-1]
         results["explored_seconds"] = round(time.monotonic() - exploring)
         results["distance_blocks"] = abs(end["x"] - start["x"]) + abs(end["z"] - start["z"])
@@ -174,6 +255,13 @@ def main():
         results["longest_stall_ms"] = {"all": max(m["stall"] for m in seen), "later": max((m["stall"] for m in settled), default=None)}
         # Snapshot before the diagnostic full GC; do not charge it to the workload.
         results["allocation"] = allocation(freezes.read_text(encoding="utf-8", errors="replace")) if freezes.is_file() else None
+        if a.profile_dir:
+            save_spark(home, a.profile_dir / "flight.sparkprofile")
+            results["spark_profile"] = "flight.sparkprofile"
+            jfr("JFR.dump", "name=ATC", f"filename={a.profile_dir / 'flight.jfr'}")
+            if not (a.profile_dir / "flight.jfr").is_file():
+                raise RuntimeError("JFR dump is missing")
+            results["jfr_profile"] = "flight.jfr"
         measure("after exploring")
         if heap := join.memory(gc):
             results["largest_heap_mb"] = heap[0]
@@ -186,7 +274,10 @@ def main():
         results["success"] = True
     except BaseException as error:
         results["error"] = str(error)
-        print("== The client's main thread", join.busy_with(), sep="\n", flush=True)
+        try:
+            print("== The client's main thread", join.busy_with(), sep="\n", flush=True)
+        except (OSError, TypeError, subprocess.SubprocessError):
+            pass
         if log.is_file():
             lines = [line[:400] for line in text().splitlines() if not re.match(r"\s+(at |\.\.\. )", line)]
             print("== Last lines of the game's log", *lines[-80:], sep="\n", flush=True)
@@ -200,6 +291,13 @@ def main():
             print("== What stood still", *re.findall(r"^\S+ (?:START|END|Everything) .*", found, re.M) or ["Nothing"], sep="\n", flush=True)
             if "error" in results and " START " in found:
                 print("== The last freeze", found[found.rindex(" START "):][:20000], sep="\n", flush=True)
+        if recording and "jfr_profile" not in results:
+            try:
+                jfr("JFR.dump", "name=ATC", f"filename={a.profile_dir / 'flight.jfr'}")
+                if (a.profile_dir / "flight.jfr").is_file():
+                    results["jfr_profile"] = "flight.jfr"
+            except (OSError, TypeError, subprocess.SubprocessError) as error:
+                results["jfr_error"] = str(error)
         if client:
             client.stop()
         if a.output:

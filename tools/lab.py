@@ -95,11 +95,12 @@ def phase(stages, name, action):
 
 
 def validate_resources(args):
-    if not 3 <= args.server_memory_gb <= 20 or not 4 <= args.client_memory_gb <= 12:
-        raise ValueError("Server heap must be 3–20 GiB and client heap 4–12 GiB")
+    single = getattr(args, "singleplayer", False)
+    if not 3 <= args.server_memory_gb <= 20 or not 4 <= args.client_memory_gb <= (20 if single else 12):
+        raise ValueError("Server heap must be 3–20 GiB; client heap 4–12 GiB (20 for single-player)")
     if not 24 <= args.container_memory_gb <= 48:
         raise ValueError("Container memory must be 24–48 GiB")
-    if args.server_memory_gb + args.client_memory_gb + 4 > args.container_memory_gb:
+    if (0 if single else args.server_memory_gb) + args.client_memory_gb + 4 > args.container_memory_gb:
         raise ValueError("Reserve at least 4 GiB inside the container for non-heap memory")
     if not 1 <= args.cpus <= min(len(os.sched_getaffinity(0)), 12):
         raise ValueError("CPU limit must be between 1 and the smaller of 12 and available CPUs")
@@ -112,6 +113,11 @@ def validate_resources(args):
 
 def execute(args):
     validate_resources(args)
+    if args.gpu_xauthority:
+        authority = args.gpu_xauthority.resolve(strict=True)
+        if (not authority.is_file() or authority.stat().st_uid != os.getuid() or authority.stat().st_mode & 0o077
+                or ":" in str(authority) or not pathlib.Path("/tmp/.X11-unix/X99").is_socket()):
+            raise ValueError("GPU requires a private operator-owned Xauthority and dedicated X99 socket")
     root = args.lab_dir.resolve()
     if root == ROOT or root in ROOT.parents or ROOT in root.parents:
         raise ValueError("Choose a private lab directory outside the repository")
@@ -140,8 +146,11 @@ def execute(args):
         stages = []
         env.update(ATC_LAB_RUN_ID=run_id, ATC_LAB_ISOLATED="1", RESULTS=str(evidence),
                    ATC_LAB_MEMORY_GB=str(args.container_memory_gb), ATC_LAB_CPUS=str(args.cpus))
+        if args.gpu_xauthority:
+            env.update(ATC_LAB_GPU="1", ATC_GPU_XAUTHORITY=str(authority))
         (run / "settings.json").write_text(json.dumps({
-            "commit": args.ref, "server_heap_gib": args.server_memory_gb, "client_heap_gib": args.client_memory_gb,
+            "commit": args.ref, "mode": "singleplayer" if args.singleplayer else "dedicated",
+            "gpu_required": bool(args.gpu_xauthority), "server_heap_gib": None if args.singleplayer else args.server_memory_gb, "client_heap_gib": args.client_memory_gb,
             "container_memory_gib": args.container_memory_gb, "cpus": args.cpus, "seed": args.seed, "collector": args.collector,
             "quick": args.quick, "view_distance": args.view_distance,
             "simulation_distance": args.simulation_distance, "stay_seconds": args.stay, "terrain_route": args.terrain_route
@@ -209,11 +218,20 @@ def execute(args):
                 options.append("--quick")
             if args.terrain_route:
                 options.append("--terrain-route")
-            command("join", ["bash", box, "run", str(game), str(source), *options], timeout=args.stay + 1500)
+            if args.singleplayer:
+                options = ["--overrides", "--memory", f"{args.client_memory_gb}G", "--seed", str(args.seed),
+                           "--distance", str(args.view_distance), "--explore", str(args.stay),
+                           "--output", "/results/single.json", "--profile-dir", "/results/profiles"]
+                if args.gpu_xauthority:
+                    options.append("--gpu")
+                # This is evidence, not a new release gate. Do not claim 8 GiB thresholds apply to other heaps.
+                command("join", ["bash", box, "single", str(game), str(source), *options], timeout=args.stay + 1800)
+            else:
+                command("join", ["bash", box, "run", str(game), str(source), *options], timeout=args.stay + 1500)
             def verify_loader():
                 from logcheck import check_loader
                 expected = json.loads((source / "manifest.json").read_text())["neoforge"]
-                for side in ("server", "client"):
+                for side in (("client",) if args.singleplayer else ("server", "client")):
                     logfile = evidence / "logs" / side / "latest.log"
                     contained(logfile, evidence)
                     check_loader(logfile.read_text(errors="replace"), expected)
@@ -238,6 +256,8 @@ def main():
     p.add_argument("--lab-dir", required=True, type=pathlib.Path)
     p.add_argument("--accepted-reviewed-code", action="store_true", help="Confirm commit is reviewed/trusted, not an arbitrary PR")
     p.add_argument("--accept-eula", action="store_true")
+    p.add_argument("--singleplayer", action="store_true", help="Fly on real terrain in a new integrated-server world")
+    p.add_argument("--gpu-xauthority", type=pathlib.Path, help="Private cookie file for the isolated worker's NVIDIA X99 display")
     p.add_argument("--quick", action="store_true", help="Use flat terrain")
     p.add_argument("--stay", type=int, default=75)
     p.add_argument("--collector", choices=("g1", "parallel"), default="g1")
@@ -252,6 +272,10 @@ def main():
     args = p.parse_args()
     if not args.accept_eula or not args.accepted_reviewed_code or not 30 <= args.stay <= 1800:
         p.error("Confirm reviewed code and EULA; stay must be 30–1800 seconds")
+    if args.gpu_xauthority and not args.singleplayer:
+        p.error("--gpu-xauthority requires --singleplayer")
+    if args.singleplayer and (args.quick or args.terrain_route or args.view_distance != args.simulation_distance or args.collector != "g1"):
+        p.error("Single-player uses normal terrain, equal view/simulation distances and G1")
     if args.terrain_route and (args.quick or args.stay < 300):
         p.error("--terrain-route requires normal terrain and --stay >= 300")
     if args.ref != subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],

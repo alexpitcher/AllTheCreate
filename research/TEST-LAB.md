@@ -87,3 +87,88 @@ host, heap or seed and attribute the change to GC. The client does not use a
 fixed NewRatio in G1 mode, and performance runs no longer request an artificial
 full collection after play. Recorder interval allocation-rate and heap samples
 are included in performance.json; they are not continuous allocation profiling.
+
+## Post-main single-player flight (GPU lane)
+
+The beta.99 Windows playtest on a mobile RTX A4000, i7-11850H and 16,096 MiB
+heap reached a world and was closed normally. The log had 22 server-backlog
+warnings, including one of about 24 seconds, and a 90% heap warning. These
+are backlog reports, not measurements of individual tick length. The owner's privately supplied Spark profile is a manual comparison, not the
+automated benchmark's baseline; do not commit the raw player log or profile.
+
+The new lane reuses the combined client and test-only KubeJS creative flight.
+It starts in a fresh, normal-terrain single-player world, flies for 30 minutes,
+records the exact settings/commit, sampled FPS, player positions, integrated
+server tick progress, backlog warnings, stalls, heap and GC/allocation evidence.
+The Spark command starts at exploration and stops with `--save-to-file`; JFR
+captures the actual game JVM from menu onward, and is dumped best-effort on
+failure. Both are private files: open the `.sparkprofile` in Spark's viewer
+manually and `.jfr` in JDK Mission Control. Do not automatically upload them
+or report sampled FPS as frame-time percentiles. Profiling changes timing.
+
+### GPU worker commissioning (not a production runner)
+
+Do **not** install a GitHub self-hosted runner on a production media server or
+run this on a host with estate access, secrets or mounted media. A Windows
+desktop's GPU passthrough alone does not make Linux Docker/X11 GPU rendering
+available. Commission a separate disposable Linux VM with at least 32 GiB RAM,
+an NVIDIA GPU assigned to it, a matching supported NVIDIA driver and NVIDIA
+Container Toolkit, Java 21/25, Docker, and the prerequisites above. No shared
+credentials, production mounts, host Docker socket inside the game, or access
+to the estate. Independently verify the network boundary before any mod runs.
+
+Provision a **dedicated**, authenticated hardware NVIDIA Xorg display `:99`
+with a 1920x1080 screen, no TCP listener, and a private operator-owned mode
+0600 Xauthority file. Do not expose a normal desktop display. Confirm that the
+container's OpenGL context works with the NVIDIA runtime on this display; the
+game's own renderer line must contain NVIDIA, otherwise the GPU run fails
+rather than falling back to Xvfb/llvmpipe. GPU access is granted only to the
+isolated single-player runtime, whose network is disabled. An actual
+commissioned hardware run is still required.
+
+From a clean reviewed checkout, after providing the CF key and JDK paths as above:
+
+```sh
+python3 tools/lab.py --ref "$(git rev-parse HEAD)" --lab-dir "$HOME/atc-lab" \
+  --accepted-reviewed-code --accept-eula --singleplayer --gpu-xauthority "$HOME/atc-x99.auth" \
+  --seed -7564885385557013715 --view-distance 12 --simulation-distance 12 \
+  --stay 1800 --client-memory-gb 16 --container-memory-gb 24 --cpus 8
+```
+
+This is a fixed baseline preset (1080p window, fancy, 120 FPS cap, mipmaps 4,
+clouds off, no deliberately enabled shaders), not necessarily the owner's
+exact settings. Omit `--gpu-xauthority` for a software diagnostic; don't compare
+its FPS against GPU runs. Physical VM memory needs to cover the entire
+container plus OS headroom.
+
+### Private post-main CI
+
+After the host and a manual flight pass commissioning, schedule this command
+from a dedicated operator-owned checkout with a private systemd timer or CI
+job (e.g. every 2 minutes; one process/lease at a time):
+
+```sh
+python3 tools/main_flight.py --lab-dir "$HOME/atc-lab" --trust-reviewed-main --accept-eula \
+  --gpu-xauthority "$HOME/atc-x99.auth" --heap 16 --container-memory 24 --cpus 8 \
+  --seed -7564885385557013715 --distance 12 --explore 1800
+```
+
+The trust flag explicitly requires the repository's main branch to contain
+only operator-approved reviewed code. Restrict write access and enforce that
+policy before enabling the timer. The coordinator fetches only the public main
+branch, checks out its exact SHA in a disposable worktree, and calls the same
+isolated lab. It records one attempt (including failures) per observed SHA;
+newer pushes during an existing run are coalesced to the newest main head on
+the next poll. `--retry` deliberately reruns a previously attempted SHA. No GH
+token is necessary; the CF key is scoped to the downloader as in the manual lab.
+No public workflow or PR can invoke a local shell or enqueue an arbitrary ref.
+The scheduler must retain the private environment and not run on a shared
+production host.
+
+Read `runs/<run-id>/settings.json`, `report.json`, `junit.xml`, and
+`evidence/{single.json,profiles/,logs/}`; the worker's per-SHA markers live in
+`main-flight/`. Leave the quick PR, merge and release gates unchanged. Establish
+a real baseline on this worker before adding regression thresholds against
+that baseline. The 8-GiB hosted single-player limit file does not apply to
+a 16-GiB GPU run. If the worker is not commissioned, neither a marker nor a
+software-only run is evidence of GPU success.

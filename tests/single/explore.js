@@ -12,6 +12,7 @@ const $WorldPresets = Java.loadClass('net.minecraft.world.level.levelgen.presets
 const $Long = Java.loadClass('java.lang.Long')
 // Rhino refuses const and let inside a function that runs more than once, so everything is declared here.
 let ticks = 0, menuAt = 0, joinedAt = 0, reportedAt = 0, created = false, flying = false
+let profileAt = 0, profileStopped = false
 let serverTicks = -1, serverMovedAt = 0, longest = 0, now = 0, server = null, mc = null
 
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
@@ -44,6 +45,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     joinedAt = now
     serverMovedAt = now
     console.info('ATC JOINED')
+    if (ATC_PROFILE_SECONDS > 0) mc.player.connection.sendCommand('spark profiler cancel')
   }
   if (mc.screen != null && ticks % 100 == 0) mc.screen.onClose()
   server = mc.getSingleplayerServer()
@@ -59,6 +61,12 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     if (!flying) {
       flying = true
       console.info('ATC EXPLORE')
+      profileAt = now
+      if (ATC_PROFILE_SECONDS > 0) mc.player.connection.sendCommand('spark profiler start --thread *')
+    }
+    if (ATC_PROFILE_SECONDS > 0 && !profileStopped && now - profileAt >= ATC_PROFILE_SECONDS * 1000) {
+      profileStopped = true
+      mc.player.connection.sendCommand('spark profiler stop --save-to-file')
     }
     mc.player.getAbilities().flying = true
     mc.player.onUpdateAbilities()
