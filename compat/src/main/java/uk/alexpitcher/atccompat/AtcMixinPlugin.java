@@ -165,6 +165,15 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             return file != null && file.getMods().stream().anyMatch(mod -> mod.getModId().equals("railways")
                     && mod.getVersion().toString().equals("0.3.0-beta.2+neoforge-mc1.21.1"));
         }
+        if (mixinClassName.endsWith(".Ae2FacadeTabMixin")) {
+            return LoadingModList.get().getModFileById("ae2") != null;
+        }
+        if (mixinClassName.endsWith(".LocoMapSamplerMixin")) {
+            return LoadingModList.get().getModFileById("loconautics") != null;
+        }
+        if (mixinClassName.endsWith(".VillageLandWorkMixin")) {
+            return LoadingModList.get().getModFileById("betterthanvillage") != null;
+        }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;
         }
