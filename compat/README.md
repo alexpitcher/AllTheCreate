@@ -8,6 +8,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 |---|---|---|
 | `AtcCompat` (an alias, not a mixin) | A wrong item id emptied Create's `upright_on_belt` tag for every mod | Create Bionics 2.5.3 |
 | `BrainMixin` | Reading its own memory from a Settlements villager, which never registered it, crashed the server | Better Than Village 0.1.1 with Settlements 1.0.0-beta.nightly-121326 |
+| `ClockwareRandomItemMixin` with `KeptItems` | Every random implant, for loot and for each trade JEI tries out, searched the whole item registry. The implants are now found once | Clockware 1.0.0, issue 151 |
 | `EggJeiMixin` with `AtcMixinPlugin` and `EggWater` | Its JEI pages used a class that Create has removed, so JEI showed neither of its recipes. They now use ours | Create Egg Production 1.1.0 |
 | `ForcedChunkManagerMixin` | Every chunk under a new airship was generated in one tick, which froze the server for over 10 seconds. They now load in the background, which the mod already waits for | Create Aeronautics: Discovery 2.4.0 |
 | `Freezes` with `FreezeRecorder` (not a fix) | When a world or the game window stands still for 5 seconds, `logs/atccompat-freezes.log` gets what that thread was doing, which other threads were busy, and how much memory each group of threads allocated. It is written while the freeze lasts, so it survives a game that gets closed. ModernFix only reports after 40 seconds, and its dump goes through the whole heap first | Every freeze, issue 134 |
