@@ -46,7 +46,7 @@ Contents, amounts and chances are the mods' own. The Springs recipes were taken 
 
 | Entries | Why |
 |---|---|
-| 3 `tracks` tag files | Ids are written `Tracks:`. Our `tracks_fixes` datapack adds the right ones, but the mod's own files still log an error |
+| 3 `tracks` tag files | Ids are written `Tracks:`. `tracks_fixes` adds the right ones and atccompat corrects the names as the files are read, so they no longer error |
 
 15 `garnished:dye_blowing/quark` recipes named items Quark does not have (`indigo_*` and `violet_*` for blue and magenta, `purple_*` corundum for violet). [recipe_fixes](../compat/src/main/resources/datapacks/recipe_fixes) points them at Quark's own names.
 
