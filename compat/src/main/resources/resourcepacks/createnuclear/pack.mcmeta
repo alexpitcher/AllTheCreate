@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "Missing createnuclear sounds"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "createnuclear",
+        "path": "sounds\\.json"
+      }
+    ]
+  }
+}

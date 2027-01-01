@@ -2,5 +2,13 @@
   "pack": {
     "pack_format": 34,
     "description": "Missing cgs textures"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "cgs",
+        "path": "sounds\\.json"
+      }
+    ]
   }
 }
