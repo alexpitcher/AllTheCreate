@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "cbc_at:block/rocket_pod/bronze_rocket_pod_end",
+      "sprite": "cbc_at:block/bronze_rocket_pod"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cbc_at:block/rocket_pod/cast_iron_rocket_pod_end",
+      "sprite": "cbc_at:block/cast_iron_rocket_pod"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cbc_at:block/bronze_cannon_chamber_side",
+      "sprite": "cbc_at:block/bronze_medium_rocket_rail"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "cbc_at:block/built_up_nethersteel_cannon_barrel_side",
+      "sprite": "cbc_at:block/built_up_nethersteel_barrel_side"
+    }
+  ]
+}

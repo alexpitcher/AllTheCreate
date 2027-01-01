@@ -25,6 +25,7 @@ final class FixPacks {
 
     static void add(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.SERVER_DATA) {
+            addAssetFixes(event);
             return;
         }
         Path root = ModList.get().getModFileById("atccompat").getFile().findResource("datapacks");
@@ -37,6 +38,16 @@ final class FixPacks {
         for (String name : names) {
             event.addPackFinders(ResourceLocation.fromNamespaceAndPath("atccompat", "datapacks/" + name), PackType.SERVER_DATA,
                     Component.literal("AllTheCreate " + name), PackSource.BUILT_IN, true, Pack.Position.TOP);
+        }
+    }
+
+    /** Each folder in resourcepacks/ repairs the assets of the mod it is named after, and loads only with it. */
+    private static void addAssetFixes(AddPackFindersEvent event) {
+        for (String mod : List.of("cbc_at")) {
+            if (ModList.get().isLoaded(mod)) {
+                event.addPackFinders(ResourceLocation.fromNamespaceAndPath("atccompat", "resourcepacks/" + mod), PackType.CLIENT_RESOURCES,
+                        Component.literal("AllTheCreate " + mod), PackSource.BUILT_IN, true, Pack.Position.TOP);
+            }
         }
     }
 }
