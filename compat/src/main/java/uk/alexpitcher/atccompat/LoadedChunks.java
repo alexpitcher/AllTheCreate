@@ -25,4 +25,20 @@ public final class LoadedChunks {
         return level.isLoaded(pos)
                 && isReady(level, SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
     }
+
+    /** Whether every chunk between two corners can be read right away. */
+    public static boolean isReady(Level level, BlockPos from, BlockPos to) {
+        int minX = SectionPos.blockToSectionCoord(Math.min(from.getX(), to.getX()));
+        int maxX = SectionPos.blockToSectionCoord(Math.max(from.getX(), to.getX()));
+        int minZ = SectionPos.blockToSectionCoord(Math.min(from.getZ(), to.getZ()));
+        int maxZ = SectionPos.blockToSectionCoord(Math.max(from.getZ(), to.getZ()));
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                if (!isReady(level, x, z)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 }
