@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:item/entity/anole/anole_0",
+      "sprite": "createbionics:item/entity/anole/anole_items_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:item/entity/matchbox/matchbox_glow_2",
+      "sprite": "createbionics:item/entity/matchbox/matchbox_glow2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:item/entity/matchbox/matchbox_glow_3",
+      "sprite": "createbionics:item/entity/matchbox/matchbox_glow3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:item/entity/matchbox/matchbox_0",
+      "sprite": "createbionics:item/entity/matchbox/matchbox_items_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:item/entity/organ/organ_3",
+      "sprite": "createbionics:item/entity/organ/organ_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:painting/seeker",
+      "sprite": "createbionics:item/entity/seeker/seeker_"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:painting/seeker",
+      "sprite": "createbionics:item/entity/seeker_"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:item/entity/matchbox/preview_torch",
+      "sprite": "minecraft:block/preview_torch"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createbionics:item/entity/matchbox/matchbox_glow_1",
+      "sprite": "minecraft:createbionics.item/entity/matchbox/matchbox_glow1"
+    }
+  ]
+}

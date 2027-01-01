@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/hanging_roots",
+      "sprite": "quark:block/root"
+    }
+  ]
+}

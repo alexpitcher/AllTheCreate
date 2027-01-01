@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "ctl:block/halfpanel_ilb/texture_halfpanel_ilb",
+      "sprite": "minecraft:53234c7b/texture_halfpanel_ilb"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ctl:block/grid_ilb/texture_grid_ilb_0",
+      "sprite": "minecraft:7f411e3a/texture_grid_ilb_0"
+    }
+  ]
+}
