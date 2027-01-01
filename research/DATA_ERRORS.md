@@ -1,6 +1,6 @@
 # Data errors in the combined pack
 
-What the lines in [the server baseline](../tests/baseline/server.txt) mean in play. Causes come from the log of [combined run 52846138054](https://github.com/alexpitcher/AllTheCreate/actions/runs/52846138054). The client baseline has the same causes, plus `settlements:allows_founding`, which only fails on a client, and 276 `railways` loot tables for tracks made of wood from mods we do not have. On the server, a [datapack filter](../compat/src/main/resources/datapacks/railways-absent-woods) removes those.
+What the lines in [the server baseline](../tests/baseline/server.txt) mean in play. Causes come from the log of [combined run 52846138054](https://github.com/alexpitcher/AllTheCreate/actions/runs/52846138054). Both game sides load atccompat's datapacks, so a fixed line leaves both baselines. The client baseline also keeps `settlements:allows_founding`, which only fails on a client. The [railways filter](../compat/src/main/resources/datapacks/railways-absent-woods) removes the loot tables for tracks made of wood from mods we do not have.
 
 ## Fixed in the data_errors datapack
 
