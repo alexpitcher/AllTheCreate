@@ -5,4 +5,4 @@
 precomputeRadius = 20000
 
 [Performance]
-backgroundThreads = 2
+backgroundThreads = 1
