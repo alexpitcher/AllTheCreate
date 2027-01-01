@@ -35,6 +35,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | `VillageHasChunkMixin`, `VillageIsLoadedMixin` and `VillageLandWorkMixin` with `LoadedChunks` | Villages looked for building sites and beacons in chunks that were still generating, with the same standstill. They now skip those, as the mod does with unloaded chunks | Better Than Village 0.1.1 |
 | `VillageHasChunkMixin` and `VillageIsLoadedMixin` with `LoadedChunks` | Villages looked for building sites and beacons in chunks that were still generating, with the same standstill. They now skip those, as the mod does with unloaded chunks | Better Than Village 0.1.1 |
 | `VillageSpawnQueueMixin` with `SpawnBacklog` and `LoadedChunks` | Looking for a village site read biomes in chunks still generating and waited for them. Those biomes now come from the world generator, once per spot. A site whose chunks are not ready waits 10 seconds, and one site is tried per tick per queue. A village now needs all chunks within its radius ready, so the largest (radius 140) need a server view distance of about 10 | Millénaire 9.0.0-dev-preview.8, issue 149 |
+| `ContentFirstReadMixin` with `FirstRead` | The first start in a game folder loaded about 4000 files that had just been written, one by one on the world's thread. They are now opened sixteen at a time first | Millénaire 9.0.0-dev-preview.8, issue 175 |
 | `WorldGenRegionMixin` | Optional chunk lookups outside the generating region threw and built a crash report, stalling the server | Rota Roads 2.6.0 |
 
 ## Adding a fix
