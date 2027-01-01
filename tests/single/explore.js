@@ -45,6 +45,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     joinedAt = now
     serverMovedAt = now
     console.info('ATC JOINED')
+    console.info('ATC DISPLAY w=' + mc.getWindow().getWidth() + ' h=' + mc.getWindow().getHeight())
     if (ATC_PROFILE_SECONDS > 0) mc.player.connection.sendCommand('spark profiler cancel')
   }
   if (mc.screen != null && ticks % 100 == 0) mc.screen.onClose()

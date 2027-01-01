@@ -172,3 +172,5 @@ a real baseline on this worker before adding regression thresholds against
 that baseline. The 8-GiB hosted single-player limit file does not apply to
 a 16-GiB GPU run. If the worker is not commissioned, neither a marker nor a
 software-only run is evidence of GPU success.
+
+For an existing Windows GPU/media host without GPU reassignment, see the [native Prism worker](WINDOWS-FLIGHT.md).
