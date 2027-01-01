@@ -160,12 +160,25 @@ def compare(before, after):
     lost = []
     for chunk in sorted(before["chunks"] - after["chunks"]):
         lost.append(f"chunk {chunk} is gone")
-    blocks = collections.Counter()
+    blocks, places = collections.Counter(), collections.defaultdict(list)
     for key, n in before["blocks"].items():
         missing = n - after["blocks"].get(key, 0)
         if missing > 0:
             blocks[key[-1]] += missing
-    lost += [f"{n} x block {name}" for name, n in sorted(blocks.items())]
+            places[key[-1]].append((missing, key[:-1]))
+    if blocks:
+        gained = collections.defaultdict(collections.Counter)
+        for key, n in after["blocks"].items():
+            if n > before["blocks"].get(key, 0):
+                gained[key[:-1]][key[-1]] += n - before["blocks"].get(key, 0)
+        for name, n in sorted(blocks.items()):
+            where = []
+            # The largest losses first, each with what stands there now: a road or tunnel shows itself.
+            for missing, section in sorted(places[name], reverse=True)[:3]:
+                dimension, x, z, y = section
+                now = ", ".join(f"{count} {other}" for other, count in gained[section].most_common(3)) or "nothing new"
+                where.append(f"{missing} in {dimension} chunk {x},{z} section {y}, which gained {now}")
+            lost.append(f"{n} x block {name} ({'; '.join(where)})")
     for position, name in sorted(before["block_entities"].items()):
         if after["block_entities"].get(position) != name:
             lost.append(f"block entity {name} at {position}")
