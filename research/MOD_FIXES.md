@@ -12,6 +12,7 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Create Frequency 0.7.2 (newest) | Did not load on a dedicated server | `FrequencyEntryMixin`, `FrequencyNetworkHandlerMixin` | Fixed |
 | Better Than Village 0.1.1 | Crashed the server when it met a Settlements villager | `BrainMixin` | Fixed |
 | Clockware 1.0.0 | Each random implant searched every registered item, including during JEI's villager trade setup (issue 151) | `ClockwareRandomItemMixin` | Candidate. The effect on JEI start is not measured |
+| Clockware 1.0.0 | Every living entity built a new implant stack, with a secure random UUID, for each slot check on every tick. About 32 s of an 851 s server-thread profile of a beta.114 single-player run | `ClockwareSlotCompareMixin` | Candidate. Not profiled again with a player |
 | Recipe Essentials 4.7 | Hashes an item's default components in every stack's constructor, seen in JEI startup samples (issue 151) | `ComponentHashMixin` | Candidate. The time saved is not measured |
 | Create Quality of Life 1.6.3-fix1 | Read its server config before it was loaded while item attributes were collected (issue 98) | `QolReachConfigMixin` | Candidate. Reach in game is not tested |
 | Create Harmonics 1.1.8 | A dropped connection during the FFmpeg link lookup crashed the game from the library screen (issue 176) | `HarmonicsFfmpegLinkMixin` | Candidate. The button has not been pressed in game |
