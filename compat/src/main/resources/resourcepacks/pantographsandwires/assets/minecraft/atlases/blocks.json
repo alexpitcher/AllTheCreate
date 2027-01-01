@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "pantographsandwires:item/cantilever_brown",
+      "sprite": "pantographsandwires:block/cantilever_brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "pantographsandwires:item/cantilever_green",
+      "sprite": "pantographsandwires:block/cantilever_green"
+    }
+  ]
+}

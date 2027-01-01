@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/axis",
+      "sprite": "minecraft:axis"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/axis_top",
+      "sprite": "minecraft:axis_top"
+    }
+  ]
+}
