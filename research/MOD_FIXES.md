@@ -12,6 +12,7 @@ We fix these ourselves and send no reports to the authors. Order of preference: 
 | Create Frequency 0.7.2 (newest) | Did not load on a dedicated server | `FrequencyEntryMixin`, `FrequencyNetworkHandlerMixin` | Fixed |
 | Better Than Village 0.1.1 | Crashed the server when it met a Settlements villager | `BrainMixin` | Fixed |
 | Clockware 1.0.0 | Each random implant searched every registered item, including during JEI's villager trade setup (issue 151) | `ClockwareRandomItemMixin` | Candidate. The effect on JEI start is not measured |
+| Create Quality of Life 1.6.3-fix1 | Read its server config before it was loaded while item attributes were collected (issue 98) | `QolReachConfigMixin` | Candidate. Reach in game is not tested |
 | Create Harmonics 1.1.8 | A dropped connection during the FFmpeg link lookup crashed the game from the library screen (issue 176) | `HarmonicsFfmpegLinkMixin` | Candidate. The button has not been pressed in game |
 | Settlements 1.0.0-beta.nightly-121326 | Checking a work block waited for unfinished terrain: 10.7 s of 254.7 s in an owner's profile (issue 177) | `JobSiteReadyMixin` | Candidate. Villagers working after the terrain arrives is not tested |
 | Better Than Village 0.1.1 (newest) | The server stood still in a new world while a village looked for a building site in chunks that were still generating (issue 103) | `VillageHasChunkMixin`, `VillageIsLoadedMixin` | Fixed for the village's catch-up work. Its other jobs have the same check, not seen to freeze |
