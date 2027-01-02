@@ -7,6 +7,7 @@ Our mod for general fixes to the AllTheCreate pack. Use it when a problem needs 
 | Mixin or class | Problem | Added for |
 |---|---|---|
 | `AtcCompat` (an alias, not a mixin) | A wrong item id emptied Create's `upright_on_belt` tag for every mod | Create Bionics 2.5.3 |
+| `BetterAdvancementsReloadMixin` | Editing the settings while the game ran threw a `ClassCastException`, so they were not applied | Better Advancements 0.4.3.21, issue 100 |
 | `BrainMixin` | Reading its own memory from a Settlements villager, which never registered it, crashed the server | Better Than Village 0.1.1 with Settlements 1.0.0-beta.nightly-121326 |
 | `ColonySpawnerMixin` with `StartingColony` | It looks for a place 384 to 768 blocks from the player, but only in loaded chunks, and none are that far out. We load one rejected place at a time in the background and let the mod judge it again, until the first colony stands. A good place is held back until the chunks MineColonies claims around it are there too, because it waits for them in one tick | Autonomous Colonies 0.4.4 |
 | `ColonyTagMixin` | MineColonies dropped the marks of Autonomous Colonies when it saved a colony, so the mod did not run its own colonies | Autonomous Colonies 0.4.4 with MineColonies 1.1.1448 |
