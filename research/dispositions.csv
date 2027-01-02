@@ -93,7 +93,6 @@ issue,slug,status,reason
 41,create-crushing-quartz,added,Pinned in the materials profile
 41,create-totem-factory,added,Pinned in the materials profile
 41,create-spawnerboxer,added,Pinned in the materials profile
-41,created-music-discs,held,Ships hundreds of recipes for absent mods that each fail to load
 40,create-balanced-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
 40,create-essential-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
 40,create-few-more-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
@@ -187,7 +186,6 @@ issue,slug,status,reason
 40,almostunified,held,Rewrites recipes pack-wide; needs agreement and its own trial
 40,create-more-pipe-bombs-in-packages,omitted,Lets packages damage terrain; griefing risk on a shared server
 41,createmechanical-confection,alias,Already pinned from CurseForge as create-mechanical-confection
-41,create-chromatic-return,held,About twenty recipes need mods that are not in the pack
 42,amendments,added,Vanilla block improvements; pinned in combined.json
 42,sodium-extra,added,Extra video options; pinned in combined.json
 42,reeses-sodium-options,added,Video options menu; pinned in combined.json

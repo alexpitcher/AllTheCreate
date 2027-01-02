@@ -644,7 +644,7 @@ mr:U6zRs93u,create-droid-netherrack,create-droid-netherrack,unsuitable,eqTHdkts,
 mr:UKWmLKRn,create-superflat-skyblock-crates,create-superflat-skyblock-crates,unsuitable,5u3GYDQr,,For superflat and skyblock worlds; this is a normal survival world (issue 43).
 mr:ULzrAD1U,createschematicchecker,createschematicchecker,pinned,65U6agwm,,in allofcreate-neoforge
 mr:UT2M39wf,copycats,copycats,pinned,zLlVJXf0,,in create-all-included
-mr:UU0LIJAN,create-chromatic-return,create-chromatic-return,held,k7YhXkuw,,About twenty recipes need mods that are not in the pack (issue 41)
+mr:UU0LIJAN,create-chromatic-return,create-chromatic-return,pinned,k7YhXkuw,,in allofcreate-neoforge
 mr:UVtY3ZAC,enchantment-descriptions,enchantment-descriptions,pinned,IktklYWh,,
 mr:UZiq3QVW,northstar-redux,northstar-redux,pinned,2xMVbJcV,,in allofcreate-neoforge
 mr:UbFnAd4l,create-jetpack,create-jetpack,pinned,sCwiqLqq,,in create-all-included
@@ -915,7 +915,7 @@ mr:wx2WW8va,mixintrace-reloaded,mixintrace-reloaded,pinned,Ed51QhTa,,in allofcre
 mr:wy2arhik,create-rns,create-rns,pinned,e0ie2eDk,,in allofcreate-neoforge
 mr:x3HZvrj6,immersive-aircraft,immersive-aircraft,pinned,UAcoOTV0,,in create-all-included
 mr:x49wilh8,create-design-n-decor,create-design-n-decor,pinned,uQsIRky8,,in create-all-included
-mr:x63tCwHi,created-music-discs,created-music-discs,held,uS6l0f2i,,Ships hundreds of recipes for absent mods that each fail to load (issue 41)
+mr:x63tCwHi,created-music-discs,created-music-discs,pinned,uS6l0f2i,,in allofcreate-neoforge
 mr:x6ANh9Im,create-smog,create-smog,pinned,IuPaCzrH,,
 mr:xG1YXmVZ,create-ratatouille-fried-delights,create-ratatouille-fried-delights,pinned,cySIKI10,,in allofcreate-neoforge
 mr:xLxyRluH,linear-bearings-fix,linear-bearings-fix,pinned,MQ6XuOMQ,,
