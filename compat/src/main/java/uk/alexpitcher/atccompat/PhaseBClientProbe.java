@@ -67,7 +67,7 @@ public final class PhaseBClientProbe {
                 log("CLIENT READY");
             }
             if (!started) { started=true; log("PROBE STARTED"); }
-            if(!bakedDone){bakedDone=true; auditBaked(mc);}
+            if(!bakedDone){bakedDone=true; auditBaked(mc); auditItemDefinitions(mc);}
             if(pendingFile==null && !itemsDone) {
                 if(earlyPage<itemSheets.size()) {
                     int page=earlyPage;
@@ -188,13 +188,15 @@ public final class PhaseBClientProbe {
             }
             for(var state:matches) {
             try{
-                var model=mc.getBlockRenderer().getBlockModel(state);
+                var visualState=id.contains("industrial_cogwheel")?GearsRemaps.state(state):state;
+                if(visualState!=state)log("REMAP "+state+" -> "+visualState+" legacyMissing="+(mc.getBlockRenderer().getBlockModel(state)==mc.getModelManager().getMissingModel()));
+                var model=mc.getBlockRenderer().getBlockModel(visualState);
                 var sprites=new TreeSet<String>();
                 sprites.add(model.getParticleIcon().contents().name().toString());
                 int quads=0;
                 for(int d=-1;d<6;d++){
                     var face=d<0?null:net.minecraft.core.Direction.values()[d];
-                    var q=model.getQuads(state,face,net.minecraft.util.RandomSource.create(0));
+                    var q=model.getQuads(visualState,face,net.minecraft.util.RandomSource.create(0));
                     quads+=q.size();
                     for(var quad:q)sprites.add(quad.getSprite().contents().name().toString());
                 }
@@ -205,6 +207,22 @@ public final class PhaseBClientProbe {
             }
         }
         log("BAKED COMPLETE ok="+ok+" missing="+missing+" unregistered="+absent+" invalid="+unmatched+" errors="+errors);
+    }
+
+    private static void auditItemDefinitions(Minecraft mc) {
+        for(String id:List.of("create_the_air_wars:anti_aircraft_launcher","create_sa:chains","createsprings:hitbox_hat","ntgl:silencer")){
+            var key=ResourceLocation.parse(id);
+            try{
+                var stack=new ItemStack(BuiltInRegistries.ITEM.get(key));
+                var model=mc.getItemRenderer().getModel(stack,mc.level,mc.player,0);
+                log("ITEM MODEL "+id+" custom="+model.isCustomRenderer()+" particle="+model.getParticleIcon().contents().name()+" class="+stack.getItem().getClass().getName());
+                var resource=mc.getResourceManager().getResource(ResourceLocation.fromNamespaceAndPath(key.getNamespace(),"models/item/"+key.getPath()+".json"));
+                if(resource.isPresent())try(var reader=resource.get().openAsReader()){
+                    var obj=JsonParser.parseReader(reader).getAsJsonObject();
+                    log("ITEM DEFINITION "+id+" parent="+obj.get("parent")+" loader="+obj.get("loader")+" textures="+obj.get("textures"));
+                }
+            }catch(Throwable e){log("ITEM DEFINITION ERROR "+id+" "+e);}
+        }
     }
 
     // Paint a sheet into the actual Minecraft GUI framebuffer without replacing
