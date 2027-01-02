@@ -3,8 +3,8 @@ name: Combined compatibility
 # - a push to main checks main
 # - a pull request from this repository is checked alongside Compatibility
 # - a manual run checks main, or a pull request by number, with terrain and a restart
-# A pull request that changes the pack is also joined by an automated client. Alex allowed that one job eight
-# minutes on 2026-12-30 (issue 19); everything else that runs by itself stays under four.
+# A pull request that changes the pack is also joined by an automated client. Alex allowed that one job twelve
+# minutes (eight on 2026-12-30, issue 19; raised on 2027-01-02); everything else that runs by itself stays under four.
 # The code under test runs in a container that never receives the key. See research/CI.md.
 on:
   workflow_dispatch:
@@ -131,8 +131,8 @@ jobs:
       fail-fast: false
       matrix:
         check: ${{ fromJSON(needs.plan.outputs.checks) }}
-    # Regular runs must finish within four minutes, or eight with a client.
-    timeout-minutes: ${{ (inputs.singleplayer || (github.event_name == 'issue_comment' && github.event.comment.body == '/atc singleplayer')) && 60 || (inputs.performance || github.event_name == 'issue_comment') && 45 || needs.plan.outputs.quick != 'true' && 20 || matrix.check == 'client' && 8 || 4 }}
+    # Regular runs must finish within four minutes, or twelve with a client.
+    timeout-minutes: ${{ (inputs.singleplayer || (github.event_name == 'issue_comment' && github.event.comment.body == '/atc singleplayer')) && 60 || (inputs.performance || github.event_name == 'issue_comment') && 45 || needs.plan.outputs.quick != 'true' && 20 || matrix.check == 'client' && 12 || 4 }}
     env:
       WORK: ${{ github.workspace }}/run
       VERSION: ${{ needs.plan.outputs.sha }}
