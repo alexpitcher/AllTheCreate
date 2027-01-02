@@ -14,7 +14,7 @@ Until the first release is published it is a draft, so sign in to GitHub with an
 2. Update Prism Launcher to 11.0.3 or later. CurseForge downloads have needed an API key since July 2026, and [older versions do not send one](https://github.com/PrismLauncher/PrismLauncher/releases).
 3. In Prism: **Add Instance → Import**, choose the file. Prism fetches the mods, NeoForge and Minecraft.
 4. Prism 11.1 and later list the mods that do not come from Modrinth and ask whether you trust them. Tick the box to continue. Expect the CurseForge files, a few from GitHub, and our own `atccompat`.
-5. In the instance settings, give it 8 GB of memory and Java 21. Our automated test plays with a limit of 6 GB and peaked at 5.2 GB, with up to 3.4 GB still in use after a full collection. That was about 75 seconds in a village on a flat world, at a render distance of 4 and with the cheapest graphics. Long sessions, higher render distances and shaders need more, and less than 6 GB is untested.
+5. In the instance settings, give it 4 to 6 GB of memory and Java 21. In one test each on Windows, both joined a dedicated server and flew for 10 minutes or more. At 4 GB, 3.3 to 3.8 GB was in use, so there is little to spare; use 6 GB if the computer has it. The whole game took up to 9.4 GB of the computer's memory at 4 GB and 10.8 GB at 6 GB. Long sessions, higher render distances, shaders and macOS are untested.
 
 On a Mac with Apple silicon, Create Harmonics cannot download FFmpeg, which it needs to play your own audio in its jukeboxes. Other sounds do not need it. To add it, run `brew install ffmpeg`, then link both programs into the instance and restart:
 

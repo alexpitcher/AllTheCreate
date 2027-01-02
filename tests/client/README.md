@@ -27,6 +27,7 @@ test instance, so never point this at a world or instance you want to keep.
 | `Ship`, `Airship`, `Persist`, `Absent` | Sable physics data; run `Persist` after a restart | 136 |
 | `Sounds` | Repaired sounds decode; it cannot tell how they sound | 97 |
 | `Harmonics` | Library buttons with the network cut off | 176 |
+| `Models`, `Looks` | Items and blocks drawn as missing, and a screenshot of connected textures; compare runs with a setting on and off | |
 | `Soak` | Half-hour flight over normal terrain: tick percentiles, memory, stall stacks, flight recording | 90, 150, 177 |
 
 `Soak` needs a default-terrain world: create an empty file `<work folder>/normal-world` before starting the instance,
