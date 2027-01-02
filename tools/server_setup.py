@@ -2,11 +2,10 @@
 
 Needs Python 3 and Java 21, and nothing else. Run it in the folder it was extracted into:
 
-  python3 install.py --mods-from "<Prism instance>/minecraft/mods"
+  python3 install.py
 
-CurseForge's downloads need an API key, so the easy way is to import the client pack into Prism first and
-let this script copy those files. With a key of your own, set CURSEFORGE_API_KEY and leave the option out.
-Every file is checked against the build that passed our tests. No existing file is replaced or deleted.
+Every mod is downloaded from the link the build recorded, the same link the client pack uses. To copy files you
+already have instead, add --mods-from "<Prism instance>/minecraft/mods". Every file is checked against the build that passed our tests. No existing file is replaced or deleted.
 """
 import argparse
 import concurrent.futures
@@ -40,7 +39,7 @@ def fetch(url, dest):
     """Download url. The key goes to CurseForge's own host only, never to where it redirects."""
     headers = {"User-Agent": "AllTheCreate-server-setup"}
     host = urllib.parse.urlsplit(url).hostname
-    if host == CURSEFORGE_HOST:
+    if host == CURSEFORGE_HOST and os.environ.get("CURSEFORGE_API_KEY"):
         request = urllib.request.Request(url, headers={**headers, "x-api-key": os.environ["CURSEFORGE_API_KEY"]})
         try:
             response = urllib.request.build_opener(NoRedirect()).open(request, timeout=120)
@@ -65,8 +64,6 @@ def install(mod, mods, source):
         local = source / dest.name if source else None
         if local and local.is_file() and matches(local, mod["hashes"]):
             shutil.copyfile(local, partial)
-        elif urllib.parse.urlsplit(mod["url"]).hostname == CURSEFORGE_HOST and not os.environ.get("CURSEFORGE_API_KEY"):
-            return "on CurseForge only: use --mods-from, or set CURSEFORGE_API_KEY"
         else:
             fetch(mod["url"], partial)
             if not matches(partial, mod["hashes"]):
