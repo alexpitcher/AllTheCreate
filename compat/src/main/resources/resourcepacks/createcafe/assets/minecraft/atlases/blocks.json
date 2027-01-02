@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "createcafe:block/milk_tea_still",
+      "sprite": "createcafe:flblockuid/milk_tea_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createcafe:block/milk_tea_still",
+      "sprite": "createcafe:flublockid/milk_tea_still"
+    }
+  ]
+}

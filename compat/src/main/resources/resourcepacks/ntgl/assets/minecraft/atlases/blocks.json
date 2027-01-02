@@ -1,0 +1,61 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:weapons/fatman/mini_nuke",
+      "sprite": "ntgl:guns/fatman/mini_nuke"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/copper_ingot",
+      "sprite": "ntgl:item/shotshell"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/iron_ingot",
+      "sprite": "ntgl:item/silencer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:item/power_armor/t45/t45_helmet",
+      "sprite": "nukacraft:item/power_armor/t45/t45_body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:item/power_armor/t45/t45_helmet",
+      "sprite": "nukacraft:item/power_armor/t45/t45_helmet"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:item/power_armor/t45/t45_left_arm",
+      "sprite": "nukacraft:item/power_armor/t45/t45_left_arm"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:item/power_armor/t45/t45_left_leg",
+      "sprite": "nukacraft:item/power_armor/t45/t45_left_leg"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:item/power_armor/t45/t45_right_arm",
+      "sprite": "nukacraft:item/power_armor/t45/t45_right_arm"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:item/power_armor/t45/t45_right_leg",
+      "sprite": "nukacraft:item/power_armor/t45/t45_right_leg"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:weapons/rpg/rpg"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:weapons/hammer/hammer_diamond"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "ntgl:weapons/hammer/hammer_stone"
+    }
+  ]
+}

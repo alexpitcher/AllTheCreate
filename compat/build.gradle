@@ -41,6 +41,82 @@ tasks.register('freezeRecorderTest', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'uk.alexpitcher.atccompat.FreezeRecorderTest'
 }
+tasks.register('firstReadTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.FirstReadTest'
+}
+tasks.register('heapHistogramTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.HeapHistogramTest'
+}
+tasks.register('coloringIndexSnapshotTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.ColoringIndexSnapshotTest'
+}
+tasks.register('physicsDefinitionPassTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.PhysicsDefinitionPassTest'
+}
+tasks.register('railwayStructureFixesTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.RailwayStructureFixesTest'
+}
+tasks.register('roadWorkQueueTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.RoadWorkQueueTest'
+}
+tasks.register('facadeCandidateRegression', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.FacadeCandidateRegression'
+}
+tasks.register('mapSamplingBudgetTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.MapSamplingBudgetTest'
+}
+tasks.register('keptItemsTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.KeptItemsTest'
+}
+tasks.register('entityWaitTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.EntityWaitTest'
+}
+tasks.register('jobSiteTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.JobSiteTest'
+}
+tasks.register('spawnBacklogTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.SpawnBacklogTest'
+}
+tasks.register('downloadLinkTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.alexpitcher.atccompat.DownloadLinkTest'
+}
 tasks.named('check') {
-    dependsOn tasks.named('registrateRegression'), tasks.named('freezeRecorderTest')
+    dependsOn tasks.named('downloadLinkTest')
+}
+tasks.named('check') {
+    dependsOn tasks.named('keptItemsTest')
+    dependsOn tasks.named('entityWaitTest')
+    dependsOn tasks.named('jobSiteTest')
+    dependsOn tasks.named('spawnBacklogTest')
+    dependsOn tasks.named('facadeCandidateRegression'), tasks.named('mapSamplingBudgetTest')
+    dependsOn tasks.named('railwayStructureFixesTest'), tasks.named('roadWorkQueueTest')
+    dependsOn tasks.named('physicsDefinitionPassTest')
+    dependsOn tasks.named('coloringIndexSnapshotTest')
+    dependsOn tasks.named('registrateRegression'), tasks.named('freezeRecorderTest'), tasks.named('firstReadTest'), tasks.named('heapHistogramTest')
 }

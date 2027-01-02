@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/crafting_table_side",
+      "sprite": "chipped:block/workbench/alchemy_bench"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/crafting_table_front",
+      "sprite": "chipped:block/workbench/botanist_workbench"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/loom_side",
+      "sprite": "chipped:block/workbench/loom_table"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/smithing_table_side",
+      "sprite": "chipped:block/workbench/tinkering_table"
+    }
+  ]
+}

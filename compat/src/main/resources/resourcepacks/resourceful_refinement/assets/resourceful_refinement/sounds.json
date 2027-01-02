@@ -1,0 +1,34 @@
+{
+ "pug_launch": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.firework_rocket.launch",
+    "type": "event"
+   }
+  ]
+ },
+ "pug_flight": {
+  "sounds": [
+   {
+    "name": "minecraft:item.elytra.flying",
+    "type": "event"
+   }
+  ]
+ },
+ "pug_land": {
+  "sounds": [
+   {
+    "name": "minecraft:block.anvil.land",
+    "type": "event"
+   }
+  ]
+ },
+ "pug_crash": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.generic.explode",
+    "type": "event"
+   }
+  ]
+ }
+}

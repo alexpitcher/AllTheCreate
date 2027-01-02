@@ -94,7 +94,24 @@ def phase(stages, name, action):
         stages.append({"name": name, "seconds": round(time.monotonic() - start, 3), "status": status})
 
 
+def validate_resources(args):
+    if not 3 <= args.server_memory_gb <= 20 or not 4 <= args.client_memory_gb <= 12:
+        raise ValueError("Server heap must be 3–20 GiB and client heap 4–12 GiB")
+    if not 24 <= args.container_memory_gb <= 48:
+        raise ValueError("Container memory must be 24–48 GiB")
+    if args.server_memory_gb + args.client_memory_gb + 4 > args.container_memory_gb:
+        raise ValueError("Reserve at least 4 GiB inside the container for non-heap memory")
+    if not 1 <= args.cpus <= min(len(os.sched_getaffinity(0)), 12):
+        raise ValueError("CPU limit must be between 1 and the smaller of 12 and available CPUs")
+    # Local Docker daemon only; leave additional memory for the isolated VM itself.
+    available = next((int(line.split()[1]) for line in pathlib.Path("/proc/meminfo").read_text().splitlines()
+                      if line.startswith("MemAvailable:")), 0)
+    if available < (args.container_memory_gb + 2) * 1024 * 1024:
+        raise ValueError("Insufficient available host memory for container plus 2 GiB reserve")
+
+
 def execute(args):
+    validate_resources(args)
     root = args.lab_dir.resolve()
     if root == ROOT or root in ROOT.parents or ROOT in root.parents:
         raise ValueError("Choose a private lab directory outside the repository")
@@ -121,7 +138,14 @@ def execute(args):
         evidence = run / "evidence"
         evidence.mkdir()
         stages = []
-        env.update(ATC_LAB_RUN_ID=run_id, ATC_LAB_ISOLATED="1", RESULTS=str(evidence))
+        env.update(ATC_LAB_RUN_ID=run_id, ATC_LAB_ISOLATED="1", RESULTS=str(evidence),
+                   ATC_LAB_MEMORY_GB=str(args.container_memory_gb), ATC_LAB_CPUS=str(args.cpus))
+        (run / "settings.json").write_text(json.dumps({
+            "commit": args.ref, "server_heap_gib": args.server_memory_gb, "client_heap_gib": args.client_memory_gb,
+            "container_memory_gib": args.container_memory_gb, "cpus": args.cpus, "seed": args.seed, "collector": args.collector,
+            "quick": args.quick, "view_distance": args.view_distance,
+            "simulation_distance": args.simulation_distance, "stay_seconds": args.stay, "terrain_route": args.terrain_route
+        }, indent=2) + "\n")
 
         def command(name, cmd, extra=None, timeout=900):
             # Only operator-visible logs; do not upload downloaded binaries or worlds.
@@ -175,11 +199,16 @@ def execute(args):
             shutil.copy2(jar, server_mods)
             shutil.copytree(server_mods, client_mods, dirs_exist_ok=True)
             command("client-mods", [sys.executable, tool, "client", "--output", str(client_mods)])
-            options = ["--overrides", "--client-memory", "6G", "--stay", str(args.stay),
+            options = ["--overrides", "--collector", args.collector, "--client-memory", f"{args.client_memory_gb}G",
+                       "--server-memory", f"{args.server_memory_gb}G", "--stay", str(args.stay),
+                       "--seed", str(args.seed), "--view-distance", str(args.view_distance),
+                       "--simulation-distance", str(args.simulation_distance), "--perf-output", "/results/performance.json",
                        "--timeout", "900", "--lab-evidence", "/results/screenshots",
                        "--village", "settlements:base_villager", "--expect", "Registered generated vanilla village"]
             if args.quick:
                 options.append("--quick")
+            if args.terrain_route:
+                options.append("--terrain-route")
             command("join", ["bash", box, "run", str(game), str(source), *options], timeout=args.stay + 1500)
             def verify_loader():
                 from logcheck import check_loader
@@ -211,9 +240,20 @@ def main():
     p.add_argument("--accept-eula", action="store_true")
     p.add_argument("--quick", action="store_true", help="Use flat terrain")
     p.add_argument("--stay", type=int, default=75)
+    p.add_argument("--collector", choices=("g1", "parallel"), default="g1")
+    p.add_argument("--terrain-route", action="store_true", help="Exercise three normal-terrain waypoints")
+    p.add_argument("--server-memory-gb", type=int, default=3)
+    p.add_argument("--client-memory-gb", type=int, default=6)
+    p.add_argument("--container-memory-gb", type=int, default=24)
+    p.add_argument("--cpus", type=int, default=min(len(os.sched_getaffinity(0)), 12))
+    p.add_argument("--seed", type=int, default=431902)
+    p.add_argument("--view-distance", type=int, choices=range(4, 13), default=4)
+    p.add_argument("--simulation-distance", type=int, choices=range(4, 13), default=4)
     args = p.parse_args()
     if not args.accept_eula or not args.accepted_reviewed_code or not 30 <= args.stay <= 1800:
         p.error("Confirm reviewed code and EULA; stay must be 30–1800 seconds")
+    if args.terrain_route and (args.quick or args.stay < 300):
+        p.error("--terrain-route requires normal terrain and --stay >= 300")
     if args.ref != subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
                                           env=clean_env(), text=True).strip():
         p.error("Check out the exact reviewed commit before running its controller")

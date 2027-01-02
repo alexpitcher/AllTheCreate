@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/soul_fire_0",
+      "sprite": "create_shimmer:block/ominous_campfire_fire"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/water_flow",
+      "sprite": "create_shimmer:fluid/shimmer_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/deepslate",
+      "sprite": "twilightforest:block/deadrock"
+    }
+  ]
+}

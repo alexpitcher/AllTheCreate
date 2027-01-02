@@ -62,6 +62,8 @@ def verdict(results, limits):
         used = results["heap_in_use_mb"].get("after exploring")
         if used is None or used > max_heap:
             problems.append(f"{used} MB of heap in use after exploring, over the limit of {max_heap}")
+    if max_stall and results["explored_seconds"] > SETTLE and results["longest_stall_ms"]["later"] is None:
+        problems.append("Missing world responsiveness samples after settling")
     if max_stall and (results["longest_stall_ms"]["later"] or 0) > max_stall * 1000:
         problems.append(f"The world stood still for {results['longest_stall_ms']['later'] / 1000:.1f}s, over the limit of {max_stall}")
     if max_gc:
@@ -170,12 +172,13 @@ def main():
         results["distance_blocks"] = abs(end["x"] - start["x"]) + abs(end["z"] - start["z"])
         results["world_ticks"] = end["ticks"] - start["ticks"]
         results["longest_stall_ms"] = {"all": max(m["stall"] for m in seen), "later": max((m["stall"] for m in settled), default=None)}
+        # Snapshot before the diagnostic full GC; do not charge it to the workload.
+        results["allocation"] = allocation(freezes.read_text(encoding="utf-8", errors="replace")) if freezes.is_file() else None
         measure("after exploring")
         if heap := join.memory(gc):
             results["largest_heap_mb"] = heap[0]
         join.report(f"Explored {results['distance_blocks']} blocks in {results['explored_seconds']}s, "
                     f"{results['world_ticks'] / max(1, results['explored_seconds']):.1f} world ticks a second (20 is full speed)")
-        results["allocation"] = allocation(freezes.read_text(encoding="utf-8", errors="replace")) if freezes.is_file() else None
         join.report(f"Allocation: {results['allocation']}")
         join.report(f"Longest time the world stood still: {results['longest_stall_ms']}")
         if problems := verdict(results, limits):

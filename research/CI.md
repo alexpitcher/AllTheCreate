@@ -146,6 +146,8 @@ The client joins the merge of a pull request with main, not main itself. **So te
 
 After the workflow change reaches main, run **Combined compatibility** manually with `performance=true` and `quick=false`, optionally specifying a same-repository PR. It uses the reported real-client seed, normal terrain, view distance 8, simulation distance 6 and a 30-minute connected workload (including existing village, airship and UI checks). The job has a 45-minute ceiling, is never a regular PR job, and does not publish the release-qualifying join artifact or change the Full pack status. Compare main and the candidate separately on the same runner class; repeat runs before drawing conclusions.
 
+The repository owner can alternatively post the exact command `/atc benchmark` as a new comment on [issue #111](https://github.com/alexpitcher/AllTheCreate/issues/111). This is an explicit on-demand main-only benchmark (5 GiB server, 6 GiB client), not a regular CI trigger. Other users, PR comments, edited comments, other issues and arbitrary arguments cannot start it or cancel it. The comment is not executed as code; the existing fixed benchmark arguments and sandbox are used. A workflow dispatch remains available for different heap choices or PR comparisons. Both main benchmark entry points share a concurrency group. For the separate integrated-server / single-player test, the owner can post `/atc singleplayer` on the same issue. This runs the existing 8 GiB, 30-minute flying test with its 60-minute ceiling and separate concurrency group; neither command promotes a release. These are distinct tests, not substitutes for one another.
+
 Download `dedicated-join-performance` for structured elapsed stages, GC pause distributions, heap values at collection boundaries, accumulated server lag warnings and sampled console command round-trip latency. Console latency includes polling and queueing; it is **not** MSPT. The client runs software rendering at 10 FPS/4 chunks and shares the CI host with the server; neither GPU performance nor the separate physical host experience is measured. A failed run still attempts to record measurements; a killed runner may not upload an artifact.
 
 The same arguments can be used locally against fresh prepared server/client folders (see `tools/client_box.sh`):
@@ -175,3 +177,16 @@ Run **Combined compatibility** by hand with `singleplayer=true` and `quick=false
 When a world or the game window does not react for 5 seconds, `atccompat` writes `logs/atccompat-freezes.log` in the game folder: what that thread is doing, twice a second but each stack only once, which other threads are busy, and who allocates memory. A line about memory and allocation follows every 30 seconds, also without a freeze. Every line is on disk at once, so the file is complete up to the moment a game is closed. The file of the game before is kept as `atccompat-freezes-previous.log`. Ask for both when a player reports a freeze. They hold no chat, names or coordinates.
 
 ModernFix 5.29.2 has a watchdog for single-player too. It does not end the game: it logs "A single server tick has taken" after 40 seconds, and then a dump of every thread with its locks. For the locks Java goes through the whole heap, during which everything stands still.
+
+## PR-to-main duplicate testing (issue #171)
+
+A push to `main` does not repeat what its pull request already tested. The `reuse` job asks GitHub for the merged pull request, its newest Compatibility run, the exact successful job set, and the parents and files of the merge candidate that the `candidate (<SHA>)` job names. If the candidate was built on the same `main` and holds exactly the same files, the 29 runtime jobs are skipped. It trusts GitHub's job and commit data, not anything a pull request uploaded.
+
+Everything runs again if workflows, tools or tests changed, `main` moved on, the push was direct, a job failed, was cancelled, skipped or finished after the merge, or GitHub's answer is incomplete. `metadata` always runs. The full-pack server on `main`, the scheduled run and manual runs are unchanged. The skipped jobs produce no per-profile inventory on that push.
+
+To reproduce the report on the main checkout with read-only GitHub CLI authentication:
+
+```sh
+python tools/merge_evidence.py --repo alexpitcher/AllTheCreate --before <previous-main-sha> --after <merged-main-sha>
+python -m unittest discover -s tests -p test_merge_evidence.py -v
+```

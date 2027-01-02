@@ -147,8 +147,73 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".GearsRemap")) {
             return LoadingModList.get().getModFileById("gnkinetics") != null;
         }
-        if (mixinClassName.endsWith(".IsotopePlantMixin")) {
+        if (mixinClassName.endsWith(".NozzleColoringIndexMixin")) {
+            return LoadingModList.get().getModFileById("createfirefightingadd") != null
+                    && LoadingModList.get().getModFileById("create_dragons_plus") != null;
+        }
+        if (mixinClassName.endsWith(".IsotopePlantMixin") || mixinClassName.endsWith(".IsotopeAnimalSpawnMixin")) {
             return LoadingModList.get().getModFileById("isotope") != null;
+        }
+        if (mixinClassName.endsWith("PollutionMixin") && mixinClassName.contains(".Tfmg")) {
+            return LoadingModList.get().getModFileById("tfmg") != null
+                    && LoadingModList.get().getModFileById("adpother") != null;
+        }
+        if (mixinClassName.endsWith(".NavigatorLateKeyMixin")) {
+            return LoadingModList.get().getModFileById("createrailwaysnavigator") != null;
+        }
+        if (mixinClassName.endsWith(".SableDefinitionMixin")) {
+            return LoadingModList.get().getModFileById("sable") != null;
+        }
+        if (mixinClassName.endsWith(".JeiEmptyStackMixin")) {
+            return LoadingModList.get().getModFileById("jei") != null;
+        }
+        if (mixinClassName.endsWith(".NuclearPotionSubtypeMixin")) {
+            return LoadingModList.get().getModFileById("createnuclear") != null;
+        }
+        if (mixinClassName.endsWith(".TracksTagCaseMixin")) {
+            return LoadingModList.get().getModFileById("tracks") != null;
+        }
+        if (mixinClassName.endsWith(".RotaRoadQueueMixin")) {
+            return LoadingModList.get().getModFileById("rota_roads") != null;
+        }
+        if (mixinClassName.endsWith(".RailwayStructureDfuMixin")) {
+            var file = LoadingModList.get().getModFileById("railways");
+            return file != null && file.getMods().stream().anyMatch(mod -> mod.getModId().equals("railways")
+                    && mod.getVersion().toString().equals("0.3.0-beta.2+neoforge-mc1.21.1"));
+        }
+        if (mixinClassName.endsWith(".Ae2FacadeTabMixin")) {
+            return LoadingModList.get().getModFileById("ae2") != null;
+        }
+        if (mixinClassName.endsWith(".LocoMapSamplerMixin")) {
+            return LoadingModList.get().getModFileById("loconautics") != null;
+        }
+        if (mixinClassName.endsWith(".VillageLandWorkMixin")) {
+            return LoadingModList.get().getModFileById("better_than_village") != null;
+        }
+        if (mixinClassName.endsWith(".ClockwareRandomItemMixin") || mixinClassName.endsWith(".ClockwareSlotCompareMixin")) {
+            return LoadingModList.get().getModFileById("clockware") != null;
+        }
+        if (mixinClassName.endsWith(".ComponentHashMixin")) {
+            return LoadingModList.get().getModFileById("recipeessentials") != null;
+        }
+        if (mixinClassName.endsWith(".PipeSourceReadyMixin")) {
+            return LoadingModList.get().getModFileById("create") != null;
+        }
+        if (mixinClassName.endsWith(".JobSiteReadyMixin")) {
+            return LoadingModList.get().getModFileById("settlements") != null;
+        }
+        if (mixinClassName.endsWith(".VillageSpawnQueueMixin") || mixinClassName.endsWith(".ContentFirstReadMixin")
+                || mixinClassName.endsWith(".MillenaireDeployPathsMixin")) {
+            return LoadingModList.get().getModFileById("millenaire") != null;
+        }
+        if (mixinClassName.endsWith(".HarmonicsFfmpegLinkMixin")) {
+            return LoadingModList.get().getModFileById("createharmonics") != null;
+        }
+        if (mixinClassName.endsWith(".QolReachConfigMixin")) {
+            return LoadingModList.get().getModFileById("createqol") != null;
+        }
+        if (mixinClassName.endsWith(".JsonVillagerLoaderMixin")) {
+            return LoadingModList.get().getModFileById("better_lib") != null;
         }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;

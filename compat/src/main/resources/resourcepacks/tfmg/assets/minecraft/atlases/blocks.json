@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "tfmg:block/steel_block",
+      "sprite": "tfmg:block/fuse_block"
+    }
+  ]
+}

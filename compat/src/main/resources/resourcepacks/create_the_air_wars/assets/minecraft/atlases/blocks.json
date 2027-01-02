@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create_the_air_wars:entity/fab_1500",
+      "sprite": "create_the_air_wars:entity/fab_1500"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_the_air_wars:entity/kh101",
+      "sprite": "create_the_air_wars:entity/kh101"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_the_air_wars:misc/white",
+      "sprite": "create_the_air_wars:misc/white"
+    }
+  ]
+}

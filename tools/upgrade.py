@@ -42,6 +42,10 @@ def command(number, text):
             "expect": rf"\[Server\] {marker}$"}
 
 
+COLONY = "UpgradeColony"
+HAS_COLONY = {"name": "the colony is there", "phase": "restart", "command": "autocolony list", "expect": f"'{COLONY}'"}
+
+
 def checks(commands):
     out = [command(i, c) for i, c in enumerate(commands)]
     for c in out:
@@ -71,6 +75,8 @@ def fixture(items, blocks):
         # A generated village in natural terrain.
         f"forceload add {VILLAGE[0] - 96} {VILLAGE[1] - 96} {VILLAGE[0] + 96} {VILLAGE[1] + 96}",
         VILLAGE_COMMAND,
+        # A small colony, founded on the ground under the platform.
+        f"execute positioned 16 0 16 run autocolony spawnat {COLONY}",
         "fill 0 199 0 31 199 31 minecraft:smooth_stone",
         # Rail: a straight line, which Create records in its own track save data.
         "fill 1 200 1 30 200 1 create:track[shape=xo]",
@@ -189,7 +195,7 @@ def upgrade(old, new, work, old_overrides, new_overrides):
     source = run.game("old", old, old_overrides)
     run.boot("old-generate", source, "initial", [], dump=True)
     items, blocks = samples(source, "item", 3), [b for b in samples(source, "block", 3) if b.split(":")[0] not in UNPLACEABLE]
-    run.boot("old-build", source, "restart", checks(fixture(items, blocks)))
+    run.boot("old-build", source, "restart", checks(fixture(items, blocks)) + [HAS_COLONY])
     # Spawn chunks are released so that the next server's own forceload of them succeeds.
     settle = ["tick sprint 100", "forceload remove 0 0 31 31"]
     run.boot("old-settle", source, "restart", checks(settle))
@@ -214,7 +220,7 @@ def upgrade(old, new, work, old_overrides, new_overrides):
     upgraded = run.game("upgraded", new, new_overrides, carry=source)
     run.boot("upgrade-first", upgraded, "initial", [], dump=True)
     # Without forced chunks, a client can join this world with little memory to spare.
-    run.boot("upgrade-restart", upgraded, "restart", checks(["tick sprint 100", "forceload remove all"]))
+    run.boot("upgrade-restart", upgraded, "restart", checks(["tick sprint 100", "forceload remove all"]) + [HAS_COLONY])
     after = worldscan.scan(upgraded / "world")
     report["lost"] = worldscan.compare(before, after)
     old_ids, new_ids = registry_ids(source), registry_ids(upgraded)
