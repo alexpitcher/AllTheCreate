@@ -72,6 +72,7 @@ public final class PhaseBClientProbe {
                 if(earlyPage<itemSheets.size()) {
                     int page=earlyPage;
                     mc.options.hideGui=false;
+                    mc.getToasts().clear();
                     mc.setScreen(new Items(itemSheets.get(page)));
                     queueScreenshot("inventory-world-"+page,()->{earlyPage++;mc.setScreen(null);});
                 } else {itemsDone=true;mc.setScreen(null);mc.options.hideGui=true;}
@@ -207,10 +208,10 @@ public final class PhaseBClientProbe {
     private static void drawSheet(Minecraft mc, List<String> items, GuiGraphics g, int w, int h, boolean retry) {
         g.fill(0,0,w,h,0xff262a30);
         g.drawString(mc.font,"ATC Phase B inventory • "+("in-world sheet "+earlyPage),8,6,0xffffffff);
-        int columns=4, cellWidth=Math.max(30,w/columns),cellHeight=Math.max(42,(h-20)/3);
+        int columns=4, cellWidth=Math.max(30,w/columns),cellHeight=Math.max(42,(h-44)/3);
         for(int i=0;i<items.size();i++){
             String id=items.get(i);
-            int x=(i%columns)*cellWidth+5,y=20+(i/columns)*cellHeight;
+            int x=(i%columns)*cellWidth+5,y=44+(i/columns)*cellHeight;
             g.pose().pushPose();
             g.pose().translate(x+5,y+2,0);
             g.pose().scale(2f,2f,1f);
