@@ -12,9 +12,5 @@
       "id": "createtransmission:transmission_chain",
       "required": false
     }
-  ],
-  "remove": [
-    "createbb:brass_call_bell",
-    "createbb:trapped_brass_call_bell"
   ]
 }
