@@ -11,6 +11,9 @@ import struct
 import zlib
 
 AIR = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
+# Plain underground rock. The pack puts stone blobs and ores into chunks after they are saved, with the old mods too,
+# so rock that became other rock or ore in the same section is not a loss.
+ROCK = {f"minecraft:{name}" for name in ("stone", "deepslate", "granite", "diorite", "andesite", "tuff")}
 
 
 def _nbt(stream):
@@ -171,6 +174,16 @@ def compare(before, after):
         for key, n in after["blocks"].items():
             if n > before["blocks"].get(key, 0):
                 gained[key[:-1]][key[-1]] += n - before["blocks"].get(key, 0)
+        rock = collections.Counter()
+        for name in ROCK & places.keys():
+            for missing, section in places[name]:
+                rock[section] += missing
+        replaced = {section for section, n in rock.items()
+                    if n <= sum(m for other, m in gained[section].items() if other in ROCK or other.endswith("_ore"))}
+        for name in ROCK & set(blocks):
+            places[name] = [(n, section) for n, section in places[name] if section not in replaced]
+            blocks[name] = sum(n for n, _ in places[name])
+        blocks = +blocks
         for name, n in sorted(blocks.items()):
             where = []
             # The largest losses first, each with what stands there now: a road or tunnel shows itself.

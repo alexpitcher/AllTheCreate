@@ -93,10 +93,6 @@ issue,slug,status,reason
 41,create-crushing-quartz,added,Pinned in the materials profile
 41,create-totem-factory,added,Pinned in the materials profile
 41,create-spawnerboxer,added,Pinned in the materials profile
-41,create-ratatouille-fried-delights,held,Requires a newer exact Create version than the pack pins
-41,create-netherite-additions,held,Requires Create Stuff and Additions which is not in the pack
-41,create-cardboard-things,held,Needs Curios 9.6.1 and the pack pins 9.5.1
-41,created-music-discs,held,Ships hundreds of recipes for absent mods that each fail to load
 40,create-balanced-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
 40,create-essential-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
 40,create-few-more-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
@@ -190,7 +186,6 @@ issue,slug,status,reason
 40,almostunified,held,Rewrites recipes pack-wide; needs agreement and its own trial
 40,create-more-pipe-bombs-in-packages,omitted,Lets packages damage terrain; griefing risk on a shared server
 41,createmechanical-confection,alias,Already pinned from CurseForge as create-mechanical-confection
-41,create-chromatic-return,held,About twenty recipes need mods that are not in the pack
 42,amendments,added,Vanilla block improvements; pinned in combined.json
 42,sodium-extra,added,Extra video options; pinned in combined.json
 42,reeses-sodium-options,added,Video options menu; pinned in combined.json
@@ -323,3 +318,40 @@ issue,slug,status,reason
 39,petrolpark-library,alias,Same library as petrolpark
 39,create-chemistry,omitted,"Loader range capped at 21.1.248, below the pack's 21.1.269"
 39,create-rolling-tones,omitted,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare"
+38,aeronautics-claims,omitted,"Overlaps Shtreimel Sable Server Utility, which was added and protects the claims the pack already has"
+38,create-aeronautics-climbable-ropes,alias,This mod is already pinned in the pack
+38,create-blocks-bogies,alias,This mod is already pinned in the pack
+38,create-fast-schematiccannon,alias,This mod is already pinned in the pack
+38,create-pipes-n-physics,omitted,Changes how fluids behave in existing pipe builds; left out until wanted
+38,create-wrencheable-planes,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+38,createloconautics,alias,This mod is already pinned in the pack
+38,hypertubes,alias,This mod is already pinned in the pack
+38,steam-n-rails-neoforge,alias,This mod is already pinned in the pack
+38,waystones-sable,omitted,Builds on Waystones; the owner ruled out Waystones on 2 January 2027
+40,create-better-fps,omitted,Shader-only speed patch; no measured need
+40,create-configurable-machine-outputs,alias,This mod is already pinned in the pack
+40,create-create-dreams-n-desires-no-diamond-recipe,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+40,create-nowheel,omitted,Replaces rendering work already done by Flywheel and Entity Culling in the pack; risk without a measured gain
+40,create-rubberworks-compat,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+40,create-schematicchecker,alias,This mod is already pinned in the pack
+40,create-stam1o-tweaks,omitted,Another player's personal recipe tweaks
+40,create-ui,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+40,create-waystones-recipes,omitted,Builds on Waystones; the owner ruled out Waystones on 2 January 2027
+40,createaddonsfix,omitted,No 1.21.1 file; the newest are for 1.20.1
+40,createbetterfps,omitted,Same mod as create-better-fps
+40,createlazytick,omitted,Changes how often Create machines run; risk to machine behaviour without a measured problem
+40,extra-create-recipe,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-additions-electrum-block,omitted,Create Crafts & Additions 1.7.0 in the pack already has an electrum block
+41,create-cobblestone-deepslate-generators,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-copper-splashing,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-easy-stone-generators-no-obsidian-gen,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-easyfilling,omitted,Overlaps the tank filling fix that was added
+41,create-garnished-reworked,omitted,"Declares itself incompatible with Create: Garnished, which the pack has"
+41,create-oxidation,omitted,"Overlaps Create Oxidized, which the pack has"
+41,create-oxidized,alias,This mod is already pinned in the pack
+41,create-peaceful,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-style-hopper,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+41,create-touch-ups,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+38,copycats-aeronautics-weight,held,Its author has turned off automated downloads on CurseForge; players would have to fetch it by hand
+38,create-aeronauticstoolgun,omitted,Gravity gun and toolgun that can move other players' builds; not for a survival server
+38,create-aeronautics-delivery-required,held,"Needs PonderJS on the server, and PonderJS 2.4.0 crashes a dedicated server by loading a client-only class (run 53245479146)"

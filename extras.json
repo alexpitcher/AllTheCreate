@@ -298,6 +298,118 @@
       "file": 10414983,
       "filename": "cupboard-1.21.1-4.4.jar",
       "sha1": "2a2edafd91e922b76ef976a7edefa66f3aaa6f5f"
+    },
+    {
+      "name": "boatload",
+      "project": 337396,
+      "file": 10403892,
+      "filename": "boatload-1.21.1-6.1.4.jar",
+      "sha1": "b6151216db3798a617ecf78400bdfd2b01fef05b"
+    },
+    {
+      "name": "coasters-engineered",
+      "project": 1643631,
+      "file": 8863559,
+      "filename": "coastersengineered-1.21.1-1.1.1.jar",
+      "sha1": "71238147443c0cf85bc661f0c56a9e6d4d36fd74"
+    },
+    {
+      "name": "drive-by-sable",
+      "project": 1576519,
+      "file": 10264281,
+      "filename": "drivebysable-r2.1.5.jar",
+      "sha1": "e673a4fe445ba2ed7038e3169835d1066f0e3a7e"
+    },
+    {
+      "name": "vs-hose-connectors",
+      "project": 1426984,
+      "file": 10325619,
+      "filename": "VS-Sable-HoseConnectors-0.2.3-1.21.1.jar",
+      "sha1": "a3956526c73e8dfb18319ea6fb4657fdff249cd2"
+    },
+    {
+      "name": "jade-sable-compat",
+      "project": 1530988,
+      "file": 8681404,
+      "filename": "sablejade-1.3.0.jar",
+      "sha1": "beb78d81a4d5768780c8566fa869ced5dbe08263"
+    },
+    {
+      "name": "create-xaeros-map",
+      "project": 1622142,
+      "file": 9321190,
+      "filename": "sablexaeromaps-1.21.1-1.4.2.jar",
+      "sha1": "1a8f809b7346448f9825db4d387a1e4a1439e243"
+    },
+    {
+      "name": "shtreimel-sable-server-utility",
+      "project": 1529625,
+      "file": 9350960,
+      "filename": "shtreimel-neoforge-1.21.1-0.7.0.jar",
+      "sha1": "ba970c5e90677756bd03d7165e04ffa630149d8a"
+    },
+    {
+      "name": "create-numismatics-utils",
+      "project": 1339392,
+      "file": 10071820,
+      "filename": "numismaticsutils-2.4-1.21.1.jar",
+      "sha1": "e14b6fb3c48a078aeff29d64f61e51fa9a5da95f"
+    },
+    {
+      "name": "create-no-touching",
+      "project": 1179503,
+      "file": 9708401,
+      "filename": "create_no_touching-1.9.9-Neo-1.21.1.jar",
+      "sha1": "3650e69fe2b1289bb9bbad1990aa864f01ae7d0f"
+    },
+    {
+      "name": "create-bits-n-tracks-ce",
+      "project": 1749612,
+      "file": 10665483,
+      "filename": "bits_n_tracks-3.2.0.jar",
+      "sha1": "2c47ea78150a8202d6ff9815f4bd900204b56f58"
+    },
+    {
+      "name": "create-more-gyroscopes",
+      "project": 1840426,
+      "file": 10534407,
+      "filename": "create_more_gyroscopes-0.5.0.jar",
+      "sha1": "e47228b19d50274d2b50555668ebe9dc469b1710"
+    },
+    {
+      "name": "create-aeronautics-curios-compat",
+      "project": 1532334,
+      "file": 10353413,
+      "filename": "createaeronauticscurios-neoforge-1.21.1-2.4.jar",
+      "sha1": "c551a785e4d2d7a905fec490660c291fa2d62517"
+    },
+    {
+      "name": "create-ender-storage",
+      "project": 1322998,
+      "file": 6869621,
+      "filename": "createenderstorage-1.1.1.jar",
+      "sha1": "cdb7ccb8534674a7006cb99df5fd78e09de8a184"
+    },
+    {
+      "name": "r-ui-lib",
+      "project": 1731287,
+      "file": 10803327,
+      "filename": "r-ui-lib-neoforge-0.18.0.jar",
+      "sha1": "9793d91463d373fd0c93ac64102b6efa71f97b78"
+    },
+    {
+      "name": "titam-library",
+      "project": 1862541,
+      "file": 10400882,
+      "filename": "titamlib-neoforge-1.21.1-1.0.4.jar",
+      "sha1": "511f5561b9f6ab46ed835ebabfd29b8b45835f38"
+    },
+    {
+      "name": "ender-storage",
+      "project": 245174,
+      "file": 6159037,
+      "filename": "EnderStorage-1.21.1-2.13.0.191.jar",
+      "sha1": "5b5fc717242a9eb2d8b4a5e57ea1a38446722864"
     }
   ],
   "github": [
