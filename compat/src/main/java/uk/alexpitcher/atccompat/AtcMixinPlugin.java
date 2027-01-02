@@ -181,6 +181,10 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             return LoadingModList.get().getModFileById("tfmg") != null
                     && LoadingModList.get().getModFileById("adpother") != null;
         }
+        if (mixinClassName.endsWith(".NtglGrenadeModelMixin")) {
+            return LoadingModList.get().getModFileById("ntgl") != null
+                    && LoadingModList.get().getModFileById("geckolib") != null;
+        }
         if (mixinClassName.endsWith(".NavigatorLateKeyMixin")) {
             return LoadingModList.get().getModFileById("createrailwaysnavigator") != null;
         }
