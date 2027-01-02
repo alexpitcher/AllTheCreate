@@ -70,7 +70,7 @@ cf:1288893,aoc-core,aoc-core,unsuitable,8210441,,Another pack's own core or data
 cf:1294279,create-train-parts,create-train-parts,alias,8482079,,same name as mr:h0bu4oDk; confirm before relying on it
 cf:1312371,sable,sable,alias,8263584,,same name as mr:T9PomCSv; confirm before relying on it
 cf:1312780,create-ornithopter-glider,create-ornithopter-glider,alias,9258973,,same name as mr:A30Sq5Gt; confirm before relying on it
-cf:1316585,industrialized-architecture,industrialized-architecture,pinned,7350975,,in all-of-create-aeronautics
+cf:1316585,industrialized-architecture,industrialized-architecture,unsuitable,7350975,,"Its author blocks automated downloads on CurseForge, so the pack cannot fetch or ship it (issue 39)"
 cf:1317252,create-blocks-bogies,create-blocks-bogies,alias,7471348,,This mod is already pinned in the pack (issue 38)
 cf:1319223,create-more-package-couriers,create-more-package-couriers,alias,8127223,,same name as mr:GRqrodjM; confirm before relying on it
 cf:1320115,create-sophisticated-backpacks-compat,create-sophisticated-backpacks-compat,alias,6844021,,same name as mr:BAEkFrvn; confirm before relying on it

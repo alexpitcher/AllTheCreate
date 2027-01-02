@@ -341,3 +341,4 @@ issue,slug,status,reason
 38,copycats-aeronautics-weight,held,Its author has turned off automated downloads on CurseForge; players would have to fetch it by hand
 38,create-aeronauticstoolgun,omitted,Gravity gun and toolgun that can move other players' builds; not for a survival server
 38,create-aeronautics-delivery-required,held,"Needs PonderJS on the server, and PonderJS 2.4.0 crashes a dedicated server by loading a client-only class (run 53245479146)"
+39,industrialized-architecture,omitted,"Its author blocks automated downloads on CurseForge, so the pack cannot fetch or ship it"
