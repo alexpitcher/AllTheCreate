@@ -93,9 +93,6 @@ issue,slug,status,reason
 41,create-crushing-quartz,added,Pinned in the materials profile
 41,create-totem-factory,added,Pinned in the materials profile
 41,create-spawnerboxer,added,Pinned in the materials profile
-41,create-ratatouille-fried-delights,held,Requires a newer exact Create version than the pack pins
-41,create-netherite-additions,held,Requires Create Stuff and Additions which is not in the pack
-41,create-cardboard-things,held,Needs Curios 9.6.1 and the pack pins 9.5.1
 41,created-music-discs,held,Ships hundreds of recipes for absent mods that each fail to load
 40,create-balanced-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
 40,create-essential-recipes,omitted,Rewrites recipes or balance; issue 40 says to exclude unless agreed
