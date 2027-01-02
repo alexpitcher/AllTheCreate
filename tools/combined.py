@@ -53,7 +53,7 @@ if __name__ == '__main__':
         aliases = {328085:'create',419699:'architectury-api',388172:'geckolib',676721:'create-aeronautics',
                    382216:'blueprint',1601871:'create-coasters-simulated',968398:'copycats',1312371:'sable',
                    889722:'numismatics',309927:'curios',1398383:'create-bits-n-bobs',242818:'codechicken-lib',455508:'iris'}
-        provided = {i for i,s in aliases.items() if any(r['slug']==s and (output/r['filename']).is_file() for r in rows)}
+        provided = {i for i,s in aliases.items() if any(r['slug']==s and (r['server']=='unsupported' or (output/r['filename']).is_file()) for r in rows)}
         curseforge.install(output, None, extras['files'], provided, extras['overrides'])
     if args.step == 'client':
         # Turn a copy of the server's mods folder into the client's.
