@@ -6,7 +6,7 @@ world it generates itself. **Never give it a real world or a player's save.**
 ## What one run does
 
 1. The old server generates a world and builds content in it: a village, a track line, a powered millstone,
-   fluids, a moving rope pulley, a villager, and chests and placed blocks sampled from every mod that has them.
+   fluids, a moving rope pulley, a villager, a colony, and chests and placed blocks sampled from every mod that has them.
 2. The stopped server's `world/`, `config/` and `defaultconfigs/` are backed up, with a SHA-256.
 3. A copy starts on the candidate server, saves, and starts again.
 4. The files of the upgraded world are compared with the old ones: chunks, block counts per chunk section,
@@ -21,7 +21,7 @@ The report has the result, what was lost, load messages the old server did not s
 **In GitHub Actions:** run *Upgrade and rollback* by hand on `main`. `old` is the commit of the version
 players have now. Leave `pr` empty to upgrade to `main`, or give a pull request number. It uses the whole
 pack, including the CurseForge mods, and then joins the upgraded world with a game client.
-Download the `upgrade-report` artifact. The upgraded-world client join gives the server 6 GB of heap instead of the usual 3 GB; the client gets 6 GB.
+Download the `upgrade-report` artifact. The upgraded-world client join gives the server 3 GB of heap and the client 6 GB, which is what the CI machine can hold.
 
 Run it before merging or releasing a change to the NeoForge or Minecraft version, a compatibility change,
 the removal or downgrade of a mod, or a risky addition.
@@ -38,7 +38,7 @@ Use `--old-overrides` and `--new-overrides` when the versions have different `ov
 
 ## What it does not show
 
-- **A colony.** Founding one needs MineColonies and more than a console command; it is not in the fixture.
+- **A grown colony.** The fixture founds one and checks it is still there; it has no developed buildings or workers to compare.
 - **Trains, stations, rail signals and player-built contraptions.** The fixture has plain track and one pulley.
 - **Players:** their inventories, positions and advancements.
 - **Changes in value.** A block, item or entity that survives with different settings or contents counts as
