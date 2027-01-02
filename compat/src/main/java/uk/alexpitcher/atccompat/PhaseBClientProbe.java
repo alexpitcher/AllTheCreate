@@ -57,7 +57,6 @@ public final class PhaseBClientProbe {
                 for(int i=0;i<valid.size();i+=12)itemSheets.add(new ArrayList<>(valid.subList(i,Math.min(i+12,valid.size()))));
                 log("INVENTORY registered="+valid.size()+" candidates="+selected.size()+" sheets="+itemSheets.size());
             }
-            if(!bakedDone){bakedDone=true; auditBaked(mc);}
             if(mc.player==null || mc.level==null)return;
             if (!ready) {
                 if(!Files.exists(OUT.resolve("begin"))) return;
@@ -68,12 +67,14 @@ public final class PhaseBClientProbe {
                 log("CLIENT READY");
             }
             if (!started) { started=true; log("PROBE STARTED"); }
-            if(pendingFile==null && !itemsDone && earlyPage>=itemSheets.size()) {
-                if(!retryItems.isEmpty()){
-                    var retry=new ArrayList<>(retryItems);retryItems.clear();
-                    mc.setScreen(new Items(retry));
-                    queueScreenshot("items-world-retry",()->{itemsDone=true;mc.setScreen(null);mc.options.hideGui=true;});
-                } else {itemsDone=true;mc.options.hideGui=true;}
+            if(!bakedDone){bakedDone=true; auditBaked(mc);}
+            if(pendingFile==null && !itemsDone) {
+                if(earlyPage<itemSheets.size()) {
+                    int page=earlyPage;
+                    mc.options.hideGui=false;
+                    mc.setScreen(new Items(itemSheets.get(page)));
+                    queueScreenshot("inventory-world-"+page,()->{earlyPage++;mc.setScreen(null);});
+                } else {itemsDone=true;mc.setScreen(null);mc.options.hideGui=true;}
             } else if(pendingFile==null && itemsDone && Files.exists(OUT.resolve("coins.ready")) && !Files.exists(OUT.resolve("coins.captured"))) {
                 if(++coinWait>=8) {
                     mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -146,18 +147,8 @@ public final class PhaseBClientProbe {
     }
     private static void frameDone(RenderFrameEvent.Post event) {
         var mc = Minecraft.getInstance();
-        if(cases!=null && mc.getOverlay()==null && earlyPage<itemSheets.size()){
-            try {
-                mc.getMainRenderTarget().bindWrite(false);
-                var g=new GuiGraphics(mc,mc.renderBuffers().bufferSource());
-                var w=mc.getWindow().getGuiScaledWidth();var h=mc.getWindow().getGuiScaledHeight();
-                drawSheet(mc,itemSheets.get(earlyPage),g,w,h,false);
-                Screenshot.grab(OUT.toFile(),"inventory-"+earlyPage+".png",mc.getMainRenderTarget(),r->log("SCREENSHOT "+r.getString()));
-            }catch(Throwable e){log("INVENTORY FRAME ERROR "+earlyPage+" "+e);}
-            earlyPage++;
-            return;
-        }
         if(pendingFile==null || ++pendingFrames<3)return;
+        var mc=Minecraft.getInstance();
         String file=pendingFile;
         Runnable done=pendingDone;
         pendingFile=null;pendingDone=null;
@@ -179,14 +170,18 @@ public final class PhaseBClientProbe {
             if(!BuiltInRegistries.BLOCK.containsKey(key)){absent++;log("BAKED UNREGISTERED "+row);continue;}
             var block=BuiltInRegistries.BLOCK.get(key);
             var wanted=props.isEmpty()?new String[0]:props.split(",");
-            var found=block.getStateDefinition().getPossibleStates().stream().filter(state->{
+            var matches=block.getStateDefinition().getPossibleStates().stream().filter(state->{
                 var text=state.toString();
                 var bracket=text.indexOf('[');
                 var actual=bracket<0?List.<String>of():Arrays.asList(text.substring(bracket+1,text.length()-1).split(","));
                 return Arrays.stream(wanted).allMatch(actual::contains);
-            }).findFirst();
-            if(found.isEmpty()){unmatched++;log("BAKED INVALID STATE "+row);continue;}
-            var state=found.get();
+            }).toList();
+            if(matches.isEmpty()){unmatched++;log("BAKED INVALID STATE "+row);continue;}
+            if(!id.contains("industrial_cogwheel")){
+                var dry=matches.stream().filter(v->!v.toString().contains("brinelogged=true")&&!v.toString().contains("waterlogged=true")).findFirst().orElse(matches.getFirst());
+                matches=List.of(dry);
+            }
+            for(var state:matches) {
             try{
                 var model=mc.getBlockRenderer().getBlockModel(state);
                 var sprites=new TreeSet<String>();
@@ -202,6 +197,7 @@ public final class PhaseBClientProbe {
                 if(bad)missing++;else ok++;
                 log("BAKED "+row+" actual="+state+" quads="+quads+" missing="+bad+" sprites="+sprites);
             }catch(Throwable e){errors++;log("BAKED ERROR "+row+" "+e);}
+            }
         }
         log("BAKED COMPLETE ok="+ok+" missing="+missing+" unregistered="+absent+" invalid="+unmatched+" errors="+errors);
     }
@@ -210,7 +206,7 @@ public final class PhaseBClientProbe {
     // the title/connection screen, so a slow handshake cannot suppress the evidence.
     private static void drawSheet(Minecraft mc, List<String> items, GuiGraphics g, int w, int h, boolean retry) {
         g.fill(0,0,w,h,0xff262a30);
-        g.drawString(mc.font,"ATC Phase B inventory • "+(retry?"in-world retry":"sheet "+earlyPage),8,6,0xffffffff);
+        g.drawString(mc.font,"ATC Phase B inventory • "+("in-world sheet "+earlyPage),8,6,0xffffffff);
         int columns=4, cellWidth=Math.max(30,w/columns),cellHeight=Math.max(42,(h-20)/3);
         for(int i=0;i<items.size();i++){
             String id=items.get(i);
