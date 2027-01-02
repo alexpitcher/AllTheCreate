@@ -41,6 +41,29 @@ Prism 12.0.0 imported all of the pack's Modrinth files correctly. Its CurseForge
 
 To copy files a client already has instead of downloading them again, add `--mods-from "<Prism instance>/minecraft/mods"`.
 
+#### Generate the world before people play
+
+A server that has to make new terrain while someone explores spends its time on that. Generating it beforehand with Chunky, which is in the pack, moves the work to a time when nobody is waiting. On a test server (i9-9900KF, 8 GB heap) a 160 by 160 block patch loaded in under a second from pre-generated terrain, against 9 to 13 seconds when it had to be made.
+
+Do this once on a new world, with nobody online. In the server console:
+
+```
+chunky spawn
+chunky shape square
+chunky radius 5000
+chunky start
+```
+
+`chunky pause` and `chunky continue` stop and resume it, including after a restart. `chunky progress` shows the rate and time left.
+
+A 1,000 block pilot ran at 27 chunks a second and added 275 MB. Scaled up, radius 5000 is about 390,000 chunks, 4 hours and 7 GB on that machine. Slower processor cores take longer. This covers the Overworld only.
+
+Things to know:
+
+- SimpleBackups is on by default: a full copy of the world every two hours, up to 10 copies and 25 GB, in `simplebackups/`. With a pre-generated world, check the disk has room, or change `config/simplebackups-common.toml`.
+- Players can still walk past the generated area. If you want them stopped at its edge, use `worldborder center` with the spawn position that `chunky spawn` printed, then `worldborder set 10000`.
+- Rota Roads plans more roads as structures are generated. Let `rotaroads status` show nothing pending before people join.
+
 ### Publish a release
 
 In Actions, run [Release](https://github.com/alexpitcher/AllTheCreate/actions/workflows/release.yml) on main. The draft's last line gives the two inputs. It publishes the same files as a pre-release that everyone can see, and does not rebuild the client pack.

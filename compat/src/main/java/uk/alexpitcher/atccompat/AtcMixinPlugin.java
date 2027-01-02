@@ -34,6 +34,29 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
             serializeRegistrateListeners(target);
         } else if (mixinClassName.endsWith(".GarnishedJeiMixin")) {
             registerOnce(target);
+        } else if (mixinClassName.endsWith(".ConnectionForwardingReadyMixin")) {
+            forwardOnlyThroughReadyChunks(target);
+        }
+    }
+
+    private static void forwardOnlyThroughReadyChunks(ClassNode target) {
+        int changed = 0;
+        for (MethodNode method : target.methods) {
+            if (!method.name.endsWith("create_connected$forwardConnection")) {
+                continue;
+            }
+            for (AbstractInsnNode node : method.instructions.toArray()) {
+                if (node instanceof MethodInsnNode call && call.owner.equals("net/minecraft/world/level/Level")
+                        && call.name.equals("getBlockState")) {
+                    method.instructions.set(node, new MethodInsnNode(Opcodes.INVOKESTATIC,
+                            "uk/alexpitcher/atccompat/LoadedChunks", "blockOrAir",
+                            "(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"));
+                    changed++;
+                }
+            }
+        }
+        if (changed == 0) {
+            throw new IllegalStateException("ATC compat: Create Connected no longer forwards kinetic connections this way; review this fix");
         }
     }
 
@@ -202,6 +225,15 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.endsWith(".PipeSourceReadyMixin")) {
             return LoadingModList.get().getModFileById("create") != null;
+        }
+        if (mixinClassName.endsWith(".BogeyShaftReadyMixin")) {
+            return LoadingModList.get().getModFileById("loconautics") != null;
+        }
+        if (mixinClassName.endsWith(".ContainerControllerReadyMixin")) {
+            return LoadingModList.get().getModFileById("gadgetsngizmos") != null;
+        }
+        if (mixinClassName.endsWith(".ConnectionForwardingReadyMixin")) {
+            return LoadingModList.get().getModFileById("create_connected") != null;
         }
         if (mixinClassName.endsWith(".JobSiteReadyMixin")) {
             return LoadingModList.get().getModFileById("settlements") != null;

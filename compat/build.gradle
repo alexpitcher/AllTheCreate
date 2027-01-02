@@ -26,6 +26,8 @@ neoForge {
 sourceSets {
     stubs
 }
+// The stubs name Minecraft classes too.
+neoForge.addModdingDependenciesTo(sourceSets.stubs)
 dependencies {
     compileOnly sourceSets.stubs.output
 }

@@ -4,6 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Minecraft calls a chunk loaded as soon as it has been asked for, even while it is still being generated. Reading a
@@ -19,6 +21,11 @@ public final class LoadedChunks {
             return server.getChunkSource().getChunkNow(chunkX, chunkZ) != null;
         }
         return level.hasChunk(chunkX, chunkZ);
+    }
+
+    /** The block there, or air while its chunk cannot be read right away. */
+    public static BlockState blockOrAir(Level level, BlockPos pos) {
+        return level.isClientSide || isReady(level, pos) ? level.getBlockState(pos) : Blocks.AIR.defaultBlockState();
     }
 
     public static boolean isReady(Level level, BlockPos pos) {
