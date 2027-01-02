@@ -147,7 +147,6 @@ public final class PhaseBClientProbe {
         pendingFile=file;pendingDone=done;pendingFrames=0;
     }
     private static void frameDone(RenderFrameEvent.Post event) {
-        var mc = Minecraft.getInstance();
         if(pendingFile==null || ++pendingFrames<3)return;
         var mc=Minecraft.getInstance();
         String file=pendingFile;
