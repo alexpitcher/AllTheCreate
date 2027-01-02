@@ -27,3 +27,9 @@ test instance, so never point this at a world or instance you want to keep.
 | `Ship`, `Airship`, `Persist`, `Absent` | Sable physics data; run `Persist` after a restart | 136 |
 | `Sounds` | Repaired sounds decode; it cannot tell how they sound | 97 |
 | `Harmonics` | Library buttons with the network cut off | 176 |
+| `Soak` | Half-hour flight over normal terrain: tick percentiles, memory, stall stacks, flight recording | 90, 150, 177 |
+
+`Soak` needs a default-terrain world: create an empty file `<work folder>/normal-world` before starting the instance,
+and the test mod opens `atc-normal` (survival difficulty, fixed seed 20270102) instead. Delete the world first for a
+cold run, and give the check a long timeout (`--timeout 2900`). An empty `<work folder>/soak-short` cuts it to seven
+minutes.
