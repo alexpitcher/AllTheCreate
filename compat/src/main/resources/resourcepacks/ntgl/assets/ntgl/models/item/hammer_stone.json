@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ntgl:weapons/hammer/hammer_stone"
+    "layer0": "ntgl:item/atc_compat/hammer_stone"
   }
 }

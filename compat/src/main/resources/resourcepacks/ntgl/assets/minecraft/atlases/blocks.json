@@ -7,17 +7,17 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "minecraft:item/copper_ingot",
+      "resource": "ntgl:item/atc_compat/shotshell",
       "sprite": "ntgl:item/shotshell"
     },
     {
       "type": "minecraft:single",
-      "resource": "minecraft:item/iron_ingot",
+      "resource": "ntgl:item/atc_compat/silencer",
       "sprite": "ntgl:item/silencer"
     },
     {
       "type": "minecraft:single",
-      "resource": "ntgl:item/power_armor/t45/t45_helmet",
+      "resource": "ntgl:item/atc_compat/t45_torso",
       "sprite": "nukacraft:item/power_armor/t45/t45_body"
     },
     {
