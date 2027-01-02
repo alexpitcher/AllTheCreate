@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ntgl:weapons/rpg/rpg"
+    "layer0": "ntgl:item/atc_compat/rpg"
   }
 }
