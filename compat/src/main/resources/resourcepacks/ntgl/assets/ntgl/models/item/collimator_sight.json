@@ -1,3 +1,6 @@
 {
-  "parent": "minecraft:item/iron_ingot"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ntgl:item/atc_compat/collimator_sight"
+  }
 }
