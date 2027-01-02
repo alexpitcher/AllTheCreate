@@ -31,7 +31,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Test-only mod, never part of the pack. Opens a disposable flat world and runs each check jar dropped into
+ * Test-only mod, never part of the pack. Opens a disposable flat world (default terrain while the work folder holds a file named normal-world) and runs each check jar dropped into
  * the folder named by -Datcprobe.dir, so a check can be changed without starting the game again.
  */
 @Mod("atcprobe")
@@ -136,16 +136,18 @@ public class Probe {
     }
 
     private static void open(Minecraft mc) {
-        String name = "atc-verify";
+        boolean normal = Files.exists(DIR.resolve("normal-world"));
+        String name = normal ? "atc-normal" : "atc-verify";
         WorldOpenFlows flows = mc.createWorldOpenFlows();
         if (mc.getLevelSource().levelExists(name)) {
             flows.openWorld(name, () -> mc.setScreen(new TitleScreen()));
             return;
         }
-        var settings = new LevelSettings(name, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(),
+        var settings = new LevelSettings(name, GameType.CREATIVE, false, normal ? Difficulty.NORMAL : Difficulty.PEACEFUL, true, new GameRules(),
                 WorldDataConfiguration.DEFAULT);
-        flows.createFreshLevel(name, settings, new WorldOptions(1L, false, false),
-                access -> access.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value()
+        flows.createFreshLevel(name, settings, new WorldOptions(normal ? 20270102L : 1L, normal, false),
+                access -> access.registryOrThrow(Registries.WORLD_PRESET)
+                        .getHolderOrThrow(normal ? WorldPresets.NORMAL : WorldPresets.FLAT).value()
                         .createWorldDimensions(), mc.screen);
     }
 
