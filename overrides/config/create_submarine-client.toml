@@ -1,0 +1,3 @@
+[client]
+	# The pack sets the mod up, so its welcome and safety screens only get in the way (issue 242).
+	disableStartupScreens = true
