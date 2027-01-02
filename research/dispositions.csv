@@ -265,19 +265,12 @@ issue,slug,status,reason
 39,colorful-catalysts,omitted,"Its Dye Depot recipes have no load condition and replace every vanilla concrete powder recipe with a broken one"
 39,create-dynamic-lights,omitted,"Needs mod id sodiumdynamiclights; the pinned Sodium Dynamic Lights is sodium_dynamic_lights, so the add-on does not see it"
 37,aeroscapes-islands,omitted,"The full-pack server hung while creating the world with it in the pack (run 52928691356); suspected, not proven"
-37,biomes-o-plenty,held,Changes terrain generation and adds 22 MB to a client that is near its join time limit
-37,irons-spells-n-spellbooks,held,A whole magic system (14 MB); held for the client join time limit and Alex's call on theme
-37,waystones,held,Teleporting undercuts rail travel; Alex's call
+37,waystones,omitted,No Waystones or teleporting (Alex, 2027-01-02)
 37,tofucraftreload,omitted,Food mod of 11 MB; the pack already has several
-37,backpacked,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
-37,create-advancement-plagues,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
-37,ender-storage-1-8,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
-37,loot-integrations,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
-37,structure-essentials-forge-fabric,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
+37,create-advancement-plagues,omitted,A resource pack of textures rather than a mod; left as a per-player choice like other resource packs (issue 43)
 39,create-arbitrary,omitted,Small recipe extras that repeat other add-ons
 39,create-armored-constructs,omitted,Military building parts; Create Big Cannons and the gun mods cover this
 39,create-better-pumps,omitted,Beta 0.0.3 pump variants that repeat existing pumps
-39,create-broken-bad-fabric,held,Drug production theme; Alex's call
 39,create-cold-sweat,omitted,"Only does something with Cold Sweat, which is not in the pack"
 39,create-compression,omitted,"Compressed blocks, which Create Compressed already adds"
 39,create-electro-energetics,omitted,Overlaps the electricity mods already in the pack
@@ -287,12 +280,10 @@ issue,slug,status,reason
 39,create-metalwork,omitted,Competes with brass alloying: the Metallurgy alloy check failed with it
 39,create-mortar-mango-edition,omitted,Compatibility recipes only
 39,create-originium-industry,omitted,Niche crossover theme
-39,create-realism,held,Changes how trains behave; needs a play test first
 39,create-reforged-foundations,omitted,Recipe set aimed at skyblock and flat worlds
 39,create-rocked-and-decadent,omitted,Small recipe extras
 39,create-simple-ore-doubling,omitted,"Raises ore yield, which pinned processing add-ons already do"
-39,create-teleporters,held,Teleporting undercuts rail travel; Alex's call
-39,create-wizardry,held,"Needs Iron's Spells, which is held"
+39,create-teleporters,omitted,No Waystones or teleporting (Alex, 2027-01-02)
 39,create_ore_factory,omitted,Recipe extras that repeat ore processing
 39,createbutter-cat,omitted,Novelty power source
 39,createdefensive,omitted,Military add-on; Create Big Cannons and the gun mods cover this
@@ -300,12 +291,8 @@ issue,slug,status,reason
 39,full-bloom,omitted,"Replaces villager trading, which Settlements and MineColonies rely on"
 39,more-create-burners,omitted,"Burners, which pinned add-ons already add"
 39,orb-create,omitted,Changes what every ore drops
-39,petrolpark,held,"Library for Petrol's Parts, which is held"
-39,petrols-parts,held,Needs Bits 'n' Bobs 2.3.5 or newer
 39,saros-create,omitted,Recipe extras
-39,create-charcoal-bulk-haunting,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
-39,create-split-the-atom,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
-39,industrialized-architecture,held,"CurseForge only; cloud sessions cannot download it, so it is not assessed"
+39,create-charcoal-bulk-haunting,omitted,"A datapack turning charcoal into coal, which makes a resource easier (Alex, 2027-01-02)"
 39,create-dreams-desires,alias,"Same mod as create-dreams-and-desires, already pinned"
 39,create-escalated,alias,"Same mod as escalated, already pinned"
 39,petrolpark-library,alias,Same library as petrolpark
@@ -347,3 +334,4 @@ issue,slug,status,reason
 38,copycats-aeronautics-weight,held,Its author has turned off automated downloads on CurseForge; players would have to fetch it by hand
 38,create-aeronauticstoolgun,omitted,Gravity gun and toolgun that can move other players' builds; not for a survival server
 38,create-aeronautics-delivery-required,held,"Needs PonderJS on the server, and PonderJS 2.4.0 crashes a dedicated server by loading a client-only class (run 53245479146)"
+39,industrialized-architecture,omitted,"Its author blocks automated downloads on CurseForge, so the pack cannot fetch or ship it"
