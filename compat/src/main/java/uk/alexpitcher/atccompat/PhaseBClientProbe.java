@@ -158,7 +158,6 @@ public final class PhaseBClientProbe {
             return;
         }
         if(pendingFile==null || ++pendingFrames<3)return;
-        var mc=Minecraft.getInstance();
         String file=pendingFile;
         Runnable done=pendingDone;
         pendingFile=null;pendingDone=null;
