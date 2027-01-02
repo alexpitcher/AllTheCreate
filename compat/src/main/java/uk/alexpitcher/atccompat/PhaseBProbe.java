@@ -13,6 +13,7 @@ import java.io.RandomAccessFile;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.List;
 
 /** Disposable server-side fixture; never merge into shipped pack. */
 public final class PhaseBProbe {
@@ -21,7 +22,7 @@ public final class PhaseBProbe {
     static JsonObject cases;
     private static int blockPage, sx, sy, sz, waitTicks;
     private static boolean stageBuilt, stopAllowed, waitingSnapshot;
-    private static int coinPhase;
+    private static int coinPhase, extraPhase;
     private static net.minecraft.core.BlockPos coinBreak;
     private static long deadline;
 
@@ -119,7 +120,8 @@ public final class PhaseBProbe {
                 for(var id:coins) {
                     if(count>=6)break;
                     var pos=new net.minecraft.core.BlockPos(sx+(count%3)*4+2,sy,sz+(count/3)*4+2);
-                    var stack=new ItemStack(BuiltInRegistries.ITEM.get(id),16);
+                    var stack=new ItemStack(BuiltInRegistries.ITEM.get(id),new int[]{1,9,16,32,9,16}[count]);
+                    player.setYRot(new float[]{0,90,180,270,0,90}[count]);
                     player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,stack);
                     var base=pos.below();
                     var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(base).add(0,0.5,0),net.minecraft.core.Direction.UP,base,false);
@@ -151,6 +153,7 @@ public final class PhaseBProbe {
                     log("COIN FORCED FALLBACK "+player.serverLevel().getBlockState(coinBreak));
                 }
                 player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                command(server, "tp @p "+(sx+6)+" "+(sy+10)+" "+(sz-5)+" 0 55");
                 Files.writeString(OUT.resolve("coins.pos"),coinBreak.getX()+" "+coinBreak.getY()+" "+coinBreak.getZ());
                 flag("coins.ready");
                 return;
@@ -177,6 +180,23 @@ public final class PhaseBProbe {
                 waitingSnapshot=false;return;
             }
             if (blockPage == pages.size()) {
+                if(extraPhase==0){
+                    extraPhase=1;
+                    extraStage(server,player);
+                    waitTicks=20;
+                    return;
+                }
+                if(extraPhase==1){
+                    extraPhase=2;
+                    var level=player.serverLevel();
+                    for(var pos:List.of(new net.minecraft.core.BlockPos(sx+11,sy,sz+2),new net.minecraft.core.BlockPos(sx+12,sy,sz+2))) {
+                        var be=level.getBlockEntity(pos);
+                        if(be!=null)try{log("KINETIC "+pos+" "+be.getClass().getName()+" speed="+be.getClass().getMethod("getSpeed").invoke(be));}catch(Exception e){log("KINETIC ERROR "+e);}
+                    }
+                    flag("extra.ready");
+                    return;
+                }
+                if (!Files.exists(OUT.resolve("extra.captured")))return;
                 if (!Files.exists(OUT.resolve("blocks-done"))) { flag("blocks-done"); log("BLOCK PAGES COMPLETE "+blockPage); }
                 return;
             }
@@ -198,6 +218,48 @@ public final class PhaseBProbe {
             log("PLACED page="+blockPage+" "+page);
             waitingSnapshot=true;waitTicks=3;
         } catch (Exception e) { log("SERVER PROBE ERROR "+e); }
+    }
+
+    private static void extraStage(net.minecraft.server.MinecraftServer server,net.minecraft.server.level.ServerPlayer player) {
+        command(server,"fill "+(sx-2)+" "+sy+" "+(sz-2)+" "+(sx+15)+" "+(sy+4)+" "+(sz+15)+" minecraft:air");
+        command(server,"time set noon");
+        var level=player.serverLevel();
+        var blocks=BuiltInRegistries.BLOCK.keySet().stream().filter(id->id.getNamespace().equals("simulatedcoasters")).sorted().toList();
+        var items=BuiltInRegistries.ITEM.keySet().stream().filter(id->id.getNamespace().equals("simulatedcoasters")).sorted().toList();
+        log("COASTER BLOCKS "+blocks+" ITEMS "+items);
+        var anchor=blocks.stream().filter(id->id.getPath().contains("anchor")).findFirst();
+        var track=items.stream().filter(id->id.getPath().equals("coaster_track")).findFirst();
+        if(track.isEmpty())track=items.stream().filter(id->id.getPath().contains("track")&&!id.getPath().contains("incomplete")&&!id.getPath().contains("anchor")&&!id.getPath().contains("material")).findFirst();
+        if(anchor.isPresent()&&track.isPresent()) {
+            var points=List.of(new net.minecraft.core.BlockPos(sx+1,sy+1,sz+1),new net.minecraft.core.BlockPos(sx+1,sy+1,sz+7),new net.minecraft.core.BlockPos(sx+7,sy+2,sz+10));
+            for(var point:points) {
+                command(server,"setblock "+point.getX()+" "+point.getY()+" "+point.getZ()+" "+anchor.get());
+                log("COASTER ANCHOR "+point+" "+level.getBlockState(point));
+            }
+            for(int i=0;i<2;i++){
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(BuiltInRegistries.ITEM.get(track.get()),64));
+                for(var point:List.of(points.get(i),points.get(i+1))){
+                    var stack=player.getMainHandItem();
+                    var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(point).add(0,.5,0),net.minecraft.core.Direction.UP,point,false);
+                    var result=player.gameMode.useItemOn(player,level,stack,net.minecraft.world.InteractionHand.MAIN_HAND,hit);
+                    log("COASTER USE "+track.get()+" "+point+" result="+result+" stack="+player.getMainHandItem());
+                }
+            }
+            for(var point:points){
+                var be=level.getBlockEntity(point);
+                log("COASTER DATA "+point+" "+(be==null?"null":be.saveWithoutMetadata(level.registryAccess())));
+            }
+        }
+        command(server,"setblock "+(sx+10)+" "+sy+" "+(sz+2)+" create:creative_motor[facing=east]");
+        command(server,"setblock "+(sx+11)+" "+sy+" "+(sz+2)+" dndecor:industrial_cogwheel[axis=x]");
+        command(server,"setblock "+(sx+12)+" "+sy+" "+(sz+2)+" dndecor:large_industrial_cogwheel[axis=x]");
+        // A representative contiguous assembled rail and breech, in addition
+        // to the separately placed orientations already captured.
+        command(server,"setblock "+(sx+10)+" "+sy+" "+(sz+8)+" cbc_at:cast_iron_rocket_pod_breech[facing=east]");
+        command(server,"setblock "+(sx+11)+" "+sy+" "+(sz+8)+" cbc_at:cast_iron_rocket_pod_rail[assembled=true,facing=east]");
+        command(server,"setblock "+(sx+12)+" "+sy+" "+(sz+8)+" cbc_at:cast_iron_rocket_pod_rail[assembled=true,facing=east]");
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        command(server,"tp @p "+(sx+6)+" "+(sy+9)+" "+(sz-4)+" 0 55");
     }
 
 }

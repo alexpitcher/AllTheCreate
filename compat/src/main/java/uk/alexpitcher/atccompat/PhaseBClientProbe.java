@@ -104,6 +104,11 @@ public final class PhaseBClientProbe {
                     });
                 }
             }
+            if(itemsDone && pendingFile==null && Files.exists(OUT.resolve("extra.ready")) && !Files.exists(OUT.resolve("extra.captured"))) {
+                queueScreenshot("connected-assembly",()->{
+                    queueScreenshot("connected-assembly-next",()->{try{flag("extra.captured");}catch(Exception e){log("EXTRA CAPTURE ERROR "+e);}});
+                });
+            }
             if(itemsDone && Files.exists(OUT.resolve("blocks-done")) && pendingFile==null && !announced) { announced=true; flag("complete"); log("PROBE COMPLETE"); }
         } catch(Exception e) { log("CLIENT PROBE ERROR "+e); }
     }
