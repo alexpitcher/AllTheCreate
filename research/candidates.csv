@@ -345,7 +345,7 @@ cf:885449,epherolib,epherolib,unsuitable,5872111,,Library; added only when a pin
 cf:888790,client-crafting,client-crafting,pinned,7920161,,in all-of-create-aeronautics
 cf:889079,forgified-fabric-api,forgified-fabric-api,unsuitable,9195559,,Only needed by the loader shim (issue 42)
 cf:889722,numismatics,numismatics,alias,7948018,,same name as mr:Jdbbtt0i; confirm before relying on it
-cf:889915,ftb-xmod-compat,ftb-xmod-compat,unsuitable,10118842,,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta) (issue 42)
+cf:889915,ftb-xmod-compat,ftb-xmod-compat,pinned,8438602,,in all-of-create-aeronautics
 cf:890127,sinytra-connector,sinytra-connector,alias,8654089,,Same project as connector (issue 42)
 cf:896746,amendments,amendments,alias,10420494,,same name as mr:6iTJugQR; confirm before relying on it
 cf:898849,create-tweaked-controllers,create-tweaked-controllers,alias,7958165,,same name as mr:H6bJ8Ju4; confirm before relying on it
