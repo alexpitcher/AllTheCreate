@@ -1,1 +1,0 @@
-{"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "createbb"}, {"type": "neoforge:mod_loaded", "modid": "create"}], "type": "create:mechanical_crafting", "accept_mirrored": false, "pattern": ["A", "B"], "key": {"A": {"item": "createbb:red_phosphorus"}, "B": {"item": "minecraft:stick"}}, "result": {"id": "createbb:match", "count": 4}}

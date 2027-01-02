@@ -20,7 +20,7 @@ test instance, so never point this at a world or instance you want to keep.
 | `Jei108` | Egg Production and Garnished categories and lookups | 108 |
 | `Jei139`, `Ratatouille` | Potion fluids, creative tabs; Ratatouille pages | 139 |
 | `Data135`, `Outputs` | Repaired recipes and tags; recipes that give nothing | 135 |
-| `Machines`, `Rigs`, `Crafters`, `Craft` | Repaired recipes run in real machines | 135 |
+| `Machines`, `Rigs`, `Craft` | Repaired recipes run in real machines | 135 |
 | `Others` | Create QOL reach, Train Utilities advancements, villager professions | 98, 102, 140 |
 | `Jobs` | Villagers taking modded jobs | 140 |
 | `Settings`, `Flight` | Live settings changes, jetpack | 98, 100 |

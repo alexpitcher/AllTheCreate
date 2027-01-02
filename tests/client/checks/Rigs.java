@@ -22,7 +22,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 public class Step implements Consumer<Minecraft> {
     private MinecraftServer server;
     private ServerLevel level;
-    private BlockPos roll, wash, craft, compost, depot;
+    private BlockPos roll, wash, compost, depot;
 
     @Override
     public void accept(Minecraft mc) {
@@ -31,7 +31,6 @@ public class Step implements Consumer<Minecraft> {
         var origin = new BlockPos(mc.player.blockPosition().getX(), 120, mc.player.blockPosition().getZ() - 10);
         roll = origin;
         wash = origin.offset(6, 0, 0);
-        craft = origin.offset(14, 0, 0);
         compost = origin.offset(20, 0, 0);
         depot = origin.offset(26, 0, 0);
         List<Runnable> steps = new ArrayList<>();
@@ -126,9 +125,6 @@ public class Step implements Consumer<Minecraft> {
         set(wash.east(3), "create:depot");
         set(wash.east(2), "minecraft:water");
         set(wash.east(), "create:encased_fan[facing=east]");
-        set(craft, "create:mechanical_crafter[facing=north,pointing=down]");
-        set(craft.above(), "create:mechanical_crafter[facing=north,pointing=down]");
-        set(craft.south(), "create:creative_motor[facing=north]{ScrollValue:64}");
         set(compost, "mechanical_botany:mechanical_composter");
         set(compost.below(), "create:creative_motor[facing=up]{ScrollValue:64}");
         set(depot, "create:depot");
@@ -140,10 +136,6 @@ public class Step implements Consumer<Minecraft> {
         var zinc = ingredient("vintage:rolling/zinc_plate");
         level.addFreshEntity(new ItemEntity(level, roll.getX() + 0.5, roll.getY() + 1.2, roll.getZ() + 0.5, zinc, 0, 0, 0));
         put(wash.east(3), ingredient("create_extra_casing:washing/green_copper_casing"));
-        var match = server.getRecipeManager().byKey(ResourceLocation.parse("createbb:match")).orElseThrow().value().getIngredients();
-        put(craft.above(), match.get(0).getItems()[0].copyWithCount(1));
-        put(craft, match.get(1).getItems()[0].copyWithCount(1));
-        set(craft.west(), "minecraft:redstone_block");
         put(compost, ingredient("mechanical_botany:composting/integration/biomesoplenty/30_per_cent").copyWithCount(64));
         put(depot, stack("createsprings:broken_portative_steam_engine"));
         Probe.log("135 loaded: zinc " + zinc + ", composter holds " + holds(compost));
@@ -182,7 +174,7 @@ public class Step implements Consumer<Minecraft> {
     }
 
     private void report() {
-        for (var rig : new Object[][] {{"rolling", roll}, {"washing", wash.east(3)}, {"mechanical crafting", craft},
+        for (var rig : new Object[][] {{"rolling", roll}, {"washing", wash.east(3)},
                 {"composting", compost}, {"sequenced", depot}}) {
             var at = (BlockPos) rig[1];
             var found = holds(at);
