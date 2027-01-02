@@ -489,7 +489,7 @@ mr:Arx7g8V4,create-cold-sweat,create-cold-sweat,unsuitable,4B4BwhGn,,"Only does 
 mr:AtB5mHky,what-are-they-up-to,what-are-they-up-to,pinned,uWr2aTW9,,
 mr:B0g2vT6l,rechiseled,rechiseled,pinned,S5FnErRw,,in create-all-included
 mr:B0hkC73C,orb-create,orb-create,unsuitable,WHzbpXCF,,Changes what every ore drops (issue 39)
-mr:B1CBVXHX,ldlib,ldlib,pinned,vmgQPkbL,,in allofcreate-neoforge
+mr:B1CBVXHX,ldlib,ldlib,unsuitable,IBkIko1m,,Library; added only when a pinned mod needs it (issue 42)
 mr:B3pb093D,rpl,rpl,pinned,hZ6B2Z0x,,in create-all-included
 mr:BAEkFrvn,create-sophisticated-backpacks-compat,create-sophisticated-backpacks-compat,pinned,MGpIgh9e,,
 mr:BBhCMftF,create-curios-jetpack,create-curios-jetpack,pinned,JEmLrfe6,,in allofcreate-neoforge
@@ -764,7 +764,7 @@ mr:hC1xYvnS,tfmg-community-edition,tfmg-community-edition,pinned,o8aSx7yp,,
 mr:hGAlcCDJ,create-mechanical-extruder,create-mechanical-extruder,pinned,fFDOEXAA,,in allofcreate-neoforge
 mr:hMlaZH8f,sophisticated-storage,sophisticated-storage,pinned,H7wGZ8Sl,,in allofcreate-neoforge
 mr:hSSqdyU1,create-encased,create-encased,pinned,t6MATlU9,,in create-all-included
-mr:hSTW3jx7,create-aeronautics-delivery-required,create-aeronautics-delivery-required,pinned,NOeDEseI,,in allofcreate-neoforge
+mr:hSTW3jx7,create-aeronautics-delivery-required,create-aeronautics-delivery-required,held,NOeDEseI,,"Needs PonderJS on the server, and PonderJS 2.4.0 crashes a dedicated server by loading a client-only class (run 53245479146) (issue 38)"
 mr:hd0gHVlC,create-low-heated,create-low-heated,pinned,JiqRu1dV,,in allofcreate-neoforge
 mr:hddN8ksR,create-vibrant-vaults,create-vibrant-vaults,pinned,t17qYXjn,,in allofcreate-neoforge
 mr:hezpkOYP,create-qol,create-qol,pinned,S6xZzbRg,,in allofcreate-neoforge
