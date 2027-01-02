@@ -1,9 +1,8 @@
-"""Shadow-only assessment of whether a main push repeats a tested PR merge.
+"""Whether a push to main repeats a pull request merge that Compatibility has already tested.
 
-No PR artifact is consumed. The candidate SHA is recorded by GitHub in a
-job name, not reported by code executing inside a PR. The same workflow
-must have run the full matrix on that candidate. Never use this report
-as a release or merge gate until live shadow evidence has been reviewed.
+No PR artifact is consumed. The candidate SHA is recorded by GitHub in a job name, not reported by code executing
+inside a PR. The same workflow must have run the full matrix on a candidate whose files are exactly main's. Anything
+uncertain runs the matrix again.
 """
 import argparse
 import datetime as dt
@@ -20,6 +19,7 @@ RUNTIME = (
     | {"wires (431902, 1500)", "wires (7, 700)"}
 )
 REQUIRED = RUNTIME | {"metadata", "impact"}
+GATE = "reuse"
 SHA = re.compile(r"[0-9a-f]{40}")
 CANDIDATE = re.compile(r"candidate \(([0-9a-f]{40})\)")
 
@@ -54,9 +54,10 @@ def assess(api, repo, before, after, harness_unchanged):
         # not an older green run superseded by a failed/cancelled attempt.
         if runs["total_count"] > len(runs["workflow_runs"]):
             return no("Incomplete run search")
+        # GitHub empties a run's pull_requests once its PR is merged, so the branch and commit identify the run.
+        # The candidate's parents and tree below are what show that it tested this merge.
         relevant = [r for r in runs["workflow_runs"] if r["head_sha"] == head
-                    and r["head_repository"]["full_name"] == repo
-                    and any(p["number"] == pr["number"] for p in r["pull_requests"])]
+                    and r["head_repository"]["full_name"] == repo and r["head_branch"] == pr["head"]["ref"]]
         if not relevant:
             return no("No associated PR run")
         run = max(relevant, key=lambda r: (r["created_at"], r["id"]))
@@ -71,6 +72,7 @@ def assess(api, repo, before, after, harness_unchanged):
         jobs = result["jobs"]
         if result["total_count"] != len(jobs):
             return no("Incomplete job list")
+        jobs = [j for j in jobs if j["name"] != GATE]  # Only runs on main, so a PR run lists it as skipped
         names = [j["name"] for j in jobs]
         candidates = [CANDIDATE.fullmatch(n) for n in names]
         candidates = [m for m in candidates if m]
@@ -98,6 +100,7 @@ def main():
     parser.add_argument("--repo", required=True)
     parser.add_argument("--before", required=True)
     parser.add_argument("--after", required=True)
+    parser.add_argument("--github-output", help="Append skip=true or skip=false to this file")
     args = parser.parse_args()
 
     def api(path):
@@ -115,13 +118,15 @@ def main():
         except (OSError, subprocess.SubprocessError):
             pass
     eligible, reason, run = assess(api, args.repo, args.before, args.after, unchanged)
-    print("### PR → main reuse (shadow only)")
-    print(f"- Would reuse: {'yes' if eligible else 'no'}")
+    if args.github_output:
+        with open(args.github_output, "a", encoding="utf-8") as output:
+            output.write(f"skip={'true' if eligible else 'false'}\n")
+    print("### Reusing the pull request run")
+    print(f"- Reusing the PR's results: {'yes' if eligible else 'no'}")
     print(f"- Reason: {reason}")
     if run is not None:
         print(f"- Source: [PR Compatibility run](https://github.com/{args.repo}/actions/runs/{run})")
-        print(f"- Potentially redundant runtime jobs: {len(RUNTIME)}")
-    print("- The entire main matrix still runs. This report changes no gates.")
+        print(f"- Runtime jobs not repeated: {len(RUNTIME)}")
 
 
 if __name__ == "__main__":

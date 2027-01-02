@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "pipeorgans:block/particle/haunted_whistle_particle",
+      "sprite": "pipeorgans:block/haunted_whistle_particle"
+    }
+  ]
+}

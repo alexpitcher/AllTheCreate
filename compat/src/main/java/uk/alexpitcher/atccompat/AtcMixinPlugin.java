@@ -154,8 +154,24 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".IsotopePlantMixin") || mixinClassName.endsWith(".IsotopeAnimalSpawnMixin")) {
             return LoadingModList.get().getModFileById("isotope") != null;
         }
+        if (mixinClassName.endsWith("PollutionMixin") && mixinClassName.contains(".Tfmg")) {
+            return LoadingModList.get().getModFileById("tfmg") != null
+                    && LoadingModList.get().getModFileById("adpother") != null;
+        }
+        if (mixinClassName.endsWith(".NavigatorLateKeyMixin")) {
+            return LoadingModList.get().getModFileById("createrailwaysnavigator") != null;
+        }
         if (mixinClassName.endsWith(".SableDefinitionMixin")) {
             return LoadingModList.get().getModFileById("sable") != null;
+        }
+        if (mixinClassName.endsWith(".JeiEmptyStackMixin")) {
+            return LoadingModList.get().getModFileById("jei") != null;
+        }
+        if (mixinClassName.endsWith(".NuclearPotionSubtypeMixin")) {
+            return LoadingModList.get().getModFileById("createnuclear") != null;
+        }
+        if (mixinClassName.endsWith(".TracksTagCaseMixin")) {
+            return LoadingModList.get().getModFileById("tracks") != null;
         }
         if (mixinClassName.endsWith(".RotaRoadQueueMixin")) {
             return LoadingModList.get().getModFileById("rota_roads") != null;
@@ -174,8 +190,11 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".VillageLandWorkMixin")) {
             return LoadingModList.get().getModFileById("better_than_village") != null;
         }
-        if (mixinClassName.endsWith(".ClockwareRandomItemMixin")) {
+        if (mixinClassName.endsWith(".ClockwareRandomItemMixin") || mixinClassName.endsWith(".ClockwareSlotCompareMixin")) {
             return LoadingModList.get().getModFileById("clockware") != null;
+        }
+        if (mixinClassName.endsWith(".ComponentHashMixin")) {
+            return LoadingModList.get().getModFileById("recipeessentials") != null;
         }
         if (mixinClassName.endsWith(".PipeSourceReadyMixin")) {
             return LoadingModList.get().getModFileById("create") != null;
@@ -183,7 +202,8 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".JobSiteReadyMixin")) {
             return LoadingModList.get().getModFileById("settlements") != null;
         }
-        if (mixinClassName.endsWith(".VillageSpawnQueueMixin")) {
+        if (mixinClassName.endsWith(".VillageSpawnQueueMixin") || mixinClassName.endsWith(".ContentFirstReadMixin")
+                || mixinClassName.endsWith(".MillenaireDeployPathsMixin")) {
             return LoadingModList.get().getModFileById("millenaire") != null;
         }
         if (mixinClassName.endsWith(".HarmonicsFfmpegLinkMixin")) {
@@ -191,6 +211,9 @@ public class AtcMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.endsWith(".QolReachConfigMixin")) {
             return LoadingModList.get().getModFileById("createqol") != null;
+        }
+        if (mixinClassName.endsWith(".JsonVillagerLoaderMixin")) {
+            return LoadingModList.get().getModFileById("better_lib") != null;
         }
         if (mixinClassName.endsWith(".IrisPathMixin")) {
             return LoadingModList.get().getModFileById("iris") != null;

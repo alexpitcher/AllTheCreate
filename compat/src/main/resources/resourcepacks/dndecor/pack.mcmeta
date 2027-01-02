@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "Missing dndecor block states"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "dndecor",
+        "path": "sounds\\.json"
+      }
+    ]
+  }
+}

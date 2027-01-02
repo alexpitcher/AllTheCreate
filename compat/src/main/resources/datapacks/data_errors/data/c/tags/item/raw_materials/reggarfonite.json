@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "create_better_motors:raw_reggarfonite",
+      "required": false
+    },
+    {
+      "id": "create_better_motors:raw_crushed_reggarfonite",
+      "required": false
+    }
+  ]
+}

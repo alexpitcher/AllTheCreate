@@ -1,0 +1,232 @@
+{
+ "variants": {
+  "shape=zo,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=an,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_d,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=zo,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=ae,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=tw,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=tn,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=te,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=nd,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=aw,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=te,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=ae,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=none,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_o,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_d,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_pdz,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=tw,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_o,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_ndx,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_pdz,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=aw,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=an,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_d,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=as,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=aw,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=tw,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=as,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_ndz,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=xo,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=ts,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=none,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_pdx,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=pd,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=none,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=an,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_o,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_ndz,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=te,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=as,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_ndx,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_pdz,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=zo,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=zo,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_o,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=ae,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=pd,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=nd,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=ts,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_ndx,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=tn,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_d,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_ndz,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=pd,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=xo,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=tn,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=xo,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=aw,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=ts,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=ae,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_pdx,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=te,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=tw,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=xo,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=as,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=pd,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_pdx,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=tn,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=nd,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=nd,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_pdz,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=ts,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_pdx,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=an,turn=false,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=none,turn=true,waterlogged=true": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_ndz,turn=false,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  },
+  "shape=cr_ndx,turn=true,waterlogged=false": {
+   "model": "simulatedcoasters:block/coaster_track_material"
+  }
+ }
+}

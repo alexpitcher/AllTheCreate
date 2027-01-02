@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/honey_block_side",
+      "sprite": "minecraft:block/pasted"
+    }
+  ]
+}

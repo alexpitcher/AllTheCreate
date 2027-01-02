@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "Missing createbionics textures"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "createbionics",
+        "path": "sounds\\.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "mars_cobra_death": {
+  "sounds": [
+   {
+    "name": "northstar:mars_cobra_hurt",
+    "type": "event"
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/chute",
+      "sprite": "create:block/chute_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_better_motors:block/gauge",
+      "sprite": "create_dd:block/gauge"
+    }
+  ]
+}

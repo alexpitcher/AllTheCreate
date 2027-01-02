@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -14,6 +15,9 @@ public class AtcCompat {
         bus.addListener(ColonyShopChannel::register);
         bus.addListener(FixPacks::add);
         Freezes.register();
+        if (FMLEnvironment.dist.isClient() && ModList.get().isLoaded("createrailwaysnavigator")) {
+            bus.addListener(NavigatorKeys::register);
+        }
         if (Boolean.getBoolean("atccompat.firstJoinProbe")) {
             NeoForge.EVENT_BUS.addListener(FirstJoinProbe::register);
         }

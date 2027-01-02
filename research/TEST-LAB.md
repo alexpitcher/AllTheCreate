@@ -87,3 +87,13 @@ host, heap or seed and attribute the change to GC. The client does not use a
 fixed NewRatio in G1 mode, and performance runs no longer request an artificial
 full collection after play. Recorder interval allocation-rate and heap samples
 are included in performance.json; they are not continuous allocation profiling.
+
+## Roads and villages
+
+Run by hand on an installed, disposable server with normal terrain (`server.properties` and the EULA already set):
+
+    python tools/roadcheck.py --server path/to/server
+
+It loads the middle of three planned roads and one village, then reads the saved world. It fails unless each road
+has built blocks that the ground beside it lacks, and the village has doors or beds. It is not part of CI, which it
+would slow by several minutes.

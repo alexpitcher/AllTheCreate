@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create_currency_shops:block/coin_drafter/coin_drafter_frame",
+      "sprite": "create_currency_shops:block/coin_drafter_frame"
+    }
+  ]
+}

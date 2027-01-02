@@ -1,0 +1,10 @@
+{
+ "forge_crackle": {
+  "sounds": [
+   {
+    "name": "minecraft:block.blastfurnace.fire_crackle",
+    "type": "event"
+   }
+  ]
+ }
+}

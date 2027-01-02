@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/copper_casing",
+      "sprite": "create:cooper_casing"
+    }
+  ]
+}
