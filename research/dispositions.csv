@@ -323,3 +323,44 @@ issue,slug,status,reason
 39,petrolpark-library,alias,Same library as petrolpark
 39,create-chemistry,omitted,"Loader range capped at 21.1.248, below the pack's 21.1.269"
 39,create-rolling-tones,omitted,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare"
+38,aeronautics-claims,omitted,"Overlaps Shtreimel Sable Server Utility, which was added and protects the claims the pack already has"
+38,bits-n-tracks-ce,omitted,Needs Bits 'n' Bobs 2.3.5 or newer; the pack has 2.2.9
+38,create-aeronautics-climbable-ropes,alias,This mod is already pinned in the pack
+38,create-aeronautics-more-gyroscopes,omitted,"Needs r_ui_lib, which the pack does not have"
+38,create-aeronautics-x-curios-api-compat,omitted,"Needs TitamLib, which the pack does not have"
+38,create-blocks-bogies,alias,This mod is already pinned in the pack
+38,create-fast-schematiccannon,alias,This mod is already pinned in the pack
+38,create-pipes-n-physics,omitted,Changes how fluids behave in existing pipe builds; left out until wanted
+38,create-wrencheable-planes,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+38,createloconautics,alias,This mod is already pinned in the pack
+38,hypertubes,alias,This mod is already pinned in the pack
+38,steam-n-rails-neoforge,alias,This mod is already pinned in the pack
+38,waystones-sable,omitted,Builds on Waystones; the owner ruled out Waystones on 2 January 2027
+40,create-better-fps,omitted,Shader-only speed patch; no measured need
+40,create-configurable-machine-outputs,alias,This mod is already pinned in the pack
+40,create-create-dreams-n-desires-no-diamond-recipe,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+40,create-ender-storage,omitted,"Needs Ender Storage, which the pack does not have"
+40,create-nowheel,omitted,Replaces rendering work already done by Flywheel and Entity Culling in the pack; risk without a measured gain
+40,create-rubberworks-compat,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+40,create-schematicchecker,alias,This mod is already pinned in the pack
+40,create-stam1o-tweaks,omitted,Another player's personal recipe tweaks
+40,create-ui,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+40,create-waystones-recipes,omitted,Builds on Waystones; the owner ruled out Waystones on 2 January 2027
+40,createaddonsfix,omitted,No 1.21.1 file; the newest are for 1.20.1
+40,createbetterfps,omitted,Same mod as create-better-fps
+40,createlazytick,omitted,Changes how often Create machines run; risk to machine behaviour without a measured problem
+40,custom-machinery,omitted,Framework for pack-authored machines; adds nothing until machines are written for it
+40,custom-machinery-create,omitted,"Needs Custom Machinery, which is left out"
+40,extra-create-recipe,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-additions-electrum-block,omitted,Create Crafts & Additions 1.7.0 in the pack already has an electrum block
+41,create-cobblestone-deepslate-generators,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-copper-splashing,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-easy-stone-generators-no-obsidian-gen,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-easyfilling,omitted,Overlaps the tank filling fix that was added
+41,create-garnished-reworked,omitted,"Declares itself incompatible with Create: Garnished, which the pack has"
+41,create-oxidation,omitted,"Overlaps Create Oxidized, which the pack has"
+41,create-oxidized,alias,This mod is already pinned in the pack
+41,create-peaceful,omitted,Makes resources or mob drops easier; the owner ruled that out on 2 January 2027
+41,create-style-hopper,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+41,create-touch-ups,omitted,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository"
+41,tofu-create,omitted,"Needs TofuCraft and Bagus Lib, which the pack does not have"

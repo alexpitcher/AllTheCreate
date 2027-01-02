@@ -298,6 +298,83 @@
       "file": 10414983,
       "filename": "cupboard-1.21.1-4.4.jar",
       "sha1": "2a2edafd91e922b76ef976a7edefa66f3aaa6f5f"
+    },
+    {
+      "name": "boatload",
+      "project": 337396,
+      "file": 10403892,
+      "filename": "boatload-1.21.1-6.1.4.jar",
+      "sha1": "b6151216db3798a617ecf78400bdfd2b01fef05b"
+    },
+    {
+      "name": "coasters-engineered",
+      "project": 1643631,
+      "file": 8863559,
+      "filename": "coastersengineered-1.21.1-1.1.1.jar",
+      "sha1": "71238147443c0cf85bc661f0c56a9e6d4d36fd74"
+    },
+    {
+      "name": "copycats-aeronautics-weight",
+      "project": 1520961,
+      "file": 7977632,
+      "filename": "aerocopycats-1.1.1.jar",
+      "sha1": "3a93862421d0a8cdae1e3a3d7f0d4bd01e049007"
+    },
+    {
+      "name": "create-aeronauticstoolgun",
+      "project": 1521349,
+      "file": 10359199,
+      "filename": "create_aeronautics_toolgun-0.4.0.jar",
+      "sha1": "e16ea7a030769bdc9e4c692d95a0c65aaeaebe8c"
+    },
+    {
+      "name": "drive-by-sable",
+      "project": 1576519,
+      "file": 10264281,
+      "filename": "drivebysable-r2.1.5.jar",
+      "sha1": "e673a4fe445ba2ed7038e3169835d1066f0e3a7e"
+    },
+    {
+      "name": "vs-hose-connectors",
+      "project": 1426984,
+      "file": 10325619,
+      "filename": "VS-Sable-HoseConnectors-0.2.3-1.21.1.jar",
+      "sha1": "a3956526c73e8dfb18319ea6fb4657fdff249cd2"
+    },
+    {
+      "name": "jade-sable-compat",
+      "project": 1530988,
+      "file": 8681404,
+      "filename": "sablejade-1.3.0.jar",
+      "sha1": "beb78d81a4d5768780c8566fa869ced5dbe08263"
+    },
+    {
+      "name": "create-xaeros-map",
+      "project": 1622142,
+      "file": 9321190,
+      "filename": "sablexaeromaps-1.21.1-1.4.2.jar",
+      "sha1": "1a8f809b7346448f9825db4d387a1e4a1439e243"
+    },
+    {
+      "name": "shtreimel-sable-server-utility",
+      "project": 1529625,
+      "file": 9350960,
+      "filename": "shtreimel-neoforge-1.21.1-0.7.0.jar",
+      "sha1": "ba970c5e90677756bd03d7165e04ffa630149d8a"
+    },
+    {
+      "name": "create-numismatics-utils",
+      "project": 1339392,
+      "file": 10071820,
+      "filename": "numismaticsutils-2.4-1.21.1.jar",
+      "sha1": "e14b6fb3c48a078aeff29d64f61e51fa9a5da95f"
+    },
+    {
+      "name": "create-no-touching",
+      "project": 1179503,
+      "file": 9708401,
+      "filename": "create_no_touching-1.9.9-Neo-1.21.1.jar",
+      "sha1": "3650e69fe2b1289bb9bbad1990aa864f01ae7d0f"
     }
   ],
   "github": [
