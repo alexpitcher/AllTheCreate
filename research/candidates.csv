@@ -44,7 +44,7 @@ cf:1216624,create-dragons-plus,create-dragons-plus,alias,8567534,,same name as m
 cf:1217518,create-better-fps,create-better-fps,unsuitable,7951368,,Same mod as create-better-fps (issue 40)
 cf:1219053,particular-reforged,particular-reforged,alias,8275091,,same name as mr:pYFUU6cq; confirm before relying on it
 cf:1226755,sophisticated-storage-create-integration,sophisticated-storage-create-integration,alias,8503147,,same name as mr:MJ0hdevs; confirm before relying on it
-cf:1231381,create-ultimine,create-ultimine,unsuitable,8086425,,"Needs FTB Ultimine, which is not on Modrinth; the server stops without it (issue 39)"
+cf:1231381,create-ultimine,create-ultimine,pinned,8086425,,in create-mega-aeronautics-edition
 cf:1232926,create-chocolate-fountain,create-chocolate-fountain,alias,7651561,,same name as mr:uAn01eey; confirm before relying on it
 cf:1232978,create-mobile-packages,create-mobile-packages,alias,8502329,,same name as mr:1vXRfEHZ; confirm before relying on it
 cf:1233526,create-ender-link,create-ender-link,alias,6691249,,same name as mr:DjbTLY77; confirm before relying on it
@@ -139,12 +139,12 @@ cf:1549447,create-stock-market,create-stock-market,pinned,9066267,,in all-of-cre
 cf:1573767,create-factory-controller,create-factory-controller,pinned,10730672,automation,in all-of-create-aeronautics
 cf:1576519,drive-by-sable,drive-by-sable,pinned,10264281,,in all-of-create-aeronautics
 cf:1580789,warnnobility,war-n-nobility,pinned,9560861,,
-cf:1583035,iris-search,iris-search,unsuitable,9390096,,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it (issue 42)
-cf:1592344,snassets-library,snassets-library,unsuitable,9094847,,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required (issue 42)"
+cf:1583035,iris-search,iris-search,pinned,9390096,,in all-of-create-aeronautics
+cf:1592344,snassets-library,snassets-library,pinned,9094847,,in all-of-create-aeronautics
 cf:1601871,create-coasters-simulated,create-coasters-simulated,alias,9654233,,same name as mr:W1ZUfWdr; confirm before relying on it
 cf:1609517,colonyautopilot,colonyautopilot,pinned,9254554,npc,
 cf:1622142,create-xaeros-map,create-xaeros-map,pinned,9321190,,in all-of-create-aeronautics
-cf:1626954,create-rolling-tones,create-rolling-tones,unsuitable,8754093,,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare (issue 39)"
+cf:1626954,create-rolling-tones,create-rolling-tones,pinned,8754093,,in all-of-create-aeronautics
 cf:1637623,better-advanced-tooltips,better-advanced-tooltips,alias,8576077,,same name as mr:iHLDc0eo; confirm before relying on it
 cf:1643631,coasters-engineered,coasters-engineered,pinned,8863559,,in all-of-create-aeronautics
 cf:1654869,createcreativesurvivalrecipes,create-creative-survival-recipes,pinned,10140289,,
@@ -164,7 +164,7 @@ cf:1793084,createloconautics,createloconautics,alias,9821427,,This mod is alread
 cf:1810413,create-oxidation,create-oxidation,unsuitable,9682933,,"Overlaps Create Oxidized, which the pack has (issue 41)"
 cf:1812731,create-waxed-up,create-waxed-up,alias,9973452,,same name as mr:6a7EdMt1; confirm before relying on it
 cf:1817761,isotopelib,isotope-lib,pinned,10279602,,
-cf:1837766,iris-additions,iris-additions,unsuitable,10019456,,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it (issue 42)
+cf:1837766,iris-additions,iris-additions,pinned,10019456,,in all-of-create-aeronautics
 cf:1840426,create-aeronautics-more-gyroscopes,create-aeronautics-more-gyroscopes,pinned,10534407,,in all-of-create-aeronautics
 cf:1856936,createdatawithcenters,create-data-with-centers,pinned,10698751,automation,
 cf:1858816,create-split-the-atom,create-split-the-atom,pinned,10309927,,in all-of-create-aeronautics
@@ -724,13 +724,13 @@ mr:dlPwy4N0,create-cardboard-things,create-cardboard-things,pinned,qxU8vBRl,,in 
 mr:dq6rdbXb,create-more-conveyor,create-more-conveyor,pinned,TcEnQBdz,,in allofcreate-neoforge
 mr:dxa0Bm8m,veinminer-client,veinminer-client,pinned,5yuy75Ma,,in create-all-included
 mr:dzb1a5WV,create-dragons-plus,create-dragons-plus,pinned,U3tvQkHl,,in create-all-included
-mr:eMSbM34C,create-rolling-tones,create-rolling-tones,unsuitable,6QNmBE48,,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare (issue 39)"
+mr:eMSbM34C,create-rolling-tones,create-rolling-tones,alias,6QNmBE48,,same name as cf:1626954; confirm before relying on it
 mr:eOYKttUR,create-mortar-mango-edition,create-mortar-mango-edition,unsuitable,PiNynThr,,Compatibility recipes only (issue 39)
 mr:eWiBLJ9R,power-grid,power-grid,pinned,jCkPHjmP,power,in allofcreate-neoforge
 mr:eYbO4GyQ,create-buzzy-bees,create-buzzy-bees,pinned,CpMnMjEV,,in allofcreate-neoforge
 mr:en3HEaOT,create-hangars,create-hangars,pinned,3IYW39g2,,in allofcreate-neoforge
 mr:eqrvp4NK,create-enchantable-machinery,create-enchantable-machinery,pinned,Cw5k6c0a,,in allofcreate-neoforge
-mr:evMQRxqV,create-dynamic-lights,create-dynamic-lights,unsuitable,ltFc9AWJ,,Needs Sodium Dynamic Lights 1.0.0 or newer; the client stops without it (issue 39)
+mr:evMQRxqV,create-dynamic-lights,create-dynamic-lights,unsuitable,ltFc9AWJ,,"Needs mod id sodiumdynamiclights; the pinned Sodium Dynamic Lights is sodium_dynamic_lights, so the add-on does not see it (issue 39)"
 mr:evsgEBNC,create-petrochem,create-petrochem,pinned,R57nr2K7,,
 mr:exLPXAoq,create-ca,create-ca,pinned,6SvDFvET,,in allofcreate-neoforge
 mr:f3wjDYg6,create-blaze-burner-fuels,create-blaze-burner-fuels,pinned,ANSLqvOI,,in allofcreate-neoforge

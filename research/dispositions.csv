@@ -231,8 +231,6 @@ issue,slug,status,reason
 42,ftb-ultimine-forge,added,CurseForge file pinned in extras.json
 42,ftb-xmod-compat,omitted,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta)
 42,glitchcore,omitted,Library; added only when a pinned mod needs it
-42,iris-additions,omitted,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it
-42,iris-search,omitted,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it
 42,irons-lib,omitted,Library; added only when a pinned mod needs it
 42,ldlib,omitted,Library; added only when a pinned mod needs it
 42,leaky,added,CurseForge file pinned in extras.json
@@ -251,7 +249,6 @@ issue,slug,status,reason
 42,selene,omitted,Library; added only when a pinned mod needs it
 42,server-browser,omitted,Server discovery menu; not needed for a private server
 42,smooth-chunk-save,added,CurseForge file pinned in extras.json
-42,snassets-library,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,terrablender,omitted,Library; added only when a pinned mod needs it
 42,titam-library,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,waveycapes,added,Cape animation (wavey-capes); pinned in combined.json
@@ -267,9 +264,8 @@ issue,slug,status,reason
 42,searchables,added,Pinned in the pack
 42,xaeros-world-map,added,Pinned in the pack
 42,zeta,added,Pinned in the pack
-39,create-ultimine,omitted,"Needs FTB Ultimine, which is not on Modrinth; the server stops without it"
 39,colorful-catalysts,omitted,"Its Dye Depot recipes have no load condition and replace every vanilla concrete powder recipe with a broken one"
-39,create-dynamic-lights,omitted,"Needs Sodium Dynamic Lights 1.0.0 or newer; the client stops without it"
+39,create-dynamic-lights,omitted,"Needs mod id sodiumdynamiclights; the pinned Sodium Dynamic Lights is sodium_dynamic_lights, so the add-on does not see it"
 37,aeroscapes-islands,omitted,"The full-pack server hung while creating the world with it in the pack (run 52928691356); suspected, not proven"
 37,waystones,omitted,No Waystones or teleporting (Alex, 2027-01-02)
 37,tofucraftreload,omitted,Food mod of 11 MB; the pack already has several
@@ -303,7 +299,6 @@ issue,slug,status,reason
 39,create-escalated,alias,"Same mod as escalated, already pinned"
 39,petrolpark-library,alias,Same library as petrolpark
 39,create-chemistry,omitted,"Loader range capped at 21.1.248, below the pack's 21.1.269"
-39,create-rolling-tones,omitted,"The client stops without SnAssets 1.0.0 or newer, which the Modrinth listing does not declare"
 38,aeronautics-claims,omitted,"Overlaps Shtreimel Sable Server Utility, which was added and protects the claims the pack already has"
 38,create-aeronautics-climbable-ropes,alias,This mod is already pinned in the pack
 38,create-blocks-bogies,alias,This mod is already pinned in the pack
