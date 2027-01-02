@@ -124,11 +124,55 @@ def generate(repo, mods, out, inventory):
         blocks[coins] = [f'coin_type={metal},coins={count},facing={facing}'
                          for metal in ('copper', 'iron', 'zinc', 'brass', 'gold', 'netherite')
                          for count, facing in ((1, 'north'), (9, 'west'), (32, 'south'), (16, 'east'))]
+    # Custom renderers can vary even when every blockstate points to
+    # the same baked base model. Do not collapse those properties.
+    for bid in sorted(blocks):
+        variants=assets.get(('blockstates',bid),{}).get('variants',{})
+        if not variants:continue
+        if bid == 'simulatedcoasters:coaster_track_material':
+            selected={}
+            for key in sorted(variants):
+                values=dict(p.split('=',1) for p in key.split(','))
+                if values.get('waterlogged')=='false':
+                    selected.setdefault((values.get('shape'),values.get('turn')),key)
+            blocks[bid]=sorted(selected.values())
+        elif any('blaze=' in k for k in variants):
+            selected={}
+            for key in sorted(variants):
+                if 'blaze=' in key:
+                    values=dict(p.split('=',1) for p in key.split(','))
+                    selected.setdefault(values.get('blaze'),key)
+            blocks[bid]=sorted(set(blocks[bid])|set(selected.values()))
+        elif bid=='dndecor:text_plate':
+            selected={}
+            for key in sorted(variants):
+                values=dict(p.split('=',1) for p in key.split(','))
+                if values.get('waterlogged')=='true':selected.setdefault(values.get('face'),key)
+            blocks[bid]=sorted(set(blocks[bid])|set(selected.values()))
+    # The original visual report also called out these texture-load failures,
+    # which are metadata overrides rather than blockstate/model JSONs.
+    for (kind,bid),data in assets.items():
+        if kind!='blockstates':continue
+        if bid.startswith('minecolonies:') and 'cartographer' in bid:
+            blocks.setdefault(bid,[''])
+        elif bid=='createnetherindustry:thick_soul_syrup':
+            blocks[bid]=['level=0','level=3','level=7']
     items = sorted(mid.replace(':item/', ':', 1) for mid in impacted if ':item/' in mid
                    and '/' not in mid.split(':item/', 1)[1])
     out.mkdir(parents=True)
     (out / 'pack.mcmeta').write_text(json.dumps({'pack': {'pack_format': 48, 'description': 'ATC Phase B disposable fixture'}}) + '\n')
-    block_cases = [(bid, state) for bid, states in sorted(blocks.items()) for state in states]
+    target_names=('simulatedcoasters:','minecolonies:','createnetherindustry:thick_soul_syrup','create_currency_shops:coin_pile','create_better_motors:heavy_connector','create_extra_casing:rgb_copper_encased_fluid_pipe','dndecor:text_plate','dndecor:industrial','dndecor:large_industrial','dndesires:','createfirefightingadd:pipeline_turbine','create_stats:induction','powergrid:basin_heater')
+    block_cases = [(bid,state) for bid,states in sorted(blocks.items()) if bid.startswith(target_names) or any('blaze=' in st for st in states) for state in states]
+    # One of every material/assembly of each CBC component, without repeating
+    # all six orientations already covered by the full fixture.
+    for bid,states in sorted(blocks.items()):
+        if bid.startswith('cbc_at:'):
+            groups={}
+            for state in states:
+                props=dict(p.split('=',1) for p in state.split(',') if '=' in p)
+                if 'facing' not in props or props['facing'] in ('north','up'):
+                    groups.setdefault((props.get('assembled'),props.get('facing')),state)
+            block_cases.extend((bid,st) for st in groups.values())
     pages = []
     for start in range(0, len(block_cases), 16):
         name = f'visual/page_{start // 16:03}'
@@ -191,7 +235,14 @@ def generate(repo, mods, out, inventory):
         audio.append(row)
     # Metadata only: no raw assets/audio. All cases are unverified until the actual
     # client renders or plays them, including IDs that may be unregistered.
-    report = {'base': inventory['base'], 'repaired_files': inventory['files'],
+    map_consumers=[]
+    for jar in sorted(mods.glob('*.jar')):
+        with zipfile.ZipFile(jar) as z:
+            for path in z.namelist():
+                if (path.startswith('assets/') and path.endswith('.json') and '/atlases/' in path):
+                    if b'map_icons' in z.read(path):
+                        map_consumers.append(f'{jar.name}:{path}')
+    report = {'map_icon_atlas_consumers':map_consumers,'base': inventory['base'], 'repaired_files': inventory['files'],
               'aliases': aliases, 'impacted_models': sorted(impacted),
               'block_pages': pages, 'item_pages': item_pages, 'audio': audio,
               'unresolved': unresolved, 'unparseable_repaired_assets': [b for b in broken if any(b.endswith('/' + p.rsplit('/assets/', 1)[1]) for p in inventory['files'])]}

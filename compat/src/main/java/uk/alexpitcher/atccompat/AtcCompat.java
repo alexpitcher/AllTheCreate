@@ -15,6 +15,10 @@ public class AtcCompat {
         bus.addListener(ColonyShopChannel::register);
         bus.addListener(FixPacks::add);
         Freezes.register();
+        if (PhaseBProbe.active()) {
+            if (FMLEnvironment.dist.isClient()) PhaseBClientProbe.clientRegister();
+            else PhaseBProbe.serverRegister();
+        }
         if (FMLEnvironment.dist.isClient() && ModList.get().isLoaded("createrailwaysnavigator")) {
             bus.addListener(NavigatorKeys::register);
         }
