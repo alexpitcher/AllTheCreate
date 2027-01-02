@@ -1,1 +1,1 @@
-{"neoforge:conditions": [{"type": "neoforge:false"}]}
+{"type": "create:mixing", "heat_requirement": "superheated", "ingredients": [{"item": "create_sa:large_filling_tank"}, {"item": "create_sa:large_fueling_tank"}, {"item": "createchromaticreturn:refined_mechanism"}, {"item": "createchromaticreturn:multiplite_ingot"}], "results": [{"id": "create_sa:creative_filling_tank"}]}

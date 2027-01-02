@@ -1,1 +1,1 @@
-{"neoforge:conditions": [{"type": "neoforge:false"}]}
+{"type": "minecraft:stonecutting", "ingredient": {"item": "createchromaticreturn:andesite_component"}, "result": {"id": "create:vertical_gearbox", "count": 16}}
