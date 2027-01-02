@@ -1,0 +1,18 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "Missing ntgl block states"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "ntgl",
+        "path": "blockstates/workbench\\.json"
+      },
+      {
+        "namespace": "ntgl",
+        "path": "sounds\\.json"
+      }
+    ]
+  }
+}

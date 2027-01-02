@@ -1,6 +1,13 @@
 {
   "files": [
     {
+      "name": "create-creative-survival-recipes",
+      "project": 1654869,
+      "file": 10140289,
+      "filename": "create_creative-1.0.1-neoforge-1.21.1.jar",
+      "sha1": "605c0c8d9c0649af7586bbebd89f82f1c330514e"
+    },
+    {
       "name": "rota-roads-shaper",
       "project": 1760507,
       "file": 9303940,

@@ -74,6 +74,8 @@ public final class FreezeRecorder extends Thread {
     private long collected;
     private long written;
     private Writer out;
+    private final HeapHistogram histogram = new HeapHistogram(new HeapHistogram.Level(85, 20), new HeapHistogram.Level(95, 50));
+    private int histogramDue;
 
     public FreezeRecorder(Path file, long limit, Times times, Consumer<String> log) {
         super("ATC freeze recorder");
@@ -97,6 +99,9 @@ public final class FreezeRecorder extends Thread {
         watched.removeIf(w -> w.name.equals(name));
     }
 
+    /** Beside the log while a test forces a collection; tools/join.py makes it. */
+    static final String FORCED_COLLECTION = "atccompat-forced-collection";
+
     private static long now() {
         return System.nanoTime() / 1_000_000;
     }
@@ -117,9 +122,14 @@ public final class FreezeRecorder extends Thread {
                 }
                 if (now - before > times.look + times.frozen) {
                     // This thread stood still too, so it was Java itself (most likely a collection) or a sleeping computer.
-                    line("Everything in the game stood still for " + seconds(now - before) + ", collecting memory took "
-                            + seconds(collectionTime() - collected) + " since the last summary");
-                    log.accept("the whole game stood still for " + seconds(now - before) + ", see " + file);
+                    // The tests force a collection to measure memory, and say so with a file while they do it.
+                    if (Files.exists(file.resolveSibling(FORCED_COLLECTION))) {
+                        line("A test forced a memory collection, which paused the game for " + seconds(now - before));
+                    } else {
+                        line("Everything in the game stood still for " + seconds(now - before) + ", collecting memory took "
+                                + seconds(collectionTime() - collected) + " since the last summary");
+                        log.accept("the whole game stood still for " + seconds(now - before) + ", see " + file);
+                    }
                 }
                 before = now;
                 for (Watched w : watched) {
@@ -128,6 +138,13 @@ public final class FreezeRecorder extends Thread {
                 if (now - summary >= times.summary) {
                     summary = now;
                     summary();
+                }
+                if (histogramDue > 0) {
+                    int level = histogramDue;
+                    histogramDue = 0;
+                    line("Memory passed " + level + "% of the maximum and collecting it takes long. Largest classes after a full collection, which pauses the game:\n"
+                            + HeapHistogram.take(40));
+                    before = now(); // The pause was ours, not a freeze of the game.
                 }
             }
         } catch (InterruptedException e) {
@@ -220,6 +237,8 @@ public final class FreezeRecorder extends Thread {
         Runtime java = Runtime.getRuntime();
         StringBuilder text = new StringBuilder("Memory " + mb(java.totalMemory() - java.freeMemory()) + " of " + mb(java.maxMemory())
                 + " MB used, collecting took " + seconds(gc - collected) + " of the last " + seconds(took));
+        int level = histogram.due(java.totalMemory() - java.freeMemory(), java.maxMemory(), gc - collected, took);
+        histogramDue = Math.max(histogramDue, level);
         collected = gc;
         if (threads != null) {
             Map<String, Long> groups = new HashMap<>();

@@ -19,10 +19,13 @@ box() {
   [ -z "${ATC_LAB_RUN_ID:-}" ] || opts+=(--label "atc.lab.run=$ATC_LAB_RUN_ID")
   if [ "$action" = run ] && [ "${ATC_LAB_ISOLATED:-}" = 1 ]; then
     # Both JVMs share loopback; no connection to the VM or estate is needed.
-    local cpus
-    cpus=$(nproc)
+    local cpus memory
+    cpus=${ATC_LAB_CPUS:-$(nproc)}
+    memory=${ATC_LAB_MEMORY_GB:-24}
+    [[ $cpus =~ ^[1-9][0-9]*$ && $memory =~ ^[1-9][0-9]*$ ]] || return 1
+    (( cpus <= $(nproc) && memory >= 24 && memory <= 48 )) || return 1
     (( cpus <= 12 )) || cpus=12
-    opts+=(--network none --memory 24g --cpus "$cpus" --pids-limit 4096)
+    opts+=(--network none --memory "${memory}g" --cpus "$cpus" --pids-limit 4096)
   fi
   docker run "${opts[@]}" --rm --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --shm-size 1g \
     -e HOME=/tmp -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 -e HMC_FILES_LOCATION=/join/HeadlessMC \

@@ -19,7 +19,16 @@ python3 tools/lab.py --ref "$(git rev-parse HEAD)" \
   --lab-dir "$HOME/atc-lab" --accepted-reviewed-code --accept-eula --quick
 ```
 
-Omit `--quick` for normal terrain; use `--stay 1800` for a longer private test. The first run requires a working download connection and the exact pinned game versions. The client is launched by its exact installed version, so it needs no network. The lab fails if either actual loader differs from the manifest.
+Omit `--quick` for normal terrain; use `--stay 1800` for a longer private test. For the 16 GiB server / 6 GiB client comparison on a sufficiently large isolated VM, e.g.:
+
+```sh
+python3 tools/lab.py --ref "$(git rev-parse HEAD)" \
+  --lab-dir "$HOME/atc-lab" --accepted-reviewed-code --accept-eula \
+  --server-memory-gb 16 --client-memory-gb 6 --container-memory-gb 32 \
+  --cpus 8 --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 --stay 1800
+```
+
+The resource checks reserve at least 4 GiB for non-heap allocations inside the shared runtime and a further 2 GiB of currently available VM memory. Choose a CPU limit that exists on the VM and hold all settings constant across baseline and candidate. The existing quick test defaults remain unchanged. `settings.json` records the requested settings; `evidence/performance.json` includes GC, console latency (not MSPT), freeze-recorder responsiveness and the completed JEI plugin callbacks (not exclusive CPU time). The client still only performs the existing scripted checks and keyboard probe; a 30-minute stay is not automatically a 30-minute exploration benchmark. The first run requires a working download connection and the exact pinned game versions. The client is launched by its exact installed version, so it needs no network. The lab fails if either actual loader differs from the manifest.
 
 ## What the run does
 
@@ -38,3 +47,53 @@ The hosted workflows remain authoritative until a real full-pack run passes and 
 - Test actual distributable artifacts (Prism imports and server ZIP); compare their fingerprints with the runtime. Add scenario fixture snapshots, parallel cases and restart/upgrade tests.
 - Private job queue with bounded leases, deduplication / cleanup across controller death, result history and A/B profiling on fixed hardware. No arbitrary untrusted refs.
 - Impact-based CI selection with shadow validation, per #119.
+
+## Playability evidence: exploration route
+
+For a separately commissioned, approved lab with at least 30 GiB host memory available
+and 16 GiB server / 6 GiB client heap, use a fresh checkout and disposable run:
+
+```sh
+python3 tools/lab.py --ref "$(git rev-parse HEAD)" \
+  --lab-dir "$HOME/atc-lab" --accepted-reviewed-code --accept-eula \
+  --server-memory-gb 16 --client-memory-gb 6 --container-memory-gb 28 \
+  --cpus 8 --seed -7564885385557013715 --view-distance 8 --simulation-distance 6 \
+  --stay 1800 --terrain-route
+```
+
+The route uses one actual connected client and three deterministic 768-block hops from
+the village. Each must become loaded and remain connected for 45 seconds, then the
+client returns for the existing village/airship/UI checks. This is chunk-loading stress
+by teleport, **not** evidence of human flying or GPU FPS. The lab's separate actual
+keyboard movement assertion remains. The manually dispatched Combined performance
+run also uses this route; the quick CI jobs retain their existing time budgets.
+
+Each benchmark captures vanilla rolling mean/P50/P95/P99 MSPT via `tick query`, the
+sample size and phase; don't merge percentiles into a fake whole-run percentile.
+`playability_evidence` is a conservative **proposed diagnostic**: three completed
+waypoints, three nonempty samples per phase, settled mean <= 50 ms / P95 <= 100 ms,
+terrain mean <= 100 ms / P95 <= 250 ms, no recorder events >= 5s on either side,
+JEI completed without a plugin exception, and the game run itself succeeded. Startup
+is deliberately included in the freeze check and may fail even when settled play
+is good. This is not a release promotion, and does not prove full survival,
+Multiplayer load, GPU rendering, machines, trains, or colony persistence.
+
+### Collector and allocation comparisons
+
+Performance joins use Java 21 G1 by default rather than the short CI ParallelGC
+configuration. The lab supports `--collector g1` (default) and
+`--collector parallel` for a controlled comparison. Do not compare different
+host, heap or seed and attribute the change to GC. The client does not use a
+fixed NewRatio in G1 mode, and performance runs no longer request an artificial
+full collection after play. Recorder interval allocation-rate and heap samples
+are included in performance.json; they are not continuous allocation profiling.
+
+## Roads and villages
+
+Run by hand on an installed, disposable server with normal terrain (`server.properties` and the EULA already set):
+
+    python tools/roadcheck.py --server path/to/server
+
+It loads the middle of three planned roads and one village, then reads the saved world. It fails unless each road
+has built blocks that the ground beside it lacks, and the village has doors or beds. It is not part of CI, which it
+would slow by several minutes.

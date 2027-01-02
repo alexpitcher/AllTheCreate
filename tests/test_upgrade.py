@@ -56,7 +56,8 @@ class WorldScanTest(unittest.TestCase):
             self.assertEqual(worldscan.compare(before, before), [])
             after = world(tmp / "b", ["minecraft:air", "minecraft:stone"], [])
             self.assertEqual(worldscan.compare(before, after),
-                             ["1 x block create:andesite_casing", "3 x stored create:cogwheel"])
+                             ["1 x block create:andesite_casing (1 in overworld chunk 0,0 section 0, which gained "
+                              "1 minecraft:stone)", "3 x stored create:cogwheel"])
 
 
 if __name__ == "__main__":

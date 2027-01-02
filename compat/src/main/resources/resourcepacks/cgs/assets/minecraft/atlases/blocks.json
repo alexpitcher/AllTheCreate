@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "cgs:weapons/launcher/launcher",
+      "sprite": "minecraft:launcher"
+    }
+  ]
+}

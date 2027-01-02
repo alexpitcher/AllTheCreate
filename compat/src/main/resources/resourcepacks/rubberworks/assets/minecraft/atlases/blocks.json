@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "rubberworks:item/rubber_plunger",
+      "sprite": "rubberworks:/rubber_plunger"
+    }
+  ]
+}

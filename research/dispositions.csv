@@ -219,7 +219,7 @@ issue,slug,status,reason
 42,caelus,omitted,Library; added only when a pinned mod needs it
 42,chunk-activity-tracker,omitted,Library; added only when a pinned mod needs it
 42,client-crafting,added,CurseForge file pinned in extras.json
-42,codechicken-lib-1-8,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,codechicken-lib-1-8,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,collective,omitted,Library; added only when a pinned mod needs it
 42,configured-defaults,omitted,Library; added only when a pinned mod needs it
 42,connectivity,added,CurseForge file pinned in extras.json
@@ -232,7 +232,7 @@ issue,slug,status,reason
 42,extreme-sound-muffler,added,CurseForge file pinned in extras.json
 42,fix-gpu-memory-leak,added,CurseForge file pinned in extras.json
 42,formicapi,omitted,Library; added only when a pinned mod needs it
-42,framework,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,framework,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,ftb-filter-system,added,CurseForge file pinned in extras.json
 42,ftb-ultimine-forge,added,CurseForge file pinned in extras.json
 42,ftb-xmod-compat,omitted,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta)
@@ -247,8 +247,8 @@ issue,slug,status,reason
 42,melody,omitted,Library; added only when a pinned mod needs it
 42,mezzconfig,omitted,Library; added only when a pinned mod needs it
 42,patchouli,omitted,Library; added only when a pinned mod needs it
-42,paxi-neoforge,unresolved,No Modrinth project under this name; CurseForge build not checked
-42,r-ui-lib,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,paxi-neoforge,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
+42,r-ui-lib,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,recipe-essentials-forge-fabric,added,CurseForge file pinned in extras.json
 42,reliable-remover,omitted,Only useful with a list of items to remove
 42,resourceful-lib,omitted,Library; added only when a pinned mod needs it
@@ -257,12 +257,22 @@ issue,slug,status,reason
 42,selene,omitted,Library; added only when a pinned mod needs it
 42,server-browser,omitted,Server discovery menu; not needed for a private server
 42,smooth-chunk-save,added,CurseForge file pinned in extras.json
-42,snassets-library,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,snassets-library,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,terrablender,omitted,Library; added only when a pinned mod needs it
-42,titam-library,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,titam-library,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,waveycapes,added,Cape animation (wavey-capes); pinned in combined.json
 42,yacl,omitted,Library; added only when a pinned mod needs it
-42,yungs-api-neoforge,unresolved,No Modrinth project under this name; CurseForge build not checked
+42,yungs-api-neoforge,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
+42,better-advanced-tooltips,added,Pinned in the pack
+42,despawn-tweaks,added,Pinned in the pack
+42,integrated-api,added,Pinned in the pack
+42,modernfix,added,Pinned in the pack
+42,moonlight,added,Pinned in the pack
+42,redirected,added,Pinned in the pack
+42,rhino,added,Pinned in the pack
+42,searchables,added,Pinned in the pack
+42,xaeros-world-map,added,Pinned in the pack
+42,zeta,added,Pinned in the pack
 39,create-ultimine,omitted,"Needs FTB Ultimine, which is not on Modrinth; the server stops without it"
 39,colorful-catalysts,omitted,"Its Dye Depot recipes have no load condition and replace every vanilla concrete powder recipe with a broken one"
 39,create-dynamic-lights,omitted,"Needs Sodium Dynamic Lights 1.0.0 or newer; the client stops without it"

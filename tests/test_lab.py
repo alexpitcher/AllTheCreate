@@ -70,3 +70,20 @@ class LabTests(unittest.TestCase):
                  patch.object(evidence, "position", side_effect=[(0, 10, 0), (0, 0, 0)]):
                 with self.assertRaisesRegex(RuntimeError, "did not move"):
                     evidence.walk(None, None, None)
+
+    def test_resource_budget(self):
+        args = lab.argparse.Namespace(server_memory_gb=16, client_memory_gb=6,
+                                      container_memory_gb=32, cpus=4)
+        with patch("lab.os.sched_getaffinity", return_value=set(range(8))), \
+             patch.object(lab.pathlib.Path, "read_text", return_value="MemAvailable: 41943040 kB\n"):
+            lab.validate_resources(args)
+            args.container_memory_gb = 24
+            with self.assertRaisesRegex(ValueError, "non-heap"):
+                lab.validate_resources(args)
+            args.container_memory_gb = 48
+            with self.assertRaisesRegex(ValueError, "available host memory"):
+                lab.validate_resources(args)
+            args.container_memory_gb = 32
+            args.cpus = 10
+            with self.assertRaisesRegex(ValueError, "CPU limit"):
+                lab.validate_resources(args)

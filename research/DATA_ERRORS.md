@@ -1,8 +1,14 @@
 # Data errors in the combined pack
 
-What the lines in [the server baseline](../tests/baseline/server.txt) mean in play. Causes come from the log of [combined run 52846138054](https://github.com/alexpitcher/AllTheCreate/actions/runs/52846138054). The client baseline has the same causes, plus `settlements:allows_founding`, which only fails on a client, and 276 `railways` loot tables for tracks made of wood from mods we do not have. On the server, a [datapack filter](../compat/src/main/resources/datapacks/railways-absent-woods) removes those.
+What the lines in [the server baseline](../tests/baseline/server.txt) mean in play. Causes come from the log of [combined run 52846138054](https://github.com/alexpitcher/AllTheCreate/actions/runs/52846138054). Both game sides load atccompat's datapacks, so a fixed line leaves both baselines. The client baseline also keeps `settlements:allows_founding`, which only fails on a client. The [railways filter](../compat/src/main/resources/datapacks/railways-absent-woods) removes the loot tables for tracks made of wood from mods we do not have.
 
-## Harmless: content for a mod or block we do not have
+## Fixed in the data_errors datapack
+
+[data_errors](../compat/src/main/resources/datapacks/data_errors) overrides each file that failed to load. Content for a block or mod we do not have now carries a load condition, so it comes back if that is added. Typos and old formats are corrected: the Blood Tea mixing recipe, shiba breeding, the tin decompacting files, three Train Utilities advancements, two IDAS spawner lists and the IDAS biome tags. Datapacks now ship inside atccompat, so they reach single-player too.
+
+The tables below record what the causes were.
+
+## Content for a mod or block we do not have
 
 | Entries | Cause |
 |---|---|
@@ -40,7 +46,7 @@ Contents, amounts and chances are the mods' own. The Springs recipes were taken 
 
 | Entries | Why |
 |---|---|
-| 3 `tracks` tag files | Ids are written `Tracks:`. Our `tracks_fixes` datapack adds the right ones, but the mod's own files still log an error |
+| 3 `tracks` tag files | Ids are written `Tracks:`. `tracks_fixes` adds the right ones and atccompat corrects the names as the files are read, so they no longer error |
 
 15 `garnished:dye_blowing/quark` recipes named items Quark does not have (`indigo_*` and `violet_*` for blue and magenta, `purple_*` corundum for violet). [recipe_fixes](../compat/src/main/resources/datapacks/recipe_fixes) points them at Quark's own names.
 

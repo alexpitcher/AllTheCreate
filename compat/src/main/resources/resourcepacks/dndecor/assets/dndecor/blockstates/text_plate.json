@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "extended=false,face=floor,facing=north,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 0,
+   "y": 0
+  },
+  "extended=false,face=floor,facing=north,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 0,
+   "y": 0
+  },
+  "extended=false,face=floor,facing=east,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 0,
+   "y": 90
+  },
+  "extended=false,face=floor,facing=east,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 0,
+   "y": 90
+  },
+  "extended=false,face=floor,facing=south,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 0,
+   "y": 180
+  },
+  "extended=false,face=floor,facing=south,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 0,
+   "y": 180
+  },
+  "extended=false,face=floor,facing=west,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 0,
+   "y": 270
+  },
+  "extended=false,face=floor,facing=west,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 0,
+   "y": 270
+  },
+  "extended=false,face=wall,facing=north,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 90,
+   "y": 0
+  },
+  "extended=false,face=wall,facing=north,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 90,
+   "y": 0
+  },
+  "extended=false,face=wall,facing=east,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 90,
+   "y": 90
+  },
+  "extended=false,face=wall,facing=east,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 90,
+   "y": 90
+  },
+  "extended=false,face=wall,facing=south,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 90,
+   "y": 180
+  },
+  "extended=false,face=wall,facing=south,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 90,
+   "y": 180
+  },
+  "extended=false,face=wall,facing=west,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 90,
+   "y": 270
+  },
+  "extended=false,face=wall,facing=west,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 90,
+   "y": 270
+  },
+  "extended=false,face=ceiling,facing=north,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 180,
+   "y": 180
+  },
+  "extended=false,face=ceiling,facing=north,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 180,
+   "y": 180
+  },
+  "extended=false,face=ceiling,facing=east,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 180,
+   "y": 270
+  },
+  "extended=false,face=ceiling,facing=east,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 180,
+   "y": 270
+  },
+  "extended=false,face=ceiling,facing=south,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 180,
+   "y": 0
+  },
+  "extended=false,face=ceiling,facing=south,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 180,
+   "y": 0
+  },
+  "extended=false,face=ceiling,facing=west,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 180,
+   "y": 90
+  },
+  "extended=false,face=ceiling,facing=west,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model",
+   "x": 180,
+   "y": 90
+  },
+  "extended=true,face=floor,facing=north,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 0,
+   "y": 0
+  },
+  "extended=true,face=floor,facing=north,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 0,
+   "y": 0
+  },
+  "extended=true,face=floor,facing=east,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 0,
+   "y": 90
+  },
+  "extended=true,face=floor,facing=east,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 0,
+   "y": 90
+  },
+  "extended=true,face=floor,facing=south,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 0,
+   "y": 180
+  },
+  "extended=true,face=floor,facing=south,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 0,
+   "y": 180
+  },
+  "extended=true,face=floor,facing=west,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 0,
+   "y": 270
+  },
+  "extended=true,face=floor,facing=west,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 0,
+   "y": 270
+  },
+  "extended=true,face=wall,facing=north,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 90,
+   "y": 0
+  },
+  "extended=true,face=wall,facing=north,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 90,
+   "y": 0
+  },
+  "extended=true,face=wall,facing=east,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 90,
+   "y": 90
+  },
+  "extended=true,face=wall,facing=east,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 90,
+   "y": 90
+  },
+  "extended=true,face=wall,facing=south,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 90,
+   "y": 180
+  },
+  "extended=true,face=wall,facing=south,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 90,
+   "y": 180
+  },
+  "extended=true,face=wall,facing=west,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 90,
+   "y": 270
+  },
+  "extended=true,face=wall,facing=west,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 90,
+   "y": 270
+  },
+  "extended=true,face=ceiling,facing=north,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 180,
+   "y": 180
+  },
+  "extended=true,face=ceiling,facing=north,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 180,
+   "y": 180
+  },
+  "extended=true,face=ceiling,facing=east,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 180,
+   "y": 270
+  },
+  "extended=true,face=ceiling,facing=east,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 180,
+   "y": 270
+  },
+  "extended=true,face=ceiling,facing=south,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 180,
+   "y": 0
+  },
+  "extended=true,face=ceiling,facing=south,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 180,
+   "y": 0
+  },
+  "extended=true,face=ceiling,facing=west,waterlogged=false": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 180,
+   "y": 90
+  },
+  "extended=true,face=ceiling,facing=west,waterlogged=true": {
+   "model": "dndecor:block/text_plate/model_double",
+   "x": 180,
+   "y": 90
+  }
+ }
+}

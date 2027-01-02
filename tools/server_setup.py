@@ -21,6 +21,9 @@ import urllib.parse
 import urllib.request
 
 CURSEFORGE_HOST = "edge.forgecdn.net"
+# Minecraft fills in the rest. Without these it ends the server after a tick of 60 seconds, which new terrain can take,
+# and kicks players for flying, which it sees in airships and aircraft too. The distances are those of our long test.
+SETTINGS = "max-tick-time=300000\nallow-flight=true\nview-distance=8\nsimulation-distance=6\n"
 
 
 def matches(path, hashes):
@@ -126,7 +129,12 @@ def main():
             line for line in (a.folder / "user_jvm_args.txt").read_text().splitlines() if not line.startswith("#")):
         with (a.folder / "user_jvm_args.txt").open("a") as f:
             f.write("\n-Xmx8G\n")
-    print("Done. Read https://www.minecraft.net/eula, set eula=true in eula.txt if you agree, and start run.sh or run.bat.")
+    settings = a.folder / "server.properties"
+    if not settings.exists():
+        settings.write_text(SETTINGS)
+    elif "max-tick-time=60000" in settings.read_text().split():
+        print("NOTE server.properties has max-tick-time=60000, which ends the server when new terrain takes a minute. Set it to 300000.")
+    print("Done. Read https://www.minecraft.net/eula. If you agree, create eula.txt with the line eula=true, and start run.sh or run.bat.")
 
 
 if __name__ == "__main__":
