@@ -118,7 +118,7 @@ cf:1518758,create-aeronautics-covers,create-aeronautics-covers,pinned,7971997,,i
 cf:1519765,create-tracks,create-tracks,pinned,7968280,,in create-mega-aeronautics-edition
 cf:1520961,copycats-aeronautics-weight,copycats-aeronautics-weight,held,7977632,,Its author has turned off automated downloads on CurseForge; players would have to fetch it by hand (issue 38)
 cf:1521213,create-aeronautics-portable-engine-liquid-fuel,create-aeronautics-portable-engine-liquid-fuel,alias,8002670,,same name as mr:HLbPoouI; confirm before relying on it
-cf:1521349,create-aeronauticstoolgun,create-aeronauticstoolgun,pinned,10359199,,in all-of-create-aeronautics
+cf:1521349,create-aeronauticstoolgun,create-aeronauticstoolgun,unsuitable,10359199,,Gravity gun and toolgun that can move other players' builds; not for a survival server (issue 38)
 cf:1522473,create-aeroworks,create-aeroworks,alias,8743051,,same name as mr:P26k79kP; confirm before relying on it
 cf:1522736,create-propulsion-simulated,create-propulsion-simulated,alias,9949658,,same name as mr:ApkoHNO9; confirm before relying on it
 cf:1523676,create-kinetic-grip,create-kinetic-grip,pinned,8265245,,in create-mega-aeronautics-edition
@@ -444,7 +444,7 @@ mr:6e2SlzR4,create-garnished,create-garnished,pinned,EKUHxs6i,,in allofcreate-ne
 mr:6iTJugQR,amendments,amendments,pinned,wlX22zbF,,
 mr:73ZXeRfx,create-aeronautics-automated-logistics,create-aeronautics-automated-logistics,pinned,EgPi4wq9,automation,in allofcreate-neoforge
 mr:76TqKW7O,create-deepfried,create-deepfried,pinned,DZHpQMfB,,in allofcreate-neoforge
-mr:777GhN41,create-netherite-additions,create-netherite-additions,held,yosj4p3v,,Requires Create Stuff and Additions which is not in the pack (issue 41)
+mr:777GhN41,create-netherite-additions,create-netherite-additions,pinned,yosj4p3v,,in allofcreate-neoforge
 mr:7KCNsGPM,cgs,cgs,pinned,AmBZCjMo,,in allofcreate-neoforge
 mr:7gVH7Bx8,create-better-pumps,create-better-pumps,unsuitable,zPso6L0N,,Beta 0.0.3 pump variants that repeat existing pumps (issue 39)
 mr:7iJ65LNI,create-more-automation,create-more-automation,pinned,en1TN4J7,automation,in allofcreate-neoforge
@@ -720,7 +720,7 @@ mr:csA0cpEX,create-fuel-water-information,create-fuel-water-information,pinned,D
 mr:dT8lKjaP,create-enchantment-industry-plus,create-enchantment-industry-plus,pinned,RmfCW16b,,in allofcreate-neoforge
 mr:dWU6xUnj,create-cardboarded-conveynience,create-cardboarded-conveynience,pinned,DkktDPvc,,in allofcreate-neoforge
 mr:dfrdhOy5,create-aeronautics-dyeable-ropes,create-aeronautics-dyeable-ropes,pinned,ZepWp1g8,,in allofcreate-neoforge
-mr:dlPwy4N0,create-cardboard-things,create-cardboard-things,held,qxU8vBRl,,Needs Curios 9.6.1 and the pack pins 9.5.1 (issue 41)
+mr:dlPwy4N0,create-cardboard-things,create-cardboard-things,pinned,qxU8vBRl,,in allofcreate-neoforge
 mr:dq6rdbXb,create-more-conveyor,create-more-conveyor,pinned,TcEnQBdz,,in allofcreate-neoforge
 mr:dxa0Bm8m,veinminer-client,veinminer-client,pinned,5yuy75Ma,,in create-all-included
 mr:dzb1a5WV,create-dragons-plus,create-dragons-plus,pinned,U3tvQkHl,,in create-all-included
@@ -764,7 +764,7 @@ mr:hC1xYvnS,tfmg-community-edition,tfmg-community-edition,pinned,o8aSx7yp,,
 mr:hGAlcCDJ,create-mechanical-extruder,create-mechanical-extruder,pinned,fFDOEXAA,,in allofcreate-neoforge
 mr:hMlaZH8f,sophisticated-storage,sophisticated-storage,pinned,H7wGZ8Sl,,in allofcreate-neoforge
 mr:hSSqdyU1,create-encased,create-encased,pinned,t6MATlU9,,in create-all-included
-mr:hSTW3jx7,create-aeronautics-delivery-required,create-aeronautics-delivery-required,unsuitable,NOeDEseI,,"Needs PonderJS and LDLib2, which have no NeoForge 1.21.1 project on Modrinth under those names (issue 38)."
+mr:hSTW3jx7,create-aeronautics-delivery-required,create-aeronautics-delivery-required,held,NOeDEseI,,"Needs PonderJS on the server, and PonderJS 2.4.0 crashes a dedicated server by loading a client-only class (run 53245479146) (issue 38)"
 mr:hd0gHVlC,create-low-heated,create-low-heated,pinned,JiqRu1dV,,in allofcreate-neoforge
 mr:hddN8ksR,create-vibrant-vaults,create-vibrant-vaults,pinned,t17qYXjn,,in allofcreate-neoforge
 mr:hezpkOYP,create-qol,create-qol,pinned,S6xZzbRg,,in allofcreate-neoforge
@@ -903,7 +903,7 @@ mr:vRmgUJhP,create-stabilized,create-stabilized,pinned,QG4l5Fcw,,in allofcreate-
 mr:vU2JG6YC,create-additions-electrum-block,create-additions-electrum-block,unsuitable,sZHgskQV,,Create Crafts & Additions 1.7.0 in the pack already has an electrum block (issue 41)
 mr:vY9fPfE1,create_ore_factory,create_ore_factory,unsuitable,oH6GHw5c,automation,Recipe extras that repeat ore processing (issue 39)
 mr:vZzNrSHN,create-overpowered,create-overpowered,unsuitable,CnTjGXmz,power,Progression bypass; issue 40 says to exclude unless agreed (issue 40)
-mr:vvuO3ImH,curios,curios,pinned,yohfFbgD,,in allofcreate-neoforge
+mr:vvuO3ImH,curios,curios,pinned,8lywiRts,,in allofcreate-neoforge
 mr:vxjWPILz,create-infinite-railways,create-infinite-railways,pinned,ydCa8OFZ,infrastructure,
 mr:wEWnF0xx,create-aeronautics-lift-patch,create-aeronautics-lift-patch,unsuitable,b5GqYXEI,,"Changes Sable lift physics, so it would alter how existing airships fly."
 mr:wKK8BgBy,direct-chute,direct-chute,pinned,oIWHOm1B,,in allofcreate-neoforge
@@ -917,7 +917,7 @@ mr:x3HZvrj6,immersive-aircraft,immersive-aircraft,pinned,UAcoOTV0,,in create-all
 mr:x49wilh8,create-design-n-decor,create-design-n-decor,pinned,uQsIRky8,,in create-all-included
 mr:x63tCwHi,created-music-discs,created-music-discs,held,uS6l0f2i,,Ships hundreds of recipes for absent mods that each fail to load (issue 41)
 mr:x6ANh9Im,create-smog,create-smog,pinned,IuPaCzrH,,
-mr:xG1YXmVZ,create-ratatouille-fried-delights,create-ratatouille-fried-delights,held,sTm1ZEgP,,Requires a newer exact Create version than the pack pins (issue 41)
+mr:xG1YXmVZ,create-ratatouille-fried-delights,create-ratatouille-fried-delights,pinned,cySIKI10,,in allofcreate-neoforge
 mr:xLxyRluH,linear-bearings-fix,linear-bearings-fix,pinned,MQ6XuOMQ,,
 mr:xSnYrqnd,create-networking,create-networking,pinned,czbxDQg8,,
 mr:xX4m1GME,movable-tracks,movable-tracks,pinned,JIha8XmV,,in allofcreate-neoforge
