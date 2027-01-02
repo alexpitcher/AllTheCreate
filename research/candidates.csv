@@ -148,7 +148,7 @@ cf:1626954,create-rolling-tones,create-rolling-tones,pinned,8754093,,in all-of-c
 cf:1637623,better-advanced-tooltips,better-advanced-tooltips,alias,8576077,,same name as mr:iHLDc0eo; confirm before relying on it
 cf:1643631,coasters-engineered,coasters-engineered,pinned,8863559,,in all-of-create-aeronautics
 cf:1654869,createcreativesurvivalrecipes,create-creative-survival-recipes,pinned,10140289,,
-cf:1689768,mezzconfig,mezzconfig,unsuitable,10459378,,Library; added only when a pinned mod needs it (issue 42)
+cf:1689768,mezzconfig,mezzconfig,alias,10459378,,same name as mr:7tEfOcA7; confirm before relying on it
 cf:1731287,r-ui-lib,r-ui-lib,pinned,10803327,,in all-of-create-aeronautics
 cf:1732437,goingnuclear,going-nuclear,pinned,10283112,,
 cf:1742165,arabic-translation-project-ar-sa,arabic-translation-project-ar-sa,unsuitable,10231525,,"Translation resource pack of another pack, not a mod (issue 43)."
@@ -278,7 +278,7 @@ cf:537533,ksyxis,ksyxis,alias,7979747,,same name as mr:2ecVyZ49; confirm before 
 cf:538214,handcrafted,handcrafted,alias,6330030,,same name as mr:pJmCFF0p; confirm before relying on it
 cf:539057,trading-post,trading-post,alias,7143451,,same name as mr:8pcjMDgj; confirm before relying on it
 cf:542235,create-cafe,create-cafe,alias,7419660,,same name as mr:O3hKBfwC; confirm before relying on it
-cf:549225,framework,framework,unsuitable,7530361,,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required (issue 42)"
+cf:549225,framework,framework,unreviewed,7530361,,in all-of-create-aeronautics
 cf:551894,better-compatibility-checker,better-compatibility-checker,unsuitable,7404415,,Needs a hand-kept pack version in its config (issue 42)
 cf:561885,just-zoom,just-zoom,alias,6290230,,same name as mr:iAiqcykM; confirm before relying on it
 cf:568563,entity-texture-features-fabric,entity-texture-features-fabric,alias,7930620,,Same project as entitytexturefeatures (issue 42)
@@ -345,7 +345,7 @@ cf:885449,epherolib,epherolib,unsuitable,5872111,,Library; added only when a pin
 cf:888790,client-crafting,client-crafting,pinned,7920161,,in all-of-create-aeronautics
 cf:889079,forgified-fabric-api,forgified-fabric-api,unsuitable,9195559,,Only needed by the loader shim (issue 42)
 cf:889722,numismatics,numismatics,alias,7948018,,same name as mr:Jdbbtt0i; confirm before relying on it
-cf:889915,ftb-xmod-compat,ftb-xmod-compat,unsuitable,10118842,,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta) (issue 42)
+cf:889915,ftb-xmod-compat,ftb-xmod-compat,pinned,10118842,,in all-of-create-aeronautics
 cf:890127,sinytra-connector,sinytra-connector,alias,8654089,,Same project as connector (issue 42)
 cf:896746,amendments,amendments,alias,10420494,,same name as mr:6iTJugQR; confirm before relying on it
 cf:898849,create-tweaked-controllers,create-tweaked-controllers,alias,7958165,,same name as mr:H6bJ8Ju4; confirm before relying on it
@@ -450,6 +450,7 @@ mr:7gVH7Bx8,create-better-pumps,create-better-pumps,unsuitable,zPso6L0N,,Beta 0.
 mr:7iJ65LNI,create-more-automation,create-more-automation,pinned,en1TN4J7,automation,in allofcreate-neoforge
 mr:7jXyH8Xk,create-simple-ore-doubling,create-simple-ore-doubling,unsuitable,vfGKdqIi,,"Raises ore yield, which pinned processing add-ons already do (issue 39)"
 mr:7nX5EvcX,applications,applications,pinned,z3r8QA0K,,in allofcreate-neoforge
+mr:7tEfOcA7,mezzconfig,mezzconfig,pinned,SRjy4ICI,,
 mr:8BmcQJ2H,geckolib,geckolib,pinned,k7D9pAsm,,in allofcreate-neoforge
 mr:8YVMtzCO,create-realism,create-realism,held,3vEkAjDR,,Changes how trains behave; needs a play test first (issue 39)
 mr:8dmJJTC3,create-missiles,create-missiles,pinned,E879erNz,,in allofcreate-neoforge
@@ -883,7 +884,7 @@ mr:tptzZZl3,create-aeronautics-physics-gantry,create-aeronautics-physics-gantry,
 mr:tum2vG0T,create-crafts-additions-and-aeronautics-compat,create-crafts-additions-and-aeronautics-compat,pinned,zibO5DQH,,in allofcreate-neoforge
 mr:twkfQtEc,moonlight,moonlight,pinned,KHSPaB1X,,in create-all-included
 mr:u58R1TMW,connector,connector,unsuitable,9Bz9VtV5,,Loader shim for Fabric mods (issue 42)
-mr:u6dRKJwZ,jei,jei,pinned,7JSZj45I,,in create-all-included
+mr:u6dRKJwZ,jei,jei,pinned,Eynzc0hl,,in create-all-included
 mr:uAn01eey,create-chocolate-fountain,create-chocolate-fountain,pinned,mBNDwtat,,in allofcreate-neoforge
 mr:uEfK2CXF,just-enough-resources-jer,just-enough-resources-jer,pinned,A2G7NFcD,,
 mr:uIfluo9C,create-broken-bad-fabric,create-broken-bad-fabric,held,3miIhOJG,,Drug production theme; Alex's call (issue 39)

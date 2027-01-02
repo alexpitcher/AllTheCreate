@@ -227,10 +227,8 @@ issue,slug,status,reason
 42,extreme-sound-muffler,added,CurseForge file pinned in extras.json
 42,fix-gpu-memory-leak,added,CurseForge file pinned in extras.json
 42,formicapi,omitted,Library; added only when a pinned mod needs it
-42,framework,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,ftb-filter-system,added,CurseForge file pinned in extras.json
 42,ftb-ultimine-forge,added,CurseForge file pinned in extras.json
-42,ftb-xmod-compat,omitted,Needs JEI 19.53 or newer; the pack has 19.44 and newer JEI also needs MezzConfig (beta)
 42,glitchcore,omitted,Library; added only when a pinned mod needs it
 42,irons-lib,omitted,Library; added only when a pinned mod needs it
 42,ldlib,omitted,Library; added only when a pinned mod needs it
@@ -238,7 +236,6 @@ issue,slug,status,reason
 42,lithostitched,omitted,Library; added only when a pinned mod needs it
 42,lmft,omitted,Hides broken tag entries that our data checks should report
 42,melody,omitted,Library; added only when a pinned mod needs it
-42,mezzconfig,omitted,Library; added only when a pinned mod needs it
 42,patchouli,omitted,Library; added only when a pinned mod needs it
 42,paxi-neoforge,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"
 42,r-ui-lib,omitted,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required"

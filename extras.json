@@ -1,6 +1,13 @@
 {
   "files": [
     {
+      "name": "ftb-xmod-compat",
+      "project": 889915,
+      "file": 10118842,
+      "filename": "ftb-xmod-compat-neoforge-21.1.15.jar",
+      "sha1": "8c5fe7c6f070ef82603a9a95ee84bd6bfac4e38f"
+    },
+    {
       "name": "iris-additions",
       "project": 1837766,
       "file": 10019456,
