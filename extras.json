@@ -368,6 +368,55 @@
       "file": 9708401,
       "filename": "create_no_touching-1.9.9-Neo-1.21.1.jar",
       "sha1": "3650e69fe2b1289bb9bbad1990aa864f01ae7d0f"
+    },
+    {
+      "name": "create-bits-n-tracks-ce",
+      "project": 1749612,
+      "file": 10665483,
+      "filename": "bits_n_tracks-3.2.0.jar",
+      "sha1": "2c47ea78150a8202d6ff9815f4bd900204b56f58"
+    },
+    {
+      "name": "create-more-gyroscopes",
+      "project": 1840426,
+      "file": 10534407,
+      "filename": "create_more_gyroscopes-0.5.0.jar",
+      "sha1": "e47228b19d50274d2b50555668ebe9dc469b1710"
+    },
+    {
+      "name": "create-aeronautics-curios-compat",
+      "project": 1532334,
+      "file": 10353413,
+      "filename": "createaeronauticscurios-neoforge-1.21.1-2.4.jar",
+      "sha1": "c551a785e4d2d7a905fec490660c291fa2d62517"
+    },
+    {
+      "name": "create-ender-storage",
+      "project": 1322998,
+      "file": 6869621,
+      "filename": "createenderstorage-1.1.1.jar",
+      "sha1": "cdb7ccb8534674a7006cb99df5fd78e09de8a184"
+    },
+    {
+      "name": "r-ui-lib",
+      "project": 1731287,
+      "file": 10803327,
+      "filename": "r-ui-lib-neoforge-0.18.0.jar",
+      "sha1": "9793d91463d373fd0c93ac64102b6efa71f97b78"
+    },
+    {
+      "name": "titam-library",
+      "project": 1862541,
+      "file": 10400882,
+      "filename": "titamlib-neoforge-1.21.1-1.0.4.jar",
+      "sha1": "511f5561b9f6ab46ed835ebabfd29b8b45835f38"
+    },
+    {
+      "name": "ender-storage",
+      "project": 245174,
+      "file": 6159037,
+      "filename": "EnderStorage-1.21.1-2.13.0.191.jar",
+      "sha1": "5b5fc717242a9eb2d8b4a5e57ea1a38446722864"
     }
   ],
   "github": [

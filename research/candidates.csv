@@ -77,7 +77,7 @@ cf:1320115,create-sophisticated-backpacks-compat,create-sophisticated-backpacks-
 cf:1320903,create-blaze-burner-fuels,create-blaze-burner-fuels,alias,7444038,,same name as mr:f3wjDYg6; confirm before relying on it
 cf:1321349,create-wrencheable-planes,create-wrencheable-planes,unsuitable,10398717,,"Data or resource pack, not a mod; the release pipeline installs mods only and other authors' files are not copied into this repository (issue 38)"
 cf:1321420,power-grid,power-grid,alias,7999916,power,same name as mr:eWiBLJ9R; confirm before relying on it
-cf:1322998,create-ender-storage,create-ender-storage,unsuitable,6869621,,"Needs Ender Storage, which the pack does not have (issue 40)"
+cf:1322998,create-ender-storage,create-ender-storage,pinned,6869621,,in create-mega-aeronautics-edition
 cf:1339392,create-numismatics-utils,create-numismatics-utils,pinned,10071820,,in create-mega-aeronautics-edition
 cf:1352204,create-fast-schematiccannon,create-fast-schematiccannon,alias,9882715,,This mod is already pinned in the pack (issue 38)
 cf:1354280,create-transmission,create-transmission,alias,8186085,,same name as mr:QFCkBuIh; confirm before relying on it
@@ -128,7 +128,7 @@ cf:1528764,create-aeronautics-climbable-ropes,create-aeronautics-climbable-ropes
 cf:1529625,shtreimel-sable-server-utility,shtreimel-sable-server-utility,pinned,9350960,,in all-of-create-aeronautics
 cf:1529882,create-aeronautics-throwable-rope-connector,create-aeronautics-throwable-rope-connector,alias,8368780,,same name as mr:9xiCbKmM; confirm before relying on it
 cf:1530988,jade-sable-compat,jade-sable-compat,pinned,8681404,,in all-of-create-aeronautics
-cf:1532334,create-aeronautics-x-curios-api-compat,create-aeronautics-x-curios-api-compat,unsuitable,8547039,,"Needs TitamLib, which the pack does not have (issue 38)"
+cf:1532334,create-aeronautics-x-curios-api-compat,create-aeronautics-x-curios-api-compat,pinned,10353413,,in create-mega-aeronautics-edition
 cf:1533137,create-deep-seas,create-deep-seas,alias,9601142,,same name as mr:mva5q4qZ; confirm before relying on it
 cf:1537420,create-aeronautics-automated-logistics,create-aeronautics-automated-logistics,alias,8581876,automation,same name as mr:73ZXeRfx; confirm before relying on it
 cf:1537945,create-aeronautics-gadgets-and-gizmos,create-aeronautics-gadgets-and-gizmos,alias,8523257,,same name as mr:Sza3GgEL; confirm before relying on it
@@ -149,10 +149,10 @@ cf:1637623,better-advanced-tooltips,better-advanced-tooltips,alias,8576077,,same
 cf:1643631,coasters-engineered,coasters-engineered,pinned,8863559,,in all-of-create-aeronautics
 cf:1654869,createcreativesurvivalrecipes,create-creative-survival-recipes,pinned,10140289,,
 cf:1689768,mezzconfig,mezzconfig,unsuitable,10459378,,Library; added only when a pinned mod needs it (issue 42)
-cf:1731287,r-ui-lib,r-ui-lib,unsuitable,10266454,,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required (issue 42)"
+cf:1731287,r-ui-lib,r-ui-lib,pinned,10803327,,in all-of-create-aeronautics
 cf:1732437,goingnuclear,going-nuclear,pinned,10283112,,
 cf:1742165,arabic-translation-project-ar-sa,arabic-translation-project-ar-sa,unsuitable,10231525,,"Translation resource pack of another pack, not a mod (issue 43)."
-cf:1749612,bits-n-tracks-ce,bits-n-tracks-ce,unsuitable,10119523,,Needs Bits 'n' Bobs 2.3.5 or newer; the pack has 2.2.9 (issue 38)
+cf:1749612,bits-n-tracks-ce,bits-n-tracks-ce,pinned,10665483,,in all-of-create-aeronautics
 cf:1756321,create-frostworks,create-frostworks,pinned,9493784,,in all-of-create-aeronautics
 cf:1760279,rotacore,rota-core,pinned,9583208,,
 cf:1760507,rotaroadsshaper,rota-roads-shaper,pinned,9303940,infrastructure,
@@ -165,10 +165,10 @@ cf:1810413,create-oxidation,create-oxidation,unsuitable,9682933,,"Overlaps Creat
 cf:1812731,create-waxed-up,create-waxed-up,alias,9973452,,same name as mr:6a7EdMt1; confirm before relying on it
 cf:1817761,isotopelib,isotope-lib,pinned,10279602,,
 cf:1837766,iris-additions,iris-additions,unsuitable,10019456,,Needs CurseForge Iris; the pack has Iris from Modrinth and tools/combined.py has no alias for it (issue 42)
-cf:1840426,create-aeronautics-more-gyroscopes,create-aeronautics-more-gyroscopes,unsuitable,10356519,,"Needs r_ui_lib, which the pack does not have (issue 38)"
+cf:1840426,create-aeronautics-more-gyroscopes,create-aeronautics-more-gyroscopes,pinned,10534407,,in all-of-create-aeronautics
 cf:1856936,createdatawithcenters,create-data-with-centers,pinned,10698751,automation,
 cf:1858816,create-split-the-atom,create-split-the-atom,held,10309927,,"CurseForge only; cloud sessions cannot download it, so it is not assessed (issue 39)"
-cf:1862541,titam-library,titam-library,unsuitable,10400882,,"NeoForge 1.21.1 file exists on CurseForge; a library no pinned mod requires, and issue 42 includes libraries only if required (issue 42)"
+cf:1862541,titam-library,titam-library,pinned,10400882,,in all-of-create-aeronautics
 cf:1867567,ruminate,ruminate,pinned,10248201,,in all-of-create-aeronautics
 cf:1904234,creategeothermal,create-geothermal,pinned,10609975,,
 cf:223794,applied-energistics-2,applied-energistics-2,alias,7027323,,"Same project as ae2, already pinned in combined.json (issue 42)"
@@ -181,7 +181,7 @@ cf:242818,codechicken-lib-1-8,codechicken-lib-1-8,unsuitable,8491811,,"NeoForge 
 cf:243121,quark,quark,alias,10226256,,same name as mr:qnQsVE2z; confirm before relying on it
 cf:243190,shoulder-surfing-reloaded,shoulder-surfing-reloaded,alias,8596423,,same name as mr:kepjj2sy; confirm before relying on it
 cf:244844,forgeendertech,forgeendertech,pinned,10109811,,
-cf:245174,ender-storage-1-8,ender-storage-1-8,held,6159037,,"CurseForge only; cloud sessions cannot download it, so it is not assessed (issue 37)"
+cf:245174,ender-storage-1-8,ender-storage-1-8,pinned,6159037,,in create-mega-aeronautics-edition
 cf:245506,minecolonies,minecolonies,pinned,10458000,npc,
 cf:245755,waystones,waystones,held,8568526,,Teleporting undercuts rail travel; Alex's call (issue 37)
 cf:248787,appleskin,appleskin,alias,7854442,,same name as mr:EsAfCjCV; confirm before relying on it
@@ -408,6 +408,7 @@ mr:2ACRRn3U,create-meta-logistics,create-meta-logistics,pinned,Oc3rW1dr,automati
 mr:2M01OLQq,shulkerboxtooltip,shulkerboxtooltip,pinned,IuqNIoAi,,in allofcreate-neoforge
 mr:2aBDweGI,createtools-n-weapons,createtools-n-weapons,unsuitable,fd0dltow,,Tools and weapons; the pack has many (issue 39)
 mr:2ecVyZ49,ksyxis,ksyxis,pinned,kzLBJQLn,,
+mr:2gq0ALnz,codechicken-lib,codechicken-lib,pinned,up4DHm2y,,
 mr:2x0ULgTj,better-library,better-library,pinned,AmVIVNAC,,in allofcreate-neoforge
 mr:3ADr1McV,colorful-catalysts,colorful-catalysts,unsuitable,iKHXs3Gb,,Its Dye Depot recipes have no load condition and replace every vanilla concrete powder recipe with a broken one (issue 39)
 mr:3H1Rxv8i,create-item-drawers,create-item-drawers,unsuitable,dxh7dD71,,Storage overlaps Sophisticated Storage and Tom's Storage (issue 40)
@@ -436,7 +437,7 @@ mr:5m2kV8xK,ntgl,ntgl,unsuitable,zd7xJnqO,,Animated weapon library with no conte
 mr:5njdnAZ8,create-additions-sable-compat,create-additions-sable-compat,pinned,x7OaOLDX,,in allofcreate-neoforge
 mr:5ofroZ5W,create-compatible-storage,create-compatible-storage,pinned,EJPTNOry,,
 mr:5ypXYrfG,create-ballast,create-ballast,test-failed,uJwkM1Xh,,Declares NeoForge below 21.1.227; the pack runs 21.1.269 (issue 38).
-mr:69rMY8bC,tofucraftreload,tofucraftreload,unsuitable,CDy1C4LY,,Food mod of 11 MB; the pack already has several (issue 37)
+mr:69rMY8bC,tofucraftreload,tofucraftreload,pinned,jJJOQVI6,,in allofcreate-neoforge
 mr:6J6KHZBf,create-unlimited-logistics,create-unlimited-logistics,pinned,VUopkqc0,automation,in allofcreate-neoforge
 mr:6a7EdMt1,create-waxed-up,create-waxed-up,pinned,zrcnvXo1,,
 mr:6e2SlzR4,create-garnished,create-garnished,pinned,EKUHxs6i,,in allofcreate-neoforge
@@ -455,7 +456,7 @@ mr:8dmJJTC3,create-missiles,create-missiles,pinned,E879erNz,,in allofcreate-neof
 mr:8f6jkgAa,create-fully-automated,create-fully-automated,pinned,An4Ms1Sz,automation,in allofcreate-neoforge
 mr:8pcjMDgj,trading-post,trading-post,pinned,iAzPpBdI,,
 mr:93UfVKfq,create-wrapped,create-wrapped,pinned,nIjl2se6,,in allofcreate-neoforge
-mr:95nSN4Rd,bagus-lib,bagus-lib,unsuitable,1o20n8gM,,Library; added only when a pinned mod needs it (issue 42)
+mr:95nSN4Rd,bagus-lib,bagus-lib,pinned,VPif9tbA,,in allofcreate-neoforge
 mr:970O29as,createdefensive,createdefensive,unsuitable,GDnqwMYI,,Military add-on; Create Big Cannons and the gun mods cover this (issue 39)
 mr:98tjHawH,creator-sword,creator-sword,pinned,zloCywRR,,in allofcreate-neoforge
 mr:9GHpcCjV,create-chemistry,create-chemistry,test-failed,UixsaJrT,,Create Chemistry: loader range capped at 21.1.248 (issue 39). No run linked.
@@ -587,7 +588,7 @@ mr:N705v2dC,createtreadmill,createtreadmill,pinned,vs8Iqp0G,,in allofcreate-neof
 mr:N7WPmTgv,create-nether-industry,create-nether-industry,pinned,SNPbuKeo,,in allofcreate-neoforge
 mr:N9QToVpw,create-ultimate-factory,create-ultimate-factory,pinned,AEMRNsNS,automation,in allofcreate-neoforge
 mr:NHRXB9Bi,create-track-map-unofficial-fork,create-track-map-unofficial-fork,unsuitable,EYyY9A0V,,Same mod ID as the Track Map already pinned.
-mr:NHh2cWu8,custom-machinery-create,custom-machinery-create,unsuitable,MnNuPMTK,,"Needs Custom Machinery, which is left out (issue 40)"
+mr:NHh2cWu8,custom-machinery-create,custom-machinery-create,pinned,MnNuPMTK,,in allofcreate-neoforge
 mr:NNAgCjsB,entityculling,entityculling,pinned,pp9lpd91,,in create-all-included
 mr:NUmfxgJQ,create-originium-industry,create-originium-industry,unsuitable,j3JQrz4c,,Niche crossover theme (issue 39)
 mr:NcUtCpym,xaeros-world-map,xaeros-world-map,pinned,SnQ4SoDe,,in allofcreate-neoforge
@@ -599,7 +600,7 @@ mr:OZBR5JT5,easy-anvils,easy-anvils,pinned,fSQSKhdF,,
 mr:OeGdeWEj,create-wizardry,create-wizardry,held,K1xkNKKf,,"Needs Iron's Spells, which is held (issue 39)"
 mr:OhduvhIc,veinminer,veinminer,pinned,hVrwHlYt,,in create-all-included
 mr:OjmR0ibL,create-chicken-nuggets,create-chicken-nuggets,pinned,LQmwlSCg,,in allofcreate-neoforge
-mr:OrB5XFtI,custom-machinery,custom-machinery,unsuitable,CK9aNyfU,,Framework for pack-authored machines; adds nothing until machines are written for it (issue 40)
+mr:OrB5XFtI,custom-machinery,custom-machinery,pinned,LX4iCddv,,in allofcreate-neoforge
 mr:OsZiaDHq,creativecore,creativecore,pinned,Z1K0Wxbf,,
 mr:P26k79kP,create-aeroworks,create-aeroworks,pinned,6kk7ruR3,,in allofcreate-neoforge
 mr:PM1NaPZg,create-more-sandpapers,create-more-sandpapers,pinned,gvoVYo9c,,in allofcreate-neoforge
@@ -624,7 +625,7 @@ mr:RYJzdkDr,create-threaded-trains,create-threaded-trains,unsuitable,ry1hvo4l,,M
 mr:ResbpANg,create-ore-excavation,create-ore-excavation,pinned,tivxiPTo,,in create-all-included
 mr:RpH8tmT1,azimuth-api,azimuth-api,pinned,82WgkpfK,,in allofcreate-neoforge
 mr:Rzsvsn8U,create-aeronautics-boat-propellers,create-aeronautics-boat-propellers,pinned,iMJISpM8,,in allofcreate-neoforge
-mr:SNoLi0im,tofu-create,tofu-create,unsuitable,gak7ih86,,"Needs TofuCraft and Bagus Lib, which the pack does not have (issue 41)"
+mr:SNoLi0im,tofu-create,tofu-create,pinned,Uh1n9qzZ,,in allofcreate-neoforge
 mr:Soft45xC,create-metallurgy,create-metallurgy,pinned,4RhIMmaJ,,in allofcreate-neoforge
 mr:Sy4Box1J,create-compressed,create-compressed,pinned,rW8MeyAL,,in allofcreate-neoforge
 mr:Sza3GgEL,create-aeronautics-gadgets-and-gizmos,create-aeronautics-gadgets-and-gizmos,pinned,w3qG0M47,,in allofcreate-neoforge
@@ -632,7 +633,7 @@ mr:T1hmeGi9,create-mechanical-spawner,create-mechanical-spawner,pinned,k7Fepzl4,
 mr:T38eAZQC,kubejs-create,kubejs-create,pinned,1qmcLagN,,in allofcreate-neoforge
 mr:T7J04p0F,create-fuel-motor,create-fuel-motor,unsuitable,DO8UdDde,,"Fuel motor, which several pinned engines already are (issue 39)"
 mr:T7MJcjFR,full-bloom,full-bloom,unsuitable,sJKbxKUq,,"Replaces villager trading, which Settlements and MineColonies rely on (issue 39)"
-mr:T8bvmqVZ,create-bits-n-bobs,create-bits-n-bobs,pinned,wkaZQqvJ,,in allofcreate-neoforge
+mr:T8bvmqVZ,create-bits-n-bobs,create-bits-n-bobs,pinned,g9Lmjjc5,,in allofcreate-neoforge
 mr:T9PomCSv,sable,sable,pinned,vmXpTRHT,,in create-all-included
 mr:TAs7EWEs,create-towed,create-towed,pinned,cVpH244Y,,in allofcreate-neoforge
 mr:TFEgPM26,create-configured,create-configured,pinned,VtFm0eBO,,in allofcreate-neoforge
