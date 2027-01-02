@@ -27,6 +27,8 @@ test instance, so never point this at a world or instance you want to keep.
 | `Ship`, `Airship`, `Persist`, `Absent` | Sable physics data; run `Persist` after a restart | 136 |
 | `Sounds` | Repaired sounds decode; it cannot tell how they sound | 97 |
 | `Harmonics` | Library buttons with the network cut off | 176 |
+| `AddedContent` | Recipes and blocks of the namespaces in `<work folder>/added-namespaces.txt` (`namespace issue` a line) | 39, 40, 41 |
+| `NtglTickers`, `NtglRender` | NTGL's tick maps take entries while read; every NTGL item renders in the hand | 125 |
 | `Models`, `Looks` | Items and blocks drawn as missing, and a screenshot of connected textures; compare runs with a setting on and off | |
 | `Soak` | Half-hour flight over normal terrain: tick percentiles, memory, stall stacks, flight recording | 90, 150, 177 |
 
