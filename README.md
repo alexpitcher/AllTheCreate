@@ -31,15 +31,15 @@ Prism 12.0.0 imported all of the pack's Modrinth files correctly. Its CurseForge
 
 1. Import the client pack into Prism as above.
 2. Download `AllTheCreate-server-<version>.zip` from the same place and extract it into an empty folder. It holds `atccompat`, our configs, and a list of the other mods.
-3. With Python 3 and Java 21 installed, run this in that folder. It copies the mods from the client, downloads the server-only ones, checks every file and installs NeoForge:
+3. With Python 3 and Java 21 installed, run this in that folder. It downloads the mods, checks every file and installs NeoForge:
 
    ```sh
-   python3 install.py --mods-from "<Prism instance>/minecraft/mods"
+   python3 install.py
    ```
 
 4. Read the [Minecraft EULA](https://www.minecraft.net/eula), and if you agree, create `eula.txt` with the line `eula=true`. Then start `run.sh` or `run.bat`. The script also writes a `server.properties` if there is none: Minecraft's own default ends the server when one tick takes 60 seconds, and kicks players who fly in airships. In an older server folder, set `max-tick-time=300000` and `allow-flight=true` yourself. The raised limit is temporary, until the pack [runs without such long ticks](https://github.com/alexpitcher/AllTheCreate/issues/146). The installer defaults to 8 GB of heap for portability. For the 469-mod pack on a dedicated host with 16–20 GB **available to the JVM plus OS/native overhead**, start at `-Xmx16G` (for example `-Xms4G`) in `user_jvm_args.txt`; leave enough physical headroom for the OS, JVM native buffers and any other services. If 16–20 GB is the total machine/VM RAM rather than the heap budget, start lower (e.g. 12–14 GB on a 16 GB machine). Increase to 20 GB only if GC logs show sustained heap pressure and physical RAM permits it. More heap cannot solve blocking chunk generation. Keep Java 21's default G1 collector initially and use `-Xlog:gc*:file=gc.log:time,uptime,level,tags:filecount=5,filesize=20M` to compare pauses and allocations. This sizing is a starting recommendation, not a tested minimum. Our automated test runs it with 4 GB: with one player on a flat world it peaked at 2.2 GB and still used 1.4 GB after a full collection. Real terrain, builds and more players need more, and less than 4 GB is untested.
 
-Without a client, set `CURSEFORGE_API_KEY` to your own key and leave out `--mods-from`.
+To copy files a client already has instead of downloading them again, add `--mods-from "<Prism instance>/minecraft/mods"`.
 
 ### Publish a release
 

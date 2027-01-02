@@ -107,7 +107,7 @@ The `wires` job plans a railway from the server console, once each for seed 4319
 
 ## Time limit
 
-Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: eight minutes, because loading the client alone takes almost three. Regular runs of the combined pack therefore boot once on a flat world.
+Nothing that runs on push, pull request or schedule may take more than four minutes, and each such job has a timeout. The one exception, set by Alex on 2026-12-30 in issue 19, is the full-pack client join on pull requests that change the pack: twelve minutes (eight until Alex raised it on 2027-01-02, as the pack outgrew it). Regular runs of the combined pack therefore boot once on a flat world.
 
 A pull request that changes `compat/` or `manifest.json` rebuilds `atccompat`. That takes about 10 seconds with the Gradle folder that `main` caches and over a minute without it. Only pushes to `main` save that folder, so a pull request cannot change what others build with. The "Full pack" status says "Ran out of time" when the limit stopped the job.
 

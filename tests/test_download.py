@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -70,7 +71,9 @@ class DownloadTests(unittest.TestCase):
         self.assertIn("different file", server_setup.install(mod, target, self.mods))
         (target / "a b.jar").unlink()
         (self.mods / "a b.jar").write_bytes(b"other")
-        self.assertIn("CurseForge only", server_setup.install(mod, target, self.mods))
+        # A wrong local copy is not used: the file is downloaded, and checked the same way.
+        with unittest.mock.patch.object(server_setup, "fetch", lambda url, dest: dest.write_bytes(b"other")):
+            self.assertIn("not the file we tested", server_setup.install(mod, target, self.mods))
         self.assertEqual(list(target.iterdir()), [])
 
 
