@@ -154,7 +154,7 @@ jobs:
           stop=$(uuidgen); echo "::stop-commands::$stop"
           code=0
           RESULTS="$WORK/results/join" trusted/tools/client_box.sh run "$join" "$WORK/new/pack" \
-            --existing --overrides --client-memory 6G --stay 120 || code=$?
+            --existing --overrides --client-memory 6G --server-memory 3G --stay 120 || code=$?
           echo "::$stop::"
           exit "$code"
       - name: Collect results
