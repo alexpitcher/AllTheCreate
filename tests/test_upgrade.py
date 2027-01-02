@@ -59,6 +59,15 @@ class WorldScanTest(unittest.TestCase):
                              ["1 x block create:andesite_casing (1 in overworld chunk 0,0 section 0, which gained "
                               "1 minecraft:stone)", "3 x stored create:cogwheel"])
 
+    def test_rock_that_became_other_rock_or_ore_is_not_a_loss(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            before = world(tmp / "a", ["minecraft:air", "minecraft:tuff"], [])
+            for name, now in (("b", "mod:deepslate_lead_ore"), ("c", "minecraft:deepslate")):
+                self.assertEqual(worldscan.compare(before, world(tmp / name, ["minecraft:air", now], [])), [])
+            for name, now in (("d", "minecraft:air"), ("e", "minecraft:dirt")):
+                self.assertEqual(len(worldscan.compare(before, world(tmp / name, ["minecraft:air", now], []))), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
