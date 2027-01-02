@@ -118,7 +118,7 @@ cf:1518758,create-aeronautics-covers,create-aeronautics-covers,pinned,7971997,,i
 cf:1519765,create-tracks,create-tracks,pinned,7968280,,in create-mega-aeronautics-edition
 cf:1520961,copycats-aeronautics-weight,copycats-aeronautics-weight,held,7977632,,Its author has turned off automated downloads on CurseForge; players would have to fetch it by hand (issue 38)
 cf:1521213,create-aeronautics-portable-engine-liquid-fuel,create-aeronautics-portable-engine-liquid-fuel,alias,8002670,,same name as mr:HLbPoouI; confirm before relying on it
-cf:1521349,create-aeronauticstoolgun,create-aeronauticstoolgun,pinned,10359199,,in all-of-create-aeronautics
+cf:1521349,create-aeronauticstoolgun,create-aeronauticstoolgun,unsuitable,10359199,,Gravity gun and toolgun that can move other players' builds; not for a survival server (issue 38)
 cf:1522473,create-aeroworks,create-aeroworks,alias,8743051,,same name as mr:P26k79kP; confirm before relying on it
 cf:1522736,create-propulsion-simulated,create-propulsion-simulated,alias,9949658,,same name as mr:ApkoHNO9; confirm before relying on it
 cf:1523676,create-kinetic-grip,create-kinetic-grip,pinned,8265245,,in create-mega-aeronautics-edition
@@ -489,7 +489,7 @@ mr:Arx7g8V4,create-cold-sweat,create-cold-sweat,unsuitable,4B4BwhGn,,"Only does 
 mr:AtB5mHky,what-are-they-up-to,what-are-they-up-to,pinned,uWr2aTW9,,
 mr:B0g2vT6l,rechiseled,rechiseled,pinned,S5FnErRw,,in create-all-included
 mr:B0hkC73C,orb-create,orb-create,unsuitable,WHzbpXCF,,Changes what every ore drops (issue 39)
-mr:B1CBVXHX,ldlib,ldlib,unsuitable,IBkIko1m,,Library; added only when a pinned mod needs it (issue 42)
+mr:B1CBVXHX,ldlib,ldlib,pinned,vmgQPkbL,,in allofcreate-neoforge
 mr:B3pb093D,rpl,rpl,pinned,hZ6B2Z0x,,in create-all-included
 mr:BAEkFrvn,create-sophisticated-backpacks-compat,create-sophisticated-backpacks-compat,pinned,MGpIgh9e,,
 mr:BBhCMftF,create-curios-jetpack,create-curios-jetpack,pinned,JEmLrfe6,,in allofcreate-neoforge
@@ -764,7 +764,7 @@ mr:hC1xYvnS,tfmg-community-edition,tfmg-community-edition,pinned,o8aSx7yp,,
 mr:hGAlcCDJ,create-mechanical-extruder,create-mechanical-extruder,pinned,fFDOEXAA,,in allofcreate-neoforge
 mr:hMlaZH8f,sophisticated-storage,sophisticated-storage,pinned,H7wGZ8Sl,,in allofcreate-neoforge
 mr:hSSqdyU1,create-encased,create-encased,pinned,t6MATlU9,,in create-all-included
-mr:hSTW3jx7,create-aeronautics-delivery-required,create-aeronautics-delivery-required,unsuitable,NOeDEseI,,"Needs PonderJS and LDLib2, which have no NeoForge 1.21.1 project on Modrinth under those names (issue 38)."
+mr:hSTW3jx7,create-aeronautics-delivery-required,create-aeronautics-delivery-required,pinned,NOeDEseI,,in allofcreate-neoforge
 mr:hd0gHVlC,create-low-heated,create-low-heated,pinned,JiqRu1dV,,in allofcreate-neoforge
 mr:hddN8ksR,create-vibrant-vaults,create-vibrant-vaults,pinned,t17qYXjn,,in allofcreate-neoforge
 mr:hezpkOYP,create-qol,create-qol,pinned,S6xZzbRg,,in allofcreate-neoforge
